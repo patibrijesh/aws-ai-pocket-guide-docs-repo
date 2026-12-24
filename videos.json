@@ -1,0 +1,12 @@
+{
+ "updated": "2026-12-24",
+ "videos": [
+  {"id": "Q4zmoZfJdEs", "title": "AWS re:Invent 2026 - CEO Keynote with Matt Garman", "kind": "Keynotes", "length": "2:28:09", "chapters": ["m-ergo-model", "am-greenlightlimits"]},
+  {"id": "z8R2Bu9C7y8", "title": "AWS re:Invent 2026 - Data & AI Keynote", "kind": "Keynotes", "length": "1:39:13", "chapters": ["d-context-what", "d-athena-duckdb"]},
+  {"id": "4AiKCcx825g", "title": "AWS re:Invent 2026 - Developer Keynote", "kind": "Keynotes", "length": "1:16:48", "chapters": ["ak-what", "kc-chat"]},
+  {"id": "0wajYQ2eZGA", "title": "AWS re:Invent 2026 - Technical Innovations Keynote", "kind": "Keynotes", "length": "1:20:46", "chapters": ["a-runtime"]},
+  {"id": "g5Sjj5a-BqY", "title": "AWS re:Invent 2026 - Highlight from the CEO Keynote", "kind": "Highlights", "chapters": ["m-ergo-model"]},
+  {"id": "b5Icml6tBhc", "title": "AgentCore Identity (AWS Developers Podcast)", "kind": "Podcasts", "chapters": ["a-identity"]},
+  {"id": "y0TOKLY-dK4", "title": "Build Agents That Self-Improve: Evaluations, Insights, and Optimization with Bedrock AgentCore (AWS Show and Tell)", "kind": "Talks", "chapters": ["a-eval", "a-insights", "a-opt"]}
+ ]
+}
