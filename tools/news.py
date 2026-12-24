@@ -64,7 +64,7 @@ def main():
                 print(f'{source}: {len(got)} AI items')
             except Exception as error:
                 print(f'::warning::{source}: {error}')
-        unique = {i.get('id') or i['link']: i for i in items}
+        unique = {(i['title'] if kind == 'videos' else i['link']): i for i in items}
         new[kind] = sorted(unique.values(), key=lambda i: i['date'], reverse=True)[:LIMIT[kind]]
     if not worked:
         sys.exit('No feed could be read.')
