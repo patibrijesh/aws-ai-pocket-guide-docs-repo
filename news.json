@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:10:23+00:00",
+ "updated": "2026-12-24T17:10:56+00:00",
  "announcements": [
   {
    "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
@@ -307,18 +307,6 @@
  ],
  "videos": [
   {
-   "id": "6Ke87BKaNrQ",
-   "title": "AWS: AI Answered — Are we thinking too small about AI agents? | Amazon Web Services",
-   "source": "Amazon Web Services",
-   "date": "2026-12-23T22:37:01+00:00"
-  },
-  {
-   "id": "AVuJ94DDQus",
-   "title": "AWS: AI Answered — Are we thinking too small about AI agents? | Amazon Web Services",
-   "source": "Amazon Web Services",
-   "date": "2026-12-23T22:36:56+00:00"
-  },
-  {
    "id": "mO_nohw6KPg",
    "title": "AWS: AI Answered — Are we thinking too small about AI agents? | Amazon Web Services",
    "source": "Amazon Web Services",
@@ -395,6 +383,18 @@
    "title": "Different, Better, V2 - Strands Decider V2 Launch Standup Podcast",
    "source": "AWS Developers",
    "date": "2026-12-14T14:32:41+00:00"
+  },
+  {
+   "id": "qZGUoT_isms",
+   "title": "Strands Stash: A Stateful Workspace for Your Agents",
+   "source": "AWS Developers",
+   "date": "2026-12-02T01:30:29+00:00"
+  },
+  {
+   "id": "rpyeZa4UGSI",
+   "title": "Strands Stash: Your Agent's Context as Files in One Folder",
+   "source": "AWS Developers",
+   "date": "2026-12-02T01:30:07+00:00"
   }
  ]
 }
