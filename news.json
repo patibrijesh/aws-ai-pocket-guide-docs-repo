@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:10:56+00:00",
+ "updated": "2026-12-24T17:21:48+00:00",
  "announcements": [
   {
    "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
@@ -113,133 +113,152 @@
    "summary": "Amazon Bedrock AgentCore now supports third-party guardrails, so you can apply security checks from providers you already use to agent prompts, model responses, and tool interactions. AgentCore…",
    "link": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-24T01:38:04+00:00"
+   "date": "2026-12-24T01:38:04+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22430-1.png"
   },
   {
    "title": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
    "summary": "HPE's FinOps team made multicloud cost management self-service by building an AI-powered semantic layer on AWS Quick. Engineers and executives can now ask natural language questions about AWS and…",
    "link": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-23T23:54:25+00:00"
+   "date": "2026-12-23T23:54:25+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21543-1.jpg"
   },
   {
    "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
    "summary": "A recap of the inaugural Seattle AWS Quick User Group meetup, where more than 120 attendees learned and built with agentic AI using AWS Quick, including a personal \"second brain\" that runs on your…",
    "link": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-23T21:52:19+00:00"
+   "date": "2026-12-23T21:52:19+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22278-1.jpeg"
   },
   {
    "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
    "summary": "BI migration in AWS Quick rebuilds an existing Tableau or Power BI dashboard as an AWS Quick Sight analysis from a single conversation in Quick chat. Upload a file or pick one from a connected…",
    "link": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-23T16:21:50+00:00"
+   "date": "2026-12-23T16:21:50+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22668-1-1.png"
   },
   {
    "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
    "summary": "Zuora moved its on-call incident-triage agent from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B model using only production traces. With Amazon Bedrock AgentCore optimization and Amazon SageMaker…",
    "link": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T23:26:22+00:00"
+   "date": "2026-12-22T23:26:22+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-1.png"
   },
   {
    "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
    "summary": "Nice One, a leading beauty and personal care ecommerce platform in Saudi Arabia, replaced keyword search with AI-powered semantic search on Amazon Bedrock and Amazon OpenSearch Service. See how the…",
    "link": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T23:03:22+00:00"
+   "date": "2026-12-22T23:03:22+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22243-1.jpg"
   },
   {
    "title": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock",
    "summary": "Deploy a self-correcting Text-to-SQL agent on Amazon Bedrock with the Strands Agents SDK. A single AWS CloudFormation template provisions the vector store, semantic cache, and multi-engine connectors…",
    "link": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T22:45:37+00:00"
+   "date": "2026-12-22T22:45:37+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-1.png"
   },
   {
    "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
    "summary": "The writing-agentcore-policy skill turns natural language policy rules into validated Dogwood policies for Amazon Bedrock AgentCore, right inside your coding agent. This post shows how the skill…",
    "link": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T21:40:14+00:00"
+   "date": "2026-12-22T21:40:14+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-1.png"
   },
   {
    "title": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
    "summary": "Code LLMs do well on languages common in public data and poorly on those that aren't. This post covers a joint AWS and SAP engagement that post-trained Amazon Nova 2 Lite for ABAP and the SAP Ariba…",
    "link": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T19:42:53+00:00"
+   "date": "2026-12-22T19:42:53+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-1.png"
   },
   {
    "title": "Build agentic workflows for in-house legal teams with AWS Quick and Harvey",
    "summary": "Learn how in-house legal teams can use the Harvey Legal AI connector in AWS Quick to get cited responses from Harvey Vaults and research knowledge sources, and combine them with business data. We…",
    "link": "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T19:38:45+00:00"
+   "date": "2026-12-22T19:38:45+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22386-1.png"
   },
   {
    "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
    "summary": "The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each evaluator to a deployment path,…",
    "link": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-22T16:48:34+00:00"
+   "date": "2026-12-22T16:48:34+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png"
   },
   {
    "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
    "summary": "Align an LLM-as-a-judge evaluator with human expert ratings using dataset generation in Amazon Bedrock AgentCore. Build a calibration set from stored sessions, capture SME ground truth and scores,…",
    "link": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-21T21:20:55+00:00"
+   "date": "2026-12-21T21:20:55+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-1.png"
   },
   {
    "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
    "summary": "Claude Opus 5.6 and Claude Sonnet 5.6 are now available on Amazon Bedrock and Claude Platform on AWS. Learn what's new in each model, how the two work together, and how to start building with them on…",
    "link": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-21T19:58:28+00:00"
+   "date": "2026-12-21T19:58:28+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/22/5.6.png"
   },
   {
    "title": "Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore",
    "summary": "SnapLogic built SLIM (SnapLogic Intelligent Modernizer), an AI-powered ETL and legacy-migration tool on Amazon Bedrock AgentCore that automates the full five-phase migration lifecycle. Learn how a…",
    "link": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-21T19:48:44+00:00"
+   "date": "2026-12-21T19:48:44+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/18/ML-22297-1-1.png"
   },
   {
    "title": "Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift",
    "summary": "To defend every financial transaction during an audit, businesses must link documents that share no common identifier. This post shows a pattern that uses generative AI once to discover linkage rules…",
    "link": "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-21T19:00:09+00:00"
+   "date": "2026-12-21T19:00:09+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-21570-1.png"
   },
   {
    "title": "Cyber security LLM training and long-context inference at TrendAI",
    "summary": "Learn how TrendAI and the AWS Forward Deployed Engineering improved reasoning quality and long-context inference efficiency for a production cyber security LLM, cutting P95 latency in us-east-1 from…",
    "link": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-21T18:57:41+00:00"
+   "date": "2026-12-21T18:57:41+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22019-1-1.png"
   },
   {
    "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
    "summary": "cross-app-local-ai is an open source native macOS app that brings text generation, speech-to-text, and text-to-speech to any application through a single hotkey. All three AI capabilities can run…",
    "link": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-21T18:55:13+00:00"
+   "date": "2026-12-21T18:55:13+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-1.png"
   },
   {
    "title": "Introducing GLM 5.4 on Amazon Bedrock",
    "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect…",
    "link": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-18T19:10:24+00:00"
+   "date": "2026-12-18T19:10:24+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22504-1.png"
   },
   {
    "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
    "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency,…",
    "link": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
    "source": "Machine Learning Blog",
-   "date": "2026-12-18T18:44:55+00:00"
+   "date": "2026-12-18T18:44:55+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-1-1.png"
   },
   {
    "title": "AWS helps agents do more with your data",
@@ -260,14 +279,16 @@
    "summary": "AWS makes it easier for developers and their coding agents to go from idea to app, with the new AWS Amplify for modern web app deployment, shared Kiro Crew for teams, AWS Emulator, Lambda Web…",
    "link": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
    "source": "AWS News Blog",
-   "date": "2026-12-01T03:30:48+00:00"
+   "date": "2026-12-01T03:30:48+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/11/27/475e19e44c86837883217c4cd9bc1da1c741ea9131632c4ebd62ae3799280463.png"
   },
   {
    "title": "AWS Lambda now supports GPU instances for Event Functions on Lambda Managed Instances",
    "summary": "AWS Lambda now supports GPU instances (G-series) for Event Functions running on Lambda Managed Instances, enabling serverless GPU workloads like machine learning inference, media processing, and…",
    "link": "https://aws.amazon.com/blogs/aws/aws-lambda-now-supports-gpu-instances-for-event-functions-on-lambda-managed-instances/",
    "source": "AWS News Blog",
-   "date": "2026-11-18T19:39:07+00:00"
+   "date": "2026-11-18T19:39:07+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/11/11/01-capacity-provider-lmi.png"
   },
   {
    "title": "AWS Weekly Roundup: AgentCore Runtime V2, Amazon DynamoDB bulk put items, and more (November 9, 2026)",
@@ -288,14 +309,16 @@
    "summary": "A few weeks ago I presented to a small group of commercial and technology leaders from Brazilian agribusiness at the AWS office in São Paulo. My talk ran through where generative AI fits across the…",
    "link": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-amazon-polly-generative-engine-torchneuron-for-trainium-and-more-october-26-2026/",
    "source": "AWS News Blog",
-   "date": "2026-10-26T15:02:24+00:00"
+   "date": "2026-10-26T15:02:24+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/10/23/genai-agronegocio-speaker-crop-1280.jpg"
   },
   {
    "title": "AWS Continuum for code vulnerabilities is now generally available",
    "summary": "AWS Continuum for code vulnerabilities is a new security service that uses AI to automatically find, validate, and prioritize code vulnerabilities in your environment, then delivers ready-to-review…",
    "link": "https://aws.amazon.com/blogs/aws/aws-continuum-for-code-vulnerabilities-is-now-generally-available/",
    "source": "AWS News Blog",
-   "date": "2026-10-22T20:33:10+00:00"
+   "date": "2026-10-22T20:33:10+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/10/19/1218373720644947-1.png"
   },
   {
    "title": "AWS Weekly Roundup: Prime Day 2026 by the numbers, Claude Haiku 5.5, Amazon Nova 2.5 Sonic, and more (October 13, 2026)",
