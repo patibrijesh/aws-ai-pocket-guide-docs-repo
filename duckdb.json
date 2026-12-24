@@ -1,0 +1,874 @@
+{
+ "unit": "duckdb",
+ "checked": "2026-12-23",
+ "topics": [
+  {
+   "id": "d-duck-overview",
+   "title": "DuckDB on AWS: what is where",
+   "goal": "Explain where DuckDB appears in AWS analytics and which option suits a task.",
+   "claims": [
+    {
+     "id": "d-duck-overview-c1",
+     "text": "DuckDB is an open-source analytical database that uses columnar storage and vectorised execution.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html",
+     "evidence": "columnar storage and vectorized execution"
+    },
+    {
+     "id": "d-duck-overview-c2",
+     "text": "DuckDB stays open source under the MIT licence, overseen by the independent DuckDB Foundation.",
+     "source": "https://aws.amazon.com/blogs/big-data/aws-and-ducklabs-building-the-future-of-analytics-together/",
+     "evidence": "remain open source under the independent Foundation"
+    },
+    {
+     "id": "d-duck-overview-c3",
+     "text": "Amazon announced a definitive agreement to acquire DuckLabs, the company behind DuckDB.",
+     "source": "https://aws.amazon.com/blogs/big-data/aws-and-ducklabs-building-the-future-of-analytics-together/",
+     "evidence": "definitive agreement to acquire DuckLabs"
+    },
+    {
+     "id": "d-duck-overview-c4",
+     "text": "A later announcement states that DuckLabs recently joined Amazon.",
+     "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/",
+     "evidence": "recently joined Amazon"
+    },
+    {
+     "id": "d-duck-overview-c5",
+     "text": "Athena can run SQL on DuckDB as a serverless service, currently in preview.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html",
+     "evidence": "Amazon Athena, powered by DuckDB (Preview)"
+    },
+    {
+     "id": "d-duck-overview-c6",
+     "text": "The core aws extension for DuckDB handles AWS credentials and can attach resources by ARN.",
+     "source": "https://aws.amazon.com/data/analytics-for-agents/",
+     "evidence": "lets you attach any resource by its ARN"
+    },
+    {
+     "id": "d-duck-overview-c7",
+     "text": "Aurora PostgreSQL uses an embedded DuckDB engine to query Iceberg and Parquet data.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "evidence": "embedded directly in the PostgreSQL server"
+    },
+    {
+     "id": "d-duck-overview-c8",
+     "text": "Amazon MWAA environments on Apache Airflow 3.3.1 and later include DuckDB.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "include native DuckDB support"
+    }
+   ],
+   "questions": [
+    {
+     "id": "d-duck-overview-q1",
+     "question": "An application on Aurora PostgreSQL must join live orders with years of history held as Parquet in Amazon S3. Where is DuckDB already built in?",
+     "options": [
+      "Inside the Aurora PostgreSQL server",
+      "Inside the Amazon S3 storage service",
+      "Inside the PostgreSQL client driver"
+     ],
+     "answer": 0,
+     "hint": "Think about where the join can run.",
+     "claims": [
+      "d-duck-overview-c7"
+     ],
+     "explanation": "Aurora PostgreSQL embeds DuckDB in the server, so data lake tables can be joined with local tables in one query."
+    },
+    {
+     "id": "d-duck-overview-q2",
+     "question": "A colleague asks whether DuckDB is still open source after the Amazon agreement. What is correct?",
+     "options": [
+      "It became a paid AWS service",
+      "It stays open source under the MIT licence",
+      "It is open source only when run on AWS"
+     ],
+     "answer": 1,
+     "hint": "Consider who oversees the project.",
+     "claims": [
+      "d-duck-overview-c2"
+     ],
+     "explanation": "DuckDB remains MIT licensed and overseen by the independent DuckDB Foundation."
+    },
+    {
+     "id": "d-duck-overview-q3",
+     "question": "A scheduled Airflow workflow on MWAA needs quick SQL checks on Parquet files. What removes the need to install DuckDB?",
+     "options": [
+      "A separate database cluster",
+      "An Athena federated connector",
+      "An environment on Airflow 3.3.1 or later"
+     ],
+     "answer": 2,
+     "hint": "Look at the environment version.",
+     "claims": [
+      "d-duck-overview-c8"
+     ],
+     "explanation": "MWAA environments on Apache Airflow 3.3.1 and later include DuckDB by default."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What DuckDB is",
+      [
+       "DuckDB is an open-source analytical database. It stores data by column and processes it in batches, which suits scans, joins and aggregations over files such as Parquet, CSV and JSON. It runs inside the program that uses it, so there is no server to operate for local work.",
+       "The project remains open source under the MIT licence and is overseen by the independent DuckDB Foundation."
+      ]
+     ],
+     [
+      "Where it appears on AWS",
+      [
+       "- Amazon Athena: a serverless DuckDB engine for data in Amazon S3 and the AWS Glue Data Catalog, currently in preview.",
+       "- Extensions for a local DuckDB session: the core aws extension handles credentials, with further extensions for Athena and Amazon Redshift.",
+       "- Amazon Aurora PostgreSQL: an embedded DuckDB engine that reads data lake tables from inside the database.",
+       "- Amazon Managed Workflows for Apache Airflow (MWAA): DuckDB inside workflow tasks."
+      ]
+     ],
+     [
+      "Choosing between them",
+      [
+       "Start from where the data and the application already are. An application that uses PostgreSQL and needs history from the data lake points towards Aurora. A pipeline step that checks or reshapes files points towards MWAA. Exploration on a laptop can stay in local DuckDB until it needs more compute, and can then send queries to Athena or Amazon Redshift."
+      ]
+     ],
+     [
+      "Ownership of DuckLabs",
+      [
+       "Amazon announced a definitive agreement to acquire DuckLabs, the Amsterdam company behind DuckDB, and expected the transaction to close shortly. A later announcement about Aurora states that DuckLabs recently joined Amazon. Check the current position before you repeat either in a customer discussion."
+      ]
+     ]
+    ],
+    "recap": [
+     "Open source, MIT licence, independent DuckDB Foundation",
+     "Athena, Aurora, MWAA and local extensions all use it",
+     "Pick by where the data and application already live"
+    ],
+    "links": {},
+    "sources": [
+     "https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/",
+     "https://aws.amazon.com/blogs/big-data/aws-and-ducklabs-building-the-future-of-analytics-together/",
+     "https://aws.amazon.com/data/analytics-for-agents/",
+     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html",
+     "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html"
+    ]
+   }
+  },
+  {
+   "id": "d-duck-athena-ext",
+   "title": "Athena extension for DuckDB",
+   "goal": "Explain how a local DuckDB session runs work on Athena and what stays local.",
+   "claims": [
+    {
+     "id": "d-duck-athena-ext-c1",
+     "text": "The Athena extension connects DuckDB to Athena with the ATTACH operation.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "evidence": "connect to Athena with DuckDB"
+    },
+    {
+     "id": "d-duck-athena-ext-c2",
+     "text": "A query that uses only tables from one attached catalogue can run on Athena as one statement; in a join with local data, each Athena table is read separately.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-query.html",
+     "evidence": "can run on Athena as one statement"
+    },
+    {
+     "id": "d-duck-athena-ext-c3",
+     "text": "Local operations use the resources of your own machine.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "evidence": "Local operations use the resources of your machine"
+    },
+    {
+     "id": "d-duck-athena-ext-c4",
+     "text": "The extension refuses a workgroup that is not configured for the DuckDB engine.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "evidence": "refuses a workgroup that is not configured"
+    },
+    {
+     "id": "d-duck-athena-ext-c5",
+     "text": "A per-table read without a remote filter can return the whole table.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html",
+     "evidence": "without a remote filter can return the whole table"
+    },
+    {
+     "id": "d-duck-athena-ext-c6",
+     "text": "Athena receives requests under the signing identity and applies its permissions.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html",
+     "evidence": "Athena receives requests under the signing identity"
+    },
+    {
+     "id": "d-duck-athena-ext-c7",
+     "text": "Athena query pricing applies to statements that run on Athena.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html",
+     "evidence": "Athena query pricing applies"
+    },
+    {
+     "id": "d-duck-athena-ext-c8",
+     "text": "The extension is open source under the Apache License 2.0.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "evidence": "open source under the Apache License"
+    }
+   ],
+   "questions": [
+    {
+     "id": "d-duck-athena-ext-q1",
+     "question": "A developer attaches a workgroup that still uses Athena engine version 3. What happens?",
+     "options": [
+      "The extension converts the SQL",
+      "The extension refuses the workgroup",
+      "The query runs entirely on the laptop"
+     ],
+     "answer": 1,
+     "hint": "The workgroup type matters.",
+     "claims": [
+      "d-duck-athena-ext-c4"
+     ],
+     "explanation": "The extension refuses any workgroup that is not configured for the DuckDB engine when you run ATTACH."
+    },
+    {
+     "id": "d-duck-athena-ext-q2",
+     "question": "A notebook joins a small local CSV with a very large remote table, and far too much data is downloaded. What helps most?",
+     "options": [
+      "Apply a filter that runs on Athena",
+      "Use a larger local CSV file instead",
+      "Attach the same workgroup twice"
+     ],
+     "answer": 0,
+     "hint": "Think about what comes back.",
+     "claims": [
+      "d-duck-athena-ext-c5"
+     ],
+     "explanation": "Without a remote filter a table read can return the whole table, so filter before the local join."
+    },
+    {
+     "id": "d-duck-athena-ext-q3",
+     "question": "Which identity does Athena use to decide whether a query from local DuckDB may read a table?",
+     "options": [
+      "The local operating system user",
+      "A DuckDB administrator account",
+      "The AWS identity that signs the request"
+     ],
+     "answer": 2,
+     "hint": "Think about the secret.",
+     "claims": [
+      "d-duck-athena-ext-c6"
+     ],
+     "explanation": "Athena receives requests under the signing identity and applies the permissions of that identity."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it does",
+      [
+       "The Athena extension for DuckDB lets a local DuckDB session work with an Athena workgroup. You attach the workgroup with ATTACH, then query Data Catalog tables alongside local files. The extension is open source under the Apache License 2.0.",
+       "This gives one place to prototype: work on a laptop, notebook or IDE with local data, and send the larger part of a query to serverless Athena compute when it needs more than your machine offers."
+      ]
+     ],
+     [
+      "Where the work runs",
+      [
+       "Inside the session, remote tables are named as alias.database.table, and nested schema paths are not supported. You can also select the attached catalog or database with USE and then use shorter names. Listing a catalog can request metadata for several databases, so filter a listing to the database you need.",
+       "A query that uses only tables from one attached catalogue can run on Athena as one statement. In a join with local data or another catalogue, the join runs in DuckDB and each Athena table is read separately. Results return to your session in Apache Arrow format. Joins with local files and other local operations can stay in DuckDB, using the memory and processors of your machine.",
+       "- Register the AWS extension repository, then install and load the athena extension.",
+       "- Create a secret that supplies your AWS credentials.",
+       "- Attach a workgroup that is configured for the DuckDB engine. Any other workgroup is refused."
+      ]
+     ],
+     [
+      "Cost and data movement",
+      [
+       "Statements that run on Athena are charged at Athena query pricing. Watch how much data comes back: reading a table without a filter that Athena can apply may return the whole table to your machine. Before a local join, filter the remote reads. To aggregate on Athena first, send that SQL with athena_query."
+      ]
+     ],
+     [
+      "Permissions",
+      [
+       "Athena receives each request under the identity that signs it and applies that identity's permissions. Local file access depends on your own machine, so the two sets of controls are separate. During preview, the DuckDB engine does not support tables whose S3 location is registered with Lake Formation, even with full-table access; hybrid access mode has a narrow exception."
+      ]
+     ]
+    ],
+    "recap": [
+     "ATTACH a DuckDB workgroup from a local session",
+     "Remote tables run on Athena; local joins stay local",
+     "Filter remotely, or whole tables may come back"
+    ],
+    "links": {},
+    "sources": [
+     "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html",
+     "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-query.html",
+     "https://docs.aws.amazon.com/athena/latest/ug/duckdb-permissions.html"
+    ]
+   }
+  },
+  {
+   "id": "d-duck-migrate",
+   "title": "Athena SQL: moving to DuckDB",
+   "goal": "Explain what changes when queries move from Athena engine version 3 to DuckDB.",
+   "claims": [
+    {
+     "id": "d-duck-migrate-c1",
+     "text": "Athena does not translate between engine version 3 SQL and DuckDB SQL as queries run.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "evidence": "Athena does not translate between the engines"
+    },
+    {
+     "id": "d-duck-migrate-c2",
+     "text": "Some expressions return a different result on DuckDB without an error.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "evidence": "return a different result without an error"
+    },
+    {
+     "id": "d-duck-migrate-c3",
+     "text": "date_format and approx_distinct are not DuckDB functions; strftime and approx_count_distinct replace them.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "evidence": "are not DuckDB functions, so the query fails"
+    },
+    {
+     "id": "d-duck-migrate-c4",
+     "text": "SET statements are not accepted because each query runs on a fresh engine with locked settings.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "evidence": "statements are not accepted"
+    },
+    {
+     "id": "d-duck-migrate-c5",
+     "text": "OPTIMIZE, VACUUM, materialised views and views over Iceberg tables need an engine version 3 workgroup.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "evidence": "Keep an engine version 3 workgroup"
+    },
+    {
+     "id": "d-duck-migrate-c6",
+     "text": "Both engines use the same AWS Glue Data Catalog.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "evidence": "Both engines use the same AWS Glue Data Catalog"
+    },
+    {
+     "id": "d-duck-migrate-c7",
+     "text": "The Athena migration agent can assess, translate and validate queries.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-migration-agent.html",
+     "evidence": "assess queries for compatibility"
+    },
+    {
+     "id": "d-duck-migrate-c8",
+     "text": "Validation runs the translated query and compares row count and schema with the original results.",
+     "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-migration-agent.html",
+     "evidence": "compares the row count and schema"
+    }
+   ],
+   "questions": [
+    {
+     "id": "d-duck-migrate-q1",
+     "question": "A migrated report runs without errors on DuckDB, but the finance team wants assurance. What should you do?",
+     "options": [
+      "Accept it because no error was raised",
+      "Compare the returned rows from both engines",
+      "Check only that the column names match"
+     ],
+     "answer": 1,
+     "hint": "Silent differences are possible.",
+     "claims": [
+      "d-duck-migrate-c2",
+      "d-duck-migrate-c8"
+     ],
+     "explanation": "Some expressions change results without an error, so compare the rows that both engines return."
+    },
+    {
+     "id": "d-duck-migrate-q2",
+     "question": "A nightly job runs VACUUM on an Iceberg table. Where should that statement run after the team adopts DuckDB?",
+     "options": [
+      "In an engine version 3 workgroup",
+      "In the DuckDB workgroup with SET",
+      "In the local DuckDB extension"
+     ],
+     "answer": 0,
+     "hint": "Not every statement is supported yet.",
+     "claims": [
+      "d-duck-migrate-c5"
+     ],
+     "explanation": "The DuckDB preview does not support VACUUM, so keep an engine version 3 workgroup for it."
+    },
+    {
+     "id": "d-duck-migrate-q3",
+     "question": "A version 3 workgroup has recently run hundreds of different queries. The team wants to know which will run on DuckDB. What is the best first step?",
+     "options": [
+      "Rewrite every query by hand first",
+      "Switch the workgroup and watch for failures",
+      "Assess them with the Athena migration agent"
+     ],
+     "answer": 2,
+     "hint": "There is a tool for this.",
+     "claims": [
+      "d-duck-migrate-c7"
+     ],
+     "explanation": "The migration agent assesses the recent queries of a workgroup and reports their compatibility."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "A different dialect",
+      [
+       "Athena engine version 3 follows the Trino dialect, while the DuckDB engine uses DuckDB SQL. Much standard SQL runs unchanged, but some statements are spelled differently and some functions have other names. For example, date_format becomes strftime and approx_distinct becomes approx_count_distinct.",
+       "Statements change too: CREATE DATABASE becomes CREATE SCHEMA, SHOW TABLES IN becomes SHOW TABLES FROM, and UNLOAD becomes COPY with a Parquet format option. Time travel uses an AT clause in place of FOR VERSION AS OF or FOR TIMESTAMP AS OF.",
+       "SET statements are rejected, because every query starts on a fresh engine with locked settings."
+      ]
+     ],
+     [
+      "Using the migration agent",
+      [
+       "The Athena migration agent works in the console or through the API.",
+       "- Assess: review the recent queries of a workgroup for compatibility.",
+       "- Translate: rewrite a query in DuckDB SQL and list the changes.",
+       "- Validate: run the translation and compare row count and schema with the original.",
+       "Assessment and translation do not change the query you submit, run the translation or alter data. Your queries continue to run on engine version 3 until you submit them to a DuckDB workgroup."
+      ]
+     ],
+     [
+      "Check results, not only success",
+      [
+       "Some expressions give a different answer without raising an error. Run each migrated query on both engines against the same data and compare the rows themselves. A matching row count and schema, which is what validation compares, does not show that every value matches."
+      ]
+     ],
+     [
+      "Keep version 3 where needed",
+      [
+       "Statements such as OPTIMIZE and VACUUM, materialised views and views over Iceberg tables are not supported by the preview. Keep a version 3 workgroup for them. Both engines read the same AWS Glue Data Catalog, so the same tables are visible from each. Visible does not always mean readable: check the table format and Lake Formation registration."
+      ]
+     ]
+    ],
+    "recap": [
+     "Dialect differs; Athena does not translate as it runs",
+     "Compare the rows, not only that the query succeeds",
+     "Keep a version 3 workgroup for OPTIMIZE and VACUUM"
+    ],
+    "links": {},
+    "sources": [
+     "https://docs.aws.amazon.com/athena/latest/ug/duckdb-functions-and-schemas.html",
+     "https://docs.aws.amazon.com/athena/latest/ug/duckdb-migration-agent.html"
+    ]
+   }
+  },
+  {
+   "id": "d-duck-redshift",
+   "title": "Redshift extension for DuckDB",
+   "goal": "Explain how a DuckDB session sends work to Amazon Redshift and brings results back.",
+   "claims": [
+    {
+     "id": "d-duck-redshift-c1",
+     "text": "The extension runs Redshift SQL from a DuckDB session and returns the results to it.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "evidence": "runs Redshift SQL from a DuckDB session"
+    },
+    {
+     "id": "d-duck-redshift-c2",
+     "text": "The query runs on Redshift with Redshift SQL syntax and semantics.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "evidence": "Redshift SQL syntax and semantics"
+    },
+    {
+     "id": "d-duck-redshift-c3",
+     "text": "It supports provisioned clusters, Redshift Serverless workgroups and Serverless with express configuration.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "evidence": "supports Amazon Redshift provisioned clusters"
+    },
+    {
+     "id": "d-duck-redshift-c4",
+     "text": "It signs in with IAM credentials, so there are no database passwords to manage.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "evidence": "no database passwords to manage"
+    },
+    {
+     "id": "d-duck-redshift-c5",
+     "text": "The extension includes the Amazon Redshift ODBC driver.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "evidence": "includes the Amazon Redshift ODBC driver"
+    },
+    {
+     "id": "d-duck-redshift-c6",
+     "text": "It is installed from the AWS DuckDB extension repository and requires DuckDB v2.0.1.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html",
+     "evidence": "requires DuckDB v2.0.1"
+    },
+    {
+     "id": "d-duck-redshift-c7",
+     "text": "After a DuckDB upgrade, the extension must be installed again.",
+     "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html",
+     "evidence": "Install again after a DuckDB upgrade"
+    }
+   ],
+   "questions": [
+    {
+     "id": "d-duck-redshift-q1",
+     "question": "An analyst sends a query through the extension. Which SQL dialect should the statement use?",
+     "options": [
+      "DuckDB SQL",
+      "Redshift SQL",
+      "Trino SQL"
+     ],
+     "answer": 1,
+     "hint": "Consider where the statement runs.",
+     "claims": [
+      "d-duck-redshift-c2"
+     ],
+     "explanation": "The statement runs on Amazon Redshift, so it follows Redshift SQL syntax and semantics."
+    },
+    {
+     "id": "d-duck-redshift-q2",
+     "question": "After upgrading DuckDB, loading the redshift extension fails. What is the likely fix?",
+     "options": [
+      "Create a new database password",
+      "Install the extension again",
+      "Move to a provisioned cluster"
+     ],
+     "answer": 1,
+     "hint": "Binaries match one version.",
+     "claims": [
+      "d-duck-redshift-c7"
+     ],
+     "explanation": "Each binary is built for one DuckDB version, so install the extension again after an upgrade."
+    },
+    {
+     "id": "d-duck-redshift-q3",
+     "question": "A security reviewer asks which credentials the extension uses to sign in. What is correct?",
+     "options": [
+      "A shared database password",
+      "An ODBC data source password",
+      "IAM credentials"
+     ],
+     "answer": 2,
+     "hint": "Think about AWS identity, not database logins.",
+     "claims": [
+      "d-duck-redshift-c4"
+     ],
+     "explanation": "The extension signs in with IAM credentials, so there are no database passwords to manage."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it is for",
+      [
+       "A single DuckDB session is limited by the machine it runs on. The Redshift extension lets the same session hand a large query to Amazon Redshift and receive the answer as a DuckDB table, which you can join with local files or save.",
+       "Redshift reads the data where it already is: Redshift Managed Storage, Amazon S3 and S3 Tables. There is no export and reload step, and only the rows that answer the query come back to your machine. You can join warehouse tables with local files in one statement.",
+       "The query runs on Redshift, so you write Redshift SQL, not DuckDB SQL, for that part."
+      ]
+     ],
+     [
+      "Connecting",
+      [
+       "The extension works with provisioned clusters, Redshift Serverless workgroups and Serverless with express configuration. It includes the Redshift ODBC driver.",
+       "With express configuration there is no compute or networking to set up first. Attaching a Serverless workgroup by its long-form ARN can load the extension for you through the core aws extension, so a separate LOAD is not always needed.",
+       "- Register the aws.amazon.com extension repository once.",
+       "- Install and load the redshift extension.",
+       "- Attach a cluster or workgroup, then call redshift_query with your statement."
+      ]
+     ],
+     [
+      "Identity and security",
+      [
+       "Sign-in uses IAM credentials from a DuckDB secret, the default credential chain or a named profile, so there are no database passwords. Each query runs with your IAM credentials and your Redshift permissions."
+      ]
+     ],
+     [
+      "Versions",
+      [
+       "The extension is open source under the Apache License 2.0, and its source is in the aws/duckdb-redshift repository on GitHub.",
+       "Each extension binary is built for one DuckDB version, currently v2.0.1, and DuckDB will not load a binary built for another. Install the extension again after upgrading DuckDB, and do so before taking a host offline."
+      ]
+     ]
+    ],
+    "recap": [
+     "Local DuckDB hands large queries to Redshift",
+     "IAM sign-in; no database passwords",
+     "Reinstall the extension after a DuckDB upgrade"
+    ],
+    "links": {},
+    "sources": [
+     "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html"
+    ]
+   }
+  },
+  {
+   "id": "d-duck-aurora",
+   "title": "Aurora PostgreSQL over your data lake",
+   "goal": "Explain how Aurora PostgreSQL queries Iceberg and Parquet data with its DuckDB engine.",
+   "claims": [
+    {
+     "id": "d-duck-aurora-c1",
+     "text": "Aurora PostgreSQL delegates queries on foreign tables to DuckDB, embedded in the server.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "evidence": "delegates execution to DuckDB"
+    },
+    {
+     "id": "d-duck-aurora-c2",
+     "text": "A foreign table stores only metadata; no data is copied into Aurora.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "evidence": "stores only metadata"
+    },
+    {
+     "id": "d-duck-aurora-c3",
+     "text": "Data can be read from Amazon S3, S3 Tables and the AWS Glue Data Catalog.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "evidence": "Amazon S3 Tables, or the AWS Glue Data Catalog"
+    },
+    {
+     "id": "d-duck-aurora-c4",
+     "text": "The capability is supported on Aurora PostgreSQL 17 from 17.11 and 18 from 18.6.",
+     "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/",
+     "evidence": "starting with 17.11"
+    },
+    {
+     "id": "d-duck-aurora-c5",
+     "text": "The cluster needs an IAM role with the AuroraAnalytics feature, and the aurora_analytics extension.",
+     "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/",
+     "evidence": "attach an IAM role with the"
+    },
+    {
+     "id": "d-duck-aurora-c6",
+     "text": "The extension is installed separately in each database that uses it.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-getting-started.html",
+     "evidence": "install the extension separately in each database"
+    },
+    {
+     "id": "d-duck-aurora-c7",
+     "text": "Iceberg tables can be queried at a snapshot ID or a timestamp.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "evidence": "as of a specific timestamp"
+    },
+    {
+     "id": "d-duck-aurora-c8",
+     "text": "Lake Formation column, row and cell filtering is not supported with these foreign tables.",
+     "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-limitations.html",
+     "evidence": "fine-grained access control not supported"
+    }
+   ],
+   "questions": [
+    {
+     "id": "d-duck-aurora-q1",
+     "question": "The cluster role has a Lake Formation column filter on a Glue table. A foreign table uses that table's Glue ARN. What happens on query?",
+     "options": [
+      "Only permitted columns are returned",
+      "The query returns an error",
+      "The filter is silently ignored"
+     ],
+     "answer": 1,
+     "hint": "Fine-grained filters have a limit.",
+     "claims": [
+      "d-duck-aurora-c8"
+     ],
+     "explanation": "For Glue Data Catalog ARN locations, Lake Formation data filters are not supported, so the query returns an error."
+    },
+    {
+     "id": "d-duck-aurora-q2",
+     "question": "A team creates a foreign table over ten terabytes of Parquet. What is stored in Aurora?",
+     "options": [
+      "A full copy of the data",
+      "A nightly sample of the rows",
+      "The schema and location only"
+     ],
+     "answer": 2,
+     "hint": "No pipeline is involved.",
+     "claims": [
+      "d-duck-aurora-c2"
+     ],
+     "explanation": "A foreign table stores only metadata. The data remains in the data lake."
+    },
+    {
+     "id": "d-duck-aurora-q3",
+     "question": "A cluster runs an older Aurora PostgreSQL version and the extension is unavailable. Which version would support it?",
+     "options": [
+      "17.11 or later",
+      "16.9 or later",
+      "17.2 or later"
+     ],
+     "answer": 0,
+     "hint": "Check the minimum minor version.",
+     "claims": [
+      "d-duck-aurora-c4"
+     ],
+     "explanation": "The capability needs Aurora PostgreSQL 17.11 or later on version 17, or 18.6 or later on version 18."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it does",
+      [
+       "Aurora PostgreSQL can query Apache Iceberg and Apache Parquet data in a data lake from the database your application already uses. You define a foreign table that points to Amazon S3, S3 Tables or the AWS Glue Data Catalog. Only metadata is stored; the data stays in the lake.",
+       "PostgreSQL plans the query and delegates the work to DuckDB, which is embedded in the server. Foreign tables can be joined with ordinary tables in one query."
+      ]
+     ],
+     [
+      "Setting it up",
+      [
+       "It is available on Aurora PostgreSQL 17.11 or later on version 17, and 18.6 or later on version 18.",
+       "- Attach an IAM role with the AuroraAnalytics feature to the cluster.",
+       "- Enable the feature in the cluster parameter group.",
+       "- Run CREATE EXTENSION aurora_analytics in each database that needs it.",
+       "- Create foreign tables, or import a whole schema from the Data Catalog."
+      ]
+     ],
+     [
+      "Useful behaviour",
+      [
+       "Filters and column selection are applied at the scan, so less data is read. Frequently accessed data is cached on the instance, and large queries spill to local storage. Iceberg tables can be queried as of a snapshot or time."
+      ]
+     ],
+     [
+      "Limits to check first",
+      [
+       "Lake Formation data filters on columns, rows or cells are not supported: for a foreign table that uses a Glue Data Catalog ARN, a role restricted in that way cannot read the table. A grant on the whole table is supported. For s3:// and S3 Tables ARN locations Lake Formation permissions are not checked, and access follows the IAM role."
+      ]
+     ]
+    ],
+    "recap": [
+     "Foreign tables point at the lake; no data is copied",
+     "Needs Aurora PostgreSQL 17.11 or 18.6 and later",
+     "Lake Formation data filters are not supported"
+    ],
+    "links": {},
+    "sources": [
+     "https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/",
+     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-getting-started.html",
+     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html",
+     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-limitations.html"
+    ]
+   }
+  },
+  {
+   "id": "d-duck-mwaa",
+   "title": "DuckDB tasks in Amazon MWAA",
+   "goal": "Explain how Airflow tasks in Amazon MWAA run DuckDB SQL on data in Amazon S3.",
+   "claims": [
+    {
+     "id": "d-duck-mwaa-c1",
+     "text": "Native DuckDB support is in MWAA environments using Apache Airflow 3.3.1 and later.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "Apache Airflow v3.3.1 and later include native DuckDB"
+    },
+    {
+     "id": "d-duck-mwaa-c2",
+     "text": "DuckDB runs inside an Airflow task on the environment workers, with no separate cluster.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "runs inside an Apache Airflow task"
+    },
+    {
+     "id": "d-duck-mwaa-c3",
+     "text": "A task with no connection named uses duckdb_default.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "uses the duckdb_default connection"
+    },
+    {
+     "id": "d-duck-mwaa-c4",
+     "text": "The default connection reads and writes Amazon S3 as the environment execution role.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "as your environment's execution role"
+    },
+    {
+     "id": "d-duck-mwaa-c5",
+     "text": "Each task starts with an empty in-memory database; share data by writing it to Amazon S3.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "each task starts with an empty database"
+    },
+    {
+     "id": "d-duck-mwaa-c6",
+     "text": "On Airflow 2.11 through 3.2, the DuckDB provider and package are added in requirements.txt.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "apache-airflow-providers-duckdb"
+    },
+    {
+     "id": "d-duck-mwaa-c7",
+     "text": "Amazon MWAA does not overwrite an existing duckdb_default connection.",
+     "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html",
+     "evidence": "overwrite an existing duckdb_default connection"
+    }
+   ],
+   "questions": [
+    {
+     "id": "d-duck-mwaa-q1",
+     "question": "Task two cannot find a table that task one created in DuckDB. What is the fix?",
+     "options": [
+      "Write the data to Amazon S3 in task one",
+      "Rename the DuckDB connection used",
+      "Add access keys to the SQL statement"
+     ],
+     "answer": 0,
+     "hint": "Think about what survives a task.",
+     "claims": [
+      "d-duck-mwaa-c5"
+     ],
+     "explanation": "DuckDB runs in memory, so each task starts empty. Share data through Amazon S3."
+    },
+    {
+     "id": "d-duck-mwaa-q2",
+     "question": "A DAG author wants to read S3 from a DuckDB task with the default connection. Which permissions apply?",
+     "options": [
+      "The permissions of the DAG author",
+      "The environment execution role",
+      "An access key stored in the DAG"
+     ],
+     "answer": 1,
+     "hint": "No keys are needed.",
+     "claims": [
+      "d-duck-mwaa-c4"
+     ],
+     "explanation": "The default connection reads and writes Amazon S3 as the environment execution role."
+    },
+    {
+     "id": "d-duck-mwaa-q3",
+     "question": "An environment runs Airflow 3.0. How can it use DuckDB?",
+     "options": [
+      "It is already built in",
+      "Add the provider in requirements.txt",
+      "It cannot use DuckDB at all"
+     ],
+     "answer": 1,
+     "hint": "Versions below 3.3.1 differ.",
+     "claims": [
+      "d-duck-mwaa-c6"
+     ],
+     "explanation": "On Airflow 2.11 through 3.2 you add the DuckDB provider and package in requirements.txt."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it provides",
+      [
+       "Amazon MWAA environments on Apache Airflow 3.3.1 and later include DuckDB, so a task can run SQL without installing packages, creating connections or handling credentials. The engine runs inside the task on the environment workers. It suits checks, summaries and transformations on CSV, JSON and Parquet files.",
+       "The current Airflow 3.3.1 image includes DuckDB 2.0.0. Run SELECT version() in a task to confirm the version in your environment. An older 3.3.1 environment may need an update to receive the latest image."
+      ]
+     ],
+     [
+      "How it connects",
+      [
+       "The DuckDBExecuteQueryOperator uses the duckdb_default connection when no other is named.",
+       "- Amazon S3 is read and written with the environment execution role.",
+       "- You don't need to add access keys to Airflow or to SQL.",
+       "- An existing duckdb_default connection is not overwritten by MWAA.",
+       "To use a different AWS identity for some tasks, create a connection of type duckdb_aws and pass its ID to the operator as conn_id. That connection can point at an AWS connection which assumes a role in another account."
+      ]
+     ],
+     [
+      "State between tasks",
+      [
+       "With the default connection, DuckDB runs in memory, so every task begins with an empty database. Write anything a later task needs to Amazon S3. Size the work for the worker, because DuckDB shares the worker's memory with other tasks."
+      ]
+     ],
+     [
+      "Older Airflow versions",
+      [
+       "Environments on Airflow 2.11 through 3.2 can add the DuckDB provider and package in requirements.txt and set up S3 access in SQL. Those extensions are downloaded on first use, so an environment without internet access needs them supplied. Airflow 2.10 and earlier cannot use the provider."
+      ]
+     ]
+    ],
+    "recap": [
+     "Built into MWAA on Airflow 3.3.1 and later",
+     "Uses the execution role; no access keys in SQL",
+     "Each task starts empty: pass data through Amazon S3"
+    ],
+    "links": {},
+    "sources": [
+     "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html"
+    ]
+   }
+  }
+ ]
+}

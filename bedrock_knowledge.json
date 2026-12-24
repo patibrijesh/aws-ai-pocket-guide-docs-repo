@@ -1,0 +1,3266 @@
+{
+ "unit": "Amazon Bedrock Knowledge Bases",
+ "checked": "2026-12-23",
+ "topics": [
+  {
+   "id": "k-how",
+   "title": "How Knowledge Bases work",
+   "goal": "Trace data from ingestion to an answer.",
+   "claims": [
+    {
+     "id": "ho1",
+     "text": "A knowledge base lets an application get back either quotes from its sources or natural language answers generated from the results.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "either with direct quotations from sources or with natural responses"
+    },
+    {
+     "id": "ho2",
+     "text": "For unstructured data, content is turned into text, split into chunks, embedded and written to a vector index.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "converted to embeddings and written to a vector index"
+    },
+    {
+     "id": "ho3",
+     "text": "The index keeps a link from each embedding back to its original document.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "while maintaining a mapping to the original document"
+    },
+    {
+     "id": "ho4",
+     "text": "At query time an embedding model turns the question into a vector, which is compared with the document vectors.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "an embedding model is used to convert the user's query to a vector"
+    },
+    {
+     "id": "ho5",
+     "text": "The retrieved chunks are added to the prompt, and the model generates the answer from both.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "user prompt is augmented with the additional context"
+    },
+    {
+     "id": "ho6",
+     "text": "Adding a knowledge base removes the need to keep training a model so it can use your private data.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "removing the need to continually train your model"
+    },
+    {
+     "id": "ho7",
+     "text": "Answers can carry citations so users can check the original source.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "Include citations in the generated response"
+    },
+    {
+     "id": "ho8",
+     "text": "After you add, change or remove source files, you sync the data source so the index is updated.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "evidence": "you must sync the data source so that it is re-indexed"
+    },
+    {
+     "id": "ho9",
+     "text": "Guardrails are applied to the input and the generated answer, not to the references retrieved from the knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "not applied to the references retrieved from Knowledge Bases"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-how-q1",
+     "question": "A user sends a question to an application that uses Amazon Bedrock Knowledge Bases. What happens to the question before the search?",
+     "options": [
+      "The foundation model is retrained on the question",
+      "A parser splits the source files into chunks again",
+      "An embedding model converts it into a vector"
+     ],
+     "answer": 2,
+     "hint": "The search compares meaning using numbers.",
+     "claims": [
+      "ho4"
+     ],
+     "explanation": "An embedding model turns the question into a vector, which is compared with the vectors of the stored chunks."
+    },
+    {
+     "id": "k-how-q2",
+     "question": "A company updates a policy document in the data source of a knowledge base. What must happen before answers reflect the change?",
+     "options": [
+      "The data source must be synced",
+      "The foundation model must be retrained",
+      "The knowledge base must be recreated"
+     ],
+     "answer": 0,
+     "hint": "The knowledge base searches an index, not the source files.",
+     "claims": [
+      "ho8"
+     ],
+     "explanation": "After files are added, changed or removed, the data source must be synced so that the content is indexed again."
+    },
+    {
+     "id": "k-how-q3",
+     "question": "A company applies a guardrail to its knowledge base application. Which content does the guardrail check?",
+     "options": [
+      "Only the references retrieved at run time",
+      "The user input and the generated response",
+      "The source files while they are ingested"
+     ],
+     "answer": 1,
+     "hint": "Retrieved source text is treated differently from input and output.",
+     "claims": [
+      "ho9"
+     ],
+     "explanation": "The guardrail checks the input and the generated response, not the references retrieved from the knowledge base."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What a knowledge base does",
+      [
+       "Amazon Bedrock Knowledge Bases implements Retrieval Augmented Generation (RAG), a technique in which information from your data sources is added to a model request so that the response is more relevant and accurate. An application can query a knowledge base and receive either quotations from the sources or a natural language answer generated from the results.",
+       "Because private information is retrieved when a question is asked, you do not have to keep training a model so that it can use that data."
+      ]
+     ],
+     [
+      "Preparing unstructured data",
+      [
+       "Before unstructured data can be searched, it goes through ingestion:",
+       "- The content is converted to text and divided into smaller pieces called chunks.",
+       "- A model turns each chunk into an embedding, a series of numbers that allows texts to be compared mathematically.",
+       "- The embeddings are written to a vector index, which keeps a link from each one back to its original document."
+      ]
+     ],
+     [
+      "Answering a query",
+      [
+       "At query time, the same kind of comparison is used to find relevant content:",
+       "- An embedding model converts the question into a vector.",
+       "- The vector index is searched for chunks whose meaning is close to the question.",
+       "- The retrieved chunks are added to the prompt, and the model generates a response from both.",
+       "Generated responses can include citations, so that users can open the original source and check accuracy."
+      ]
+     ],
+     [
+      "Keeping data current",
+      [
+       "After you add, modify or remove files in a data source, you must sync it so that the content is indexed again. Syncing is incremental, so only documents added, modified or deleted since the last sync are processed."
+      ]
+     ],
+     [
+      "Guardrails",
+      [
+       "If you apply a guardrail, it checks the input and the response that the model generates. It is not applied to the references retrieved from the knowledge base at run time, so retrieved source text is not filtered by the guardrail."
+      ]
+     ]
+    ],
+    "recap": [
+     "RAG adds retrieved source chunks to the prompt before generation",
+     "Ingestion chunks, embeds and indexes; sync after source changes",
+     "Guardrails do not apply to retrieved references"
+    ],
+    "links": {
+     "Preparing unstructured data": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "Answering a query": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "Keeping data current": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "Guardrails": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+    ]
+   }
+  },
+  {
+   "id": "k-types",
+   "title": "Knowledge base types",
+   "goal": "Pick the type that matches your data and how much you want to run.",
+   "claims": [
+    {
+     "id": "ty1",
+     "text": "There are two main knowledge base types: Managed and Customer-managed.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "offers two types of knowledge bases"
+    },
+    {
+     "id": "ty2",
+     "text": "With a Managed Knowledge Base, Amazon Bedrock runs ingestion, indexing, storage and retrieval infrastructure.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "underlying data ingestion, indexing, storage, and retrieval infrastructure"
+    },
+    {
+     "id": "ty3",
+     "text": "With a Customer-managed Knowledge Base you run your own RAG pipeline, including the vector store.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "manage your own RAG pipeline, including the vector store"
+    },
+    {
+     "id": "ty4",
+     "text": "The Managed Knowledge Base is recommended for retrieval accuracy and a managed experience.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "we recommend Amazon Bedrock Managed Knowledge Base"
+    },
+    {
+     "id": "ty5",
+     "text": "You can connect a knowledge base to a structured data store, where user questions are converted to queries such as SQL.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html",
+     "evidence": "convert user queries into language that is suitable for extracting data"
+    },
+    {
+     "id": "ty6",
+     "text": "A knowledge base can also be built from an Amazon Kendra GenAI index.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "evidence": "build a knowledge base from an Amazon Kendra GenAI index"
+    },
+    {
+     "id": "ty7",
+     "text": "Graph-based retrieval (GraphRAG) is offered with Amazon Neptune Analytics.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "fully managed GraphRAG feature with Amazon Neptune"
+    },
+    {
+     "id": "ty8",
+     "text": "Third-party connectors, document-level permissions and native AgentCore Gateway integration are listed as Managed-only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "native AgentCore Gateway integration are only available for Managed Knowledge"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-types-q1",
+     "question": "A team needs to choose and manage its own vector store for retrieval. Which knowledge base option should it use?",
+     "options": [
+      "Kendra GenAI index knowledge base",
+      "Managed Knowledge Base",
+      "Customer-managed Knowledge Base"
+     ],
+     "answer": 2,
+     "hint": "Consider which type leaves the pipeline in your hands.",
+     "claims": [
+      "ty3",
+      "ty2"
+     ],
+     "explanation": "With a Customer-managed Knowledge Base you run your own RAG pipeline, including the vector store."
+    },
+    {
+     "id": "k-types-q2",
+     "question": "A company wants users to ask natural language questions about tables in a data warehouse. Which knowledge base option is designed for this?",
+     "options": [
+      "A GraphRAG knowledge base",
+      "A structured data store knowledge base",
+      "A Kendra GenAI index knowledge base"
+     ],
+     "answer": 1,
+     "hint": "The question must be turned into a database query.",
+     "claims": [
+      "ty5"
+     ],
+     "explanation": "A structured data store knowledge base converts the user question into a query such as SQL."
+    },
+    {
+     "id": "k-types-q3",
+     "question": "A company requires document-level permissions in retrieval. Which type of knowledge base lists this capability?",
+     "options": [
+      "Managed Knowledge Base",
+      "Customer-managed Knowledge Base",
+      "Structured data knowledge base"
+     ],
+     "answer": 0,
+     "hint": "Compare which features each main type lists.",
+     "claims": [
+      "ty8"
+     ],
+     "explanation": "Document-level permissions, third-party connectors and native AgentCore Gateway integration are listed only for Managed Knowledge Bases."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Two main types",
+      [
+       "A knowledge base searches your data for information that is relevant to a query. Amazon Bedrock Knowledge Bases offers two main types, Managed and Customer-managed, which differ in how much of the retrieval pipeline you run yourself. For retrieval accuracy and a managed experience, the recommended type is Managed Knowledge Base."
+      ]
+     ],
+     [
+      "Managed Knowledge Base",
+      [
+       "Amazon Bedrock runs the infrastructure for ingestion, indexing, storage and retrieval, so you concentrate on your application and agent logic. You connect data sources, and service-managed models handle embedding and reranking by default. You can choose your own models instead. This type also offers agentic retrieval for questions that need several steps, multimodal data ingestion and storage that scales automatically."
+      ]
+     ],
+     [
+      "Customer-managed Knowledge Base",
+      [
+       "You set up and run your own RAG pipeline, including a vector store such as OpenSearch Serverless, Amazon Aurora or Amazon Neptune. In return you control ingestion, parsing, indexing and storage, and you manage the related infrastructure and configuration.",
+       "Third-party connectors, document-level permissions and native integration with AgentCore Gateway are listed as available only for Managed Knowledge Bases. Parsing of multimodal content is also yours to configure."
+      ]
+     ],
+     [
+      "Other ways to build",
+      [
+       "A structured data store knowledge base connects to data with a predefined schema, such as tables. It converts a user question into a query, for example SQL, so you do not have to convert the data or write the query yourself.",
+       "You can also build a knowledge base from an Amazon Kendra GenAI index, which lets applications reuse content that is already indexed.",
+       "For content where answers depend on relationships between entities, GraphRAG with Amazon Neptune Analytics combines vector search with graph data."
+      ]
+     ]
+    ],
+    "recap": [
+     "Managed: Bedrock runs ingestion, storage and retrieval",
+     "Customer-managed: you run the pipeline and vector store",
+     "Structured data, Kendra GenAI index and GraphRAG are also options"
+    ],
+    "links": {
+     "Two main types": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "Managed Knowledge Base": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "Customer-managed Knowledge Base": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html"
+    ]
+   }
+  },
+  {
+   "id": "k-managed",
+   "title": "Managed Knowledge Base",
+   "goal": "Know what is handled for you and what you still choose.",
+   "claims": [
+    {
+     "id": "mk1",
+     "text": "A service-managed embedding model is used by default, with no model selection needed.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "a service-managed embedding model is used"
+    },
+    {
+     "id": "mk2",
+     "text": "You can supply your own Bedrock embedding model instead, and a KMS key for the managed vector store.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "You can also optionally provide a KMS key for encryption"
+    },
+    {
+     "id": "mk3",
+     "text": "The embedding model type cannot be changed after creation; you create a new knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "You cannot change the embedding model type after creating"
+    },
+    {
+     "id": "mk4",
+     "text": "With a custom embedding model, the managed reranker is not available.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "the managed reranker is not available for that knowledge base"
+    },
+    {
+     "id": "mk5",
+     "text": "A custom text embedding model must be configured with 1024 dimensions and float32.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "specify the model dimensions (1024) and float32 embedding data type"
+    },
+    {
+     "id": "mk12",
+     "text": "A third option is a custom multimodal embedding model: only TwelveLabs Marengo Embed 3.0 is listed, and it needs a multimodal storage destination.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "is the only supported multimodal embedding model"
+    },
+    {
+     "id": "mk6",
+     "text": "The store holds embeddings, text, metadata and raw files, scales automatically and is run by Bedrock.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+     "evidence": "Auto-scaling datastore of embeddings, text, metadata and raw files"
+    },
+    {
+     "id": "mk7",
+     "text": "You can connect it to AgentCore Gateway so MCP-compatible agent frameworks can find and call it as a tool.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "evidence": "any MCP-compatible agent framework can discover and invoke"
+    },
+    {
+     "id": "mk8",
+     "text": "The default quota is 200 data sources per managed knowledge base, and it can be raised.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "evidence": "Maximum data sources per knowledge base | 200 | Yes"
+    },
+    {
+     "id": "mk9",
+     "text": "The default limit of 600 Retrieve requests per minute applies to each knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "evidence": "600 (supports burst of 25 requests per second (RPS))"
+    },
+    {
+     "id": "mk10",
+     "text": "A Retrieve or AgenticRetrieveStream query can be up to 10,000 characters of English text.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "evidence": "request (English text) | 10,000"
+    },
+    {
+     "id": "mk11",
+     "text": "You query it with Retrieve using managedSearchConfiguration, not vectorSearchConfiguration.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "field applies only to custom knowledge bases"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-managed-q1",
+     "question": "A managed knowledge base uses a custom embedding model from Amazon Bedrock. Which reranking option is unavailable?",
+     "options": [
+      "The service-managed reranker",
+      "A custom Amazon Bedrock reranker",
+      "Turning reranking off"
+     ],
+     "answer": 0,
+     "hint": "One option is tied to the default embedding model.",
+     "claims": [
+      "mk4"
+     ],
+     "explanation": "Choosing a custom embedding model rules out the managed reranker."
+    },
+    {
+     "id": "k-managed-q2",
+     "question": "A company wants to change a managed knowledge base from the service-managed embedding model to a custom one. What must it do?",
+     "options": [
+      "Edit the model type and sync again",
+      "Create a new knowledge base",
+      "Add a second data source"
+     ],
+     "answer": 1,
+     "hint": "Some settings are fixed at creation.",
+     "claims": [
+      "mk3"
+     ],
+     "explanation": "The embedding model type cannot be changed later, so a new knowledge base is required."
+    },
+    {
+     "id": "k-managed-q3",
+     "question": "An application calls the Retrieve API against a managed knowledge base. Which configuration field holds the search settings?",
+     "options": [
+      "sqlKnowledgeBaseConfiguration",
+      "vectorSearchConfiguration",
+      "managedSearchConfiguration"
+     ],
+     "answer": 2,
+     "hint": "The field name matches the knowledge base type.",
+     "claims": [
+      "mk11"
+     ],
+     "explanation": "Managed knowledge bases use managedSearchConfiguration; vectorSearchConfiguration applies only to customer-managed ones."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What is managed for you",
+      [
+       "A Managed Knowledge Base is a knowledge base in which Amazon Bedrock runs the data ingestion pipeline, data store and retrieval optimisation. You provide the data sources. The store holds embeddings, text, metadata and raw files, scales automatically and needs no provisioning by you."
+      ]
+     ],
+     [
+      "Embedding model choices",
+      [
+       "The default is a service-managed embedding model, with nothing to select or configure. Two alternatives exist. A custom text embedding model from Bedrock must be set to 1024 dimensions and float32. A custom multimodal embedding model processes image, audio and video files natively. TwelveLabs Marengo Embed 3.0 is the only one supported, and it requires an Amazon S3 multimodal storage destination.",
+       "You cannot change the embedding model type later; you have to create a new knowledge base. Choosing a custom embedding model also rules out the managed reranker. You can also supply a KMS key to encrypt the managed vector store."
+      ]
+     ],
+     [
+      "Querying",
+      [
+       "You query with the Retrieve API and place settings in managedSearchConfiguration. The vectorSearchConfiguration field applies only to customer-managed knowledge bases.",
+       "A managed knowledge base can also be connected to AgentCore Gateway, so that agent frameworks compatible with MCP can discover it and call it as a tool without custom code."
+      ]
+     ],
+     [
+      "Service quotas",
+      [
+       "The default quota is 200 data sources per knowledge base, and it can be increased. Retrieve requests are limited by default to 600 per minute for each knowledge base, with bursts of 25 per second; this limit is also adjustable.",
+       "The query for a Retrieve or AgenticRetrieveStream request can contain up to 10,000 characters of English text, and that quota cannot be changed.",
+       "Each knowledge base can also hold up to 10 TB of raw data by default, which can be raised."
+      ]
+     ]
+    ],
+    "recap": [
+     "Bedrock runs ingestion, storage and retrieval",
+     "Embedding model type is fixed once the knowledge base exists",
+     "Query with Retrieve and managedSearchConfiguration"
+    ],
+    "links": {
+     "What is managed for you": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+     "Embedding model choices": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "Service quotas": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+    ]
+   }
+  },
+  {
+   "id": "k-sources",
+   "title": "Data sources and connectors",
+   "goal": "Know which sources each type can use today.",
+   "claims": [
+    {
+     "id": "ds1",
+     "text": "Managed connectors include S3, Box, Confluence Cloud and Data Center, Dropbox, SharePoint Online and Google Drive.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "Managed knowledge bases support the following data source connectors"
+    },
+    {
+     "id": "ds2",
+     "text": "They also include OneDrive, Salesforce, ServiceNow, Zendesk, Web Crawler and a custom connector.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "ServiceNow Zendesk Web Crawler Custom connector"
+    },
+    {
+     "id": "ds3",
+     "text": "From September 30, 2026, customer-managed knowledge bases take no new Confluence, SharePoint, Salesforce or Web Crawler connectors.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html",
+     "evidence": "Starting September 30, 2026, the creation of new connectors"
+    },
+    {
+     "id": "ds4",
+     "text": "Connectors of those types that already exist keep ingesting and serving retrieval.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html",
+     "evidence": "Existing connectors of these types will continue to function"
+    },
+    {
+     "id": "ds5",
+     "text": "The S3 connector page for customer-managed knowledge bases supports only general purpose buckets.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "only General Purpose S3 buckets are supported"
+    },
+    {
+     "id": "ds6",
+     "text": "In a customer-managed S3 data source, the bucket must be in the same Region as the knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "must be in the same Region as your Amazon Bedrock knowledge base"
+    },
+    {
+     "id": "ds7",
+     "text": "Inclusion prefixes limit an S3 data source to particular folders or files.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "instead of the entire bucket"
+    },
+    {
+     "id": "ds8",
+     "text": "The data prerequisites page caps each source file at 50 MB, and JPEG or PNG images at 3.75 MB.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ds.html",
+     "evidence": "Each file size doesn't exceed the quota of 50 MB"
+    },
+    {
+     "id": "ds9",
+     "text": "Supported document formats include txt, md, html, doc and docx, csv, xls and xlsx, and pdf.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ds.html",
+     "evidence": "Comma-separated values"
+    },
+    {
+     "id": "ds10",
+     "text": "The S3 connector page warns that synced content is open to anyone with bedrock:Retrieve permission, including data the source restricted.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "becomes available to anyone with"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-sources-q1",
+     "question": "In October 2026, a company creates a customer-managed knowledge base and needs SharePoint content. What should it expect?",
+     "options": [
+      "A new SharePoint connector can be added and synced in the usual way",
+      "A new SharePoint connector cannot be added; use a Managed Knowledge Base",
+      "A new SharePoint connector can be added only through the Bedrock API"
+     ],
+     "answer": 1,
+     "hint": "Some connectors have been closed to new customer-managed setups.",
+     "claims": [
+      "ds3",
+      "ds4"
+     ],
+     "explanation": "Since September 30, 2026, customer-managed knowledge bases accept no new SharePoint connectors, and Managed Knowledge Base is recommended."
+    },
+    {
+     "id": "k-sources-q2",
+     "question": "Which of these sources has a connector for Amazon Bedrock Managed Knowledge Bases?",
+     "options": [
+      "ServiceNow",
+      "Amazon Neptune",
+      "Amazon Redshift"
+     ],
+     "answer": 0,
+     "hint": "Think of business applications rather than databases.",
+     "claims": [
+      "ds2"
+     ],
+     "explanation": "ServiceNow is a managed knowledge base connector, along with sources such as Salesforce and Zendesk."
+    },
+    {
+     "id": "k-sources-q3",
+     "question": "A customer-managed knowledge base syncs an S3 data source that contains restricted files. Who can retrieve the synced content?",
+     "options": [
+      "Only the owner of the S3 bucket",
+      "Only users allowed to read the S3 objects",
+      "Anyone with bedrock:Retrieve permission"
+     ],
+     "answer": 2,
+     "hint": "Source permissions do not necessarily carry across.",
+     "claims": [
+      "ds10"
+     ],
+     "explanation": "All synced data is available to anyone with bedrock:Retrieve permission, including data that was restricted at the source."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What a data source is",
+      [
+       "A data source holds the files or content that a knowledge base ingests and retrieves from. A knowledge base needs at least one supported data source, and the choice available depends on the knowledge base type. The connector determines how Amazon Bedrock reaches the content and reads it during ingestion."
+      ]
+     ],
+     [
+      "Managed knowledge base connectors",
+      [
+       "For file storage and collaboration, there are connectors for Amazon S3, Box, Dropbox, Google Drive, Microsoft OneDrive and Microsoft SharePoint Online, plus Confluence in both its Cloud and Data Center editions. Salesforce, ServiceNow and Zendesk are also covered, as are a Web Crawler and a custom connector."
+      ]
+     ],
+     [
+      "Customer-managed changes",
+      [
+       "From September 30, 2026, you can no longer create Confluence, SharePoint, Salesforce or Web Crawler connectors on customer-managed knowledge bases. Existing connectors of these types continue to ingest data and serve retrieval. For applications that need them, the recommended option is Managed Knowledge Base."
+      ]
+     ],
+     [
+      "Amazon S3 in customer-managed knowledge bases",
+      [
+       "Only general purpose S3 buckets are supported, and the bucket must be in the same Region as the knowledge base. You can set inclusion prefixes so that only a particular folder or file is crawled instead of the whole bucket.",
+       "All synced data becomes available to anyone who has the bedrock:Retrieve permission. This can include data that had restricted permissions at the source. Syncing is incremental, so later syncs crawl new, modified and deleted content."
+      ]
+     ],
+     [
+      "Supported files",
+      [
+       "For Amazon S3 files and attached files, the supported document formats are .txt, .md, .html, .doc and .docx, .csv, .xls and .xlsx, and .pdf. Each source file can be up to 50 MB.",
+       "Amazon S3 and custom data sources can also take multimodal data, such as JPEG or PNG images. Those image files are limited to 3.75 MB."
+      ]
+     ]
+    ],
+    "recap": [
+     "Managed knowledge bases offer the wider set of connectors",
+     "Some customer-managed connectors: no new ones from Sept 2026",
+     "bedrock:Retrieve can expose data the source had restricted"
+    ],
+    "links": {
+     "Managed knowledge base connectors": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "Customer-managed changes": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html",
+     "Amazon S3 in customer-managed knowledge bases": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "Supported files": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ds.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ds.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html"
+    ]
+   }
+  },
+  {
+   "id": "k-sync",
+   "title": "Sync and direct ingestion",
+   "goal": "Choose between a sync job and pushing documents directly.",
+   "claims": [
+    {
+     "id": "sy1",
+     "text": "Syncing is incremental: only documents added, changed or deleted since the last sync are processed.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "evidence": "Syncing is incremental"
+    },
+    {
+     "id": "sy2",
+     "text": "A changed document is parsed, chunked, embedded and indexed again.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "evidence": "re-parsed, re-chunked, re-embedded, and re-indexed"
+    },
+    {
+     "id": "sy3",
+     "text": "If only metadata files change, Bedrock can reuse stored embeddings, unless the content is CSV or a transformation Lambda is used.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "evidence": "avoids calls to the embedding model"
+    },
+    {
+     "id": "sy4",
+     "text": "You start a sync with StartIngestionJob and can stop a running one with StopIngestionJob.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "evidence": "sending a StopIngestionJob request"
+    },
+    {
+     "id": "sy5",
+     "text": "With stores other than Aurora, newly synced vectors can take a few minutes to become queryable.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "evidence": "if you use a vector store other than Amazon Aurora"
+    },
+    {
+     "id": "sy6",
+     "text": "Direct ingestion adds, updates or deletes documents without a sync, for S3 and custom data sources.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html",
+     "evidence": "connected to one of the following types of data sources"
+    },
+    {
+     "id": "sy7",
+     "text": "Direct changes to an S3-backed knowledge base are not written to the bucket, so a later sync can overwrite them.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html",
+     "evidence": "aren't reflected in the S3 location"
+    },
+    {
+     "id": "sy8",
+     "text": "Do not run IngestKnowledgeBaseDocuments and StartIngestionJob at the same time.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html",
+     "evidence": "Don't submit an"
+    },
+    {
+     "id": "sy9",
+     "text": "Only a custom data source accepts a document defined in-line; for S3 you point to an S3 location.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion-add.html",
+     "evidence": "Document defined in-line"
+    },
+    {
+     "id": "sy10",
+     "text": "In the console you can ingest up to 10 documents directly at a time.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion-add.html",
+     "evidence": "you can ingest up to 10 documents"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-sync-q1",
+     "question": "A developer uses direct ingestion to fix a document in an S3-backed knowledge base. What should the developer do to keep the fix?",
+     "options": [
+      "Run a sync without changing the file in Amazon S3",
+      "Make the same change to the file in Amazon S3",
+      "Ingest the document directly a second time"
+     ],
+     "answer": 1,
+     "hint": "Consider what the next sync reads.",
+     "claims": [
+      "sy7"
+     ],
+     "explanation": "Direct changes are not written to the S3 bucket, so the next sync can overwrite them unless the source file is also updated."
+    },
+    {
+     "id": "k-sync-q2",
+     "question": "Which data source type lets a direct ingestion request carry the document content in-line?",
+     "options": [
+      "Web Crawler data source",
+      "Amazon S3 data source",
+      "Custom data source"
+     ],
+     "answer": 2,
+     "hint": "One type does not need the content to sit anywhere first.",
+     "claims": [
+      "sy9",
+      "sy6"
+     ],
+     "explanation": "A custom data source accepts a document defined in-line, whereas an S3 data source accepts only an S3 location."
+    },
+    {
+     "id": "k-sync-q3",
+     "question": "Only the metadata file of a CSV document has changed since the last sync. What does the next sync do with the stored embeddings?",
+     "options": [
+      "It generates them again instead of reusing them",
+      "It reuses them and updates only the metadata",
+      "It skips the document and keeps the old metadata"
+     ],
+     "answer": 0,
+     "hint": "CSV is an exception to a metadata-only shortcut.",
+     "claims": [
+      "sy3"
+     ],
+     "explanation": "Embeddings can be reused after metadata-only changes, but not for CSV files or sources with a custom transformation Lambda function."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Two ways to update the index",
+      [
+       "A knowledge base answers from its index, so changes to your data must be ingested. You can run a sync job over a data source, or use direct ingestion to push individual documents into the index."
+      ]
+     ],
+     [
+      "Sync jobs",
+      [
+       "You start a sync with StartIngestionJob and can stop a running one with StopIngestionJob. Syncing is incremental: only documents added, modified or deleted since the last sync are processed. A changed document is parsed, chunked, embedded and indexed again.",
+       "If only metadata files change, Bedrock can reuse the stored embeddings and avoid calling the embedding model. This does not apply to CSV files or to data sources that use a custom transformation Lambda function.",
+       "With vector stores other than Amazon Aurora, new data can take a few minutes to become available for queries. Documents that have not changed are skipped, and deleted documents are removed from the vector store. You can check progress with GetIngestionJob."
+      ]
+     ],
+     [
+      "Direct ingestion",
+      [
+       "For Amazon S3 and custom data sources, the KnowledgeBaseDocuments API operations add, update or delete documents in one step without a sync. An S3 data source must still be synced once after it is first connected.",
+       "A custom data source accepts a document defined in-line or in an S3 location. An S3 data source accepts only an S3 location.",
+       "The console accepts up to 10 documents at a time, and IngestKnowledgeBaseDocuments accepts up to 25."
+      ]
+     ],
+     [
+      "Avoiding overwrites",
+      [
+       "Direct changes to an S3-backed knowledge base are not written to the bucket. Make the same change in S3, otherwise the next sync can overwrite it. Do not submit IngestKnowledgeBaseDocuments and StartIngestionJob requests at the same time."
+      ]
+     ]
+    ],
+    "recap": [
+     "Sync processes only added, modified or deleted documents",
+     "Direct ingestion works with S3 and custom data sources",
+     "Mirror direct changes in S3 or a later sync may overwrite them"
+    ],
+    "links": {
+     "Sync jobs": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "Direct ingestion": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion-add.html",
+     "Avoiding overwrites": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion-add.html"
+    ]
+   }
+  },
+  {
+   "id": "k-parsing",
+   "title": "Parsing",
+   "goal": "Choose a parser by content, cost and knowledge base type.",
+   "claims": [
+    {
+     "id": "pa1",
+     "text": "The default parser extracts text only and has no usage charge.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "evidence": "This parser doesn't incur any usage charges"
+    },
+    {
+     "id": "pa2",
+     "text": "For figures, charts, tables or images, use Bedrock Data Automation or a foundation model parser.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "evidence": "if your documents include figures, charts, tables, or images"
+    },
+    {
+     "id": "pa3",
+     "text": "Data Automation needs no extra prompt and is priced by pages or images processed.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "evidence": "depends on the number of pages in the document"
+    },
+    {
+     "id": "pa4",
+     "text": "A foundation model parser lets you change the extraction prompt and is priced by input and output tokens.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "evidence": "option to customize the default prompt used for data extraction"
+    },
+    {
+     "id": "pa5",
+     "text": "Choosing either advanced parser applies it to every PDF in the data source, even text-only ones.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "evidence": "even if the .pdf files contain only text"
+    },
+    {
+     "id": "pa6",
+     "text": "The parsing strategy type cannot be changed on a connected data source; you add a new data source.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "evidence": "You can't change the parsing strategy type"
+    },
+    {
+     "id": "pa7",
+     "text": "In a customer-managed knowledge base, a multimodal storage location cannot be added after creation.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "evidence": "You can't add an S3 location to store multimodal data"
+    },
+    {
+     "id": "pa8",
+     "text": "Managed knowledge bases default to SMART_PARSING, one of their two strategies, which picks the parsing approach for you.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "evidence": "automatically selects the best parsing approach"
+    },
+    {
+     "id": "pa11",
+     "text": "A managed knowledge base with a native multimodal embedding model supports only MULTI_MODAL_EMBEDDINGS, which sends files to the model without parsing them into text.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "evidence": "in which case it is the only strategy that is supported"
+    },
+    {
+     "id": "pa9",
+     "text": "Managed knowledge bases do not support the foundation model or Data Automation parsing strategies.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "evidence": "are not supported for managed knowledge bases"
+    },
+    {
+     "id": "pa10",
+     "text": "With foundation model parsing, total file size across all files is capped at 100 GB.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "evidence": "must not be greater than 100 GB"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-parsing-q1",
+     "question": "A team selects a foundation model parser for a data source that holds many text-only PDFs. How are those PDFs handled?",
+     "options": [
+      "They are skipped because they have no images",
+      "The model parses them, and they are charged",
+      "The default parser handles them at no charge"
+     ],
+     "answer": 1,
+     "hint": "The parser choice applies to a whole file type.",
+     "claims": [
+      "pa5"
+     ],
+     "explanation": "An advanced parser is applied to every PDF in the data source, including text-only ones, and you are charged for them."
+    },
+    {
+     "id": "k-parsing-q2",
+     "question": "A connected data source was set up with the wrong parsing strategy type. How can the team change the strategy?",
+     "options": [
+      "Add a new data source with the right strategy",
+      "Run another sync on the existing data source",
+      "Edit the existing data source and save it"
+     ],
+     "answer": 0,
+     "hint": "The strategy type is fixed once a source is connected.",
+     "claims": [
+      "pa6"
+     ],
+     "explanation": "The parsing strategy type cannot be changed on a connected data source, so a new data source is needed."
+    },
+    {
+     "id": "k-parsing-q3",
+     "question": "A team creates a managed knowledge base with the default embedding model. Which parsing strategy applies if none is chosen?",
+     "options": [
+      "BEDROCK_FOUNDATION_MODEL",
+      "BEDROCK_DATA_AUTOMATION",
+      "SMART_PARSING"
+     ],
+     "answer": 2,
+     "hint": "The default picks a parsing approach for you.",
+     "claims": [
+      "pa8",
+      "pa9"
+     ],
+     "explanation": "SMART_PARSING is the default for managed knowledge bases and selects a parsing approach automatically."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What parsing does",
+      [
+       "Parsing extracts the content from raw files during ingestion, before chunking and embedding. The options depend on the knowledge base type. The choice matters because content that the parser does not extract cannot be retrieved later."
+      ]
+     ],
+     [
+      "Customer-managed parsers",
+      [
+       "The default parser extracts text only, from files such as .txt, .md, .html, Word, Excel and PDF, and has no usage charge.",
+       "If documents contain figures, charts, tables or images, the recommendation is Amazon Bedrock Data Automation or a foundation model parser. Data Automation, which is in preview for this use, needs no prompt and is priced by pages or images processed. A foundation model parser lets you customise the extraction prompt and is priced by input and output tokens. With it, the total size of all files cannot exceed 100 GB.",
+       "Either advanced parser is applied to every PDF in the data source, including PDFs that contain only text, and you are charged for them. Both advanced parsers can also store extracted figures, charts, tables and images in an S3 location that you specify, so that they can be returned at retrieval time."
+      ]
+     ],
+     [
+      "Settings that are fixed",
+      [
+       "You cannot change the parsing strategy type after connecting a data source; you add a new data source instead. A storage location for multimodal data cannot be added after the knowledge base is created, so that requires a new knowledge base."
+      ]
+     ],
+     [
+      "Managed knowledge base parsing",
+      [
+       "Managed knowledge bases support two strategies. SMART_PARSING is the default and selects a parsing approach for your content automatically. MULTI_MODAL_EMBEDDINGS sends files to a native multimodal embedding model without parsing them into text, and it is the only strategy supported when such a model is used.",
+       "The foundation model and Data Automation parsing strategies are not supported for managed knowledge bases."
+      ]
+     ]
+    ],
+    "recap": [
+     "Default parser is text only and free of usage charges",
+     "Advanced parsers process every PDF and are charged",
+     "Managed: smart parsing or multimodal embeddings"
+    ],
+    "links": {
+     "Customer-managed parsers": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "Settings that are fixed": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "Managed knowledge base parsing": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html"
+    ]
+   }
+  },
+  {
+   "id": "k-chunking",
+   "title": "Chunking",
+   "goal": "Choose a chunking strategy and predict what retrieval returns.",
+   "claims": [
+    {
+     "id": "ch1",
+     "text": "In customer-managed knowledge bases, default chunking makes chunks of about 300 tokens and keeps sentences whole.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "text chunks of approximately 300 tokens"
+    },
+    {
+     "id": "ch2",
+     "text": "Fixed-size chunking lets you set maximum tokens and an overlap percentage.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "number of tokens per chunk, and an overlap percentage"
+    },
+    {
+     "id": "ch3",
+     "text": "With no chunking, each document is one chunk, and you lose page numbers in citations and page number filtering.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "you cannot view page number in citation"
+    },
+    {
+     "id": "ch4",
+     "text": "Hierarchical chunking retrieves small child chunks and then swaps in their larger parent chunks.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "replaces them with broader parent chunks"
+    },
+    {
+     "id": "ch5",
+     "text": "Because of that swap, you can get fewer results than you asked for.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "the returned number of results might be less"
+    },
+    {
+     "id": "ch6",
+     "text": "Hierarchical chunking is not recommended with an S3 vector bucket.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "not recommended when using S3 vector bucket"
+    },
+    {
+     "id": "ch7",
+     "text": "Semantic chunking splits by meaning, using maximum tokens, buffer size and a breakpoint percentile threshold.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "Breakpoint percentile threshold"
+    },
+    {
+     "id": "ch8",
+     "text": "Semantic chunking costs extra because it uses a foundation model.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "additional costs to using semantic chunking"
+    },
+    {
+     "id": "ch9",
+     "text": "A higher breakpoint threshold gives fewer, typically larger, chunks.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "A higher threshold results in fewer chunks"
+    },
+    {
+     "id": "ch10",
+     "text": "You cannot change the chunking strategy after connecting the data source.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "evidence": "You can't change the chunking strategy"
+    },
+    {
+     "id": "ch11",
+     "text": "In managed knowledge bases, default chunking is fixed-size with 300 tokens and 20% overlap.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "evidence": "fixed-size chunking with 300 tokens and 20% overlap"
+    },
+    {
+     "id": "ch12",
+     "text": "Managed knowledge bases do not support semantic chunking.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "evidence": "Semantic chunking is not supported for managed knowledge bases"
+    },
+    {
+     "id": "ch14",
+     "text": "For managed knowledge bases, the create page offers three text chunking choices: default, fixed-size and no chunking.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "evidence": "No chunking: For pre-processed or pre-split documents"
+    },
+    {
+     "id": "ch13",
+     "text": "For content processed as markdown with a token-limited chunking strategy, a chunk from a page with a table or figure can come back as the whole page or table, if that is 10,000 characters or fewer.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "only when the full page text or the full table is 10,000 characters"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-chunking-q1",
+     "question": "A company wants precise matching on small passages while giving the model broader surrounding context. Which chunking strategy should it use?",
+     "options": [
+      "Fixed-size chunking with no overlap",
+      "No chunking",
+      "Hierarchical chunking"
+     ],
+     "answer": 2,
+     "hint": "The strategy needs two sizes of chunk.",
+     "claims": [
+      "ch4"
+     ],
+     "explanation": "Hierarchical chunking matches small child chunks and then replaces them with larger parent chunks for context."
+    },
+    {
+     "id": "k-chunking-q2",
+     "question": "A query with hierarchical chunking requests five results but returns only three. What explains this?",
+     "options": [
+      "The vector index is damaged and needs another sync",
+      "Several child chunks were replaced by a shared parent",
+      "The reranker discarded results that were not text"
+     ],
+     "answer": 1,
+     "hint": "Retrieval swaps one kind of chunk for another.",
+     "claims": [
+      "ch4",
+      "ch5"
+     ],
+     "explanation": "Retrieved child chunks are replaced by their parents, so children that share a parent collapse into one result."
+    },
+    {
+     "id": "k-chunking-q3",
+     "question": "Which chunking strategy adds foundation model costs because a model is used to decide where to split text?",
+     "options": [
+      "Semantic chunking",
+      "Fixed-size chunking",
+      "Hierarchical chunking"
+     ],
+     "answer": 0,
+     "hint": "This strategy splits text by meaning.",
+     "claims": [
+      "ch8",
+      "ch7"
+     ],
+     "explanation": "Semantic chunking uses a foundation model to split by meaning, which adds cost."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What chunking does",
+      [
+       "Chunking splits documents into pieces that are embedded and retrieved individually. It affects what a query returns, and you cannot change the strategy after connecting the data source. Smaller chunks give more precise matches, while larger chunks give the model more surrounding context."
+      ]
+     ],
+     [
+      "Standard chunking",
+      [
+       "In customer-managed knowledge bases, default chunking produces chunks of about 300 tokens and keeps sentences whole. Fixed-size chunking lets you set the maximum tokens and the percentage of overlap between consecutive chunks. No chunking treats each document as one chunk, and you then cannot see page numbers in citations or filter by page number."
+      ]
+     ],
+     [
+      "Hierarchical and semantic chunking",
+      [
+       "Hierarchical chunking creates small child chunks inside larger parent chunks. Retrieval finds the child chunks, then replaces them with their parents to give more context, so you can receive fewer results than requested. It is not recommended with an S3 vector bucket.",
+       "Semantic chunking splits text by meaning. You set maximum tokens, buffer size and a breakpoint percentile threshold; a higher threshold gives fewer and typically larger chunks. It uses a foundation model, which adds cost."
+      ]
+     ],
+     [
+      "Tables and figures",
+      [
+       "For content processed as markdown, when a page contains a table or figure, any strategy with a maximum token limit can return the full page or table in place of the matching chunk. This happens only when that text is 10,000 characters or fewer. To get chunk-level results for tables, choose no chunking and split the content yourself in a custom transformation Lambda function."
+      ]
+     ],
+     [
+      "Managed knowledge bases",
+      [
+       "Default chunking is fixed-size, with 300 tokens and 20% overlap. The console offers default, fixed-size and no chunking for text. Semantic chunking is not supported. With a native multimodal embedding model, text chunking strategies do not apply."
+      ]
+     ]
+    ],
+    "recap": [
+     "Chunking strategy cannot change after the source is connected",
+     "Parent or whole-page context can mean fewer results",
+     "Managed: default, fixed-size or none; no semantic chunking"
+    ],
+    "links": {
+     "Standard chunking": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "Hierarchical and semantic chunking": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "Tables and figures": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "Managed knowledge bases": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html"
+    ]
+   }
+  },
+  {
+   "id": "k-transform",
+   "title": "Custom transformation Lambda",
+   "goal": "Add your own chunking or chunk metadata at ingestion.",
+   "claims": [
+    {
+     "id": "tf1",
+     "text": "You can inject your own logic into ingestion with a Lambda function.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "inject your own logic into the knowledge base ingestion process"
+    },
+    {
+     "id": "tf2",
+     "text": "For your own chunking, choose no chunking and supply a Lambda that does the splitting.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "Use the no chunking strategy option"
+    },
+    {
+     "id": "tf3",
+     "text": "It needs an S3 bucket where the knowledge base and the function exchange files.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "you'll need to specify an Amazon S3 bucket"
+    },
+    {
+     "id": "tf4",
+     "text": "You can keep a built-in chunking strategy and use the Lambda only to add metadata to each chunk.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "while having the knowledge base apply one of the natively supported"
+    },
+    {
+     "id": "tf5",
+     "text": "Where keys collide, chunk-level metadata overwrites file-level metadata.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "chunk-level metadata take precedence"
+    },
+    {
+     "id": "tf6",
+     "text": "The step to apply shown in the API is POST_CHUNKING.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html",
+     "evidence": "POST_CHUNKING"
+    },
+    {
+     "id": "tf7",
+     "text": "With web connectors, the function receives markdown rather than HTML.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "markdown text is passed to Lambda instead of HTML"
+    },
+    {
+     "id": "tf8",
+     "text": "You can optionally use your own KMS key for the files in that bucket.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "evidence": "your own AWS KMS key for encryption"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-transform-q1",
+     "question": "A team needs chunking rules that Amazon Bedrock Knowledge Bases does not offer natively. How should it implement them?",
+     "options": [
+      "Choose no chunking and add a transformation Lambda function",
+      "Choose semantic chunking and add a custom reranker model",
+      "Choose fixed-size chunking with a custom embedding model"
+     ],
+     "answer": 0,
+     "hint": "The built-in splitting must be replaced by your own logic.",
+     "claims": [
+      "tf1",
+      "tf2"
+     ],
+     "explanation": "Select no chunking and supply a Lambda function that contains the splitting logic."
+    },
+    {
+     "id": "k-transform-q2",
+     "question": "A source file has the metadata team=a, and a transformation Lambda sets team=b on one of its chunks. Which value does the chunk keep?",
+     "options": [
+      "Both values, stored as a list",
+      "team=a, the file-level value",
+      "team=b, the chunk-level value"
+     ],
+     "answer": 2,
+     "hint": "Consider which level is more specific.",
+     "claims": [
+      "tf5"
+     ],
+     "explanation": "When keys collide, chunk-level metadata overwrites file-level metadata."
+    },
+    {
+     "id": "k-transform-q3",
+     "question": "A team configures custom chunking with a Lambda function. What else must it provide?",
+     "options": [
+      "A Neptune Analytics graph for the chunk links",
+      "An S3 bucket for exchanging intermediate files",
+      "A Redshift workgroup for the chunk metadata"
+     ],
+     "answer": 1,
+     "hint": "The function and the knowledge base need to pass files.",
+     "claims": [
+      "tf3"
+     ],
+     "explanation": "The knowledge base and the Lambda function exchange files through an S3 bucket that you specify."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the function is for",
+      [
+       "A custom transformation Lambda function adds your own logic to knowledge base ingestion. You can use it to chunk documents in a way that is not supported natively, or to attach metadata to individual chunks. The function runs during ingestion, before the content is written to the vector store."
+      ]
+     ],
+     [
+      "Custom chunking",
+      [
+       "Select the no chunking strategy and supply a Lambda function that contains your splitting logic. You also specify an Amazon S3 bucket that the knowledge base and the function use to exchange files:",
+       "- The knowledge base writes the files to be chunked into the bucket.",
+       "- The Lambda function splits them and writes the chunked files back to the same bucket.",
+       "- The function returns references to those files, and the knowledge base continues processing them. Because the built-in chunking is switched off, the function alone determines where each chunk begins and ends."
+      ]
+     ],
+     [
+      "Chunk-level metadata",
+      [
+       "You can instead keep a built-in strategy, such as default or fixed-size chunking, and use the function only to add metadata. The knowledge base parses and chunks the files, stores them in the bucket and then calls the function.",
+       "If a chunk-level metadata key is the same as a file-level key, the chunk-level value takes precedence and overwrites the file-level one."
+      ]
+     ],
+     [
+      "Configuration",
+      [
+       "In the API, the settings sit in customTransformationConfiguration within vectorIngestionConfiguration. It holds the Lambda ARN, the S3 location for intermediate storage and the step at which to apply the function, shown as POST_CHUNKING.",
+       "With web connectors, the function receives markdown text rather than HTML. You can optionally use your own AWS KMS key to encrypt the files stored in your bucket."
+      ]
+     ]
+    ],
+    "recap": [
+     "Use no chunking plus a Lambda function for your own splitting",
+     "A built-in strategy plus Lambda adds chunk-level metadata",
+     "An S3 bucket is needed to exchange files with the function"
+    ],
+    "links": {
+     "What the function is for": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "Custom chunking": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "Chunk-level metadata": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "Configuration": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html"
+    ]
+   }
+  },
+  {
+   "id": "k-embed",
+   "title": "Embeddings",
+   "goal": "Choose an embedding model and vector type that your store can hold.",
+   "claims": [
+    {
+     "id": "em1",
+     "text": "An embedding is a series of numbers representing a chunk, so texts can be compared mathematically.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "series of numbers that represent each chunk of text"
+    },
+    {
+     "id": "em2",
+     "text": "Vectors can be float32 or binary; most Bedrock embedding models use floating point by default.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "either be floating-point numbers (float32) or binary numbers"
+    },
+    {
+     "id": "em3",
+     "text": "Binary vectors use 1 bit per dimension, so they cost less to store but are less precise.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "aren't as precise as floating-point vectors"
+    },
+    {
+     "id": "em4",
+     "text": "A binary embedding choice needs both a model and a vector store that support binary.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "evidence": "choose a model and vector store that supports binary"
+    },
+    {
+     "id": "em5",
+     "text": "Amazon Titan Text Embeddings V2 offers 256, 512 or 1024 dimensions, floating point or binary.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html",
+     "evidence": "256, 512, 1024"
+    },
+    {
+     "id": "em6",
+     "text": "Supported models also include Cohere Embed English and Multilingual at 1024 dimensions.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html",
+     "evidence": "Cohere Embed (Multilingual) | Floating-point, binary | 1024"
+    },
+    {
+     "id": "em7",
+     "text": "Amazon Nova Multimodal Embeddings is listed with floating-point vectors of 1024 dimensions.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html",
+     "evidence": "Amazon Nova Multimodal Embeddings | Floating-point | 1024"
+    },
+    {
+     "id": "em8",
+     "text": "The dimensions of the vector index must suit the embedding model, which can limit your store choices.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "model and vector dimensions can affect the available vector"
+    },
+    {
+     "id": "em9",
+     "text": "Queries are embedded with the same embedding model used at ingestion.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "evidence": "using the same embedding model used during ingestion"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-embed-q1",
+     "question": "A company wants to reduce vector storage costs and can accept less precise representation. Which embedding choice should it consider?",
+     "options": [
+      "Higher-dimension embeddings",
+      "Binary embeddings",
+      "Float32 embeddings"
+     ],
+     "answer": 1,
+     "hint": "Compare the number of bits used for each dimension.",
+     "claims": [
+      "em3",
+      "em4"
+     ],
+     "explanation": "Binary vectors use 1 bit per dimension instead of 32, so they cost less to store but are less precise."
+    },
+    {
+     "id": "k-embed-q2",
+     "question": "A knowledge base was ingested with a particular embedding model. Which model embeds users' queries?",
+     "options": [
+      "The foundation model that writes the answer",
+      "The reranker model chosen for the query",
+      "The same embedding model used at ingestion"
+     ],
+     "answer": 2,
+     "hint": "Query and chunk vectors must be comparable.",
+     "claims": [
+      "em9"
+     ],
+     "explanation": "Queries are embedded with the same model used at ingestion so that the vectors can be compared."
+    },
+    {
+     "id": "k-embed-q3",
+     "question": "A team wants to choose between 256, 512 and 1,024 dimensions for its text embeddings. Which model offers this choice?",
+     "options": [
+      "Amazon Titan Text Embeddings V2",
+      "Cohere Embed English",
+      "Amazon Titan G1 Embeddings for text"
+     ],
+     "answer": 0,
+     "hint": "Only one of these models has a selectable vector length.",
+     "claims": [
+      "em5",
+      "em6"
+     ],
+     "explanation": "Amazon Titan Text Embeddings V2 offers 256, 512 or 1,024 dimensions."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What an embedding is",
+      [
+       "An embedding is a series of numbers, known as a vector, that represents a chunk of content. Because the content is expressed as numbers, a query and stored chunks can be compared mathematically to find similar meaning. The same embedding model is used for queries as for ingestion."
+      ]
+     ],
+     [
+      "Vector types",
+      [
+       "Vectors are either floating-point (float32) or binary. Most embedding models supported by Amazon Bedrock produce floating-point vectors by default, and some also support binary.",
+       "Binary vectors use 1 bit for each dimension, compared with 32 bits for float32, so they cost less to store but represent the text less precisely. If you choose binary, both the model and the vector store must support it. OpenSearch Serverless and OpenSearch managed clusters are the only vector stores that hold binary vectors."
+      ]
+     ],
+     [
+      "Models and dimensions",
+      [
+       "The dimension count is the length of each vector. Amazon Titan Text Embeddings V2 offers 256, 512 or 1,024 dimensions. Cohere Embed English and Cohere Embed Multilingual use 1,024, and Titan G1 Embeddings for text uses 1,536.",
+       "Amazon Nova Multimodal Embeddings can embed images, audio and video as well as text. Cohere Embed v3 and Amazon Titan Multimodal Embeddings G1 are examples of models for data that contains both text and images."
+      ]
+     ],
+     [
+      "Matching the vector store",
+      [
+       "The vector index must be created with a dimension setting that suits the embedding model. The model and dimensions you pick can therefore limit which vector stores are available. If your preferred store does not fit, you need a compatible combination of model, dimensions and store. For a floating-point index in OpenSearch Serverless, the recommended distance metric is Euclidean."
+      ]
+     ]
+    ],
+    "recap": [
+     "Embeddings are vectors used to compare meaning",
+     "Binary vectors are cheaper to store but less precise",
+     "Index dimensions and vector type must suit model and store"
+    ],
+    "links": {
+     "What an embedding is": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "Vector types": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "Matching the vector store": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html"
+    ]
+   }
+  },
+  {
+   "id": "k-multimodal",
+   "title": "Multimodal content (customer-managed)",
+   "goal": "For customer-managed knowledge bases, choose between native embeddings and converting media to text.",
+   "claims": [
+    {
+     "id": "mm1",
+     "text": "In a customer-managed knowledge base, Nova Multimodal Embeddings embeds images, audio and video without turning them into text.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "evidence": "embedded directly without conversion to text"
+    },
+    {
+     "id": "mm2",
+     "text": "In a customer-managed knowledge base, Bedrock Data Automation turns media into text, such as transcripts and scene summaries, before embedding.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "evidence": "Converts multimedia to text representations"
+    },
+    {
+     "id": "mm3",
+     "text": "In a customer-managed knowledge base, Nova embeddings cannot effectively search speech, so use Data Automation when spoken words matter.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "evidence": "cannot effectively process speech content"
+    },
+    {
+     "id": "mm4",
+     "text": "In a customer-managed knowledge base, image queries are supported with Nova embeddings; Data Automation alone takes text queries only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "evidence": "Text queries or image queries"
+    },
+    {
+     "id": "mm5",
+     "text": "In a customer-managed knowledge base, the multimodal guide says that with Nova embeddings, generation and rerank work on text content only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "evidence": "functionality limited to text content only"
+    },
+    {
+     "id": "mm6",
+     "text": "In a customer-managed knowledge base, with Nova embeddings, audio and video chunk length can be set from 1 to 30 seconds, default 5.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "evidence": "from 1-30 seconds (default: 5 seconds)"
+    },
+    {
+     "id": "mm7",
+     "text": "In a customer-managed knowledge base, multimodal files are processed only from S3 and custom data sources; other source types skip them.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html",
+     "evidence": "Other data source types will skip multimodal files"
+    },
+    {
+     "id": "mm8",
+     "text": "In a customer-managed knowledge base, a multimodal storage destination is required with Nova embeddings.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "evidence": "Multimodal storage destination required"
+    },
+    {
+     "id": "mm9",
+     "text": "In a customer-managed knowledge base, audio and video results point to whole files with timestamps, and your app plays the segment.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "evidence": "extract and play specific segments"
+    },
+    {
+     "id": "mm10",
+     "text": "In a customer-managed knowledge base, Nova multimodal processing is listed for US East (N. Virginia) only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "evidence": "US East (N. Virginia) only"
+    },
+    {
+     "id": "mm11",
+     "text": "Managed knowledge bases differ: they use Smart Parsing, or MULTI_MODAL_EMBEDDINGS with a native multimodal embedding model, and not Data Automation parsing.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "evidence": "are not supported for managed knowledge bases"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-multimodal-q1",
+     "question": "In a customer-managed knowledge base, users must search for what was said in recorded meetings. Which approach should the company use?",
+     "options": [
+      "Amazon Bedrock Data Automation",
+      "Amazon Nova Multimodal Embeddings",
+      "The default text parser"
+     ],
+     "answer": 0,
+     "hint": "Spoken words must first become searchable text.",
+     "claims": [
+      "mm2",
+      "mm3"
+     ],
+     "explanation": "Data Automation produces speech transcripts, whereas Nova Multimodal Embeddings cannot search speech effectively."
+    },
+    {
+     "id": "k-multimodal-q2",
+     "question": "In a customer-managed knowledge base, shoppers upload a photo to find similar products. Which approach supports this image query?",
+     "options": [
+      "The default parser with text embeddings",
+      "Bedrock Data Automation with text embeddings",
+      "Amazon Nova Multimodal Embeddings"
+     ],
+     "answer": 2,
+     "hint": "The image itself must be embedded.",
+     "claims": [
+      "mm4",
+      "mm1"
+     ],
+     "explanation": "Nova Multimodal Embeddings embeds media directly and accepts image queries; Data Automation alone accepts only text queries."
+    },
+    {
+     "id": "k-multimodal-q3",
+     "question": "An application calls the API of a customer-managed knowledge base and receives a video result. How should it present the relevant segment?",
+     "options": [
+      "Transcribe the video again to locate the segment",
+      "Play the file segment using the returned timestamps",
+      "Play the short clip that the knowledge base returns"
+     ],
+     "answer": 1,
+     "hint": "Consider what the result actually points to.",
+     "claims": [
+      "mm9"
+     ],
+     "explanation": "Results refer to the complete file with start and end timestamps, so the application must extract and play the segment."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Multimodal content",
+      [
+       "A multimodal knowledge base indexes images, audio and video alongside text. In customer-managed knowledge bases there are two main approaches: Amazon Nova Multimodal Embeddings or Amazon Bedrock Data Automation (BDA). For these knowledge bases, only Amazon S3 and custom data sources process such files; other source types skip them."
+      ]
+     ],
+     [
+      "Nova Multimodal Embeddings",
+      [
+       "Media is embedded directly, without conversion to text. This suits visual similarity search, and you can query with an image or with text. Speech cannot be searched effectively, and RetrieveAndGenerate and reranking work on text content only.",
+       "You can set audio and video chunk duration from 1 to 30 seconds; the default is 5. A multimodal storage destination is required, and Nova processing is available in US East (N. Virginia) only. Images in .png, .jpg, .jpeg, .gif and .webp formats are accepted, along with .mp3, .ogg and .wav audio and several video formats."
+      ]
+     ],
+     [
+      "Bedrock Data Automation",
+      [
+       "BDA converts media to text first, producing speech transcripts, scene summaries and text extracted from images. Use it when spoken words matter. It supports full RetrieveAndGenerate, but on its own it accepts text queries only, and ingestion takes longer. It is available in more Regions than Nova, including Europe (London). Without a multimodal storage destination, only text data is processed. Typical content includes meetings, podcasts, training videos and customer support recordings."
+      ]
+     ],
+     [
+      "Results and playback",
+      [
+       "For audio and video, results refer to the complete file with start and end timestamps. Your application must extract and play the segment; the console does this automatically."
+      ]
+     ],
+     [
+      "Managed knowledge bases",
+      [
+       "Managed knowledge bases work differently. They use Smart Parsing, or MULTI_MODAL_EMBEDDINGS with a native multimodal embedding model, and do not support the BDA parsing strategy."
+      ]
+     ]
+    ],
+    "recap": [
+     "Nova searches media natively; speech is not searchable",
+     "BDA turns media into text and supports RetrieveAndGenerate",
+     "Customer-managed: only S3 and custom sources take media"
+    ],
+    "links": {
+     "Nova Multimodal Embeddings": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "Bedrock Data Automation": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
+     "Results and playback": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "Managed knowledge bases": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/data-source-connectors.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-customize-ingestion.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html"
+    ]
+   }
+  },
+  {
+   "id": "k-stores",
+   "title": "Vector stores",
+   "goal": "Pick a vector store and know its limits.",
+   "claims": [
+    {
+     "id": "vs1",
+     "text": "Listed stores include OpenSearch Serverless, OpenSearch managed clusters, Neptune, Aurora, Pinecone, Redis Enterprise Cloud, MongoDB Atlas and S3 Vectors.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
+     "evidence": "Redis Enterprise Cloud"
+    },
+    {
+     "id": "vs2",
+     "text": "For some stores a quick-create flow lets Bedrock make the vector index for you.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "supports a quick-create flow for some of the vector stores"
+    },
+    {
+     "id": "vs3",
+     "text": "Only OpenSearch Serverless and OpenSearch managed clusters store binary vectors.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "are the only vector stores that support storing binary vectors"
+    },
+    {
+     "id": "vs4",
+     "text": "S3 Vectors is cost-effective and best suited to infrequent queries.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "best suited for infrequent query workloads"
+    },
+    {
+     "id": "vs5",
+     "text": "S3 Vectors takes floating-point embeddings only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "Binary embeddings are not supported"
+    },
+    {
+     "id": "vs6",
+     "text": "With S3 Vectors in a knowledge base, custom metadata is limited to 1 KB and 35 keys per vector.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "up to 1 KB of custom metadata"
+    },
+    {
+     "id": "vs7",
+     "text": "OpenSearch managed cluster domains behind a VPC are not supported.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "OpenSearch domains that are behind a VPC are not supported"
+    },
+    {
+     "id": "vs8",
+     "text": "An Aurora cluster used as the store must be in the same account as the knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "must reside in the same AWS account"
+    },
+    {
+     "id": "vs9",
+     "text": "For OpenSearch, the vector engine to use is faiss.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "nmslib is not supported"
+    },
+    {
+     "id": "vs10",
+     "text": "Pinecone and Redis Enterprise Cloud are third-party services you allow AWS to access on your behalf.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "evidence": "authorize AWS to access the designated third-party source"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-stores-q1",
+     "question": "A team wants to use binary embeddings in a customer-managed knowledge base. Which vector store supports them?",
+     "options": [
+      "Amazon S3 Vectors",
+      "Amazon OpenSearch Serverless",
+      "Amazon Aurora"
+     ],
+     "answer": 1,
+     "hint": "Only the OpenSearch options hold this vector type.",
+     "claims": [
+      "vs3",
+      "vs5"
+     ],
+     "explanation": "Only OpenSearch Serverless and OpenSearch managed clusters can store binary vectors."
+    },
+    {
+     "id": "k-stores-q2",
+     "question": "A company needs a cost-effective vector store with no infrastructure to provision for infrequently queried data. Which should it choose?",
+     "options": [
+      "Redis Enterprise Cloud",
+      "OpenSearch managed cluster",
+      "Amazon S3 Vectors"
+     ],
+     "answer": 2,
+     "hint": "Think about storage that needs nothing running.",
+     "claims": [
+      "vs4"
+     ],
+     "explanation": "S3 Vectors is cost-effective, needs no infrastructure provisioning and suits infrequent queries."
+    },
+    {
+     "id": "k-stores-q3",
+     "question": "An OpenSearch Service managed cluster domain sits behind a VPC. Can a knowledge base use it as its vector store?",
+     "options": [
+      "No, domains behind a VPC are not supported",
+      "Yes, if Amazon Bedrock quick-creates the index",
+      "Yes, if its index uses the faiss engine"
+     ],
+     "answer": 0,
+     "hint": "Consider the network access that the domain must allow.",
+     "claims": [
+      "vs7"
+     ],
+     "explanation": "A managed cluster domain behind a VPC is not supported, so the domain must use public access."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the vector store holds",
+      [
+       "A customer-managed knowledge base keeps embeddings in a vector store, together with the text chunks and source metadata. The supported stores are OpenSearch Serverless, Amazon OpenSearch Service managed clusters, Amazon Neptune, Amazon Aurora, Amazon S3 Vectors, Pinecone, Redis Enterprise Cloud and MongoDB Atlas. For some of them, a quick-create flow lets Amazon Bedrock create the vector index for you. You can instead create the index yourself, with fields for the vectors, the text chunks and the metadata."
+      ]
+     ],
+     [
+      "Binary vectors and OpenSearch",
+      [
+       "Binary embeddings can be stored only in OpenSearch Serverless and OpenSearch managed clusters. For OpenSearch indexes, use the faiss engine. A managed cluster domain behind a VPC is not supported, so it must use public access. Binary embeddings on a managed cluster also require engine version 2.16 or later."
+      ]
+     ],
+     [
+      "Amazon S3 Vectors",
+      [
+       "S3 Vectors is a cost-effective store that needs no infrastructure provisioning and is best suited to infrequent queries. It supports floating-point embeddings only.",
+       "In a knowledge base, each vector can carry up to 1 KB of custom metadata and 35 metadata keys. Exceeding the limits causes the ingestion job to fail with an exception. Data is organised into vector indexes inside S3 vector buckets, and queries return in under a second. You can use it in any Region where both Amazon Bedrock and S3 Vectors are available. The startsWith and stringContains metadata filters cannot be used with it."
+      ]
+     ],
+     [
+      "Aurora and third-party stores",
+      [
+       "An Aurora cluster used as a vector store must be in the same AWS account as the knowledge base.",
+       "If you use Pinecone, Redis Enterprise Cloud or MongoDB Atlas, you authorise AWS to access that third-party service on your behalf, and you are responsible for complying with its terms. Where you want filtering on metadata in Aurora, the recommendation is a single custom metadata column with an index on it.",
+       "With MongoDB Atlas, metadata filtering works only after you configure filters in the vector index."
+      ]
+     ]
+    ],
+    "recap": [
+     "Eight vector stores are supported; some offer quick-create",
+     "Only the OpenSearch options store binary vectors",
+     "S3 Vectors suits infrequent queries and float embeddings only"
+    ],
+    "links": {
+     "Binary vectors and OpenSearch": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "Aurora and third-party stores": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+    ]
+   }
+  },
+  {
+   "id": "k-retrieve",
+   "title": "Retrieval APIs",
+   "goal": "Choose the API for chunks, answers, SQL or ranking.",
+   "claims": [
+    {
+     "id": "ap1",
+     "text": "Retrieve returns the most relevant source chunks or images as an array.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+     "evidence": "Retrieves the source chunks or images"
+    },
+    {
+     "id": "ap2",
+     "text": "RetrieveAndGenerate retrieves and then invokes a model to answer with citations.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+     "evidence": "generate a natural language response"
+    },
+    {
+     "id": "ap3",
+     "text": "GenerateQuery converts a natural language question into a query for a structured data store.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+     "evidence": "Converts natural language user queries into queries"
+    },
+    {
+     "id": "ap4",
+     "text": "RetrieveAndGenerate cannot be used with managed knowledge bases; use Retrieve or AgenticRetrieveStream.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html",
+     "evidence": "This API cannot be used with managed knowledge bases"
+    },
+    {
+     "id": "ap5",
+     "text": "RetrieveAndGenerateStream streams the generated answer.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "To stream responses, use the RetrieveAndGenerateStream API"
+    },
+    {
+     "id": "ap6",
+     "text": "A sessionId from RetrieveAndGenerate can be reused to keep the conversation context.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+     "evidence": "continue that session and maintain context"
+    },
+    {
+     "id": "ap7",
+     "text": "RetrieveAndGenerate needs the knowledge base ID and the ARN of a model or inference profile.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+     "evidence": "ARN of the foundation model or inference profile"
+    },
+    {
+     "id": "ap8",
+     "text": "Each Retrieve result has content, metadata, location and a relevance score.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "The relevancy score of the document"
+    },
+    {
+     "id": "ap9",
+     "text": "When results do not fit in one response, Retrieve returns a nextToken.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "is returned in the nextToken field"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-retrieve-q1",
+     "question": "A developer wants only the relevant source chunks in order to build a custom prompt. Which API operation should the developer use?",
+     "options": [
+      "GenerateQuery",
+      "RetrieveAndGenerate",
+      "Retrieve"
+     ],
+     "answer": 2,
+     "hint": "No answer needs to be generated by the knowledge base.",
+     "claims": [
+      "ap1",
+      "ap2",
+      "ap3"
+     ],
+     "explanation": "Retrieve returns the most relevant chunks and leaves generation to the application."
+    },
+    {
+     "id": "k-retrieve-q2",
+     "question": "Which runtime operation cannot be used with a managed knowledge base?",
+     "options": [
+      "RetrieveAndGenerate",
+      "Retrieve",
+      "AgenticRetrieveStream"
+     ],
+     "answer": 0,
+     "hint": "Two of these are the recommended ways to query this type.",
+     "claims": [
+      "ap4"
+     ],
+     "explanation": "RetrieveAndGenerate is not supported for managed knowledge bases; use Retrieve or AgenticRetrieveStream."
+    },
+    {
+     "id": "k-retrieve-q3",
+     "question": "An application uses RetrieveAndGenerate and must keep the context of a conversation across requests. What should it send?",
+     "options": [
+      "The citations from the earlier response",
+      "The sessionId from the earlier response",
+      "The nextToken from the earlier response"
+     ],
+     "answer": 1,
+     "hint": "The response provides an identifier for the conversation.",
+     "claims": [
+      "ap6"
+     ],
+     "explanation": "The response includes a sessionId that can be sent with later requests to keep the conversation context."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Choosing an operation",
+      [
+       "After a knowledge base is set up, applications query it through runtime API operations. Which one you use depends on whether you want source content, a generated answer or a SQL query. RetrieveAndGenerate combines steps that you can also run separately, so you can keep control of any part of the RAG process."
+      ]
+     ],
+     [
+      "Retrieve",
+      [
+       "Retrieve returns the source chunks or images most relevant to the query as an array. Each result has its content, metadata, location and relevance score. If the results do not fit in one response, a nextToken is returned for the next batch. Use it when your application controls generation itself. You can also attach a reranking model or metadata filters to the request. Images can be returned as base64-encoded content."
+      ]
+     ],
+     [
+      "RetrieveAndGenerate",
+      [
+       "This operation retrieves and then invokes a model to write an answer with citations. You supply the knowledge base ID and the ARN of a foundation model or inference profile. RetrieveAndGenerateStream returns the answer as a stream.",
+       "The response includes a sessionId that you can send with later requests to keep the conversation context.",
+       "This operation cannot be used with managed knowledge bases. For those, use Retrieve or AgenticRetrieveStream. Each citation links a part of the generated text to the source chunks that support it. You can add a guardrail, and the response then reports whether content was blocked."
+      ]
+     ],
+     [
+      "GenerateQuery",
+      [
+       "For a structured data store, GenerateQuery converts a natural language question into a SQL query without retrieving data. You can pass the result to a later Retrieve or RetrieveAndGenerate request, or use it in your own workflow. Questions for this operation must be written in English."
+      ]
+     ]
+    ],
+    "recap": [
+     "Retrieve returns scored source chunks",
+     "RetrieveAndGenerate answers with citations; not for managed",
+     "GenerateQuery returns SQL without retrieving data"
+    ],
+    "links": {
+     "Retrieve": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "RetrieveAndGenerate": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+     "GenerateQuery": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html"
+    ]
+   }
+  },
+  {
+   "id": "k-agentic",
+   "title": "Agentic retrieval",
+   "goal": "Say when multi-step retrieval applies and what it needs.",
+   "claims": [
+    {
+     "id": "ag1",
+     "text": "AgenticRetrieveStream uses a model to break a complex question into sub-queries and retrieve in iterations.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "decompose complex queries into sub-queries"
+    },
+    {
+     "id": "ag2",
+     "text": "It judges whether results are enough and runs more iterations up to the maximum you set.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "additional retrieval iterations, up to the configured maximum"
+    },
+    {
+     "id": "ag3",
+     "text": "It supports managed knowledge bases only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "Agentic retrieval currently supports only managed knowledge bases"
+    },
+    {
+     "id": "ag4",
+     "text": "One request can name up to 5 retrievers, each a managed knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "You can specify up to 5 retrievers"
+    },
+    {
+     "id": "ag5",
+     "text": "It generates an answer by default; set generateResponse to false for results only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "when set to true (the default)"
+    },
+    {
+     "id": "ag6",
+     "text": "It can fetch a whole document with GetDocumentContent when the model needs it.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "calls the GetDocumentContent API"
+    },
+    {
+     "id": "ag7",
+     "text": "The response stream carries trace events for steps such as planning and retrieval.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "provide visibility into each step"
+    },
+    {
+     "id": "ag8",
+     "text": "A guardrail can be applied only when foundationModelType is CUSTOM.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "A guardrail is supported only when foundationModelType is CUSTOM"
+    },
+    {
+     "id": "ag9",
+     "text": "Its guardrails can block but cannot mask sensitive data.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "only the BLOCK action is supported"
+    },
+    {
+     "id": "ag10",
+     "text": "It can use AgentCore Memory to continue a session or draw on long-term records.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "give agentic retrieval access to an Amazon Bedrock AgentCore Memory"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-agentic-q1",
+     "question": "A complex question needs facts combined from two managed knowledge bases. Which operation is designed for this?",
+     "options": [
+      "AgenticRetrieveStream",
+      "GenerateQuery",
+      "RetrieveAndGenerate"
+     ],
+     "answer": 0,
+     "hint": "The question must be broken into several searches.",
+     "claims": [
+      "ag1",
+      "ag3",
+      "ag4"
+     ],
+     "explanation": "AgenticRetrieveStream splits complex questions into sub-queries and can name up to 5 managed knowledge bases as retrievers."
+    },
+    {
+     "id": "k-agentic-q2",
+     "question": "A team wants to use AgenticRetrieveStream over a customer-managed vector knowledge base. What should it expect?",
+     "options": [
+      "It works if generateResponse is set to false",
+      "This type of knowledge base is not supported",
+      "It works if a custom foundation model is named"
+     ],
+     "answer": 1,
+     "hint": "Check which knowledge base types agentic retrieval accepts.",
+     "claims": [
+      "ag3"
+     ],
+     "explanation": "Agentic retrieval works with managed knowledge bases only."
+    },
+    {
+     "id": "k-agentic-q3",
+     "question": "A developer wants to apply a guardrail to an agentic retrieval request. What is required?",
+     "options": [
+      "Set the guardrail action to ANONYMIZE",
+      "Set generateResponse to false",
+      "Set foundationModelType to CUSTOM"
+     ],
+     "answer": 2,
+     "hint": "The model must be named explicitly.",
+     "claims": [
+      "ag8",
+      "ag9"
+     ],
+     "explanation": "A guardrail is supported only when foundationModelType is CUSTOM, and only the BLOCK action is supported."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What agentic retrieval does",
+      [
+       "Agentic retrieval, through the AgenticRetrieveStream API, uses a foundation model to handle complex, multi-step questions that a single retrieval pass might not answer fully. It works with managed knowledge bases only. For example, a question comparing when two things started can be split into one search for each, and the results are then considered together."
+      ]
+     ],
+     [
+      "How a request runs",
+      [
+       "- The model plans and splits the question into sub-queries.",
+       "- The sub-queries are run against the configured sources.",
+       "- The model judges whether the results are sufficient and, if not, runs further iterations up to the maximum you set.",
+       "- It returns deduplicated results and, by default, a generated answer with citations.",
+       "If the model needs a whole document, it calls GetDocumentContent. Set generateResponse to false to receive results only. The stream carries trace events for steps such as planning and retrieval.",
+       "Lowering the maximum iteration count can stop the process earlier and may reduce accuracy for complex questions."
+      ]
+     ],
+     [
+      "Retrievers and memory",
+      [
+       "One request can name up to 5 retrievers, each a managed knowledge base. With an AgentCore Memory resource, a request can also continue an earlier session or draw on long-term memory records. The memory must be active and in the same account as the knowledge base. Each retriever can have its own metadata filters and maximum number of results. A session is identified by an actor ID and a session ID, so that one actor's history is not returned for another. Agentic retrieval does not check that the values you supply match the conversation you intend to continue."
+      ]
+     ],
+     [
+      "Guardrails",
+      [
+       "A guardrail is supported only when foundationModelType is CUSTOM, which means naming a model by its ARN. Only the BLOCK action is supported; masking is not, and a guardrail that anonymises sensitive information makes the request fail validation."
+      ]
+     ]
+    ],
+    "recap": [
+     "AgenticRetrieveStream works with managed knowledge bases only",
+     "It plans sub-queries and iterates, using up to 5 retrievers",
+     "Guardrails need a CUSTOM model type and can only block"
+    ],
+    "links": {
+     "What agentic retrieval does": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "How a request runs": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "Retrievers and memory": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "Guardrails": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
+    ]
+   }
+  },
+  {
+   "id": "k-query",
+   "title": "Query configuration",
+   "goal": "Control how many results come back and how search runs.",
+   "claims": [
+    {
+     "id": "qc1",
+     "text": "By default a query returns up to five results.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "returns up to five results in the response by default"
+    },
+    {
+     "id": "qc2",
+     "text": "numberOfResults is a maximum, so fewer results can come back.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "sets the maximum number of results to return"
+    },
+    {
+     "id": "qc3",
+     "text": "For vector search, numberOfResults accepts 1 to 100.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_KnowledgeBaseVectorSearchConfiguration.html",
+     "evidence": "Minimum value of 1. Maximum value of 100"
+    },
+    {
+     "id": "qc4",
+     "text": "Hybrid search combines vector search with search over the raw text; semantic search uses vectors only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "Combines searching vector embeddings (semantic search) with searching through"
+    },
+    {
+     "id": "qc5",
+     "text": "If you set no search type, Bedrock picks a strategy for your vector store.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "Amazon Bedrock decides which search strategy is best suited"
+    },
+    {
+     "id": "qc6",
+     "text": "Hybrid search is available for RDS, OpenSearch Serverless and MongoDB with a filterable text field; otherwise the query is semantic.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "the query uses semantic search"
+    },
+    {
+     "id": "qc7",
+     "text": "Managed knowledge bases always use hybrid search and offer no semantic-only option.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "Retrieval always uses hybrid search"
+    },
+    {
+     "id": "qc8",
+     "text": "Query decomposition splits a complex question into sub-queries.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "break down a complex queries into smaller"
+    },
+    {
+     "id": "qc9",
+     "text": "With RetrieveAndGenerate you can set temperature, topP, maximum tokens and stop sequences.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "stopSequences"
+    },
+    {
+     "id": "qc10",
+     "text": "You can customise the orchestration and generation prompt templates.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "You can also customize the orchestration prompt"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-query-q1",
+     "question": "Vector search often misses exact product codes, and the vector store has a filterable text field. Which search type may help?",
+     "options": [
+      "Hybrid search",
+      "Implicit filtering",
+      "Semantic search"
+     ],
+     "answer": 0,
+     "hint": "The raw text should be searched as well.",
+     "claims": [
+      "qc4",
+      "qc6"
+     ],
+     "explanation": "Hybrid search searches the raw text as well as comparing vector embeddings, and is supported on stores that have a filterable text field."
+    },
+    {
+     "id": "k-query-q2",
+     "question": "A query does not specify numberOfResults. What is the maximum number of results returned by default?",
+     "options": [
+      "One hundred",
+      "Ten",
+      "Five"
+     ],
+     "answer": 2,
+     "hint": "The default is small compared with the permitted range.",
+     "claims": [
+      "qc1",
+      "qc3"
+     ],
+     "explanation": "By default, up to five results are returned, although numberOfResults accepts values from 1 to 100."
+    },
+    {
+     "id": "k-query-q3",
+     "question": "A team wants to force semantic-only search on a managed knowledge base. Is this possible?",
+     "options": [
+      "Yes, by setting the reranking model type to NONE",
+      "No, managed knowledge bases always use hybrid search",
+      "Yes, by setting the search type override to semantic"
+     ],
+     "answer": 1,
+     "hint": "This type of knowledge base offers no choice of search type.",
+     "claims": [
+      "qc7"
+     ],
+     "explanation": "Managed knowledge bases always use hybrid search and have no semantic-only option."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What you can configure",
+      [
+       "Query configuration controls how many results come back, how the knowledge base is searched and how answers are generated. Apart from orchestration and generation settings, these options apply to unstructured data sources only. You set them in the console's Configurations pane or in the retrievalConfiguration field of an API request."
+      ]
+     ],
+     [
+      "Number of results",
+      [
+       "By default, up to five results are returned. In a vector search, numberOfResults accepts values from 1 to 100. It is a maximum, so you can receive fewer, for example when hierarchical chunking replaces several child chunks with one parent."
+      ]
+     ],
+     [
+      "Search type",
+      [
+       "Semantic search compares vector embeddings only. Hybrid search also searches the raw text. If you set no type, Bedrock chooses a strategy for your vector store.",
+       "Hybrid search is supported only for Amazon RDS, OpenSearch Serverless and MongoDB stores that have a filterable text field; with other configurations the query is semantic. Managed knowledge bases always use hybrid search and have no semantic-only option."
+      ]
+     ],
+     [
+      "Query decomposition",
+      [
+       "Query decomposition breaks a complex question into smaller sub-queries, which can retrieve more relevant information. This may run several queries against the knowledge base. For instance, a question comparing two teams can be turned into a separate query about each team before the final answer is generated. Enable it in the test window or in the orchestration configuration of a RetrieveAndGenerate request."
+      ]
+     ],
+     [
+      "Generation settings",
+      [
+       "When generating responses with RetrieveAndGenerate, you can set temperature, topP, maximum tokens and stop sequences. You can also customise the orchestration prompt template, which turns the user prompt into a search query, and the generation template. A custom template without the $output_format_instructions$ placeholder produces no citations. You can also attach a guardrail to block harmful content and denied topics in inputs and responses."
+      ]
+     ]
+    ],
+    "recap": [
+     "Up to five results by default; the number set is a maximum",
+     "Hybrid search depends on the store; managed is always hybrid",
+     "Inference settings and prompt templates shape the answer"
+    ],
+    "links": {
+     "What you can configure": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "Generation settings": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_KnowledgeBaseVectorSearchConfiguration.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html"
+    ]
+   }
+  },
+  {
+   "id": "k-filters",
+   "title": "Metadata and filtering",
+   "goal": "Attach metadata and narrow results with it.",
+   "claims": [
+    {
+     "id": "fi1",
+     "text": "For S3, metadata goes in a file named after the source file with .metadata.json added, in the same location.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "must be stored in the same folder or location"
+    },
+    {
+     "id": "fi2",
+     "text": "That metadata file can be at most 10 KB.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "must not exceed the limit of 10 KB"
+    },
+    {
+     "id": "fi3",
+     "text": "includeForEmbedding true adds the attribute to the embedded text; false keeps it for filtering only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "evidence": "is concatenated to the chunk text before embedding"
+    },
+    {
+     "id": "fi4",
+     "text": "andAll and orAll combine filters, up to 5 in a group.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "List of up to 5 filter types"
+    },
+    {
+     "id": "fi5",
+     "text": "startsWith is supported only for OpenSearch Serverless vector stores.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "only supported for OpenSearch Serverless vector stores"
+    },
+    {
+     "id": "fi6",
+     "text": "Managed knowledge bases support neither startsWith nor stringContains.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "are not supported for managed knowledge bases"
+    },
+    {
+     "id": "fi7",
+     "text": "Implicit filtering has a model build the filter from the question and a metadata schema.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "generates and applies a retrieval filter"
+    },
+    {
+     "id": "fi8",
+     "text": "Implicit filtering is supported by Anthropic Claude models.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "Implicit metadata filtering is supported by Anthropic Claude models"
+    },
+    {
+     "id": "fi9",
+     "text": "In custom knowledge bases, the x-amz-bedrock metadata prefix is reserved.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "are reserved by the service"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-filters-q1",
+     "question": "A company wants to filter on a metadata attribute without letting it influence semantic similarity. What should the metadata file specify?",
+     "options": [
+      "The attribute in the chunk text",
+      "includeForEmbedding set to true",
+      "includeForEmbedding set to false"
+     ],
+     "answer": 2,
+     "hint": "Decide whether the attribute should be embedded.",
+     "claims": [
+      "fi3"
+     ],
+     "explanation": "When includeForEmbedding is false, the attribute is stored for filtering only and is not added to the embedded text."
+    },
+    {
+     "id": "k-filters-q2",
+     "question": "A developer is writing metadata filters for a managed knowledge base. Which operator is not supported?",
+     "options": [
+      "equals",
+      "startsWith",
+      "greaterThan"
+     ],
+     "answer": 1,
+     "hint": "One string-matching operator is limited to certain stores.",
+     "claims": [
+      "fi6",
+      "fi5"
+     ],
+     "explanation": "Managed knowledge bases support neither startsWith nor stringContains."
+    },
+    {
+     "id": "k-filters-q3",
+     "question": "A company wants metadata filters to be derived automatically from the wording of each question. What should it use?",
+     "options": [
+      "Implicit metadata filtering",
+      "Query decomposition",
+      "Hybrid search"
+     ],
+     "answer": 0,
+     "hint": "A model builds the filter from a schema that you supply.",
+     "claims": [
+      "fi7"
+     ],
+     "explanation": "With implicit filtering, a model builds the filter from the user query and a metadata schema."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What metadata is for",
+      [
+       "Metadata consists of attributes attached to documents, such as an author or a date. Filters on these attributes narrow a query to the documents that match, which improves relevance. You can apply filters yourself or have them generated from the question. Filtering works on the attributes that were ingested with each document."
+      ]
+     ],
+     [
+      "Metadata files in Amazon S3",
+      [
+       "For each source file, add a file with the same name plus .metadata.json in the same location. The metadata file can be up to 10 KB.",
+       "If includeForEmbedding is true, the attribute is added to the chunk text before embedding, so it influences semantic search. If false, it is stored for filtering only."
+      ]
+     ],
+     [
+      "Manual filtering",
+      [
+       "Operators include equals, greaterThan, lessThan and in. You can combine up to 5 filters in a group with andAll or orAll.",
+       "The startsWith filter is supported only for OpenSearch Serverless vector stores. Managed knowledge bases support neither startsWith nor stringContains. Comparisons such as greaterThan apply to numbers, so a date stored as a number can be used to select recent documents. For PDF files in OpenSearch Serverless or Aurora, page numbers are generated as metadata unless you choose no chunking."
+      ]
+     ],
+     [
+      "Implicit filtering",
+      [
+       "With implicit filtering, a model builds the filter from the user query and a metadata schema that you provide. You pass the attribute definitions and a model ARN in implicitFilterConfiguration, which sits within vectorSearchConfiguration. It is supported by Anthropic Claude models. The attribute schema names each key, its type and a description of what it means."
+      ]
+     ],
+     [
+      "Reserved fields",
+      [
+       "Customer-managed knowledge bases reserve metadata names that begin with x-amz-bedrock. Managed knowledge bases use an underscore prefix for reserved fields, such as _source_uri. You cannot override reserved fields in either type."
+      ]
+     ]
+    ],
+    "recap": [
+     "S3 metadata goes in a .metadata.json file of up to 10 KB",
+     "Filters combine with andAll or orAll, up to 5 in a group",
+     "Implicit filtering lets a Claude model build the filter"
+    ],
+    "links": {
+     "Metadata files in Amazon S3": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
+     "Manual filtering": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "Implicit filtering": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "Reserved fields": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html"
+    ]
+   }
+  },
+  {
+   "id": "k-rerank",
+   "title": "Reranking",
+   "goal": "Reorder results for relevance and know the options.",
+   "claims": [
+    {
+     "id": "rr1",
+     "text": "A reranker scores chunks against the query and reorders them.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+     "evidence": "calculates the relevance of chunks to a query and reorders"
+    },
+    {
+     "id": "rr2",
+     "text": "With reranking you can keep fewer, more relevant results, which can cut generation cost and latency.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+     "evidence": "you can also decrease cost and latency"
+    },
+    {
+     "id": "rr3",
+     "text": "Reranking works on text data only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+     "evidence": "only textual data"
+    },
+    {
+     "id": "rr4",
+     "text": "You can call Rerank directly with your own documents, or rerank during Retrieve and RetrieveAndGenerate.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+     "evidence": "Call the Rerank operation directly"
+    },
+    {
+     "id": "rr5",
+     "text": "One Rerank request takes a single query and up to 1000 sources.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Rerank.html",
+     "evidence": "Maximum number of 1000 items"
+    },
+    {
+     "id": "rr6",
+     "text": "The listed reranker models are Amazon Rerank 1.0 and Cohere Rerank 3.5.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html",
+     "evidence": "Rerank 3.5"
+    },
+    {
+     "id": "rr7",
+     "text": "Amazon Rerank 1.0 is not supported in US East (N. Virginia).",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html",
+     "evidence": "Amazon Rerank 1.0 model is not supported in the US East"
+    },
+    {
+     "id": "rr8",
+     "text": "In managed knowledge bases that use managed embedding, reranking is on by default with a service-managed model. With a custom embedding model, use CUSTOM or NONE.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "Managed reranking is available only for knowledge bases that use managed embedding"
+    },
+    {
+     "id": "rr9",
+     "text": "Normally numberOfRerankedResults cannot return more than numberOfResults; query decomposition is the exception.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "evidence": "maximum number of results that will be returned is the value"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-rerank-q1",
+     "question": "A request sets numberOfResults to 5 and numberOfRerankedResults to 10, without query decomposition. What is the most results it can return?",
+     "options": [
+      "15",
+      "5",
+      "10"
+     ],
+     "answer": 1,
+     "hint": "Reranking works on what the search has already found.",
+     "claims": [
+      "rr9"
+     ],
+     "explanation": "Without query decomposition, the number of reranked results cannot exceed numberOfResults."
+    },
+    {
+     "id": "k-rerank-q2",
+     "question": "A team wants to disable reranking in a managed knowledge base. Which rerankingModelType value should it set?",
+     "options": [
+      "NONE",
+      "MANAGED",
+      "CUSTOM"
+     ],
+     "answer": 0,
+     "hint": "One value means that no reranker runs.",
+     "claims": [
+      "rr8"
+     ],
+     "explanation": "Setting rerankingModelType to NONE turns reranking off; MANAGED and CUSTOM each select a reranker."
+    },
+    {
+     "id": "k-rerank-q3",
+     "question": "An application in US East (N. Virginia) needs a reranker model. Which one can it use?",
+     "options": [
+      "Amazon Rerank 1.0 only",
+      "Either of the two models",
+      "Cohere Rerank 3.5 only"
+     ],
+     "answer": 2,
+     "hint": "Regional support differs between the two rerankers.",
+     "claims": [
+      "rr6",
+      "rr7"
+     ],
+     "explanation": "Amazon Rerank 1.0 is not supported in US East (N. Virginia), where only Cohere Rerank 3.5 can be used."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What reranking does",
+      [
+       "A reranker model scores retrieved chunks for relevance to the query and reorders them by score. You can then keep fewer but more relevant results, which can reduce generation cost and latency. Reranking works on text data only. The initial search finds candidates, and the reranker then judges how well each one answers the query. Its results replace the default ranking of the knowledge base."
+      ]
+     ],
+     [
+      "Using a reranker",
+      [
+       "You can call the Rerank operation with your own query and documents, or apply a reranker during Retrieve or RetrieveAndGenerate. One Rerank request takes a single query and up to 1,000 sources. The response gives each source a relevance score, and returns a nextToken if the results do not fit in one response. In a knowledge base request, you specify the reranking model and the number of results to keep in rerankingConfiguration."
+      ]
+     ],
+     [
+      "Models and Regions",
+      [
+       "The models are Amazon Rerank 1.0 and Cohere Rerank 3.5, and each is supported in only some Regions. Amazon Rerank 1.0 is not supported in US East (N. Virginia), where only Cohere Rerank 3.5 can be used. Amazon Rerank 1.0 is available in the Tokyo, Canada (Central), Frankfurt and Oregon Regions, and Cohere Rerank 3.5 in those Regions and US East (N. Virginia). Charges for reranker models are listed on the Amazon Bedrock pricing page."
+      ]
+     ],
+     [
+      "Managed knowledge bases",
+      [
+       "Knowledge bases that use managed embedding rerank by default with a service-managed model. The rerankingModelType field can be MANAGED, CUSTOM for your own Bedrock reranker, or NONE to turn reranking off. With a custom embedding model, only CUSTOM and NONE are options."
+      ]
+     ],
+     [
+      "Result counts",
+      [
+       "The number of reranked results cannot normally exceed numberOfResults. The exception is query decomposition, where it can be up to five times that value."
+      ]
+     ]
+    ],
+    "recap": [
+     "Rerankers reorder text results by relevance to the query",
+     "Rerank takes one query and up to 1,000 sources",
+     "Managed embedding: reranking is on by default"
+    ],
+    "links": {
+     "What reranking does": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+     "Models and Regions": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html",
+     "Managed knowledge bases": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "Result counts": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Rerank.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html"
+    ]
+   }
+  },
+  {
+   "id": "k-sql",
+   "title": "Structured data knowledge bases",
+   "goal": "Turn questions into SQL and keep them accurate.",
+   "claims": [
+    {
+     "id": "sq1",
+     "text": "The query engine you can choose is Amazon Redshift, which runs the generated SQL.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "evidence": "You can choose Amazon Redshift as your query engine"
+    },
+    {
+     "id": "sq2",
+     "text": "The data can sit in Redshift or be described in the AWS Glue Data Catalog.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "evidence": "use Amazon Redshift or AWS Glue Data Catalog as your data store"
+    },
+    {
+     "id": "sq3",
+     "text": "You do not convert the data into embeddings; the store is queried directly.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
+     "evidence": "don't need to convert the data into vector embeddings"
+    },
+    {
+     "id": "sq4",
+     "text": "Retrieve returns the result of running the SQL, and RetrieveAndGenerate answers from that result.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "evidence": "The response returns the result of the SQL query execution"
+    },
+    {
+     "id": "sq5",
+     "text": "GenerateQuery gives you the SQL on its own, without retrieving data.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "evidence": "decouples the conversion of the query from the retrieval process"
+    },
+    {
+     "id": "sq6",
+     "text": "GenerateQuery queries must be in English.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "evidence": "Queries must be written in English"
+    },
+    {
+     "id": "sq7",
+     "text": "Table and column descriptions and curated question-to-SQL examples can improve SQL accuracy.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "evidence": "A set of predefined question and answer examples"
+    },
+    {
+     "id": "sq8",
+     "text": "Inclusion and exclusion lists guide the model but are not a substitute for guardrails.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "evidence": "aren't a substitute for guardrails"
+    },
+    {
+     "id": "sq9",
+     "text": "You can set a maximum query time after which the query times out.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "evidence": "The amount of time after which the query times out"
+    },
+    {
+     "id": "sq10",
+     "text": "Structured retrieval uses cross-Region inference, so prompts and results might leave the source Region within your geography.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "evidence": "might move outside of this Region"
+    },
+    {
+     "id": "sq11",
+     "text": "RetrieveAndGenerate uses only 10 retrieved results to generate the answer for structured data.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "evidence": "only 10 retrieved results are used"
+    },
+    {
+     "id": "sq12",
+     "text": "After connecting a structured data store, you sync to ingest its metadata so data can be retrieved.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-structured-sync-ingest.html",
+     "evidence": "perform a sync to start the metadata ingestion process"
+    },
+    {
+     "id": "sq13",
+     "text": "Changes to the database schema need another sync.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-structured-sync-ingest.html",
+     "evidence": "modifications to your database schema, you need to sync"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-sql-q1",
+     "question": "A developer wants to review the SQL generated from a natural language question before anything runs. Which operation should be used?",
+     "options": [
+      "RetrieveAndGenerate",
+      "GenerateQuery",
+      "Retrieve"
+     ],
+     "answer": 1,
+     "hint": "Only the query text is wanted, not data.",
+     "claims": [
+      "sq5",
+      "sq4"
+     ],
+     "explanation": "GenerateQuery returns the SQL on its own, without retrieving data."
+    },
+    {
+     "id": "k-sql-q2",
+     "question": "A team adds a salary column to the exclusion list of a structured data knowledge base. Does this secure the column?",
+     "options": [
+      "No, the list limits what is considered but does not replace guardrails",
+      "Yes, provided that the column also has a description",
+      "Yes, the list blocks all database access to that column"
+     ],
+     "answer": 0,
+     "hint": "Distinguish guidance for a model from a security control.",
+     "claims": [
+      "sq8"
+     ],
+     "explanation": "Inclusion and exclusion lists limit what is considered when SQL is generated, but they are not a substitute for guardrails."
+    },
+    {
+     "id": "k-sql-q3",
+     "question": "A team has just connected a structured data store to a knowledge base. What must it do before data can be retrieved?",
+     "options": [
+      "Create embeddings for every table row",
+      "Build a Kendra GenAI index of the tables",
+      "Sync the store to ingest its metadata"
+     ],
+     "answer": 2,
+     "hint": "The knowledge base must learn the database structure.",
+     "claims": [
+      "sq12",
+      "sq3"
+     ],
+     "explanation": "After connecting a structured data store, you sync it to ingest its metadata; the rows are not converted into embeddings."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it is for",
+      [
+       "A structured data knowledge base answers natural language questions from data with a predefined schema. It converts the question into SQL and queries the store directly, so no embeddings are needed. Tables and databases are examples of such data, and users do not need to write SQL themselves."
+      ]
+     ],
+     [
+      "Query engine and storage",
+      [
+       "Amazon Redshift is the query engine that runs the SQL, either provisioned or serverless. The data can be held in Redshift or described in the AWS Glue Data Catalog. After connecting the store, sync it to ingest its metadata, and sync again whenever the database schema changes. You can authenticate with an IAM role or an AWS Secrets Manager secret; provisioned clusters also accept a database user name.",
+       "If you use the service role that the console creates, grant the authentication role access to your database before the first sync, or the sync fails."
+      ]
+     ],
+     [
+      "Querying",
+      [
+       "Retrieve returns the result of running the SQL, RetrieveAndGenerate writes an answer from that result, and GenerateQuery returns the SQL alone. GenerateQuery questions must be in English, and the API has a quota of 2 requests per second.",
+       "RetrieveAndGenerate and RetrieveAndGenerateStream use only 10 retrieved results to generate the answer. More specific questions, for instance ones that refer to column names, narrow down what is returned."
+      ]
+     ],
+     [
+      "Improving accuracy",
+      [
+       "You can add table and column descriptions and curated examples that pair questions with SQL. Inclusion and exclusion lists limit what is considered, but they are not a substitute for guardrails. A maximum query time sets when a query times out. Generated SQL can vary in accuracy, so verify it before relying on it."
+      ]
+     ],
+     [
+      "Cross-Region inference",
+      [
+       "Structured data retrieval uses cross-Region inference within your geography, at no additional charge. Stored data stays in the source Region, but prompts and results might leave it."
+      ]
+     ]
+    ],
+    "recap": [
+     "Questions become SQL that Amazon Redshift runs",
+     "Sync again after database schema changes",
+     "Prompts and results might leave the source Region"
+    ],
+    "links": {
+     "Query engine and storage": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "Querying": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "Improving accuracy": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+     "Cross-Region inference": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-structured-sync-ingest.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html"
+    ]
+   }
+  },
+  {
+   "id": "k-graph",
+   "title": "GraphRAG with Neptune Analytics",
+   "goal": "Know when graph retrieval helps and its limits.",
+   "claims": [
+    {
+     "id": "gr1",
+     "text": "GraphRAG combines vector search with graph data, using relationships between entities and document structure.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "combines vector search with the ability to quickly analyze"
+    },
+    {
+     "id": "gr2",
+     "text": "It suits questions whose facts must be connected across several chunks or documents.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "connected through multiple logical steps"
+    },
+    {
+     "id": "gr3",
+     "text": "Bedrock builds the graph from your documents, and no graph modelling knowledge is needed.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs-build.html",
+     "evidence": "without any prior knowledge in graph modeling"
+    },
+    {
+     "id": "gr4",
+     "text": "The only supported data source is Amazon S3.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "GraphRAG only supports Amazon S3 as the data source"
+    },
+    {
+     "id": "gr5",
+     "text": "You cannot customise how the graph is built, and Neptune Analytics graphs do not autoscale.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "customize the graph build are not supported"
+    },
+    {
+     "id": "gr6",
+     "text": "A data source holds up to 1000 files by default, and you can ask to raise it to 10000.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "up to 1000 files"
+    },
+    {
+     "id": "gr7",
+     "text": "With hierarchical chunking, GraphRAG returns child chunks and does not swap in parents.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "retrieves only the child chunks"
+    },
+    {
+     "id": "gr8",
+     "text": "Deleting the knowledge base does not delete the graph, which can keep costing money.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "evidence": "doesn't automatically delete the underlying graph"
+    },
+    {
+     "id": "gr9",
+     "text": "You choose a foundation model that extracts entities and relationships during ingestion.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs-build.html",
+     "evidence": "extract entities and relationships from your documents"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-graph-q1",
+     "question": "Which kind of question benefits most from GraphRAG with Amazon Neptune Analytics?",
+     "options": [
+      "One that links facts spread across several documents",
+      "One that totals numeric values held in database rows",
+      "One that needs a single exact keyword to be found"
+     ],
+     "answer": 0,
+     "hint": "Think about what a graph adds to vector search.",
+     "claims": [
+      "gr2",
+      "gr1"
+     ],
+     "explanation": "GraphRAG follows relationships between entities, which helps connect facts across several chunks or documents."
+    },
+    {
+     "id": "k-graph-q2",
+     "question": "A company deletes a GraphRAG knowledge base. What else should it do to avoid further charges?",
+     "options": [
+      "Remove the source files from Amazon S3",
+      "Delete the graph in Neptune Analytics",
+      "Sync the data source one final time"
+     ],
+     "answer": 1,
+     "hint": "One resource is not removed with the knowledge base.",
+     "claims": [
+      "gr8"
+     ],
+     "explanation": "Deleting the knowledge base does not delete the graph, which can continue to incur charges until you delete it."
+    },
+    {
+     "id": "k-graph-q3",
+     "question": "A company wants GraphRAG over documents held in SharePoint. Can the knowledge base ingest them directly from SharePoint?",
+     "options": [
+      "Yes, through a SharePoint connector for GraphRAG",
+      "Yes, through a custom transformation Lambda function",
+      "No, Amazon S3 is the only supported data source"
+     ],
+     "answer": 2,
+     "hint": "GraphRAG is restricted in where its data comes from.",
+     "claims": [
+      "gr4"
+     ],
+     "explanation": "Amazon S3 is the only data source that GraphRAG supports."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What GraphRAG is",
+      [
+       "GraphRAG combines vector search with graph data held in Amazon Neptune Analytics. It uses relationships between entities and structural elements in your documents, which helps with questions whose facts have to be connected across several chunks or documents. Ordinary vector search finds passages that resemble the question, whereas the graph also follows the links between them."
+      ]
+     ],
+     [
+      "How it works",
+      [
+       "During ingestion, a foundation model that you choose extracts entities, facts and relationships, and Bedrock creates and maintains the graph. No graph modelling knowledge is needed. At query time:",
+       "- A vector search finds relevant nodes.",
+       "- Linked nodes and chunks are retrieved by traversing the graph.",
+       "- This enriched context is used to generate the response.",
+       "You can quick-create the Neptune Analytics graph or use one that you have already set up, in which case the vector dimensions must match the embedding model."
+      ]
+     ],
+     [
+      "Limitations",
+      [
+       "Amazon S3 is the only supported data source. You cannot customise how the graph is built, and Neptune Analytics graphs do not autoscale. A data source can hold up to 1,000 files, and you can request an increase to 10,000. With hierarchical chunking, child chunks are returned and are not replaced by their parents. Choosing a graph construction model also turns on contextual enrichment. Select a currently supported model, because foundation models can be deprecated."
+      ]
+     ],
+     [
+      "Regions and deletion",
+      [
+       "GraphRAG is available in Europe (Frankfurt, London and Ireland), US West (Oregon), US East (N. Virginia) and Asia Pacific (Tokyo and Singapore).",
+       "Deleting the knowledge base does not delete the graph. Delete the graph in Neptune Analytics as well, because charges may continue until you do."
+      ]
+     ]
+    ],
+    "recap": [
+     "GraphRAG links facts across chunks using a Neptune graph",
+     "Amazon S3 is the only data source; no graph autoscaling",
+     "Delete the graph separately to stop further charges"
+    ],
+    "links": {
+     "What GraphRAG is": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "Limitations": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "Regions and deletion": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs-build.html"
+    ]
+   }
+  },
+  {
+   "id": "k-kendra",
+   "title": "Kendra GenAI index knowledge base",
+   "goal": "Reuse a Kendra GenAI index from Bedrock.",
+   "claims": [
+    {
+     "id": "kd1",
+     "text": "Using a Kendra GenAI index lets several Bedrock applications reuse indexed content without ingesting it again.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "evidence": "without rebuilding indexes or re-ingesting data"
+    },
+    {
+     "id": "kd2",
+     "text": "It pairs Bedrock features with retrieval from Amazon Kendra.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "evidence": "high-accuracy information retrieval of Amazon Kendra"
+    },
+    {
+     "id": "kd3",
+     "text": "With the API, the Kendra index must already exist.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "evidence": "you must have an existing index"
+    },
+    {
+     "id": "kd4",
+     "text": "The console can create the index while creating the knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "evidence": "then you must use the console"
+    },
+    {
+     "id": "kd5",
+     "text": "You cannot create its data source with Bedrock APIs; use the Bedrock console or the Kendra CreateDataSource API.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "evidence": "You can't create a data source using Amazon Bedrock API operations"
+    },
+    {
+     "id": "kd6",
+     "text": "A root user cannot create this knowledge base.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "evidence": "You can't create a knowledge base with a root user"
+    },
+    {
+     "id": "kd7",
+     "text": "You can optionally encrypt it with a KMS customer managed key.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "evidence": "customer managed key to encrypt your knowledge base"
+    },
+    {
+     "id": "kd8",
+     "text": "AWS still recommends Managed Knowledge Base on this page.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "evidence": "we recommend Amazon Bedrock Managed Knowledge Base"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-kendra-q1",
+     "question": "A company already has an Amazon Kendra GenAI index. What is the main benefit of building a Bedrock knowledge base from it?",
+     "options": [
+      "Indexed content is reused without ingesting it again",
+      "Indexed content can be queried with generated SQL",
+      "Indexed content is converted into binary vectors"
+     ],
+     "answer": 0,
+     "hint": "Consider the work that does not need repeating.",
+     "claims": [
+      "kd1"
+     ],
+     "explanation": "Content already in the index can be reused across Bedrock applications without rebuilding indexes or ingesting the data again."
+    },
+    {
+     "id": "k-kendra-q2",
+     "question": "A developer creates a Kendra GenAI index knowledge base with the Amazon Bedrock API. What must already exist?",
+     "options": [
+      "A data source in the knowledge base",
+      "A Kendra GenAI index",
+      "A Neptune Analytics graph"
+     ],
+     "answer": 1,
+     "hint": "The API cannot create one of the components for you.",
+     "claims": [
+      "kd3",
+      "kd4"
+     ],
+     "explanation": "The console can create a new index, but the API requires a Kendra GenAI index that already exists."
+    },
+    {
+     "id": "k-kendra-q3",
+     "question": "A team has created a knowledge base from a Kendra GenAI index. How can it add a data source?",
+     "options": [
+      "Use the Amazon Bedrock CreateDataSource API",
+      "Use the Amazon Bedrock StartIngestionJob API",
+      "Use the Bedrock console or Kendra CreateDataSource"
+     ],
+     "answer": 2,
+     "hint": "The Bedrock API cannot perform this step.",
+     "claims": [
+      "kd5"
+     ],
+     "explanation": "Bedrock API operations cannot create this data source, so use the Bedrock console or the Amazon Kendra CreateDataSource operation."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it is",
+      [
+       "You can build an Amazon Bedrock knowledge base from an Amazon Kendra GenAI index. This pairs the generative AI features of Amazon Bedrock with information retrieval from Amazon Kendra. Content that is already indexed can be reused across several Bedrock applications without rebuilding indexes or ingesting the data again.",
+       "For optimised retrieval accuracy and a managed experience, the recommended choice is nevertheless Amazon Bedrock Managed Knowledge Base. You can customise how your assistant behaves with Amazon Bedrock tools while keeping the semantic accuracy of the Kendra index."
+      ]
+     ],
+     [
+      "Creating the knowledge base",
+      [
+       "You can use the console or the API. The difference matters for the index: the console can create a new Kendra GenAI index while creating the knowledge base or use an existing one, whereas the API requires an index that already exists. With the API, you provide the ARN of the index, a service role ARN and the ARN of an embedding model when you create the knowledge base.",
+       "A root user cannot create the knowledge base, so sign in as an IAM user. You choose an IAM service role, and you can optionally encrypt the knowledge base with an AWS KMS customer managed key. In the console, choose Create and then Knowledge Base with Kendra GenAI index. Wait for creation to finish before adding a data source."
+      ]
+     ],
+     [
+      "Adding a data source",
+      [
+       "After the knowledge base has been created, add a data source that contains your content. Amazon Bedrock API operations cannot create this data source. Use either the Amazon Bedrock console or the CreateDataSource operation of the Amazon Kendra API, and then sync."
+      ]
+     ]
+    ],
+    "recap": [
+     "Reuses Kendra GenAI index content across Bedrock applications",
+     "With the API, the Kendra index must already exist",
+     "Create data sources in the console or with the Kendra API"
+    ],
+    "links": {
+     "What it is": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "Creating the knowledge base": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "Adding a data source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html"
+    ]
+   }
+  },
+  {
+   "id": "k-acl",
+   "title": "ACL-aware retrieval",
+   "goal": "Filter results by user without mistaking it for authorization.",
+   "claims": [
+    {
+     "id": "ac1",
+     "text": "Managed Knowledge Base can filter results using document access lists crawled from connected sources.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "filter query results based on document-level access control lists"
+    },
+    {
+     "id": "ac2",
+     "text": "ACL awareness is filtering, not a security boundary: your application must authenticate users.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "ACL-aware filtering, not a security boundary"
+    },
+    {
+     "id": "ac3",
+     "text": "You pass a user context at query time, and users are matched by email.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "uses email as the universal user identifier"
+    },
+    {
+     "id": "ac4",
+     "text": "If a user is both allowed and denied, access is denied.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "Deny always overrides allow"
+    },
+    {
+     "id": "ac5",
+     "text": "Some connectors also check access with the source in real time; S3 and custom do not.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "S3 and Custom connectors do not support real-time verification"
+    },
+    {
+     "id": "ac6",
+     "text": "Web Crawler sources cannot enable ACL awareness.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "Web content has no permission model"
+    },
+    {
+     "id": "ac7",
+     "text": "Errors fail closed: affected documents are not returned, and Retrieve raises no error.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "Retrieve does not return an error for an ACL failure"
+    },
+    {
+     "id": "ac8",
+     "text": "Group memberships are only as current as the last sync, but connectors with real-time ACL verification catch later permission changes at query time.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "evidence": "this check catches permission changes that occurred since the last sync"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-acl-q1",
+     "question": "With ACL awareness enabled, a Retrieve call returns no documents and no error for a user. What can this mean?",
+     "options": [
+      "The data source has been removed from the index",
+      "The user context was verified and then rejected",
+      "An ACL check failed or no documents matched"
+     ],
+     "answer": 2,
+     "hint": "Filtering withholds documents silently.",
+     "claims": [
+      "ac7"
+     ],
+     "explanation": "ACL filtering fails closed and Retrieve raises no error, so an empty result can mean an ACL failure or no matching documents."
+    },
+    {
+     "id": "k-acl-q2",
+     "question": "An application passes whatever email address the browser sends as the user context. Does ACL filtering protect the documents?",
+     "options": [
+      "Yes, the knowledge base verifies each email address",
+      "No, the application must authenticate the user first",
+      "Yes, provided that the connector checks access in real time"
+     ],
+     "answer": 1,
+     "hint": "Consider who is responsible for proving identity.",
+     "claims": [
+      "ac2",
+      "ac3"
+     ],
+     "explanation": "ACL filtering is not a security boundary, and the knowledge base does not verify the identity passed to it."
+    },
+    {
+     "id": "k-acl-q3",
+     "question": "With ACL awareness enabled, a user appears on both the allowed and denied lists for a document. What is the result?",
+     "options": [
+      "Access to the document is denied",
+      "Access to the document is allowed",
+      "The most recently synced entry applies"
+     ],
+     "answer": 0,
+     "hint": "Consider which rule is safer when entries conflict.",
+     "claims": [
+      "ac4"
+     ],
+     "explanation": "When a user is both allowed and denied for a document, access is denied."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What ACL awareness does",
+      [
+       "An access control list (ACL) records who may open a document. Managed Knowledge Base can crawl these lists from connected sources, once ACL awareness is enabled on a data source, and use them to filter query results to the documents that a user is permitted to access.",
+       "This is filtering, not authorisation or a security boundary. The knowledge base does not authenticate users or verify the identity you pass, so your application must do that first. During ingestion, the allowed and denied users and groups are stored alongside the document content."
+      ]
+     ],
+     [
+      "Identity and matching",
+      [
+       "You pass a user context at query time, or have the email read from an identity-enhanced session. Users are matched by email, which must be exactly the same as in each data source. A mismatch returns no results from that source, without an error. If a user is both allowed and denied for a document, access is denied. Group membership is resolved from the data crawled from each source."
+      ]
+     ],
+     [
+      "Real-time verification",
+      [
+       "Many connectors, including SharePoint, Google Drive, Confluence and Salesforce, also check current access with the source at query time. This catches permission changes made since the last sync. ServiceNow requires a verifier endpoint installed in your instance; without a working one, no documents are returned from that source. Without it, group memberships are only as current as that sync. Amazon S3 and custom sources filter but have no real-time check, and ACL awareness cannot be enabled for Web Crawler."
+      ]
+     ],
+     [
+      "Failure behaviour",
+      [
+       "Filtering fails closed: if an ACL check hits an error, the affected documents are withheld. Retrieve does not report an error, so an empty result can mean either an ACL failure or no matching documents. GetDocumentContent does return an error when the real-time check fails. You are also responsible for detecting when an email address is reassigned to another person."
+      ]
+     ]
+    ],
+    "recap": [
+     "ACL filtering is not authorisation; authenticate users first",
+     "Users match by exact email, and deny overrides allow",
+     "Errors fail closed; Retrieve reports no ACL error"
+    ],
+    "links": {
+     "What ACL awareness does": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "Identity and matching": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "Real-time verification": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "Failure behaviour": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
+    ]
+   }
+  }
+ ]
+}

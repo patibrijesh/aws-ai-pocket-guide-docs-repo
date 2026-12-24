@@ -1,0 +1,3325 @@
+{
+ "unit": "Amazon Bedrock AgentCore",
+ "checked": "2026-12-23",
+ "topics": [
+  {
+   "id": "a-overview",
+   "title": "AgentCore overview",
+   "goal": "Pick the right AgentCore service for a job.",
+   "claims": [
+    {
+     "id": "o1",
+     "text": "AgentCore is a platform for building, deploying and operating agents, with any framework and any foundation model.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "using any framework and foundation model"
+    },
+    {
+     "id": "o2",
+     "text": "Its services can be used together or one at a time.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "AgentCore services work together or independently"
+    },
+    {
+     "id": "o3",
+     "text": "Harness is a managed agent loop. Runtime is a serverless environment that hosts your agents and tools.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "A managed agent loop that lets you define and invoke AI agents"
+    },
+    {
+     "id": "o4",
+     "text": "Gateway makes APIs, Lambda functions and services available as MCP tools, and connects to existing MCP servers.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "connect to pre-existing MCP servers"
+    },
+    {
+     "id": "o5",
+     "text": "Memory gives agents short-term memory for a conversation and long-term memory across sessions.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "long-term memory that persists across sessions"
+    },
+    {
+     "id": "o6",
+     "text": "Identity works with your existing identity provider, so you do not have to migrate users.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "eliminating needs for user migration"
+    },
+    {
+     "id": "o7",
+     "text": "Policy controls what agents may do, and Evaluations measures how well they do it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "deterministic control to ensure agents operate within defined boundaries"
+    },
+    {
+     "id": "o8",
+     "text": "Registry is a central catalog of agents, MCP servers, tools, skills and custom resources.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "A centralized catalog for discovering and managing agents"
+    },
+    {
+     "id": "o9",
+     "text": "Pricing is consumption-based, with no upfront commitment or minimum fee.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "evidence": "no upfront commitments or minimum fees"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-overview-q1",
+     "question": "A team wants to keep its own agent framework and add only managed memory. How can it use Amazon Bedrock AgentCore?",
+     "options": [
+      "Rebuild the agent on the harness first",
+      "Move the agent to Runtime before adding memory",
+      "Adopt AgentCore Memory on its own"
+     ],
+     "answer": 2,
+     "hint": "Consider how tightly the services depend on each other.",
+     "claims": [
+      "o1",
+      "o2"
+     ],
+     "explanation": "AgentCore services are modular and work with any framework, so Memory can be adopted without the other services."
+    },
+    {
+     "id": "a-overview-q2",
+     "question": "A company has existing AWS Lambda functions that its agents must call as MCP tools. Which AgentCore service should it use?",
+     "options": [
+      "Identity",
+      "Gateway",
+      "Registry"
+     ],
+     "answer": 1,
+     "hint": "Look for the service that turns existing code into tools.",
+     "claims": [
+      "o4"
+     ],
+     "explanation": "Gateway makes APIs, Lambda functions and existing services available to agents as MCP tools."
+    },
+    {
+     "id": "a-overview-q3",
+     "question": "A company wants teams to find approved agents and tools in one central catalogue with a review workflow. Which service should it use?",
+     "options": [
+      "Registry",
+      "Gateway",
+      "Policy"
+     ],
+     "answer": 0,
+     "hint": "The requirement is about publishing and discovery.",
+     "claims": [
+      "o8"
+     ],
+     "explanation": "Registry is the central catalogue of agents, MCP servers, tools, skills and custom resources."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Amazon Bedrock AgentCore",
+      [
+       "Amazon Bedrock AgentCore is a platform for building, deploying and operating AI agents securely at scale, without infrastructure to manage. It works with any foundation model and with open-source frameworks such as LangGraph, CrewAI, LlamaIndex and Strands Agents. Its services are modular, so you can adopt one on its own or combine several."
+      ]
+     ],
+     [
+      "Build and run services",
+      [
+       "Harness is a managed agent loop: you specify a model, a system prompt and tools, and it handles orchestration and tool execution. Runtime is a serverless environment that hosts agent and tool code that you supply, with each user session isolated from the others.",
+       "Gateway turns APIs, Lambda functions and existing services into Model Context Protocol (MCP) tools, and also connects to MCP servers that already exist. Memory keeps the context of a multi-turn conversation in short-term memory, and retains knowledge across sessions in long-term memory. Identity manages agent identity and access with your existing identity provider, so users do not need to be migrated."
+      ]
+     ],
+     [
+      "Tools and payments",
+      [
+       "Code Interpreter is an isolated sandbox in which agents execute code, for example in Python or TypeScript. Browser is a managed cloud browser that agents use to navigate websites, fill in forms and extract information.",
+       "Payments lets agents pay for APIs, MCP servers and content through microtransactions, and accept payments through a payment service provider."
+      ]
+     ],
+     [
+      "Quality and governance",
+      [
+       "Observability gives a single view for tracing and debugging agents, using OpenTelemetry-compatible data. Evaluations assesses how well agents and tools perform tasks, and Optimization uses those traces to recommend configuration changes and test them with A/B experiments.",
+       "Policy applies deterministic rules to each tool call that passes through Gateway, before the call runs. Registry is a central catalogue of agents, MCP servers, tools, skills and custom resources, with a review and approval workflow."
+      ]
+     ],
+     [
+      "Pricing",
+      [
+       "Charges are based on consumption. There is no minimum fee and no upfront commitment."
+      ]
+     ]
+    ],
+    "recap": [
+     "Modular services for any framework and any foundation model",
+     "Harness runs a managed loop; Runtime hosts your own code",
+     "Pay for consumption, with no upfront commitment or minimum fee"
+    ],
+    "links": {
+     "Amazon Bedrock AgentCore": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "Build and run services": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "Tools and payments": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "Quality and governance": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "Pricing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+    ]
+   }
+  },
+  {
+   "id": "a-harness",
+   "title": "Harness",
+   "goal": "Say when configuration is enough and when to write your own loop.",
+   "claims": [
+    {
+     "id": "h1",
+     "text": "With the harness you declare model, tools, skills and instructions as configuration, and AgentCore runs the agent loop.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "You declare what your agent does (model, tools, skills, instructions)"
+    },
+    {
+     "id": "h2",
+     "text": "The harness is powered by the Strands Agents framework.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "The harness is powered by Strands Agents"
+    },
+    {
+     "id": "h3",
+     "text": "Each session is stateful by default and runs in its own isolated microVM with a filesystem and shell.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "isolated microVM per session"
+    },
+    {
+     "id": "h4",
+     "text": "It can use models from Amazon Bedrock, OpenAI, Google Gemini or LiteLLM-compatible providers, and switch provider mid-session without losing context.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "switch providers mid-session"
+    },
+    {
+     "id": "h5",
+     "text": "Versions are immutable and endpoints are named, so you roll back by pointing an endpoint at an earlier version.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "roll back instantly by pointing an endpoint at an earlier version"
+    },
+    {
+     "id": "h6",
+     "text": "When configuration is not enough, you can export the harness to Strands code and run it on AgentCore Runtime.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "export to Strands code and run it on AgentCore runtime"
+    },
+    {
+     "id": "h7",
+     "text": "There is no separate harness charge; you pay for the underlying capabilities it uses.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "evidence": "There is no separate harness charge"
+    },
+    {
+     "id": "h8",
+     "text": "The harness does not let you choose the agent framework, use bidirectional streaming, or build graph or workflow patterns.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html",
+     "evidence": "Non-agent-loop patterns (graph, workflow style)"
+    },
+    {
+     "id": "h9",
+     "text": "In CloudTrail, harness resources appear under the AgentCore Runtime resource type.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
+     "evidence": "harness resources appear under the"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-harness-q1",
+     "question": "A company needs a multi-step agent workflow built as a graph, which an agent loop cannot express. Which approach should it choose?",
+     "options": [
+      "Configure the harness with a more capable model",
+      "Configure the harness with additional tools",
+      "Write the orchestration code and run it on AgentCore Runtime"
+     ],
+     "answer": 2,
+     "hint": "Ask which option lets you control the orchestration yourself.",
+     "claims": [
+      "h8",
+      "h6"
+     ],
+     "explanation": "The harness does not offer graph or workflow patterns. On Runtime you write the orchestration yourself."
+    },
+    {
+     "id": "a-harness-q2",
+     "question": "A new harness version is misbehaving in production. How should the team roll back?",
+     "options": [
+      "Point the endpoint at an earlier version",
+      "Edit the earlier version and publish it in place",
+      "Delete the harness and create it again"
+     ],
+     "answer": 0,
+     "hint": "Remember that a published version cannot be changed.",
+     "claims": [
+      "h5"
+     ],
+     "explanation": "Harness versions are immutable and endpoints are named, so rolling back means pointing the endpoint at an earlier version."
+    },
+    {
+     "id": "a-harness-q3",
+     "question": "A finance team is estimating the cost of running an agent on the AgentCore harness. How is the harness itself charged?",
+     "options": [
+      "No separate charge; you pay for the capabilities it uses",
+      "A fee for each iteration of the agent loop",
+      "A monthly fee for each harness that is deployed"
+     ],
+     "answer": 0,
+     "hint": "Think about the resources that run underneath the loop.",
+     "claims": [
+      "h7"
+     ],
+     "explanation": "The harness has no charge of its own. Compute, model tokens, Memory, tools and CloudWatch data are billed."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Managed agent harness",
+      [
+       "An agent needs an orchestration loop that calls the model, selects tools, manages context and handles failures. The AgentCore harness provides that loop, powered by Strands Agents, together with the compute, memory, identity, networking and observability around it. You declare the model, tools, skills and instructions as configuration. Changing a model or adding a tool is a configuration change rather than a code change."
+      ]
+     ],
+     [
+      "Sessions, models and tools",
+      [
+       "Every session is stateful by default and runs in its own isolated microVM with a filesystem and a shell. The agent can write and run code, and its memories and files can outlast the microVM that created them.",
+       "Models can come from Amazon Bedrock, OpenAI, Google Gemini or a LiteLLM-compatible provider, and you can change provider during a session without losing context. Tools come from AgentCore Gateway, MCP servers, or the built-in browser and code interpreter. You can also supply your own container image."
+      ]
+     ],
+     [
+      "Versions and limits",
+      [
+       "Versions are immutable and endpoints are named. To roll back, you point an endpoint at an earlier version.",
+       "Limits stop an agent from consuming resources without bound. By default, maxIterations is 75 per invocation and timeoutSeconds is 3600. A microVM stays idle for 900 seconds by default and lives for at most 28800 seconds, which is 8 hours. Runtime service quotas also apply."
+      ]
+     ],
+     [
+      "Harness or Runtime",
+      [
+       "Choose the harness when configuration is enough. With Runtime, you write the orchestration loop yourself and call other AgentCore services from your code. The harness does not offer a choice of agent framework, bidirectional streaming, or graph and workflow patterns. If you need more control, you can export a harness to Strands code and run it on Runtime."
+      ]
+     ],
+     [
+      "Pricing and logging",
+      [
+       "The harness has no charge of its own. You pay for what it uses, such as Runtime compute, model tokens, Memory, tools and CloudWatch data. Viewing traces requires CloudWatch Transaction Search to be turned on. In CloudTrail, harness resources are recorded under the AgentCore Runtime resource type."
+      ]
+     ]
+    ],
+    "recap": [
+     "Declare model, tools and instructions; AgentCore runs the loop",
+     "Write your own loop for graphs, other frameworks or two-way streams",
+     "No harness fee; you pay for the capabilities it uses"
+    ],
+    "links": {
+     "Managed agent harness": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "Sessions, models and tools": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "Versions and limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
+     "Harness or Runtime": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html",
+     "Pricing and logging": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html"
+    ]
+   }
+  },
+  {
+   "id": "a-connections",
+   "title": "Harness connections (Preview)",
+   "goal": "Share an external tool with harness agents, and know the preview limits.",
+   "claims": [
+    {
+     "id": "n1",
+     "text": "Connections are in public preview and subject to change.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "evidence": "are in public preview"
+    },
+    {
+     "id": "n2",
+     "text": "A connection gives harness agents the tools of an external service; an administrator sets it up once and authorised developers attach it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "evidence": "An administrator sets up a connection once"
+    },
+    {
+     "id": "n3",
+     "text": "Each connector in the AWS-maintained catalog connects to a Model Context Protocol service.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "evidence": "Each connector connects to a Model Context Protocol (MCP) service"
+    },
+    {
+     "id": "n4",
+     "text": "Connections use shared credentials such as API keys or personal access tokens. Per-user OAuth and on-behalf-of access are not supported.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "evidence": "and on-behalf-of access"
+    },
+    {
+     "id": "n5",
+     "text": "Because the credential is shared, a connection does not keep each employee's own permissions or attribution in the external service.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "evidence": "own permissions or attribution in the external service"
+    },
+    {
+     "id": "n6",
+     "text": "In the preview, connections attach only to a harness and reach only publicly reachable remote MCP services.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "evidence": "publicly reachable remote MCP services only"
+    },
+    {
+     "id": "n7",
+     "text": "By default AgentCore creates and operates the gateway and target resources behind a connection; an administrator can instead choose an existing gateway.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html",
+     "evidence": "Existing gateway \u2013 Choose a gateway from the list"
+    },
+    {
+     "id": "n8",
+     "text": "Tool requests, including their arguments, are sent to the external service and handled under its terms.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html",
+     "evidence": "sends the tool request, including its arguments, to the external service"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-connections-q1",
+     "question": "Each employee must act in an external service with their own permissions. Why are harness connections (preview) a poor fit?",
+     "options": [
+      "Every agent acts with one shared credential",
+      "Developers must configure each endpoint by hand",
+      "Tool calls cannot leave the AWS account"
+     ],
+     "answer": 0,
+     "hint": "Consider whose identity the external service sees.",
+     "claims": [
+      "n4",
+      "n5"
+     ],
+     "explanation": "Connections support only shared credentials, so individual employees' permissions and attribution are not preserved."
+    },
+    {
+     "id": "a-connections-q2",
+     "question": "A company sets up a connection so that developers can use an external tool from a harness. Who supplies the credential?",
+     "options": [
+      "Each developer, who stores it in agent code",
+      "Each end user, who types it into the prompt",
+      "An administrator; developers never see it"
+     ],
+     "answer": 2,
+     "hint": "The setup is divided between two roles.",
+     "claims": [
+      "n2",
+      "n4"
+     ],
+     "explanation": "An administrator supplies the shared credential once, and authorised developers attach the connection to their harnesses."
+    },
+    {
+     "id": "a-connections-q3",
+     "question": "A company's MCP service is reachable only inside its private network. Can a preview connection to it be used?",
+     "options": [
+      "Yes, if the administrator supplies an API key",
+      "No, the service must be publicly reachable",
+      "Yes, if the harness developer attaches it"
+     ],
+     "answer": 1,
+     "hint": "Check which kinds of target the preview can reach.",
+     "claims": [
+      "n6"
+     ],
+     "explanation": "In the preview, connections reach only remote MCP services that are publicly reachable."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Connections for the harness",
+      [
+       "A connection is an AgentCore resource through which harness agents use the tools of an outside service, for instance a developer tool or a business application. It exists so that teams do not have to build a gateway, roles, targets and authentication for each agent. Connections are in public preview and are subject to change. They are available in every Region that supports the harness."
+      ]
+     ],
+     [
+      "Administrator and developer roles",
+      [
+       "An administrator chooses a connector from a catalogue that AWS maintains, where each connector points to a Model Context Protocol (MCP) service. The administrator then supplies the credential, such as an API key or personal access token, and uses IAM to control who can use the connection.",
+       "A developer attaches the connection while creating or updating a harness, without seeing the credential or configuring the endpoint. By default, AgentCore creates and operates the gateway and target behind the connection. An administrator can choose an existing gateway instead."
+      ]
+     ],
+     [
+      "Tool calls and data",
+      [
+       "When the agent calls a tool, AgentCore routes the request, adds the shared credential, sends the call to the service and returns the result. The service applies the permissions of that credential.",
+       "The request, including its arguments, leaves for the external service and is processed under that provider's terms and privacy policy."
+      ]
+     ],
+     [
+      "Preview limitations",
+      [
+       "Connections attach only to a harness, and reach only remote MCP services that are publicly reachable.",
+       "Only shared credentials are supported. Per-user OAuth and on-behalf-of access are not. Every agent using a connection therefore acts as the single owner of the credential, so individual employees' permissions and attribution are not preserved. Services that require per-user access are not a good fit.",
+       "For identity or networking controls that are specific to a gateway, set up AgentCore Gateway yourself and add it to the harness as a tool. Features, quotas and Regions can change before general availability."
+      ]
+     ]
+    ],
+    "recap": [
+     "Set up once by an administrator, attached by developers",
+     "One shared credential; no per-user OAuth in the preview",
+     "Public preview: harness only, public remote MCP services only"
+    ],
+    "links": {
+     "Connections for the harness": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "Administrator and developer roles": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html",
+     "Tool calls and data": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html",
+     "Preview limitations": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html"
+    ]
+   }
+  },
+  {
+   "id": "a-runtime",
+   "title": "Runtime",
+   "goal": "Explain sessions, versions and limits of hosted agents.",
+   "claims": [
+    {
+     "id": "u1",
+     "text": "On microVMs, each user session gets a dedicated microVM with isolated CPU, memory and filesystem.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+     "evidence": "each user session runs in a dedicated microVM"
+    },
+    {
+     "id": "u2",
+     "text": "A session's compute stops after inactivity (15 minutes by default), at its maximum lifetime (8 hours by default on microVMs), on StopRuntimeSession, or if unhealthy.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+     "evidence": "inactivity (default 15 minutes), reaching max compute lifetime (default 8 hours)"
+    },
+    {
+     "id": "u3",
+     "text": "Your client backend must keep the link between users and session IDs on every platform version and compute type.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+     "evidence": "your client backend must maintain the relationship between users and their session IDs"
+    },
+    {
+     "id": "u4",
+     "text": "Session pinning, which rejects other users of a session, applies only on platform version V2 microVMs, and only to sessions created with a user identity (JWT, or SigV4 with the user-id header).",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+     "evidence": "pins each session that is created with a user identity"
+    },
+    {
+     "id": "u5",
+     "text": "New runtimes default to platform version V2, which starts agents from a snapshot. GovCloud (US-West) uses V1.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+     "evidence": "New runtimes default to V2"
+    },
+    {
+     "id": "u6",
+     "text": "Updating a runtime's configuration creates a new immutable version; the DEFAULT endpoint moves to the latest one.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+     "evidence": "a new version is created but the DEFAULT endpoint automatically updates"
+    },
+    {
+     "id": "u7",
+     "text": "On V2 you can use compressed container images up to 10 GB, against 2 GB on V1; V2 images over 2 GB need a larger minimumMemoryInMiB.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+     "evidence": "set a larger minimumMemoryInMiB"
+    },
+    {
+     "id": "u8",
+     "text": "Runtime supports the HTTP, MCP, A2A and AG-UI protocols.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-service-contract.html",
+     "evidence": "AG-UI : Agent-to-User Interface protocol"
+    },
+    {
+     "id": "u9",
+     "text": "In-memory and on-disk data lasts only as long as the compute; session storage keeps files under its mount path across stop and resume.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+     "evidence": "filesystem data at the configured mount path persists"
+    },
+    {
+     "id": "u10",
+     "text": "Payloads of up to 100MB can be processed.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+     "evidence": "can process 100MB payloads"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-runtime-q1",
+     "question": "A developer updates the container image of an AgentCore runtime. What happens to the DEFAULT endpoint?",
+     "options": [
+      "It stays on the previous version",
+      "It moves to the newly created version",
+      "It is removed until you create it again"
+     ],
+     "answer": 1,
+     "hint": "DEFAULT always follows one particular version.",
+     "claims": [
+      "u6"
+     ],
+     "explanation": "An update creates a new immutable version, and the DEFAULT endpoint moves to the latest version automatically."
+    },
+    {
+     "id": "a-runtime-q2",
+     "question": "An agent runs on the Runtime Instances compute type. What must stop one user from using another user's session ID?",
+     "options": [
+      "The application's own client backend",
+      "AgentCore session pinning",
+      "The session's isolated filesystem"
+     ],
+     "answer": 0,
+     "hint": "Check which compute type supports session pinning.",
+     "claims": [
+      "u3",
+      "u4"
+     ],
+     "explanation": "Session pinning applies only to V2 microVMs, so your client backend must map users to their session IDs."
+    },
+    {
+     "id": "a-runtime-q3",
+     "question": "An agent writes a file to local disk, then the session compute stops. No session storage is configured. What happens to the file?",
+     "options": [
+      "It is lost with the compute",
+      "It moves to long-term memory",
+      "It returns with the next request"
+     ],
+     "answer": 0,
+     "hint": "Consider how long the local disk lives.",
+     "claims": [
+      "u9",
+      "u2"
+     ],
+     "explanation": "Without session storage, data on disk lasts only as long as the compute."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Runtime",
+      [
+       "AgentCore Runtime is a serverless environment for hosting agents and tools that you write, with any framework or model. It supports the HTTP, MCP, A2A and AG-UI protocols, payloads of up to 100MB, and two-way streaming over WebSocket. On the microVM compute type, billing is by default for what is consumed, and CPU charges typically stop while the agent waits for a model response."
+      ]
+     ],
+     [
+      "Versions and endpoints",
+      [
+       "Creating a runtime produces version 1. Each configuration update creates a further immutable version. Endpoints provide stable addresses for versions. The DEFAULT endpoint always moves to the latest version, and you can create others, for example for test and production."
+      ]
+     ],
+     [
+      "Sessions",
+      [
+       "On microVMs, each user session gets a dedicated microVM with its own CPU, memory and filesystem. Compute stops after 15 minutes of inactivity by default, at the maximum lifetime (8 hours by default), when you call StopRuntimeSession, or if it is unhealthy. The next request with the same session ID starts new compute.",
+       "Data in memory or on disk lasts only as long as the compute. Session storage keeps files under its mount path across stops, and AgentCore Memory keeps conversation history and preferences."
+      ]
+     ],
+     [
+      "Session ownership",
+      [
+       "Your client backend must record which session IDs belong to which user on every platform version and compute type. Session pinning additionally rejects requests from other users. It applies only to platform version V2 on microVMs, and only to sessions created with a user identity: a JWT, or SigV4 with the user-id header."
+      ]
+     ],
+     [
+      "Platform versions",
+      [
+       "New runtimes default to V2, which restores each instance from a snapshot so that cold starts stay consistent. AWS GovCloud (US-West) does not offer V2 and uses V1. V2 accepts compressed container images up to 10 GB, compared with 2 GB on V1, and images over 2 GB need a larger minimumMemoryInMiB. On V2, create and update operations take several minutes.",
+       "By default, a V2 session has 2 vCPU and 8 GB of memory and cannot exceed them. A committed baseline is billed at a lower rate and can burst to 4 times its size."
+      ]
+     ]
+    ],
+    "recap": [
+     "Hosts your own agent code, with a microVM for each session",
+     "15 minutes idle and 8 hours maximum by default on microVMs",
+     "Your backend must map users to session IDs"
+    ],
+    "links": {
+     "AgentCore Runtime": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+     "Versions and endpoints": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+     "Sessions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+     "Session ownership": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+     "Platform versions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-service-contract.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html"
+    ]
+   }
+  },
+  {
+   "id": "a-instances",
+   "title": "Runtime Instances",
+   "goal": "Choose between microVMs and Instances.",
+   "claims": [
+    {
+     "id": "i1",
+     "text": "On Instances, Runtime runs agents on EC2 managed instances that it provisions and operates in your AWS account.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "inside your own AWS account"
+    },
+    {
+     "id": "i2",
+     "text": "A capacity provider defines the operating system, instance types, networking, storage and IAM roles.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "A capacity provider defines the EC2 infrastructure your agents run on"
+    },
+    {
+     "id": "i3",
+     "text": "An Instances session runs for up to 14 days, against 8 hours on microVMs.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "Sessions can run for up to 14 days"
+    },
+    {
+     "id": "i4",
+     "text": "One Instances session can host several agents sharing a filesystem, when their runtimes use the same capacity provider and session ID; a PRIVILEGED mode agent cannot share. A microVM runtime hosts one agent.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "A session that runs an agent in PRIVILEGED mode runs only that agent"
+    },
+    {
+     "id": "i5",
+     "text": "GPUs are available on Instances and not on microVMs.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "Choose a supported GPU instance type"
+    },
+    {
+     "id": "i6",
+     "text": "The compute type cannot be changed after a runtime is created.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "change the compute type after a runtime is created"
+    },
+    {
+     "id": "i7",
+     "text": "After a capacity provider is created, only its description can be edited.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "only its description can be edited"
+    },
+    {
+     "id": "i8",
+     "text": "Deleting a capacity provider stops and deletes its sessions and their persistent storage.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "stops and deletes all of its associated sessions and their persistent storage"
+    },
+    {
+     "id": "i9",
+     "text": "Instances require VPC networking.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "evidence": "| Networking | PUBLIC or VPC | VPC |"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-instances-q1",
+     "question": "An agent needs a GPU and a single session must run for several days. Which Runtime option should the company choose?",
+     "options": [
+      "The microVM compute type",
+      "The Code Interpreter tool",
+      "The Instances compute type"
+     ],
+     "answer": 2,
+     "hint": "Two separate requirements point to the same option.",
+     "claims": [
+      "i3",
+      "i5"
+     ],
+     "explanation": "Instances offer GPUs and sessions of up to 14 days. MicroVMs have no GPUs and stop at 8 hours."
+    },
+    {
+     "id": "a-instances-q2",
+     "question": "A team wants to move an existing microVM runtime to the Instances compute type. What should it do?",
+     "options": [
+      "Publish a new version of the existing runtime",
+      "Point the existing endpoint at a capacity provider",
+      "Create a new runtime that uses Instances"
+     ],
+     "answer": 2,
+     "hint": "Some settings are fixed when a runtime is created.",
+     "claims": [
+      "i6"
+     ],
+     "explanation": "The compute type cannot be changed after a runtime is created, so a new runtime is needed."
+    },
+    {
+     "id": "a-instances-q3",
+     "question": "A team needs a different list of allowed instance types from the one in its capacity provider. What should it do?",
+     "options": [
+      "Create a new capacity provider with the new list",
+      "Edit the instance types in the existing provider",
+      "Publish a new runtime version with the new list"
+     ],
+     "answer": 0,
+     "hint": "Very little of a capacity provider can be edited.",
+     "claims": [
+      "i7",
+      "i2"
+     ],
+     "explanation": "Instance types are defined by the capacity provider, and only its description can be edited after creation."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Instances compute type",
+      [
+       "Instances is an AgentCore Runtime compute type that runs agents on Amazon EC2 managed instances. AgentCore provisions, patches and scales them inside your AWS account. Your data stays in the account, and you can apply Savings Plans, Reserved Instances and On-Demand Capacity Reservations. The instances are billable to you."
+      ]
+     ],
+     [
+      "Capacity providers",
+      [
+       "A capacity provider is a reusable template for the infrastructure: operating system, allowed instance types, VPC and subnets, storage volumes and IAM roles. Several runtimes can share one. After creation, only its description can be edited. Before deleting one, you must disassociate its runtimes, and deleting it stops and deletes its sessions and their persistent storage. Instances require VPC networking."
+      ]
+     ],
+     [
+      "Sessions and agents",
+      [
+       "A session is an isolated EC2 instance and can run for up to 14 days. At that point AgentCore terminates the instance but keeps its persistent volumes, and invoking the same session ID attaches them to a new instance. Deleting the session removes the volumes.",
+       "Agents from different runtimes can share an instance and filesystem if the runtimes use the same capacity provider and are invoked with the same session ID. An agent in PRIVILEGED mode always runs alone."
+      ]
+     ],
+     [
+      "Choosing a compute type",
+      [
+       "microVMs suit lightweight, API-driven agents that start quickly and finish within hours. They are serverless, last up to 8 hours and host one agent each.",
+       "Choose Instances for longer sessions, several collaborating agents, or GPUs, which microVMs do not have. Supported accelerators include NVIDIA families such as g5 and g6, and inf2, subject to Amazon EC2 availability in the Region.",
+       "Instances do not support lifecycle hooks or session pinning, so your client backend must tie each session to its user. You cannot change the compute type after creating a runtime."
+      ]
+     ]
+    ],
+    "recap": [
+     "EC2 managed instances in your account, operated by AgentCore",
+     "Up to 14 days, shared agents and GPUs; microVMs stop at 8 hours",
+     "Compute type is fixed once the runtime is created"
+    ],
+    "links": {
+     "Instances compute type": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "Capacity providers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "Sessions and agents": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "Choosing a compute type": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+    ]
+   }
+  },
+  {
+   "id": "a-box",
+   "title": "Strands Box (Preview)",
+   "goal": "Control which hosts a sandboxed agent can reach.",
+   "claims": [
+    {
+     "id": "x1",
+     "text": "Strands Box is in preview and may change before general availability.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "Strands Box is in preview"
+    },
+    {
+     "id": "x2",
+     "text": "Box runs your agent in a sandbox inside its AgentCore Runtime session.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "runs your agent in a sandbox inside its AgentCore Runtime session"
+    },
+    {
+     "id": "x3",
+     "text": "Box checks each network request against a policy before it leaves.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "checks each network request that the agent makes against a policy"
+    },
+    {
+     "id": "x4",
+     "text": "The policy denies every request you do not allow.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "denies every request that you do not allow"
+    },
+    {
+     "id": "x5",
+     "text": "Allowed hosts are declared in the Box profile, and the CLI turns each into a target on a Box gateway.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "turns each allowed host into a target"
+    },
+    {
+     "id": "x6",
+     "text": "Box writes each policy decision to the Runtime log group.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "writes each policy decision to the Runtime"
+    },
+    {
+     "id": "x7",
+     "text": "The default containment does not need a VPC.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "do not need a virtual private cloud (VPC) to try the policy"
+    },
+    {
+     "id": "x8",
+     "text": "Box projects run on Runtime platform version V2.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "Box projects run on Runtime platform version V2"
+    },
+    {
+     "id": "x9",
+     "text": "Box does not restrict what the agent reads, writes or runs inside attached storage; use the storage's own access controls.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "evidence": "does not restrict what the agent reads, writes, or runs"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-box-q1",
+     "question": "An agent running in Strands Box tries to call a host that no policy rule mentions. What happens?",
+     "options": [
+      "The request is allowed and logged",
+      "The request is denied",
+      "The request waits for approval"
+     ],
+     "answer": 1,
+     "hint": "Consider what happens when nothing explicitly allows a call.",
+     "claims": [
+      "x3",
+      "x4"
+     ],
+     "explanation": "Box checks each outbound request before it leaves and denies anything that is not explicitly allowed."
+    },
+    {
+     "id": "a-box-q2",
+     "question": "A developer needs a Strands Box agent to reach one additional host. What should they do?",
+     "options": [
+      "Add the host to the Box profile and build again",
+      "Add a target to the Box gateway by hand",
+      "Add the host name to the agent's system prompt"
+     ],
+     "answer": 0,
+     "hint": "There is one place where allowed hosts are declared.",
+     "claims": [
+      "x5"
+     ],
+     "explanation": "Allowed hosts are declared in the Box profile, and the CLI turns each one into a gateway target at build time."
+    },
+    {
+     "id": "a-box-q3",
+     "question": "A security engineer needs to see which outbound requests Strands Box has blocked. Where should they look?",
+     "options": [
+      "The model's responses",
+      "The Agent Registry records",
+      "The Runtime log group"
+     ],
+     "answer": 2,
+     "hint": "Every policy decision is written somewhere.",
+     "claims": [
+      "x6"
+     ],
+     "explanation": "Box writes each policy decision to the Runtime log group, including requests stopped by the default-deny rule."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Strands Box",
+      [
+       "Strands Box is a sandbox that runs your agent inside its AgentCore Runtime session and controls which network destinations the agent can reach. Each outbound request is checked against a policy before it leaves, and anything not explicitly allowed is denied. Box is in preview, and its features and commands might change before general availability."
+      ]
+     ],
+     [
+      "Profile and gateway",
+      [
+       "The AgentCore CLI creates the Box profile, the Runtime and a Box gateway, so you write no infrastructure code. You declare allowed hosts in the profile. At build time, the CLI turns each one into a target on the gateway, which also carries calls to Amazon Bedrock. To add or remove a host, edit the profile and build again.",
+       "Box writes each decision to the Runtime log group. A request that no rule permits is recorded against the default-deny rule."
+      ]
+     ],
+     [
+      "Containment options",
+      [
+       "The default option, contained, needs no VPC. The private-vpc option allows the same hosts and also runs the Runtime in a VPC with no internet path. It adds cost and counts against your VPC quota until you delete the VPC, which remains after the stack is deleted."
+      ]
+     ],
+     [
+      "Requirements and limitations",
+      [
+       "Box projects run on Runtime platform version V2, so you need a Region that supports it. The CLI needs the box program, installed on an Apple silicon Mac or a Linux ARM64 machine.",
+       "The policy rules in Box do not limit the agent's own file access within attached storage, so restrict that with the storage's access controls.",
+       "The resources are chargeable, including the Runtime, image builds, Memory, the gateway, logs and model calls. Gateway application logs can contain request and response bodies and are kept for 90 days unless you turn them off."
+      ]
+     ]
+    ],
+    "recap": [
+     "Every outbound request is denied unless the policy allows it",
+     "Allowed hosts live in the Box profile and become gateway targets",
+     "Preview; needs platform V2 and does not police attached storage"
+    ],
+    "links": {
+     "Strands Box": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "Profile and gateway": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "Containment options": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html",
+     "Requirements and limitations": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+    ]
+   }
+  },
+  {
+   "id": "a-memory",
+   "title": "Memory",
+   "goal": "Tell short-term from long-term memory and configure extraction.",
+   "claims": [
+    {
+     "id": "m1",
+     "text": "Short-term memory stores raw interactions as events so an agent keeps context within a session.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "evidence": "Short-term memory stores raw interactions"
+    },
+    {
+     "id": "m2",
+     "text": "Long-term memory holds extracted information, such as summaries, facts and preferences, kept across sessions.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "evidence": "extracted from raw agent interactions, which is retained across multiple sessions"
+    },
+    {
+     "id": "m3",
+     "text": "Long-term extraction is asynchronous and runs in the background.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "evidence": "an asynchronous process that runs in the background"
+    },
+    {
+     "id": "m4",
+     "text": "If a memory has no strategies, no long-term records are extracted.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html",
+     "evidence": "long-term memory records will not be extracted"
+    },
+    {
+     "id": "m5",
+     "text": "There are built-in strategies, built-in overrides that change prompts, and self-managed strategies where you own the pipeline.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html",
+     "evidence": "complete ownership of memory processing pipeline"
+    },
+    {
+     "id": "m6",
+     "text": "RetrieveMemoryRecords does a semantic search for the records most relevant to a query.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "evidence": "performs a semantic search to find memory records"
+    },
+    {
+     "id": "m7",
+     "text": "Events are immutable, timestamped and organised by actorId and sessionId.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html",
+     "evidence": "Each event is immutable and timestamped"
+    },
+    {
+     "id": "m8",
+     "text": "Namespaces organise long-term records; using leading and trailing slashes prevents prefix collisions between tenants.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-organization.html",
+     "evidence": "The slash prevents prefix collisions"
+    },
+    {
+     "id": "m9",
+     "text": "Event metadata is not encrypted with your customer managed key, so keep sensitive content out of it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "evidence": "not encrypted with customer managed key"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-memory-q1",
+     "question": "An application has been adding events to AgentCore Memory, but no long-term records ever appear. What is the most likely cause?",
+     "options": [
+      "The events are immutable",
+      "No memory strategy is configured",
+      "Short-term memory has no sessionId variable"
+     ],
+     "answer": 1,
+     "hint": "Something has to define what should be extracted.",
+     "claims": [
+      "m4"
+     ],
+     "explanation": "Without a memory strategy, no long-term records are created from the events."
+    },
+    {
+     "id": "a-memory-q2",
+     "question": "A strategy is configured, but a long-term record is not available immediately after CreateEvent. Why?",
+     "options": [
+      "Extraction runs asynchronously in the background",
+      "Records are created only after manual approval",
+      "Records are created only when the session is deleted"
+     ],
+     "answer": 0,
+     "hint": "Think about when the processing happens.",
+     "claims": [
+      "m3"
+     ],
+     "explanation": "Long-term extraction runs asynchronously, so records appear some time after the event is stored."
+    },
+    {
+     "id": "a-memory-q3",
+     "question": "An agent must find the stored facts that are most relevant to a user's question. Which operation should it call?",
+     "options": [
+      "ListSessions",
+      "RetrieveMemoryRecords",
+      "CreateEvent"
+     ],
+     "answer": 1,
+     "hint": "The requirement is a search by meaning.",
+     "claims": [
+      "m6"
+     ],
+     "explanation": "RetrieveMemoryRecords uses semantic search to return the records most relevant to a query."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Memory",
+      [
+       "AgentCore Memory is a resource that lets an agent retain context. It offers two types of memory that work together: short-term memory for the current conversation, and long-term memory that carries across sessions."
+      ]
+     ],
+     [
+      "Short-term memory",
+      [
+       "Short-term memory stores raw interactions as events, created with the CreateEvent operation. Each event is immutable and timestamped, and is organised by actorId (who is interacting) and sessionId (which conversation). An agent can reload history with operations such as ListSessions and ListEvents. Event metadata helps you filter events, but it is not encrypted with your customer managed key, so do not put sensitive content in it."
+      ]
+     ],
+     [
+      "Long-term memory",
+      [
+       "Long-term memory holds information extracted from interactions, such as summaries, facts and user preferences. Extraction runs asynchronously in the background and then consolidates new information with what is already stored. RetrieveMemoryRecords uses semantic search to find the records most relevant to a query."
+      ]
+     ],
+     [
+      "Memory strategies",
+      [
+       "A strategy determines what is extracted. Without any strategy, no long-term records are created.",
+       "Built-in strategies run extraction and consolidation automatically with predefined algorithms. Built-in overrides let you change the prompts and use Amazon Bedrock models in your account, while AgentCore still manages the pipeline. Self-managed strategies give you full control of the pipeline, and require you to run the infrastructure. Storage costs less for overrides and self-managed strategies than for built-in ones."
+      ]
+     ],
+     [
+      "Namespaces",
+      [
+       "A namespace is a path under which a strategy saves records, and it can include actorId, strategyId and sessionId variables. Put a slash at both ends, such as /actors/alice/, to stop one tenant's prefix from matching another's."
+      ]
+     ]
+    ],
+    "recap": [
+     "Short-term keeps raw events; long-term keeps extracted insights",
+     "No strategy means no long-term records",
+     "End namespaces with a slash to keep tenants apart"
+    ],
+    "links": {
+     "Short-term memory": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "Long-term memory": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html",
+     "Memory strategies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html",
+     "Namespaces": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-organization.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-organization.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-terminology.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-types.html"
+    ]
+   }
+  },
+  {
+   "id": "a-gateway",
+   "title": "Gateway",
+   "goal": "Choose target types, authorization and controls on agent traffic.",
+   "claims": [
+    {
+     "id": "w1",
+     "text": "Gateway is one managed entry point that connects agents to tools, other agents and models.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+     "evidence": "connecting agents to tools, to other agents, and to large language models"
+    },
+    {
+     "id": "w2",
+     "text": "MCP targets are combined into one virtual MCP server.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "evidence": "into a single unified virtual MCP server"
+    },
+    {
+     "id": "w3",
+     "text": "HTTP targets receive traffic directly, without aggregation or protocol translation, and do not support semantic tool search.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "evidence": "HTTP targets do not support capability synchronization or semantic tool search"
+    },
+    {
+     "id": "w4",
+     "text": "Inference targets pick a model provider from the model field of the request.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "evidence": "based on the model field in the request"
+    },
+    {
+     "id": "w5",
+     "text": "Every gateway needs an inbound authorization setting: OAuth (JWT), IAM, authenticate only, or none for development and testing.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "evidence": "Each gateway must have an inbound authorization configuration"
+    },
+    {
+     "id": "w6",
+     "text": "For Smithy and Lambda targets, Gateway calls them with the attached execution role.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "evidence": "Gateway uses the attached execution role to make calls"
+    },
+    {
+     "id": "w7",
+     "text": "Semantic search can be enabled only when the gateway is created, not afterwards; agents then call x_amz_bedrock_agentcore_search.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create.html",
+     "evidence": "You can only enable semantic search when creating a gateway"
+    },
+    {
+     "id": "w8",
+     "text": "A gateway can have at most one request interceptor and one response interceptor, set up as Lambda functions.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors.html",
+     "evidence": "at most one REQUEST interceptor and at most one RESPONSE interceptor"
+    },
+    {
+     "id": "w9",
+     "text": "Gateway owners can set their own rate limits scoped to callers, targets, tools or models.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "Customers can now define their own rate limits"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-gateway-q1",
+     "question": "An agent has hundreds of tools behind a gateway and must find them by meaning. When must semantic tool search be enabled?",
+     "options": [
+      "When the gateway is created",
+      "When each target is added",
+      "After the first tool call"
+     ],
+     "answer": 0,
+     "hint": "Consider whether this setting can be changed later.",
+     "claims": [
+      "w7"
+     ],
+     "explanation": "Semantic search can be enabled only when the gateway is created, and it cannot be added afterwards."
+    },
+    {
+     "id": "a-gateway-q2",
+     "question": "A client should see one combined list of tools from several backends on AgentCore Gateway. Which target type provides this?",
+     "options": [
+      "HTTP targets",
+      "MCP targets",
+      "Inference targets"
+     ],
+     "answer": 1,
+     "hint": "Only one category aggregates what sits behind it.",
+     "claims": [
+      "w2",
+      "w3"
+     ],
+     "explanation": "MCP targets are combined into one virtual MCP server, so the client sees a single list of tools."
+    },
+    {
+     "id": "a-gateway-q3",
+     "question": "A team wants two separate request interceptor functions on one gateway. What is true?",
+     "options": [
+      "A gateway accepts only one request interceptor",
+      "Each target can have its own request interceptor",
+      "Both functions can be attached and run in order"
+     ],
+     "answer": 0,
+     "hint": "There is a limit for each kind of interceptor.",
+     "claims": [
+      "w8"
+     ],
+     "explanation": "A gateway takes at most one request interceptor and one response interceptor, each a Lambda function."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Gateway",
+      [
+       "AgentCore Gateway is a managed AI gateway that gives agents a single, secure entry point to tools, other agents and large language models. It handles authentication in both directions: verifying who is calling, and supplying the credentials each backend requires."
+      ]
+     ],
+     [
+      "Target types",
+      [
+       "A target is a backend that the gateway connects to, and there are three categories.",
+       "MCP targets cover Lambda functions, MCP servers, API Gateway REST APIs, built-in connectors and APIs described with OpenAPI or Smithy. The gateway combines them into one virtual MCP server, so a client sees a single list of tools. HTTP targets, such as Runtime agents or other HTTP endpoints, receive traffic directly, with no aggregation, protocol translation or semantic tool search. Inference targets send model requests to a provider chosen from the model field."
+      ]
+     ],
+     [
+      "Authorisation",
+      [
+       "Every gateway has an inbound authorisation setting: OAuth with JWT, IAM with SigV4, authenticate only (the target makes the authorisation decision), or none, which is intended for development and testing.",
+       "Outbound, Smithy and Lambda targets are called with the gateway's execution role. OpenAPI and MCP server targets can use an API key or OAuth credential held by AgentCore Identity, IAM signing, or no authorisation for public endpoints."
+      ]
+     ],
+     [
+      "Controls on traffic",
+      [
+       "You can attach a policy engine to decide which tool calls are allowed. Interceptors are Lambda functions that run your own code on each invocation. A gateway takes at most one request interceptor, which runs before the target is called, and one response interceptor, which runs before the reply reaches the caller.",
+       "Owners can set rate limits by caller, target, tool or model. These can tighten the service limits but not exceed them, and a transient enforcement error lets the request through. The default rate for tool calls and tool listing is 2,000 transactions per second per gateway and per account, and it is adjustable."
+      ]
+     ],
+     [
+      "Semantic tool search",
+      [
+       "Semantic search helps an agent find suitable tools among many, through the x_amz_bedrock_agentcore_search tool. It can be enabled only when the gateway is created, not added later."
+      ]
+     ]
+    ],
+    "recap": [
+     "One endpoint for tools, agents and models",
+     "MCP targets are merged; HTTP targets are passed straight through",
+     "Turn on semantic search at creation; it cannot be added later"
+    ],
+    "links": {
+     "AgentCore Gateway": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+     "Target types": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "Authorisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "Semantic tool search": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    ]
+   }
+  },
+  {
+   "id": "a-identity",
+   "title": "Identity",
+   "goal": "Keep credentials out of agent code and pick the right OAuth flow.",
+   "claims": [
+    {
+     "id": "d1",
+     "text": "Identity manages identities and credentials for agents and automated workloads.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+     "evidence": "identity and credential management service designed specifically for AI agents"
+    },
+    {
+     "id": "d2",
+     "text": "Agent identities are implemented as workload identities.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+     "evidence": "Agent identities are implemented as workload identities"
+    },
+    {
+     "id": "d3",
+     "text": "The token vault stores OAuth tokens, OAuth client credentials and API keys, encrypted at rest and in transit.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "evidence": "The token vault provides security for storing OAuth 2.0 tokens"
+    },
+    {
+     "id": "d4",
+     "text": "Client credentials grant is for machine-to-machine access; authorization code grant is for user-delegated access.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "evidence": "authorization code grant (user-delegated access)"
+    },
+    {
+     "id": "d5",
+     "text": "It works for agents on Runtime, self-hosted or hybrid deployments.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "evidence": "Whether your agents run on AgentCore Runtime, self-hosted environments, or hybrid"
+    },
+    {
+     "id": "d6",
+     "text": "Python SDK annotations such as @requires_access_token and @requires_api_key fetch and inject credentials.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "evidence": "@requires_access_token and @requires_api_key"
+    },
+    {
+     "id": "d7",
+     "text": "Built-in OAuth providers include Google, GitHub, Slack, Salesforce and Atlassian, and you can configure custom ones.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "evidence": "built-in OAuth 2.0 credential providers for popular services"
+    },
+    {
+     "id": "d8",
+     "text": "Each access request to the token vault is validated independently, even within one trust domain.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "evidence": "every access request is validated independently"
+    },
+    {
+     "id": "d9",
+     "text": "A Consent Portal is a hosted page where end users approve an agent\u2019s access; it needs a gateway with JWT inbound authentication and an identity provider whose permitted scopes include openid.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "permitted scopes include openid"
+    },
+    {
+     "id": "d10",
+     "text": "Agent and workload identity, in preview, gives each runtime or gateway created with a workload identity template its own identity on AWS calls.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "gets its own identity on the AWS calls"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-identity-q1",
+     "question": "An agent must read a user's files in a third-party service, with that user's consent. Which OAuth 2.0 grant should it use?",
+     "options": [
+      "Client credentials grant",
+      "Private Key JWT alone",
+      "Authorisation code grant"
+     ],
+     "answer": 2,
+     "hint": "A person has to approve the access.",
+     "claims": [
+      "d4"
+     ],
+     "explanation": "The authorisation code grant is the three-legged flow for user-delegated access and requires consent."
+    },
+    {
+     "id": "a-identity-q2",
+     "question": "A company hosts an agent on its own servers instead of AgentCore Runtime. Can the agent use AgentCore Identity?",
+     "options": [
+      "No, only Runtime agents are supported",
+      "No, unless it runs through the harness",
+      "Yes, self-hosted agents are supported"
+     ],
+     "answer": 2,
+     "hint": "Think about how agent identities are represented.",
+     "claims": [
+      "d5",
+      "d2"
+     ],
+     "explanation": "Agent identities are workload identities that work on AgentCore Runtime, on your own servers and in hybrid setups."
+    },
+    {
+     "id": "a-identity-q3",
+     "question": "An agent needs a third-party API key, and the key must stay out of code and configuration. Where should it be stored?",
+     "options": [
+      "In AgentCore Memory event metadata",
+      "In the AgentCore Identity token vault",
+      "In the agent's system prompt"
+     ],
+     "answer": 1,
+     "hint": "Secrets belong in one managed, encrypted place.",
+     "claims": [
+      "d3",
+      "d6"
+     ],
+     "explanation": "The token vault stores API keys encrypted, and SDK annotations can fetch and inject them when needed."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Identity",
+      [
+       "AgentCore Identity manages identities and credentials for AI agents and other automated workloads. It lets agents and tools reach AWS resources and third-party services, including on a user's behalf, with an audit trail. Agent identities are workload identities: each has a unique ARN in a central directory, whether the agent runs on AgentCore Runtime, on your own servers or in a hybrid setup."
+      ]
+     ],
+     [
+      "Token vault",
+      [
+       "The token vault holds OAuth tokens, OAuth client credentials and API keys, encrypted at rest and in transit, using AWS KMS keys that are customer managed or service managed. Each request for a credential is checked separately, and requires proof of the workload's identity. This keeps secrets out of agent code and configuration."
+      ]
+     ],
+     [
+      "OAuth flows",
+      [
+       "Two OAuth 2.0 grants are supported. The client credentials grant (two-legged) is for machine-to-machine access with no user involved. The authorisation code grant (three-legged) is for access to a user's data, and requires the user's consent.",
+       "Providers such as Google, GitHub, Slack, Salesforce and Atlassian are preconfigured, and you can set up custom ones. In the Python SDK, the @requires_access_token and @requires_api_key annotations fetch credentials and inject them into your code."
+      ]
+     ],
+     [
+      "Related options",
+      [
+       "A Consent Portal is a hosted page where end users approve an agent's access. It requires a gateway with JWT inbound authentication and an identity provider that permits the openid scope.",
+       "Private Key JWT authentication replaces a shared client secret with a signed token, while the private key stays in AWS KMS. A credential provider can also reference a secret that you already hold in AWS Secrets Manager.",
+       "Agent and workload identity, in preview, gives each runtime or gateway created with a workload identity template its own identity on its AWS calls, so resource owners can allow or deny one agent even when agents share a role."
+      ]
+     ]
+    ],
+    "recap": [
+     "Credentials stay in an encrypted vault, not in agent code",
+     "Client credentials for machines; authorisation code for users",
+     "Consent Portal needs a JWT gateway and the openid scope"
+    ],
+    "links": {
+     "AgentCore Identity": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+     "Token vault": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "OAuth flows": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "Related options": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    ]
+   }
+  },
+  {
+   "id": "a-payments",
+   "title": "Payments",
+   "goal": "Tell paying from accepting, and know where spending limits apply.",
+   "claims": [
+    {
+     "id": "y1",
+     "text": "Payments lets agents both pay for resources and accept payments from buyers.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "evidence": "lets AI agents make and accept payments"
+    },
+    {
+     "id": "y2",
+     "text": "Agents pay for APIs, MCP servers and content with stablecoin microtransactions over protocols such as x402 and MPP, or, for AWS Marketplace products, over x402 with AWS Billing on your AWS bill.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "evidence": "pay over x402 with AWS Billing instead of a wallet"
+    },
+    {
+     "id": "y3",
+     "text": "For agentic e-commerce, funds go to your own Amazon Pay, Stripe or PayPal account, and the buyer approves each purchase.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "evidence": "The buyer approves each purchase"
+    },
+    {
+     "id": "y4",
+     "text": "Built-in payment limits apply to stablecoin wallet and AWS Billing payments only.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "evidence": "For stablecoin wallet and AWS Billing payments only"
+    },
+    {
+     "id": "y5",
+     "text": "A PaymentSession can set a spending limit and has an expiry; after either, further requests are denied.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html",
+     "evidence": "further payment requests within that session are denied"
+    },
+    {
+     "id": "y6",
+     "text": "A PaymentManager is the top-level resource and holds one or more PaymentConnectors.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html",
+     "evidence": "A PaymentManager is the top-level resource"
+    },
+    {
+     "id": "y7",
+     "text": "Capture strategies are INSTANT, FUTURE (authorise now, capture later) and SETUP (saved payment method, Stripe only).",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html",
+     "evidence": "Authorize now, and capture later with CapturePaymentIntent"
+    },
+    {
+     "id": "y8",
+     "text": "A buyer approval expires 15 minutes after it is given.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html",
+     "evidence": "expires 15 minutes after the buyer approves"
+    },
+    {
+     "id": "y9",
+     "text": "Wallet and payment provider credentials are stored in AgentCore Identity; AWS Billing connectors use none.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "evidence": "AWS Billing connectors don\u2019t use credentials"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-payments-q1",
+     "question": "A company sets a spending limit on an AgentCore PaymentSession. Which payments does the limit apply to?",
+     "options": [
+      "Stablecoin wallet and AWS Billing payments",
+      "Purchases that buyers make from the company",
+      "Every payment that passes through AgentCore"
+     ],
+     "answer": 0,
+     "hint": "Paying for resources and taking payments are handled differently.",
+     "claims": [
+      "y4",
+      "y5"
+     ],
+     "explanation": "Session limits cover stablecoin wallet and AWS Billing payments only, not purchases from buyers."
+    },
+    {
+     "id": "a-payments-q2",
+     "question": "A shop's agent must authorise a payment at checkout but capture the funds only when the order ships. Which capture strategy fits?",
+     "options": [
+      "INSTANT",
+      "SETUP",
+      "FUTURE"
+     ],
+     "answer": 2,
+     "hint": "Authorisation and capture happen at different times.",
+     "claims": [
+      "y7"
+     ],
+     "explanation": "FUTURE authorises the payment now and captures the funds later."
+    },
+    {
+     "id": "a-payments-q3",
+     "question": "A shopping agent creates a one-off payment intent for a customer's order. Who must approve it?",
+     "options": [
+      "The model provider",
+      "The buyer",
+      "The AWS account administrator"
+     ],
+     "answer": 1,
+     "hint": "Think about whose money is being spent.",
+     "claims": [
+      "y3",
+      "y8"
+     ],
+     "explanation": "The buyer approves each purchase in a widget that AgentCore Payments hosts, and the approval lasts 15 minutes."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Payments",
+      [
+       "AgentCore Payments is a managed service that lets agents move money in two directions: paying for resources they use, and accepting payments from buyers. Both use the same Payment Manager, credential storage in AgentCore Identity and monitoring in CloudWatch."
+      ]
+     ],
+     [
+      "Paying for resources",
+      [
+       "An agent can pay for APIs, MCP servers and content in small stablecoin amounts over the x402 protocol or the Machine Payments Protocol, using an embedded wallet from Coinbase CDP or Stripe (Privy). For AWS Marketplace products from sellers that accept x402, it can instead pay over x402 with AWS Billing, so the charge appears on your AWS bill and no wallet is needed."
+      ]
+     ],
+     [
+      "Accepting payments",
+      [
+       "In agentic e-commerce, a shopping agent takes USD or EUR payments into your own Amazon Pay, Stripe or PayPal account. Each payment intent needs the buyer's approval, given in a widget that AgentCore Payments hosts and valid for 15 minutes. With a saved payment method (SETUP), the buyer approves a maximum amount once, and later charges up to it happen without the buyer present.",
+       "Funds are captured immediately (INSTANT), authorised now and captured later (FUTURE), or charged later to a saved payment method up to an approved amount (SETUP, Stripe only)."
+      ]
+     ],
+     [
+      "Spending limits",
+      [
+       "A PaymentSession tracks spending for one agent interaction. It has an expiry time and an optional maximum amount, and further requests are denied once either is reached. These limits apply only to stablecoin wallet and AWS Billing payments, not to purchases from buyers."
+      ]
+     ],
+     [
+      "Resources and credentials",
+      [
+       "A PaymentManager is the top-level resource and holds one or more PaymentConnectors, each linking to a wallet, AWS Billing or a payment service provider. A PaymentManager can have at most one AWS Billing connector. Wallet and provider credentials are stored in AgentCore Identity; the AWS Billing connector uses the AWS Marketplace service-linked role instead."
+      ]
+     ]
+    ],
+    "recap": [
+     "Agents can pay for resources and take payments from buyers",
+     "Session limits cover wallet and AWS Billing payments only",
+     "Buyers approve payment intents; an approval lasts 15 minutes"
+    ],
+    "links": {
+     "AgentCore Payments": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "Paying for resources": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "Accepting payments": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "Spending limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html",
+     "Resources and credentials": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html"
+    ]
+   }
+  },
+  {
+   "id": "a-code",
+   "title": "Code Interpreter",
+   "goal": "Run agent code safely and set session and network limits.",
+   "claims": [
+    {
+     "id": "k1",
+     "text": "Code Interpreter lets agents write and run code in isolated sandboxes.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+     "evidence": "write and execute code securely in sandbox environments"
+    },
+    {
+     "id": "k2",
+     "text": "Supported languages include Python, JavaScript and TypeScript.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+     "evidence": "including Python, JavaScript, and TypeScript"
+    },
+    {
+     "id": "k3",
+     "text": "Sessions time out after 15 minutes by default, configurable up to 8 hours.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-session-characteristics.html",
+     "evidence": "up to 8 hours"
+    },
+    {
+     "id": "k4",
+     "text": "Files in a session's own filesystem last only for the session and are cleaned up when it ends.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-session-characteristics.html",
+     "evidence": "When the session is terminated, the session no longer persists"
+    },
+    {
+     "id": "k5",
+     "text": "Inline uploads can be up to 100 MB; uploads to Amazon S3 with terminal commands can be up to 5 GB.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+     "evidence": "the file size can be up to 100 MB"
+    },
+    {
+     "id": "k6",
+     "text": "Network modes are Sandbox, Public and VPC.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html",
+     "evidence": "Connects the tool to your Virtual Private Cloud (VPC)"
+    },
+    {
+     "id": "k7",
+     "text": "Sandbox mode gives limited access to AWS services, including Amazon S3 for data.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html",
+     "evidence": "Provides limited external network access to AWS services"
+    },
+    {
+     "id": "k8",
+     "text": "aws.codeinterpreter.v1 is the ready-made system resource; custom ones let you set the network and execution role.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html",
+     "evidence": "aws.codeinterpreter.v1"
+    },
+    {
+     "id": "k9",
+     "text": "Each tool session runs in its own microVM with isolated CPU, memory and filesystem.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-session-characteristics.html",
+     "evidence": "Each tool session runs in a dedicated microVM"
+    },
+    {
+     "id": "k10",
+     "text": "You can mount your own Amazon S3 Files or EFS access points, which needs VPC mode; data there persists beyond the session.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-filesystem-configurations.html",
+     "evidence": "The data is persisted and managed in your own AWS account"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-code-q1",
+     "question": "Code that an agent generates must query a private database in a company VPC. Which Code Interpreter network mode should be used?",
+     "options": [
+      "Sandbox mode",
+      "VPC mode",
+      "Public mode"
+     ],
+     "answer": 1,
+     "hint": "The database is not reachable from the internet.",
+     "claims": [
+      "k6",
+      "k8"
+     ],
+     "explanation": "VPC mode lets the code reach private resources such as databases and internal APIs."
+    },
+    {
+     "id": "a-code-q2",
+     "question": "An agent's data analysis in Code Interpreter takes about two hours. What should the developer do?",
+     "options": [
+      "Keep the default session timeout",
+      "Switch the session to Public mode",
+      "Set a longer session timeout"
+     ],
+     "answer": 2,
+     "hint": "Compare the job length with the default session length.",
+     "claims": [
+      "k3"
+     ],
+     "explanation": "Sessions time out after 15 minutes by default, and the timeout can be raised to as much as 8 hours."
+    },
+    {
+     "id": "a-code-q3",
+     "question": "Files that agent-written code produces must remain available after the Code Interpreter session ends. What should the developer do?",
+     "options": [
+      "Write them to a mounted Amazon S3 Files or EFS access point",
+      "Leave them in the session's own local filesystem",
+      "Increase the CPU allocated to the session"
+     ],
+     "answer": 0,
+     "hint": "Consider which storage outlives the session.",
+     "claims": [
+      "k4",
+      "k10"
+     ],
+     "explanation": "The session's own files are cleaned up when it ends, but data on a mounted S3 Files or EFS access point persists."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Code Interpreter",
+      [
+       "Code Interpreter is a sandbox in which agents write and run code, for calculations and data analysis. It isolates code that an agent has generated, which could otherwise expose data or create security risks. Languages include Python, JavaScript and TypeScript, with common libraries preinstalled."
+      ]
+     ],
+     [
+      "Sessions",
+      [
+       "Work happens in sessions, each in a dedicated microVM with its own CPU, memory and filesystem. A session times out after 15 minutes by default, configurable up to 8 hours. Files created in the session are cleaned up when it ends, and several sessions can run at once. The retention policy for session data is 30 days."
+      ]
+     ],
+     [
+      "Resources and network modes",
+      [
+       "The system resource aws.codeinterpreter.v1 is ready to use with the most restrictive options. A custom code interpreter lets you choose network settings and an execution role that limits which AWS resources the code can reach.",
+       "Sandbox mode allows limited access to AWS services, including Amazon S3 for data. Public mode reaches the internet, which brings added security considerations. VPC mode reaches private resources such as databases and internal APIs."
+      ]
+     ],
+     [
+      "Files and file systems",
+      [
+       "Inline uploads can be up to 100 MB, and terminal commands can upload files of up to 5 GB to Amazon S3.",
+       "You can also mount your own Amazon S3 Files or EFS access points, which requires VPC mode. That data persists after the session and can be shared. Each session can have up to 4 of each type (2 set on the code interpreter and 2 at session start), and paths must sit one level under /mnt/. If any mount fails, the session does not start. There is no managed session storage, unlike in Runtime."
+      ]
+     ]
+    ],
+    "recap": [
+     "Runs agent-written code in an isolated microVM",
+     "15 minutes by default, up to 8 hours per session",
+     "Mounting your own file systems requires VPC mode"
+    ],
+    "links": {
+     "AgentCore Code Interpreter": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+     "Sessions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-session-characteristics.html",
+     "Resources and network modes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html",
+     "Files and file systems": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-filesystem-configurations.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-filesystem-configurations.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-session-characteristics.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
+    ]
+   }
+  },
+  {
+   "id": "a-browser",
+   "title": "Browser",
+   "goal": "Let agents use websites, and watch and record what they do.",
+   "claims": [
+    {
+     "id": "b1",
+     "text": "Browser is a managed, isolated browser for agents to navigate sites, fill forms and extract information.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "secure, isolated browser environment for your agents"
+    },
+    {
+     "id": "b2",
+     "text": "Session timeout defaults to 15 minutes and can be up to 8 hours.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "default: 15 minutes, maximum: 8 hours"
+    },
+    {
+     "id": "b3",
+     "text": "Agents drive it over WebSocket streaming APIs, with libraries such as Playwright or Nova Act.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "WebSocket-based streaming APIs"
+    },
+    {
+     "id": "b4",
+     "text": "Live View lets a person watch a session in real time and interact with it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "watch the browser session in real time and interact with it"
+    },
+    {
+     "id": "b5",
+     "text": "Session recording is available for custom browsers.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "Session recording (available for custom browsers)"
+    },
+    {
+     "id": "b6",
+     "text": "Recordings are stored in your own Amazon S3 bucket and can be replayed.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "Recorded sessions are stored in your Amazon S3 bucket"
+    },
+    {
+     "id": "b7",
+     "text": "aws.browser.v1 is the AWS managed browser; a custom browser adds settings such as recording and an execution role.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "evidence": "AWS managed Browser (aws.browser.v1)"
+    },
+    {
+     "id": "b8",
+     "text": "Stop sessions when finished to release resources and avoid charges.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html",
+     "evidence": "stop it to release resources and avoid unnecessary charges"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-browser-q1",
+     "question": "An auditor needs to replay what an agent did on a website. What should the company configure?",
+     "options": [
+      "The AWS managed browser, aws.browser.v1",
+      "A longer timeout on the browser session",
+      "A custom browser with session recording"
+     ],
+     "answer": 2,
+     "hint": "Not every browser resource can record.",
+     "claims": [
+      "b5",
+      "b6",
+      "b7"
+     ],
+     "explanation": "Session recording is available for custom browsers, and recordings are stored in your Amazon S3 bucket for replay."
+    },
+    {
+     "id": "a-browser-q2",
+     "question": "A person must be able to step in and interact with the page while an agent is completing a login. Which feature should be used?",
+     "options": [
+      "Live View",
+      "Session recording",
+      "AWS CloudTrail"
+     ],
+     "answer": 0,
+     "hint": "The person needs to act while the task is running.",
+     "claims": [
+      "b4"
+     ],
+     "explanation": "Live View lets a person watch a browser session in real time and interact with the page."
+    },
+    {
+     "id": "a-browser-q3",
+     "question": "A browsing task is expected to run for several hours. What is the longest timeout an AgentCore Browser session can have?",
+     "options": [
+      "15 minutes",
+      "14 days",
+      "8 hours"
+     ],
+     "answer": 2,
+     "hint": "The default value is not the maximum.",
+     "claims": [
+      "b2"
+     ],
+     "explanation": "A browser session lasts 15 minutes by default and can be set to as long as 8 hours."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Browser",
+      [
+       "AgentCore Browser is a managed, isolated browser that agents use to work with web applications: navigating sites, filling in forms and extracting information. Web activity stays separate from your own systems, and the service scales without servers to manage."
+      ]
+     ],
+     [
+      "Sessions",
+      [
+       "You start a session on a browser resource. It lasts 15 minutes by default and can be set up to 8 hours. Each session runs in a dedicated microVM, and up to 500 can be active for one browser. Stop a session when you finish to release resources and avoid charges."
+      ]
+     ],
+     [
+      "Driving the browser",
+      [
+       "An agent controls the session through WebSocket streaming APIs, using libraries such as Playwright or Nova Act. Live View lets a person watch in real time and interact with the page, for example to step in during a task."
+      ]
+     ],
+     [
+      "Managed and custom browsers",
+      [
+       "The AWS managed browser, aws.browser.v1, is available for immediate use with the most restrictive defaults. A custom browser adds your own settings, including session recording and an IAM execution role. Session data has a retention policy of 30 days."
+      ]
+     ],
+     [
+      "Recording",
+      [
+       "Recording is available for custom browsers. It captures page changes, user actions, console logs and network events, and stores them in your Amazon S3 bucket for replay in the console. CloudWatch provides metrics for sessions, and API activity is logged in CloudTrail. To record to S3, the browser's execution role needs permission to write to the bucket and a trust policy for the AgentCore service."
+      ]
+     ]
+    ],
+    "recap": [
+     "Managed, isolated browser for agents that use websites",
+     "15 minutes by default, up to 8 hours per session",
+     "Recording needs a custom browser and an S3 bucket"
+    ],
+    "links": {
+     "AgentCore Browser": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "Sessions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html",
+     "Driving the browser": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html",
+     "Managed and custom browsers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html",
+     "Recording": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html"
+    ]
+   }
+  },
+  {
+   "id": "a-websearch",
+   "title": "Web Search",
+   "goal": "Choose the API or the Gateway connector and filter results.",
+   "claims": [
+    {
+     "id": "q1",
+     "text": "InvokeWebSearch searches the web from your own code and returns ranked results with text extracts.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "evidence": "returns a ranked list of results"
+    },
+    {
+     "id": "q2",
+     "text": "You do not create or manage any resources to use the API.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "evidence": "create or manage any resources to use it"
+    },
+    {
+     "id": "q3",
+     "text": "The API authorises with IAM only; the Gateway connector can also use a JWT.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "evidence": "The API authorizes callers with IAM only"
+    },
+    {
+     "id": "q4",
+     "text": "Use the Gateway connector when agents discover and call tools over MCP.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "evidence": "Use the connector when your agents discover and call tools over MCP"
+    },
+    {
+     "id": "q5",
+     "text": "The search text must be 1 to 200 characters.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
+     "evidence": "The text must be 1\u2013200 characters long"
+    },
+    {
+     "id": "q6",
+     "text": "The API returns at most 25 results and does not paginate.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
+     "evidence": "The API doesn\u2019t paginate"
+    },
+    {
+     "id": "q7",
+     "text": "Domain filters can include or exclude domains, and a root domain also matches its subdomains.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
+     "evidence": "A root domain also matches its subdomains"
+    },
+    {
+     "id": "q8",
+     "text": "You must keep and show the source citations and links in output that uses results.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "evidence": "retain and display the source citations and links"
+    },
+    {
+     "id": "q9",
+     "text": "The API is not available in AWS GovCloud (US-West), where the connector is.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "evidence": "The API isn\u2019t"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-websearch-q1",
+     "question": "A Python pipeline with no MCP client needs current web results in its own code. What should the developer use?",
+     "options": [
+      "The Web Search connector on Gateway",
+      "The InvokeWebSearch API",
+      "Code Interpreter in Sandbox mode"
+     ],
+     "answer": 1,
+     "hint": "Consider what will consume the results.",
+     "claims": [
+      "q1",
+      "q4"
+     ],
+     "explanation": "The InvokeWebSearch API returns ranked results to your own code; the Gateway connector is for agents using MCP."
+    },
+    {
+     "id": "a-websearch-q2",
+     "question": "An application shows users answers that are built from AgentCore Web Search results. What must it do?",
+     "options": [
+      "Keep and display the source citations and links",
+      "Remove the source links before showing the answer",
+      "Store the results in bulk in its own search index"
+     ],
+     "answer": 0,
+     "hint": "Think about the conditions on using the results.",
+     "claims": [
+      "q8"
+     ],
+     "explanation": "Output shown to users must retain and display the source citations and links."
+    },
+    {
+     "id": "a-websearch-q3",
+     "question": "A developer adds example.net to the Web Search include filter. How are results from docs.example.net treated?",
+     "options": [
+      "They are excluded unless listed separately",
+      "They are included, because subdomains match",
+      "They are included only through a gateway with JWT"
+     ],
+     "answer": 1,
+     "hint": "Consider how a root domain is interpreted.",
+     "claims": [
+      "q7"
+     ],
+     "explanation": "A root domain in a filter also matches its subdomains."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Web Search",
+      [
+       "Web Search gives applications and agents current information from the web. The InvokeWebSearch API returns ranked results, each with a text extract and, when available, a title, URL and publication time. There are no resources to create or manage."
+      ]
+     ],
+     [
+      "API or Gateway connector",
+      [
+       "Use the API when your own code consumes the results. Use the Web Search Tool connector on AgentCore Gateway when agents discover and call tools over MCP. The API authorises with IAM only, whereas a gateway can also accept a JWT. The connector can apply domain lists to every request without the agent seeing them."
+      ]
+     ],
+     [
+      "Request fields and filters",
+      [
+       "The search text is 1 to 200 characters. The API returns at most 25 results (also the default), does not paginate and may return fewer.",
+       "Filters restrict results by publication time or domain, with up to 100 domains in each include or exclude list. A root domain also matches its subdomains."
+      ]
+     ],
+     [
+      "Regions, quotas and use",
+      [
+       "The API is available in US East (N. Virginia and Ohio), US West (Oregon), Asia Pacific (Sydney and Tokyo) and Europe (Ireland). It is not available in AWS GovCloud (US-West), where the connector is.",
+       "The default quota is 10 requests per second per account and Region. Free monthly queries are shared with the connector and do not apply in AWS GovCloud (US). Output shown to users must keep and display the source citations and links, and you must not extract results in bulk or build a competing index."
+      ]
+     ]
+    ],
+    "recap": [
+     "API for your own code; Gateway connector for agents using MCP",
+     "Up to 25 results, with domain and date filters",
+     "Keep and show source citations and links"
+    ],
+    "links": {
+     "AgentCore Web Search": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "API or Gateway connector": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "Request fields and filters": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
+     "Regions, quotas and use": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html"
+    ]
+   }
+  },
+  {
+   "id": "a-obs",
+   "title": "Observability",
+   "goal": "Read sessions, traces and spans, and turn telemetry on.",
+   "claims": [
+    {
+     "id": "v1",
+     "text": "A session contains traces, and each trace contains spans.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+     "evidence": "A session contains multiple traces"
+    },
+    {
+     "id": "v2",
+     "text": "A trace records one request-response cycle; a span is one timed unit of work inside it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+     "evidence": "A span represents a discrete, measurable unit of work"
+    },
+    {
+     "id": "v3",
+     "text": "Telemetry is OpenTelemetry-compatible, so you can send it to your existing tools.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+     "evidence": "OpenTelemetry (OTEL)-compatible format"
+    },
+    {
+     "id": "v4",
+     "text": "Metrics, spans and logs are stored in Amazon CloudWatch.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+     "evidence": "are stored in Amazon CloudWatch"
+    },
+    {
+     "id": "v5",
+     "text": "A one-time setup turning on CloudWatch Transaction Search is needed to view service metrics, spans and traces.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+     "evidence": "one-time setup to turn on Amazon CloudWatch Transaction Search"
+    },
+    {
+     "id": "v6",
+     "text": "To record spans for agents or gateway resources, you instrument your agent.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+     "evidence": "To record span data for your agents or gateway resources"
+    },
+    {
+     "id": "v7",
+     "text": "Custom runtime metrics and the full range of data need instrumentation with the ADOT SDK.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+     "evidence": "using the AWS Distro for Open Telemetry (ADOT) SDK"
+    },
+    {
+     "id": "v8",
+     "text": "ADOT can also send custom metrics from agents running outside AgentCore Runtime.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+     "evidence": "also supported for agents running outside the AgentCore runtime"
+    },
+    {
+     "id": "v9",
+     "text": "In supported Regions, new Runtime agents send spans to their own log group by default, given Transaction Search is on, the execution role has logs:PutResourcePolicy on that log group, and ADOT is 0.18.0 or later; older ADOT uses aws/spans.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+     "evidence": "Earlier versions ignore the span destination configuration"
+    },
+    {
+     "id": "v10",
+     "text": "Trace data needs your agent code to be instrumented with ADOT.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+     "evidence": "To gather trace data, you need to instrument your agent code"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-obs-q1",
+     "question": "Transaction Search is on and runtime metrics appear, but there are no traces from an agent. What should the developer check?",
+     "options": [
+      "That the agent is published in Agent Registry",
+      "That the agent code is instrumented with ADOT",
+      "That the model is hosted on Amazon Bedrock"
+     ],
+     "answer": 1,
+     "hint": "Something has to emit the span data.",
+     "claims": [
+      "v10",
+      "v6"
+     ],
+     "explanation": "Agent spans are recorded only when the agent is instrumented, typically with the AWS Distro for OpenTelemetry."
+    },
+    {
+     "id": "a-obs-q2",
+     "question": "A developer wants to see how long one tool call took within a single request. Which level of telemetry records this?",
+     "options": [
+      "A trace",
+      "A session",
+      "A span"
+     ],
+     "answer": 2,
+     "hint": "Think about the three-level hierarchy.",
+     "claims": [
+      "v1",
+      "v2"
+     ],
+     "explanation": "A span is a timed unit of work, such as a tool call, inside the trace for one request."
+    },
+    {
+     "id": "a-obs-q3",
+     "question": "An agent hosted outside AgentCore Runtime needs to send custom metrics to AgentCore Observability. How can this be done?",
+     "options": [
+      "Move the agent into the harness",
+      "Register the agent in a gateway",
+      "Instrument the agent with ADOT"
+     ],
+     "answer": 2,
+     "hint": "Telemetry is built on an open standard.",
+     "claims": [
+      "v8",
+      "v3"
+     ],
+     "explanation": "The AWS Distro for OpenTelemetry can also send custom metrics from agents running outside AgentCore Runtime."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Observability",
+      [
+       "AgentCore Observability is used to trace, debug and monitor agents in production. It shows each step of a workflow so that you can follow an agent's execution path, check intermediate outputs and find failures and bottlenecks. Telemetry is compatible with OpenTelemetry (OTEL), so it can feed your existing monitoring tools. Data is stored in Amazon CloudWatch, with metrics such as session count, latency, token usage and error rates."
+      ]
+     ],
+     [
+      "Sessions, traces and spans",
+      [
+       "The data has three levels. A session is the whole interaction between a user and an agent. It contains traces, each recording one request and response cycle. A trace contains spans, each a timed unit of work such as a tool call. Spans nest inside parent spans, which shows where time goes and where errors start."
+      ]
+     ],
+     [
+      "What is collected by default",
+      [
+       "Built-in metrics are provided for agents, gateway resources, memory resources and built-in tools. By default, span data is produced for memory resources only; memory spans and logs also need to be enabled on the memory. To record spans for agents or gateways, you instrument the agent, typically with the AWS Distro for OpenTelemetry (ADOT), which is also needed for custom Runtime metrics and the full range of data. Agents hosted outside AgentCore can also be instrumented."
+      ]
+     ],
+     [
+      "Turning on telemetry",
+      [
+       "Complete a one-time setup that enables CloudWatch Transaction Search before you try to view metrics, spans and traces from the service.",
+       "In supported Regions, newly created Runtime agents send spans to their own log group instead of the shared aws/spans group. This needs Transaction Search, the logs:PutResourcePolicy permission on that log group for the execution role, and ADOT 0.18.0 or later. Earlier ADOT versions use aws/spans."
+      ]
+     ],
+     [
+      "Audit logging",
+      [
+       "CloudTrail records API activity for auditing, although coverage is currently limited to certain AgentCore capabilities, including Gateway and Agent Registry. Do not put secrets in OpenTelemetry resource attributes, because they appear in traces."
+      ]
+     ]
+    ],
+    "recap": [
+     "Sessions contain traces, and traces contain spans",
+     "Enable Transaction Search once before viewing traces",
+     "Agent and gateway spans require instrumentation"
+    ],
+    "links": {
+     "AgentCore Observability": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+     "Sessions, traces and spans": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+     "What is collected by default": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html",
+     "Turning on telemetry": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+     "Audit logging": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html"
+    ]
+   }
+  },
+  {
+   "id": "a-cost",
+   "title": "Agent cost visibility (Preview)",
+   "goal": "Read cost estimates and explain missing figures.",
+   "claims": [
+    {
+     "id": "z1",
+     "text": "Agent cost visibility is in public preview.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-agent-cost-visibility.html",
+     "evidence": "is in public preview"
+    },
+    {
+     "id": "z2",
+     "text": "It brings together model, compute, memory, gateway and tool costs for an agent, session or fleet.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-agent-cost-visibility.html",
+     "evidence": "what an agent, a session, or your whole fleet cost"
+    },
+    {
+     "id": "z3",
+     "text": "A missing cost shows as a dash, never as $0.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "evidence": "A missing figure is always a dash"
+    },
+    {
+     "id": "z4",
+     "text": "Work done before you set up cost shows blank.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "evidence": "The work ran before you set up cost"
+    },
+    {
+     "id": "z5",
+     "text": "Some items are out of scope, such as the Runtime instance management fee, data transfer and Memory storage.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "evidence": "Runtime instance management fee, data transfer, and Memory storage"
+    },
+    {
+     "id": "z6",
+     "text": "Running-time cost for Runtime, Code Interpreter and Browser arrives about 15 to 35 minutes after the session ends.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "evidence": "about 15 to 35 minutes after the session ends"
+    },
+    {
+     "id": "z7",
+     "text": "A session total is the sum of its spans, so missing spans make it low.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "evidence": "A session total is the sum of its spans"
+    },
+    {
+     "id": "z8",
+     "text": "Pricing is best-effort and never blocks a running agent.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "evidence": "never blocks or breaks a running agent"
+    },
+    {
+     "id": "z9",
+     "text": "Cost figures are estimates from public list prices, not an invoice: your discounts are not applied and they are not reconciled to your bill.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-about-agent-cost-visibility.html",
+     "evidence": "It is not an invoice, it does not apply your discounts"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-cost-q1",
+     "question": "A cost figure in AgentCore agent cost visibility is shown as a dash. What does this mean?",
+     "options": [
+      "The work was free of charge and cost exactly $0",
+      "The figure is unavailable, which is not the same as zero",
+      "The agent was stopped because pricing failed"
+     ],
+     "answer": 1,
+     "hint": "A real zero would be shown differently.",
+     "claims": [
+      "z3",
+      "z8"
+     ],
+     "explanation": "A missing figure appears as a dash and never as $0, and pricing never blocks a running agent."
+    },
+    {
+     "id": "a-cost-q2",
+     "question": "A session has just ended and its total shows model costs but no Runtime compute cost. What is the most likely reason?",
+     "options": [
+      "Runtime compute is never charged",
+      "Memory storage cost is still being added",
+      "Running-time cost has not arrived yet"
+     ],
+     "answer": 2,
+     "hint": "Some costs are written only after the session stops.",
+     "claims": [
+      "z6"
+     ],
+     "explanation": "Running-time cost for Runtime is written after the session stops and arrives about 15 to 35 minutes later."
+    },
+    {
+     "id": "a-cost-q3",
+     "question": "A manager wants to use agent cost visibility totals as the invoice for a project. Why is this unsuitable?",
+     "options": [
+      "They include discounts from other AWS accounts",
+      "They are list-price estimates that omit some items",
+      "They cover model calls but no other services"
+     ],
+     "answer": 1,
+     "hint": "Consider how each figure is calculated and what it leaves out.",
+     "claims": [
+      "z9",
+      "z5",
+      "z2"
+     ],
+     "explanation": "The figures are estimates from public list prices, without your discounts or bill reconciliation, and items such as data transfer are excluded."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Agent cost visibility",
+      [
+       "Agent cost visibility is part of AgentCore Observability. An agent's cost is spread across model calls, compute, memory, gateway and tools, and this feature brings those together for a span, trace, session, agent or whole fleet. It is in public preview, so features and APIs may change before general availability."
+      ]
+     ],
+     [
+      "Estimates, not bills",
+      [
+       "Each figure is calculated from public AWS list prices applied to the usage recorded on a span. It is intended for monitoring, troubleshooting and optimisation. It is not an invoice, does not apply your discounts and is not reconciled to your bill. You can publish cost as CloudWatch metrics to set alarms. Attribution relies on telemetry from the AWS Distro for OpenTelemetry or, for self-hosted agents, a correctly signed OpenTelemetry setup."
+      ]
+     ],
+     [
+      "Why a figure shows a dash",
+      [
+       "A missing figure appears as a dash and never as $0. The model may have no public price or could not be matched to one, or the work may have run in a non-commercial partition. The item may be out of scope, such as the Runtime instance management fee, data transfer or Memory storage. The work may have run before cost was set up, or a price was temporarily unavailable. Pricing is best-effort and never blocks a running agent."
+      ]
+     ],
+     [
+      "Low or misattributed totals",
+      [
+       "A session total is the sum of its spans, so missing spans or a mismatched session ID make it low. Running-time cost for Runtime, Code Interpreter and Browser is written after the session stops and arrives about 15 to 35 minutes later. If cost lands on the wrong agent or none, check that each agent has a distinct identity and that the identifiers are passed with every tool call."
+      ]
+     ]
+    ],
+    "recap": [
+     "Estimates from list prices for spans, sessions, agents and fleets",
+     "A dash means no figure; it is never shown as $0",
+     "Public preview; compute cost arrives after the session ends"
+    ],
+    "links": {
+     "Agent cost visibility": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-about-agent-cost-visibility.html",
+     "Estimates, not bills": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-about-agent-cost-visibility.html",
+     "Why a figure shows a dash": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html",
+     "Low or misattributed totals": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-about-agent-cost-visibility.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-agent-cost-visibility.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-shows-a-dash.html"
+    ]
+   }
+  },
+  {
+   "id": "a-policy",
+   "title": "Policy",
+   "goal": "Predict allow or deny, and roll out rules safely.",
+   "claims": [
+    {
+     "id": "l1",
+     "text": "Policy evaluates requests passing through AgentCore Gateway before tool access is allowed.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+     "evidence": "intercepts all agent traffic through Amazon Bedrock AgentCore Gateways"
+    },
+    {
+     "id": "l2",
+     "text": "Enforcement is outside the agent's code.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+     "evidence": "outside of agent\u2019s code"
+    },
+    {
+     "id": "l3",
+     "text": "The engine is default-deny, and forbid wins over permit.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html",
+     "evidence": "default-deny and forbid-wins semantics"
+    },
+    {
+     "id": "l4",
+     "text": "Policies use Cedar or Dogwood; every valid Cedar policy is also valid Dogwood.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html",
+     "evidence": "every valid Cedar policy is also a valid Dogwood policy"
+    },
+    {
+     "id": "l5",
+     "text": "Natural language authoring generates candidate policies, validates them against the tool schema, and uses automated reasoning to flag rules that are overly permissive, overly restrictive or can never be satisfied.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+     "evidence": "uses automated reasoning to check safety conditions"
+    },
+    {
+     "id": "l6",
+     "text": "The gateway's engine mode applies to every policy: in LOG_ONLY none is enforced, so switching a live gateway to it removes existing protection, forbid rules included.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html",
+     "evidence": "all policies are evaluated but not enforced"
+    },
+    {
+     "id": "l7",
+     "text": "Anyone with UpdateGateway permission can switch to LOG_ONLY or remove the policy engine, so restrict it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html",
+     "evidence": "removes the policy engine entirely"
+    },
+    {
+     "id": "l8",
+     "text": "Temporal policies decide using the history of actions in a session, for example requiring an earlier approval.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
+     "evidence": "depend on the history of an agent\u2019s actions within a session"
+    },
+    {
+     "id": "l9",
+     "text": "With temporal policies, the caller supplies a policy session ID; a request without it fails with a validation error.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
+     "evidence": "requests without a session ID fail with a validation error"
+    },
+    {
+     "id": "l10",
+     "text": "Policies can call guardrail checks that return a confidence score to condition on.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html",
+     "evidence": "returns a confidence score"
+    },
+    {
+     "id": "l11",
+     "text": "Third-party guardrail providers can be called from policies; a check that cannot return a result fails closed and the request is denied.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "A check that can\u2019t return a result fails closed"
+    },
+    {
+     "id": "l12",
+     "text": "Each policy also has its own enforcementMode, ACTIVE (default) or LOG_ONLY; a LOG_ONLY policy is logged while ACTIVE policies keep enforcing.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html",
+     "evidence": "All other ACTIVE policies in the engine continue to enforce normally"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-policy-q1",
+     "question": "A gateway's policy engine is in ENFORCE mode. One policy permits a tool call and another forbids it. What happens?",
+     "options": [
+      "The call is allowed",
+      "The call is denied",
+      "The agent's model decides"
+     ],
+     "answer": 1,
+     "hint": "One effect takes precedence over the other.",
+     "claims": [
+      "l3"
+     ],
+     "explanation": "In AgentCore Policy, any matching forbid overrides a permit."
+    },
+    {
+     "id": "a-policy-q2",
+     "question": "A gateway's policy engine is in ENFORCE mode and no policy matches a tool call. What happens to the call?",
+     "options": [
+      "It is denied",
+      "It is allowed",
+      "It is allowed and logged"
+     ],
+     "answer": 0,
+     "hint": "Consider the engine's default position.",
+     "claims": [
+      "l3",
+      "l1"
+     ],
+     "explanation": "The policy engine denies by default, so a call that no policy permits is not allowed."
+    },
+    {
+     "id": "a-policy-q3",
+     "question": "A live gateway enforces several forbid rules. How can a team trial one new policy without weakening them?",
+     "options": [
+      "Set the gateway's engine mode to LOG_ONLY",
+      "Set the new policy's enforcementMode to LOG_ONLY",
+      "Remove the policy engine while testing"
+     ],
+     "answer": 1,
+     "hint": "LOG_ONLY exists at two different levels.",
+     "claims": [
+      "l12",
+      "l6"
+     ],
+     "explanation": "A policy-level LOG_ONLY only records the new rule, whereas the engine-level mode would stop enforcing every policy."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Policy in AgentCore",
+      [
+       "Policy sets deterministic boundaries on what agents may do with tools. You create policies in a policy engine and associate the engine with a gateway. Each request is evaluated at the gateway, outside the agent's code, before tool access is allowed."
+      ]
+     ],
+     [
+      "Writing and evaluating policies",
+      [
+       "Policies are written in Cedar, or in Dogwood, of which Cedar is a subset. The engine denies by default, and any matching forbid overrides a permit. You can also describe a rule in plain English: the service generates a policy, validates it against the tool schema, and uses automated reasoning to flag rules that are too permissive, too restrictive or impossible to satisfy."
+      ]
+     ],
+     [
+      "Temporal and guardrail conditions",
+      [
+       "Temporal policies consider earlier actions in a session, for example requiring an approval before a payment or limiting how often an action runs. The caller supplies a policy session ID; once the engine holds a temporal policy, requests without one fail validation. The gateway and all its targets must be in the same account and Region for temporal policies to control the agent. Each engine allows 20 temporal policies, with 3 temporal operators per policy and windows of up to 24 hours. They are not available in every Region.",
+       "Guardrail conditions call a content-safety check and act on its confidence score. With third-party providers, a check that returns no result causes the request to be denied."
+      ]
+     ],
+     [
+      "Safe rollout",
+      [
+       "The gateway's engine mode is ENFORCE (default) or LOG_ONLY, and LOG_ONLY enforces no policy at all, including existing forbid rules. Anyone with UpdateGateway permission can change the mode or remove the engine, so restrict it.",
+       "Each policy also has its own enforcementMode, ACTIVE (default) or LOG_ONLY. A LOG_ONLY policy is recorded in traces and metrics while ACTIVE policies still enforce. When LogOnlyDecisionFlips stays at zero, promoting it will not block current traffic."
+      ]
+     ]
+    ],
+    "recap": [
+     "Default deny, forbid wins, enforced outside agent code",
+     "Temporal rules use session history and need a session ID",
+     "Trial one policy with LOG_ONLY before making it ACTIVE"
+    ],
+    "links": {
+     "Policy in AgentCore": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+     "Writing and evaluating policies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html",
+     "Temporal and guardrail conditions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
+     "Safe rollout": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    ]
+   }
+  },
+  {
+   "id": "a-eval",
+   "title": "Evaluations",
+   "goal": "Choose an evaluation type and an evaluator.",
+   "claims": [
+    {
+     "id": "e1",
+     "text": "Evaluations measures how well agents and tools perform tasks, before and after deployment.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+     "evidence": "before and after deployment"
+    },
+    {
+     "id": "e2",
+     "text": "Online evaluation continuously scores sampled live production traffic.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html",
+     "evidence": "continuously monitors the quality of deployed agents using live production traffic"
+    },
+    {
+     "id": "e3",
+     "text": "On-demand evaluation scores the specific spans or traces you name.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html",
+     "evidence": "specify the exact spans or traces you want to evaluate"
+    },
+    {
+     "id": "e4",
+     "text": "Batch evaluation scores many sessions in one asynchronous job; the service finds sessions and collects spans.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html",
+     "evidence": "against multiple agent sessions in a single asynchronous job"
+    },
+    {
+     "id": "e5",
+     "text": "Built-in evaluators use LLMs as judges and their configuration cannot be changed.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluators.html",
+     "evidence": "configurations of built-in evaluators cannot be modified"
+    },
+    {
+     "id": "e6",
+     "text": "Third-party evaluators come from the DeepEval and AutoEval libraries.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluators.html",
+     "evidence": "DeepEval and AutoEval"
+    },
+    {
+     "id": "e7",
+     "text": "A code-based evaluator is your own Lambda function, which allows deterministic checks without an LLM judge.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluators.html",
+     "evidence": "Use your own AWS Lambda function to programmatically evaluate"
+    },
+    {
+     "id": "e8",
+     "text": "Batch evaluation supports ground truth such as expected responses and tool trajectories.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html",
+     "evidence": "expected responses, assertions, and expected tool trajectories"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-eval-q1",
+     "question": "A company wants quality scores produced continuously on a sample of its live agent traffic. Which evaluation type should it use?",
+     "options": [
+      "Online evaluation",
+      "On-demand evaluation",
+      "Batch evaluation"
+     ],
+     "answer": 0,
+     "hint": "Scoring must carry on as traffic arrives.",
+     "claims": [
+      "e2"
+     ],
+     "explanation": "Online evaluation continuously scores sampled production traffic."
+    },
+    {
+     "id": "a-eval-q2",
+     "question": "A team needs a deterministic check that an agent's output matches a regular expression. What should it create?",
+     "options": [
+      "A modified built-in evaluator",
+      "A code-based evaluator using AWS Lambda",
+      "A custom LLM-as-a-judge evaluator"
+     ],
+     "answer": 1,
+     "hint": "The result must not depend on a model's judgement.",
+     "claims": [
+      "e7",
+      "e5"
+     ],
+     "explanation": "A code-based evaluator runs your Lambda function for deterministic checks; built-in evaluators cannot be modified."
+    },
+    {
+     "id": "a-eval-q3",
+     "question": "A team wants to score 200 stored sessions before and after a prompt change. Which evaluation type fits best?",
+     "options": [
+      "Batch evaluation",
+      "Online evaluation",
+      "On-demand evaluation by span ID"
+     ],
+     "answer": 0,
+     "hint": "Look for one job that covers many sessions.",
+     "claims": [
+      "e4",
+      "e8"
+     ],
+     "explanation": "Batch evaluation scores many sessions in one asynchronous job and suits before-and-after comparisons."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Evaluations",
+      [
+       "Evaluations measures how well agents and tools perform tasks, handle edge cases and stay consistent, both before and after deployment. It works with traces from frameworks such as Strands and LangGraph that are instrumented with OpenTelemetry or OpenInference."
+      ]
+     ],
+     [
+      "Evaluation types",
+      [
+       "Online evaluation scores live production traffic continuously, using percentage sampling or filters to choose sessions. On-demand evaluation scores only the spans or traces that you identify by ID, which suits investigating an issue or testing a custom evaluator. Batch evaluation scores many sessions in one asynchronous job, and the service finds the sessions and collects their spans.",
+       "Batch evaluation also accepts ground truth, such as expected responses, assertions and expected tool trajectories. Use it for baselines, regression testing and before-and-after comparisons."
+      ]
+     ],
+     [
+      "Evaluators",
+      [
+       "An evaluator turns traces into a score. Built-in evaluators use a large language model as a judge, and their configuration cannot be changed. That keeps scoring consistent, and you can use them without any setup. Third-party evaluators come from the DeepEval and AutoEval libraries. AgentCore manages and runs them in the same way, selected by ID.",
+       "Custom evaluators can be an LLM judge with your own model, instructions and scoring scale, or a code-based evaluator that runs your AWS Lambda function for deterministic checks. You can also run a built-in or third-party evaluator's logic on your own model."
+      ]
+     ],
+     [
+      "Quotas",
+      [
+       "The default limit on evaluation configurations is 1,000 for each Region of an account. Throughput in large Regions is up to 1 million tokens a minute for each account, counting input and output."
+      ]
+     ]
+    ],
+    "recap": [
+     "Online for live traffic, on-demand for chosen traces, batch for sets",
+     "Built-in evaluators are fixed; custom ones use a model or Lambda",
+     "Ground truth is supported in batch evaluation"
+    ],
+    "links": {
+     "AgentCore Evaluations": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+     "Evaluation types": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html",
+     "Evaluators": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluators.html",
+     "Quotas": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-types.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluators.html"
+    ]
+   }
+  },
+  {
+   "id": "a-opt",
+   "title": "Optimization",
+   "goal": "Run the loop from failing traces to a tested change.",
+   "claims": [
+    {
+     "id": "t1",
+     "text": "Recommendations propose better system prompts or tool descriptions from real traces and a target evaluator.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html",
+     "evidence": "improvements to system prompts and tool descriptions"
+    },
+    {
+     "id": "t2",
+     "text": "A system prompt recommendation needs one numerical evaluator; failure analysis is not a numerical signal.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html",
+     "evidence": "isn\u2019t a numerical optimization signal"
+    },
+    {
+     "id": "t3",
+     "text": "A configuration bundle is a versioned, immutable snapshot of settings that changes behaviour without redeploying code.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/configuration-bundles.html",
+     "evidence": "A configuration bundle is a versioned, immutable snapshot"
+    },
+    {
+     "id": "t4",
+     "text": "Bundles are optional; you can instead deploy changes to a separate runtime endpoint.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html",
+     "evidence": "they are not required"
+    },
+    {
+     "id": "t5",
+     "text": "A/B tests split live traffic through AgentCore Gateway and report statistical significance.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "evidence": "splits live production traffic between two variants"
+    },
+    {
+     "id": "t6",
+     "text": "Assignment is sticky: a given session ID always gets the same variant.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "evidence": "a given session ID always routes to the same variant"
+    },
+    {
+     "id": "t7",
+     "text": "A p-value below 0.05 is reported as statistically significant.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "evidence": "A p-value below 0.05"
+    },
+    {
+     "id": "t8",
+     "text": "Use target-based variants for code or framework changes, and bundle variants for configuration-only changes.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "evidence": "Use when the change is purely configuration"
+    },
+    {
+     "id": "t9",
+     "text": "The advised order is to check a recommendation with offline batch evaluation before the live A/B test.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "evidence": "validating it with offline batch evaluations"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-opt-q1",
+     "question": "A team upgraded its agent framework and wants to A/B test the old and new versions. Which variant type should it use?",
+     "options": [
+      "Target-based variants",
+      "Configuration bundle variants",
+      "Policy engine variants"
+     ],
+     "answer": 0,
+     "hint": "Decide whether only settings have changed.",
+     "claims": [
+      "t8"
+     ],
+     "explanation": "Code and framework changes need target-based variants that point to different runtime endpoints."
+    },
+    {
+     "id": "a-opt-q2",
+     "question": "During an AgentCore A/B test, a user sends a second request with the same session ID. Which variant handles it?",
+     "options": [
+      "The same variant as the first request",
+      "Whichever variant is currently scoring higher",
+      "A variant chosen at random for each request"
+     ],
+     "answer": 0,
+     "hint": "A consistent experience matters during a test.",
+     "claims": [
+      "t6"
+     ],
+     "explanation": "Assignment is sticky, so a given session ID always reaches the same variant."
+    },
+    {
+     "id": "a-opt-q3",
+     "question": "A developer requests a system prompt recommendation from selected traces. What else is required as the optimisation signal?",
+     "options": [
+      "The text of a failure analysis",
+      "One numerical evaluator",
+      "A CloudTrail event history"
+     ],
+     "answer": 1,
+     "hint": "The signal has to be a score.",
+     "claims": [
+      "t2",
+      "t1"
+     ],
+     "explanation": "A system prompt recommendation needs one numerical evaluator; failure analysis explains problems but gives no numerical signal."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore optimisation",
+      [
+       "AgentCore optimisation improves an agent through configuration changes based on evidence from its traces, instead of manual prompt editing. It builds on Evaluations and has three capabilities: recommendations, which are generated by AI; configuration bundles, which version the settings an agent reads; and A/B testing, which compares two variants on real traffic. Insights supplies the failure patterns to work on."
+      ]
+     ],
+     [
+      "Find and recommend",
+      [
+       "The loop starts by finding a failure pattern with Insights and checking the sample traces. The Recommendations API then takes the current system prompt or tool descriptions, plus selected traces, and returns an improved version with an explanation of what changed and why. You can choose the traces by time range in CloudWatch Logs, by supplying session spans or by referring to a completed batch evaluation. A system prompt recommendation also needs one numerical evaluator; failure analysis explains problems but is not a numerical signal."
+      ]
+     ],
+     [
+      "Configuration bundles",
+      [
+       "A bundle is a versioned, immutable snapshot of settings such as system prompts, model IDs and tool descriptions. It changes agent behaviour without redeploying code, and you can roll back by referring to an earlier version. Bundles are optional."
+      ]
+     ],
+     [
+      "A/B testing",
+      [
+       "Check a change with offline batch evaluation before testing it on live traffic. AgentCore Gateway then splits traffic between a control and a treatment. Assignment is sticky, so a session ID always reaches the same variant. Online evaluation scores each session, and a p-value below 0.05 is reported as statistically significant.",
+       "Use configuration bundle variants when only configuration differs on the same runtime. Use target-based variants, pointing to different runtime endpoints, for code or framework changes. After the test, a gateway rule sends traffic to the winner, and the cycle repeats."
+      ]
+     ]
+    ],
+    "recap": [
+     "Recommendations turn traces into better prompts and descriptions",
+     "Bundles change behaviour without redeploying code",
+     "A/B tests split live traffic with sticky sessions"
+    ],
+    "links": {
+     "AgentCore optimisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html",
+     "Find and recommend": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html",
+     "Configuration bundles": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/configuration-bundles.html",
+     "A/B testing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/configuration-bundles.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html"
+    ]
+   }
+  },
+  {
+   "id": "a-insights",
+   "title": "Insights",
+   "goal": "Find recurring failures and know what the findings are.",
+   "claims": [
+    {
+     "id": "j1",
+     "text": "Insights finds recurring failure patterns in agent traffic.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "identifies recurring failure patterns in live agent traffic"
+    },
+    {
+     "id": "j2",
+     "text": "You add the Builtin.FailureAnalysis Insight Evaluator to an online evaluation.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "Insight Evaluator to an online evaluation"
+    },
+    {
+     "id": "j3",
+     "text": "Each Agent Insight has root causes, suggested fixes, an affected-session count and sample sessions.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "root causes, suggested fixes, an affected-session count, and sample sessions"
+    },
+    {
+     "id": "j4",
+     "text": "Online findings update as new traffic is processed; batch findings are point-in-time.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "point-in-time insights for the selected dataset"
+    },
+    {
+     "id": "j5",
+     "text": "The default Agent Insight Store, one per account and Region, starts disabled and must be enabled.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "The Store starts disabled"
+    },
+    {
+     "id": "j6",
+     "text": "Disabling the Store does not stop the evaluation or its session-level results.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html",
+     "evidence": "stop the evaluation or its session-level results"
+    },
+    {
+     "id": "j7",
+     "text": "The analysis is advisory: review sessions and traces before changing an agent.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html",
+     "evidence": "The generated analysis is advisory"
+    },
+    {
+     "id": "j8",
+     "text": "The legacy report-based Insights preview is deprecated and stopped taking new jobs on October 16, 2026.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "stopped accepting new report-oriented batch and recurring Insights jobs"
+    },
+    {
+     "id": "j9",
+     "text": "Built-in evaluator requests may be processed in another Region.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "evidence": "can be processed in another Region"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-insights-q1",
+     "question": "The failure analysis evaluator is running, but no Agent Insights are being added. What is a likely cause?",
+     "options": [
+      "Online evaluation cannot run failure analysis",
+      "Findings are created only by legacy report jobs",
+      "The Agent Insight Store has not been enabled"
+     ],
+     "answer": 2,
+     "hint": "Consider where the findings are kept.",
+     "claims": [
+      "j5",
+      "j2"
+     ],
+     "explanation": "The default Agent Insight Store starts disabled and must be enabled and active before findings can be added."
+    },
+    {
+     "id": "a-insights-q2",
+     "question": "A team wants failure patterns that keep updating as new agent traffic arrives. What should it use?",
+     "options": [
+      "Failure analysis in a single batch evaluation",
+      "Failure analysis in an online evaluation",
+      "The legacy report-based Insights preview"
+     ],
+     "answer": 1,
+     "hint": "One option follows live traffic.",
+     "claims": [
+      "j4",
+      "j8"
+     ],
+     "explanation": "Online findings update as traffic is processed, whereas batch findings describe one completed run."
+    },
+    {
+     "id": "a-insights-q3",
+     "question": "An Agent Insight proposes a fix for a recurring failure. What should the team do before changing the agent?",
+     "options": [
+      "Review the sample sessions and traces",
+      "Disable the Agent Insight Store",
+      "Archive the finding and apply the fix"
+     ],
+     "answer": 0,
+     "hint": "Consider how authoritative the analysis is.",
+     "claims": [
+      "j7",
+      "j3"
+     ],
+     "explanation": "The analysis is advisory, so the evidence in the sample sessions and traces should be checked first."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore Insights",
+      [
+       "Insights finds failure patterns that recur across agent traffic, so that you do not have to compare sessions one at a time. It is the starting point for optimisation, because it shows which problem to work on next. You add the Builtin.FailureAnalysis Insight Evaluator to an online evaluation, or run it in a batch evaluation."
+      ]
+     ],
+     [
+      "How findings are built",
+      [
+       "In online evaluation, for each sampled session, the evaluator records a result, compares new failures with existing patterns for the same serviceName, and either adds to a pattern or creates one. Each pattern is stored as an Agent Insight. It records the root causes and proposed fixes, how many sessions are affected and examples of those sessions. Online findings update as traffic is processed, whereas batch findings describe one completed run.",
+       "The analysis is advisory. Review the sample sessions and traces before changing an agent."
+      ]
+     ],
+     [
+      "Agent Insight Store",
+      [
+       "Each account has one default store in each supported Region, and it starts disabled. Enable it and wait until it is active before findings can be added. The Agent Insights APIs let you list, read, archive and restore findings, including those from batch evaluations. Disabling it does not stop the evaluation or its session-level results."
+      ]
+     ],
+     [
+      "Limitations",
+      [
+       "Built-in evaluator requests can be processed in a different Region from the source, depending on where you run it, so check this against data residency needs.",
+       "The earlier report-based Insights preview is deprecated. It stopped accepting new jobs on October 16, 2026, and existing recurring jobs stopped generating reports after October 30, 2026. Historical results remain available for now."
+      ]
+     ]
+    ],
+    "recap": [
+     "Groups repeated failures with root causes and suggested fixes",
+     "Enable the Agent Insight Store first; it starts disabled",
+     "Findings are advisory, so check the traces"
+    ],
+    "links": {
+     "AgentCore Insights": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "How findings are built": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html",
+     "Agent Insight Store": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html",
+     "Limitations": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html"
+    ]
+   }
+  },
+  {
+   "id": "a-registry",
+   "title": "Agent Registry",
+   "goal": "Publish, approve and discover records.",
+   "claims": [
+    {
+     "id": "g1",
+     "text": "AWS Agent Registry is a managed catalog for MCP servers, tools, agents, skills and custom resources.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html",
+     "evidence": "centralized catalog for organizing, curating, and discovering resources"
+    },
+    {
+     "id": "g2",
+     "text": "Search is hybrid by default, combining meaning and keywords.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html",
+     "evidence": "Combines semantic understanding with keyword matching"
+    },
+    {
+     "id": "g3",
+     "text": "The registry has a remote MCP endpoint that MCP clients can use.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html",
+     "evidence": "available at a remote MCP endpoint"
+    },
+    {
+     "id": "g4",
+     "text": "Consumer access is authorised with IAM or JWT.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-concepts.html",
+     "evidence": "IAM-based and JWT-based inbound authorization"
+    },
+    {
+     "id": "g5",
+     "text": "Records go from draft to pending approval to approved or rejected; auto-approval can skip the review.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html",
+     "evidence": "Auto-approval skips to APPROVED"
+    },
+    {
+     "id": "g6",
+     "text": "Editing an approved record makes a new draft, while the approved revision stays discoverable.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html",
+     "evidence": "Approved revision stays discoverable until the new revision is approved"
+    },
+    {
+     "id": "g7",
+     "text": "Deprecation is final and cannot be undone.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html",
+     "evidence": "Terminal from any status. Cannot be undone"
+    },
+    {
+     "id": "g8",
+     "text": "A quarantined record is hidden from discovery whatever its status.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html",
+     "evidence": "is hidden from the discovery APIs and the MCP endpoint"
+    },
+    {
+     "id": "g9",
+     "text": "The registry now uses the agent-registry namespace.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-concepts.html",
+     "evidence": "under the new agent-registry namespace"
+    },
+    {
+     "id": "g10",
+     "text": "Auto-detection with AWS Organizations can catalog AgentCore Runtimes and Gateways across member accounts into one registry.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "Automatically discover and catalog AgentCore Runtimes and Gateways"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-registry-q1",
+     "question": "A publisher edits an approved Agent Registry record. What do consumers discover before the new draft is approved?",
+     "options": [
+      "The new draft revision",
+      "No record until the review ends",
+      "The previously approved revision"
+     ],
+     "answer": 2,
+     "hint": "For a time, two revisions exist side by side.",
+     "claims": [
+      "g6"
+     ],
+     "explanation": "Editing creates a new draft, while the approved revision stays discoverable."
+    },
+    {
+     "id": "a-registry-q2",
+     "question": "A curator deprecates an Agent Registry record by mistake. Can the deprecation be reversed?",
+     "options": [
+      "Yes, by approving it again",
+      "Yes, by editing it into a draft",
+      "No, deprecation is final"
+     ],
+     "answer": 2,
+     "hint": "One status in the lifecycle is terminal.",
+     "claims": [
+      "g7"
+     ],
+     "explanation": "Deprecation is final and cannot be undone."
+    },
+    {
+     "id": "a-registry-q3",
+     "question": "A developer wants an MCP client to search AWS Agent Registry directly. What should the client connect to?",
+     "options": [
+      "A Code Interpreter session",
+      "The registry's remote MCP endpoint",
+      "An AgentCore Memory namespace"
+     ],
+     "answer": 1,
+     "hint": "Think about which protocol the client already speaks.",
+     "claims": [
+      "g3"
+     ],
+     "explanation": "The registry provides a remote MCP endpoint that MCP clients can query."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AWS Agent Registry",
+      [
+       "AWS Agent Registry is a managed catalogue in which an organisation publishes and discovers MCP servers, tools, agents, skills and custom resources. It reduces duplicated work by making existing resources findable by people and agents. An approval workflow ensures that only approved records can be discovered."
+      ]
+     ],
+     [
+      "Records and discovery",
+      [
+       "A registry is created in your AWS account and holds records, each describing one resource. You might keep one registry for the organisation, or separate ones by team, resource type or stage. MCP and agent records are validated against their protocol schemas. Search is hybrid by default, combining meaning with keywords, so both natural language questions and exact names find results. A remote MCP endpoint also lets MCP clients query the registry. Consumers are authorised with IAM or JWT."
+      ]
+     ],
+     [
+      "Approval lifecycle",
+      [
+       "Publishers create records and submit them, and curators review them. A record starts as DRAFT, moves to PENDING_APPROVAL when submitted, and is then APPROVED or REJECTED. Auto-approval skips the review. Editing an approved record creates a new draft, while the approved revision stays discoverable. Deprecation is final. A curator can also approve a rejected record directly. A quarantined record is hidden from discovery whatever its status."
+      ]
+     ],
+     [
+      "Recent changes",
+      [
+       "The registry now uses the agent-registry namespace, and support for the preview bedrock-agentcore namespace was due to be discontinued on October 30, 2026.",
+       "Auto-detection can catalogue resources such as AgentCore Runtimes and Gateways, either across an AWS organisation or in a single account. Entitlement-based discovery, which shows different callers different approved records, is in preview."
+      ]
+     ]
+    ],
+    "recap": [
+     "A catalogue of agents, tools, MCP servers and skills",
+     "Draft, pending approval, then approved or rejected",
+     "Only approved revisions are discoverable"
+    ],
+    "links": {
+     "AWS Agent Registry": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html",
+     "Records and discovery": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-concepts.html",
+     "Approval lifecycle": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html",
+     "Recent changes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-concepts.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    ]
+   }
+  },
+  {
+   "id": "a-mcp",
+   "title": "AgentCore MCP Server",
+   "goal": "Use a coding assistant to build and deploy AgentCore agents.",
+   "claims": [
+    {
+     "id": "f1",
+     "text": "The AgentCore MCP server helps you transform, deploy and test agents from your development environment.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "evidence": "transform, deploy, and test Amazon Bedrock AgentCore-compatible agents"
+    },
+    {
+     "id": "f2",
+     "text": "It works with MCP clients including Kiro, Cursor, Claude Code and Amazon Q CLI.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "evidence": "including Kiro, Cursor, Claude Code, and Amazon Q CLI"
+    },
+    {
+     "id": "f3",
+     "text": "It offers tools to search AgentCore documentation and to fetch a documentation page.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "evidence": "Search Amazon Bedrock AgentCore documentation"
+    },
+    {
+     "id": "f4",
+     "text": "Deployment is done through the AgentCore CLI, which needs Node.js 20 or later.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "evidence": "Node.js 20+"
+    },
+    {
+     "id": "f5",
+     "text": "It is installed by adding it to the MCP client's configuration file.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "evidence": "add it to your MCP client\u2019s configuration file"
+    },
+    {
+     "id": "f6",
+     "text": "It guides your assistant to adapt agent code for Runtime, for example by adding an entrypoint.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "evidence": "guide the transformation process"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-mcp-q1",
+     "question": "A developer wants a coding assistant to help adapt, deploy and test an agent on AgentCore. What should they add to it?",
+     "options": [
+      "An AgentCore Gateway MCP target",
+      "An AgentCore Memory resource",
+      "The AgentCore MCP server"
+     ],
+     "answer": 2,
+     "hint": "The need is a development-time aid.",
+     "claims": [
+      "f1",
+      "f6",
+      "f5"
+     ],
+     "explanation": "The AgentCore MCP server helps a coding assistant transform, deploy and test agents from the development environment."
+    },
+    {
+     "id": "a-mcp-q2",
+     "question": "A developer asks their assistant to deploy an agent through the AgentCore MCP server. What performs the deployment?",
+     "options": [
+      "The AgentCore CLI",
+      "An Agent Registry approval workflow",
+      "A handwritten AWS CloudFormation template"
+     ],
+     "answer": 0,
+     "hint": "Node.js is a prerequisite for this component.",
+     "claims": [
+      "f4"
+     ],
+     "explanation": "Deployment runs through the AgentCore CLI, which needs Node.js 20 or later."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "AgentCore MCP server",
+      [
+       "The Amazon Bedrock AgentCore MCP server lets a coding assistant help you adapt, deploy and test agents from your development environment. It works with MCP clients including Kiro, Cursor, Claude Code and Amazon Q CLI. It supports integration with Runtime and Gateway, using conversational prompts in place of manual steps."
+      ]
+     ],
+     [
+      "Prerequisites and installation",
+      [
+       "You need an AWS account with AgentCore permissions, configured AWS CLI credentials, Node.js 20 or later for the AgentCore CLI, and an existing agent built with a framework such as Strands Agents or LangGraph.",
+       "To install the server, add it to your MCP client's configuration file, then restart the client. Two tools should then be available: search_agentcore_docs searches the AgentCore documentation, and fetch_agentcore_doc retrieves a page."
+      ]
+     ],
+     [
+      "Transform an agent",
+      [
+       "The server guides your assistant to make code compatible with AgentCore Runtime. The changes include adding the BedrockAgentCoreApp import, updating requirements.txt, marking the handler with the entrypoint decorator and adding the application runner."
+      ]
+     ],
+     [
+      "Deploy and test",
+      [
+       "You then prompt the assistant to deploy. It runs the AgentCore CLI, which builds and containerises the agent, deploys it to AgentCore Runtime and returns the agent ARN. A further prompt invokes the deployed agent, and the results include its response, execution logs and performance metrics.",
+       "Once this works, you can extend the agent with AgentCore Gateway for external tools, AgentCore Memory for conversation context and AgentCore Identity for access control.",
+       "- Add the server to the MCP client configuration",
+       "- Transform the agent code for Runtime",
+       "- Deploy with the AgentCore CLI",
+       "- Invoke the agent to test it"
+      ]
+     ]
+    ],
+    "recap": [
+     "Lets coding assistants adapt, deploy and test agents",
+     "Needs Node.js 20 or later for the AgentCore CLI",
+     "Offers tools to search and fetch AgentCore documentation"
+    ],
+    "links": {
+     "AgentCore MCP server": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "Prerequisites and installation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "Transform an agent": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
+     "Deploy and test": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html"
+    ]
+   }
+  }
+ ]
+}

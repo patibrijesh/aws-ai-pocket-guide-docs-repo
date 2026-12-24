@@ -1,0 +1,3685 @@
+{
+ "unit": "SageMaker: limits, cost, security and operations",
+ "checked": "2026-12-23",
+ "topics": [
+  {
+   "id": "so-quotas",
+   "title": "SageMaker AI quotas",
+   "goal": "Know the default limits that stop a first workload, and which can be raised.",
+   "claims": [
+    {
+     "id": "aq1",
+     "text": "SageMaker AI quotas are listed in the AWS General Reference, on the SageMaker AI endpoints and quotas page.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html",
+     "evidence": "For a list of SageMaker AI quotas, see"
+    },
+    {
+     "id": "aq2",
+     "text": "The Service Quotas console shows your default quotas and takes increase requests for adjustable ones.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html",
+     "evidence": "view your default service quotas or to request quota increases"
+    },
+    {
+     "id": "aq3",
+     "text": "An AWS Organization can use a quota request template that requests increases automatically when accounts are created.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html",
+     "evidence": "quota increases during account creation"
+    },
+    {
+     "id": "aq4",
+     "text": "Your quotas can differ from the published ones: the listed defaults are those of new accounts, and they can change with activity and usage.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "quotas in this page are based on new accounts"
+    },
+    {
+     "id": "aq5",
+     "text": "The default for Total domains is 10 in each supported Region, and it is adjustable.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "| Total domains | Each supported Region: 10 | Yes |"
+    },
+    {
+     "id": "aq6",
+     "text": "Across all training jobs, the default instance count is 4 per Region, and it is adjustable.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "across all training jobs | Each supported Region: 4 | Yes |"
+    },
+    {
+     "id": "aq7",
+     "text": "Quotas also exist per instance type and use: for ml.p4d.24xlarge training job usage the default is 0.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "| ml.p4d.24xlarge for training job usage | Each supported Region: 0 |"
+    },
+    {
+     "id": "aq8",
+     "text": "The default maximum of instances per endpoint is 50, adjustable.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "instances per endpoint | Each supported Region: 50 | Yes |"
+    },
+    {
+     "id": "aq9",
+     "text": "The General Reference quota table gives a default of 10 for concurrency allocated across all serverless endpoints (new accounts, adjustable); the Serverless Inference page instead states a much higher figure that depends on the Region.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "all serverless endpoints | Each supported Region: 10 | Yes |"
+    },
+    {
+     "id": "aq10",
+     "text": "The longest run time for a training job is listed as 432,000 and adjustable; that row gives no unit, although the processing job row says seconds.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "for a training job | Each supported Region: 432,000 | Yes |"
+    },
+    {
+     "id": "aq11",
+     "text": "The CreateTrainingJob request rate is 1 per second per account and Region, and it is not adjustable.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "| Rate of CreateTrainingJob requests | Each supported Region: 1 | No |"
+    },
+    {
+     "id": "aq12",
+     "text": "The InvokeEndpoint request rate quota is 10,000 per second per account and Region, not adjustable.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "| Rate of InvokeEndpoint requests | Each supported Region: 10,000 | No |"
+    },
+    {
+     "id": "aq13",
+     "text": "The General Reference table gives a default maximum of 5 serverless endpoints per Region (new accounts, adjustable), while the Serverless Inference page says 50 per Region.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "| Maximum number of serverless endpoints | Each supported Region: 5 | Yes |"
+    },
+    {
+     "id": "aq14",
+     "text": "The default for instances across active endpoints is 100 per Region, adjustable.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "instances across active endpoints | Each supported Region: 100 | Yes |"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-quotas-q1",
+     "question": "A training job on ml.p4d.24xlarge in a new account fails with a quota error. What should the engineer do?",
+     "options": [
+      "Request a quota increase for that instance type",
+      "Wait for the default quota to rise automatically",
+      "Reduce the maximum run time of the training job"
+     ],
+     "answer": 0,
+     "hint": "Check the default quota for this instance type and use.",
+     "claims": [
+      "aq7",
+      "aq2"
+     ],
+     "explanation": "The default for ml.p4d.24xlarge training job usage is 0, so an increase must be requested before such a job can run."
+    },
+    {
+     "id": "so-quotas-q2",
+     "question": "A script that launches many training jobs is throttled on CreateTrainingJob. What should the team do?",
+     "options": [
+      "Request a higher call rate in the Service Quotas console",
+      "Pace the calls, because the request rate cannot be raised",
+      "Switch instance type to gain a higher request rate"
+     ],
+     "answer": 1,
+     "hint": "Check whether this request rate quota is adjustable.",
+     "claims": [
+      "aq11"
+     ],
+     "explanation": "CreateTrainingJob accepts 1 request per second per account and Region, and that rate is not adjustable."
+    },
+    {
+     "id": "so-quotas-q3",
+     "question": "An engineer needs to view the account's SageMaker AI quotas and ask for an adjustable one to be raised. Which tool should they use?",
+     "options": [
+      "The Service Quotas console",
+      "The IAM console",
+      "The CloudTrail event history"
+     ],
+     "answer": 0,
+     "hint": "Published defaults might not match your own account.",
+     "claims": [
+      "aq2",
+      "aq4"
+     ],
+     "explanation": "The Service Quotas console shows your quotas and accepts increase requests for those marked adjustable."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Service quotas",
+      [
+       "SageMaker AI quotas are the maximum numbers of resources or operations allowed for an AWS account. They cover items such as domains, training instances, endpoint instances and API request rates. The full list is on the SageMaker AI endpoints and quotas page of the AWS General Reference.",
+       "The listed defaults are those of new accounts. Your own values can differ, because quotas can change with activity and resource usage over time."
+      ]
+     ],
+     [
+      "Default limits for a first workload",
+      [
+       "Each supported Region has a default of 10 for total domains, 4 for instances across all training jobs, 50 for instances per endpoint and 100 for instances across active endpoints. All four are adjustable.",
+       "Some quotas apply to one instance type and one use. The default for ml.p4d.24xlarge training job usage is 0, so such a job needs an increase first.",
+       "The longest run time for a training job is listed as 432,000 and is adjustable. That row gives no unit, although the equivalent row for processing jobs is in seconds."
+      ]
+     ],
+     [
+      "Request rates and serverless limits",
+      [
+       "CreateTrainingJob accepts 1 request per second and InvokeEndpoint 10,000 requests per second, per account and Region. Neither rate is adjustable.",
+       "The two sources disagree on serverless limits. The General Reference table gives new accounts a default of 5 serverless endpoints and a total concurrency of 10, both adjustable. The Serverless Inference page states 50 endpoints per Region, and a total concurrency of 1000 or 500 depending on the Region."
+      ]
+     ],
+     [
+      "Viewing and raising quotas",
+      [
+       "The Service Quotas console shows your default quotas and accepts increase requests for those marked adjustable. For an AWS Organization, a quota request template can request increases automatically when new accounts are created."
+      ]
+     ]
+    ],
+    "recap": [
+     "Published defaults are for new accounts; yours can differ",
+     "Some instance type quotas default to 0, such as ml.p4d.24xlarge",
+     "Request increases for adjustable quotas in Service Quotas"
+    ],
+    "links": {
+     "Viewing and raising quotas": "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html",
+     "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+    ]
+   }
+  },
+  {
+   "id": "so-regions",
+   "title": "SageMaker AI Regions and endpoints",
+   "goal": "Find the right endpoint for control, inference and FIPS needs.",
+   "claims": [
+    {
+     "id": "ar1",
+     "text": "Instance type availability differs by Region; see SageMaker AI pricing.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html",
+     "evidence": "instance types that are available in each Region"
+    },
+    {
+     "id": "ar2",
+     "text": "The API for creating and managing resources uses a Regional host of the form api.sagemaker.<region>.amazonaws.com.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "api.sagemaker.us-east-2.amazonaws.com"
+    },
+    {
+     "id": "ar3",
+     "text": "Inference requests go to a separate runtime.sagemaker endpoint.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "runtime.sagemaker.us-east-2.amazonaws.com"
+    },
+    {
+     "id": "ar4",
+     "text": "Feature Store has its own featurestore-runtime endpoint.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "featurestore-runtime.sagemaker.us-east-2.amazonaws.com"
+    },
+    {
+     "id": "ar5",
+     "text": "FIPS endpoints appear for some Regions only, such as US and Canada ones for the SageMaker API.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "api-fips.sagemaker.ca-central-1.amazonaws.com"
+    },
+    {
+     "id": "ar6",
+     "text": "Europe (London) is listed with API endpoints but no FIPS host.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "api.sagemaker.eu-west-2.amazonaws.com  api.sagemaker.eu-west-2.api.aws"
+    },
+    {
+     "id": "ar7",
+     "text": "The SageMaker API and Runtime support VPC endpoints in every Region where both Amazon VPC and SageMaker AI are available.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "support VPC endpoints in all AWS Regions"
+    },
+    {
+     "id": "ar8",
+     "text": "Endpoints can be IPv4, dual-stack or FIPS, though not every type exists in every Region.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "IPv4 endpoints, dual-stack endpoints, and FIPS endpoints"
+    },
+    {
+     "id": "ar9",
+     "text": "FIPS hosts differ by API: both Canada Regions have one in the SageMaker API table, but none in the Runtime table.",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "runtime.sagemaker.ca-central-1.amazonaws.com  runtime.sagemaker.ca-central-1.api.aws"
+    },
+    {
+     "id": "ar10",
+     "text": "The Feature Store Runtime table lists no FIPS host for Canada (Central).",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "evidence": "featurestore-runtime.sagemaker.ca-central-1.amazonaws.com  featurestore-runtime.sagemaker.ca-central-1.api.aws"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-regions-q1",
+     "question": "An application has a model deployed to a SageMaker AI endpoint and must send it inference requests. Which host family should it call?",
+     "options": [
+      "api.sagemaker",
+      "runtime.sagemaker",
+      "featurestore-runtime.sagemaker"
+     ],
+     "answer": 1,
+     "hint": "Managing resources and invoking models use different hosts.",
+     "claims": [
+      "ar3",
+      "ar2",
+      "ar4"
+     ],
+     "explanation": "Inference requests go to the runtime.sagemaker host, while the api.sagemaker host is used to create and manage resources."
+    },
+    {
+     "id": "so-regions-q2",
+     "question": "A team wants to know which SageMaker AI instance types are offered in a particular Region. Where should it look?",
+     "options": [
+      "The IAM policy reference for SageMaker AI",
+      "The CloudTrail event history for the Region",
+      "The Amazon SageMaker pricing page"
+     ],
+     "answer": 2,
+     "hint": "The list sits with information about charges.",
+     "claims": [
+      "ar1"
+     ],
+     "explanation": "Instance type availability differs between Regions, and the SageMaker pricing page lists what is available in each one."
+    },
+    {
+     "id": "so-regions-q3",
+     "question": "A policy requires FIPS endpoints for every SageMaker AI API that an application calls. What should the architect confirm?",
+     "options": [
+      "The SageMaker API alone lists a FIPS host in that Region",
+      "Each API used lists a FIPS host in the chosen Region",
+      "The execution role carries a tag that requires FIPS"
+     ],
+     "answer": 1,
+     "hint": "FIPS coverage is listed separately for different APIs.",
+     "claims": [
+      "ar5",
+      "ar8",
+      "ar9",
+      "ar10"
+     ],
+     "explanation": "FIPS hosts vary by Region and by API. Canada Regions, for example, have one for the SageMaker API but none for Runtime."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Regional endpoints",
+      [
+       "An endpoint is the host name that your code connects to when it calls SageMaker AI. SageMaker AI has Regional endpoints, and different tasks use different hosts.",
+       "The API that creates and manages resources, such as notebook instances, training jobs, models and endpoints, uses a host of the form api.sagemaker.<region>.amazonaws.com. Inference requests to hosted models go to a separate runtime.sagemaker host. Feature Store has its own featurestore-runtime host.",
+       "Each of these hosts includes the Region code, such as eu-west-2 for Europe (London) or eu-west-1 for Europe (Ireland). A request therefore goes to the resources of one Region, and a client needs the right host for both the task and the Region."
+      ]
+     ],
+     [
+      "IPv4, dual-stack and FIPS",
+      [
+       "Endpoints can be IPv4, dual-stack or FIPS, although not every type exists in every Region. FIPS endpoints are for workloads that require FIPS validated cryptographic modules.",
+       "FIPS hosts appear for some Regions only, and the coverage differs by API. Both Canada Regions have a FIPS host for the SageMaker API, but neither has one in the Runtime table. The Feature Store Runtime table also lists none for Canada (Central).",
+       "Europe (London) has API endpoints but no FIPS host."
+      ]
+     ],
+     [
+      "VPC endpoints",
+      [
+       "The SageMaker API and SageMaker AI Runtime support interface VPC endpoints, which keep traffic from your VPC on the AWS network. They are supported in every Region where both Amazon VPC and SageMaker AI are available.",
+       "Traffic through these endpoints needs no internet gateway, NAT device, VPN connection or Direct Connect."
+      ]
+     ],
+     [
+      "Instance type availability",
+      [
+       "The instance types on offer differ between Regions. The Amazon SageMaker pricing page lists what is available in each one."
+      ]
+     ]
+    ],
+    "recap": [
+     "Management, inference and Feature Store use separate hosts",
+     "FIPS hosts exist only in some Regions, and vary by API",
+     "Europe (London) lists no FIPS host for the API"
+    ],
+    "links": {
+     "Regional endpoints": "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "VPC endpoints": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/regions-quotas.html",
+     "https://docs.aws.amazon.com/general/latest/gr/sagemaker.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html"
+    ]
+   }
+  },
+  {
+   "id": "so-iam",
+   "title": "IAM for SageMaker AI",
+   "goal": "Know what a SageMaker AI policy can and cannot control.",
+   "claims": [
+    {
+     "id": "ai1",
+     "text": "IAM itself carries no extra charge.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.html",
+     "evidence": "use with no additional charge"
+    },
+    {
+     "id": "ai2",
+     "text": "SageMaker AI's IAM feature table says resource-based policies are not supported.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "**Supports resource-based policies:** No"
+    },
+    {
+     "id": "ai3",
+     "text": "Supported SageMaker AI resources can be shared with AWS Resource Access Manager.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "Use AWS Resource Access Manager for securely sharing supported SageMaker AI resources"
+    },
+    {
+     "id": "ai4",
+     "text": "API actions use the sagemaker: prefix, and wildcards such as sagemaker:Describe* work.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "\"Action\": \"sagemaker:Describe*\""
+    },
+    {
+     "id": "ai5",
+     "text": "Actions without resource-level permissions, such as listing, need * as the resource.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "For actions that don't support resource-level permissions"
+    },
+    {
+     "id": "ai6",
+     "text": "Service-specific condition keys apply to a set of operations, including CreateTrainingJob, CreateModel, CreateEndpointConfig and CreateNotebookInstance.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "service-specific condition keys that you can use for"
+    },
+    {
+     "id": "ai7",
+     "text": "Access can be controlled by tags, for example with sagemaker:ResourceTag/key-name or aws:RequestTag/key-name.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "you provide tag information"
+    },
+    {
+     "id": "ai8",
+     "text": "Studio and Studio Classic tag what they create, so custom policies must allow adding tags or creation can fail with AccessDenied.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "must also grant permissions to add tags to those resources"
+    },
+    {
+     "id": "ai9",
+     "text": "The IAM feature page rates service-linked roles as partly supported and names only Studio Classic as having them.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "SageMaker AI partially supports service-linked roles"
+    },
+    {
+     "id": "ai10",
+     "text": "People should use federation and temporary credentials instead of long-term IAM user credentials.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.html",
+     "evidence": "require human users to use federation with an identity provider"
+    },
+    {
+     "id": "ai11",
+     "text": "SageMaker AI Inference also has a service-linked role, AWSServiceRoleForSageMakerInference, to manage network interfaces in your VPC for real-time endpoints.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/using-service-linked-roles-inference.html",
+     "evidence": "uses the service-linked role named"
+    },
+    {
+     "id": "ai12",
+     "text": "For cross-account discoverability, a model owner attaches a resource policy to a model package group (PutModelPackageGroupPolicy).",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-ram-discover.html",
+     "evidence": "model owner attaches a resource policy to the model package group"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-iam-q1",
+     "question": "A custom IAM policy lets users create resources from Studio, but creation fails with AccessDenied. What is the most likely cause?",
+     "options": [
+      "The policy does not allow removing tags",
+      "The policy does not allow adding tags",
+      "The Region does not have a FIPS endpoint"
+     ],
+     "answer": 1,
+     "hint": "Studio does something extra to every resource that it creates.",
+     "claims": [
+      "ai8"
+     ],
+     "explanation": "Studio tags everything it creates, so a custom policy must also allow adding tags or creation can fail with AccessDenied."
+    },
+    {
+     "id": "so-iam-q2",
+     "question": "A company wants another AWS account to use a SageMaker AI endpoint. An engineer plans a resource-based policy on the endpoint. What is true?",
+     "options": [
+      "The policy works in the same way as an S3 bucket policy",
+      "SageMaker AI does not support that policy on endpoints",
+      "The policy is supported only on serverless endpoints"
+     ],
+     "answer": 1,
+     "hint": "Consider which SageMaker AI resources accept a resource policy.",
+     "claims": [
+      "ai2",
+      "ai12"
+     ],
+     "explanation": "SageMaker AI does not support resource-based policies; model package groups are the exception, for cross-account discovery."
+    },
+    {
+     "id": "so-iam-q3",
+     "question": "A company must limit each team to the SageMaker AI resources that carry its team tag. Which mechanism should it use?",
+     "options": [
+      "Tag condition keys in IAM policies",
+      "A service-linked role for each team",
+      "A CloudWatch alarm on each tag"
+     ],
+     "answer": 0,
+     "hint": "Policies can test more than action and resource names.",
+     "claims": [
+      "ai7"
+     ],
+     "explanation": "Condition keys such as sagemaker:ResourceTag and aws:RequestTag let IAM policies control access according to tags."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "IAM and SageMaker AI",
+      [
+       "AWS Identity and Access Management (IAM) controls who can sign in and what they are permitted to do with SageMaker AI resources. There is no additional charge for IAM. You grant access by attaching identity-based policies to users, groups or roles.",
+       "As a best practice, have people use federation and temporary credentials rather than IAM users with long-term credentials."
+      ]
+     ],
+     [
+      "Actions, resources and condition keys",
+      [
+       "Actions in a policy take the sagemaker: prefix, and wildcards work, so sagemaker:Describe* covers every Describe action. Where an action supports resource-level permissions, name the resource by its ARN. Actions that do not, such as listing operations, need * as the resource.",
+       "Service-specific condition keys narrow permissions further for a set of operations, including CreateTrainingJob, CreateModel, CreateEndpointConfig and CreateNotebookInstance.",
+       "You can also control access by tags, using condition keys such as sagemaker:ResourceTag/key-name or aws:RequestTag/key-name. Studio and Studio Classic tag everything they create. A custom policy that lets them create resources must also allow adding tags, otherwise creation can fail with an AccessDenied error."
+      ]
+     ],
+     [
+      "Resource-based policies and sharing",
+      [
+       "SageMaker AI does not support resource-based policies. Supported resources can instead be shared through AWS Resource Access Manager (AWS RAM).",
+       "Model package groups are an exception. To make a group discoverable from another account, the model owner attaches a resource policy with PutModelPackageGroupPolicy."
+      ]
+     ],
+     [
+      "Service-linked roles",
+      [
+       "SageMaker AI partly supports service-linked roles, which are available for Studio Classic. SageMaker AI Inference also has one, AWSServiceRoleForSageMakerInference, which manages network interfaces in your VPC for real-time endpoints."
+      ]
+     ]
+    ],
+    "recap": [
+     "Use the sagemaker: prefix; listing actions need * as the resource",
+     "Custom Studio policies must also allow adding tags",
+     "No resource-based policies, except on model package groups"
+    ],
+    "links": {
+     "Actions, resources and condition keys": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/using-service-linked-roles-inference.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-ram-discover.html"
+    ]
+   }
+  },
+  {
+   "id": "so-roles",
+   "title": "Execution roles and PassRole",
+   "goal": "Set up the role SageMaker AI assumes, without over-granting.",
+   "claims": [
+    {
+     "id": "ae1",
+     "text": "SageMaker AI uses other services for you through an IAM execution role that you grant permissions to.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "using an AWS Identity and Access Management (IAM) execution role"
+    },
+    {
+     "id": "ae2",
+     "text": "The role named in a request such as CreateTrainingJob is the one used to reach your Amazon S3 data.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "is used to access these resources"
+    },
+    {
+     "id": "ae3",
+     "text": "AmazonSageMakerFullAccess limits some S3 actions to names containing SageMaker, Sagemaker, sagemaker or aws-glue.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "`SageMaker`,\n`Sagemaker`, `sagemaker`, or `aws-glue` in"
+    },
+    {
+     "id": "ae4",
+     "text": "The same policy also allows actions such as s3:ListBucket and s3:CreateBucket on any S3 resource.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "actions on any Amazon S3 resource"
+    },
+    {
+     "id": "ae5",
+     "text": "The AmazonSageMakerFullAccess permissions are fairly broad; you can write custom policies to narrow them.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "permissions in this policy are fairly broad"
+    },
+    {
+     "id": "ae6",
+     "text": "Calls such as CreateModel, CreateTrainingJob, CreateDomain and CreateMonitoringSchedule require iam:PassRole.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "You pass the role (`iam:PassRole`) when making these API calls"
+    },
+    {
+     "id": "ae7",
+     "text": "The same trust policy, letting the SageMaker AI principal assume the role, applies to all execution roles.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "is the same for all of the execution roles"
+    },
+    {
+     "id": "ae8",
+     "text": "Changing the permissions of a service role might break what the service does.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html",
+     "evidence": "might break the functionality of the service"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-roles-q1",
+     "question": "A training job whose role has only AmazonSageMakerFullAccess cannot read objects in a bucket named research-data. Why?",
+     "options": [
+      "The policy denies every Amazon S3 action to training jobs",
+      "The role needs iam:PassRole to read objects in a bucket",
+      "The policy covers objects only in buckets with certain names"
+     ],
+     "answer": 2,
+     "hint": "Look closely at the name of the bucket.",
+     "claims": [
+      "ae3",
+      "ae2"
+     ],
+     "explanation": "For some S3 actions the policy covers only names containing SageMaker or aws-glue, so attach a policy that grants this bucket."
+    },
+    {
+     "id": "so-roles-q2",
+     "question": "A developer is allowed to call CreateModel but the request fails when it names an execution role. Which permission is needed?",
+     "options": [
+      "iam:CreateRole",
+      "iam:CreateUser",
+      "iam:PassRole"
+     ],
+     "answer": 2,
+     "hint": "The role is being handed to the service.",
+     "claims": [
+      "ae6"
+     ],
+     "explanation": "Handing an execution role to SageMaker AI in a request such as CreateModel requires the iam:PassRole permission."
+    },
+    {
+     "id": "so-roles-q3",
+     "question": "A CreateTrainingJob request reads its input data from Amazon S3. Which identity does SageMaker AI use to reach that data?",
+     "options": [
+      "The execution role named in the request",
+      "The console user who submitted the request",
+      "A service-linked role created for Amazon S3"
+     ],
+     "answer": 0,
+     "hint": "SageMaker AI acts on your behalf through an assumed identity.",
+     "claims": [
+      "ae2",
+      "ae1"
+     ],
+     "explanation": "SageMaker AI assumes the execution role named in the CreateTrainingJob request to reach the data in Amazon S3."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Execution roles",
+      [
+       "An execution role is an IAM role that SageMaker AI assumes to use other AWS services on your behalf. You grant it the permissions for those services and resources. For example, the role named in a CreateTrainingJob request is the one used to reach your Amazon S3 data.",
+       "Every execution role uses the same trust policy, which allows the SageMaker AI service principal to assume it. The permissions you attach differ according to the APIs you call.",
+       "You can pass the role ARN in an API call, or associate the role with a SageMaker AI domain, a user profile or a notebook instance. A console procedure creates a role with the SageMaker AI execution use case, after which you note its ARN."
+      ]
+     ],
+     [
+      "AmazonSageMakerFullAccess",
+      [
+       "The AmazonSageMakerFullAccess managed policy has fairly broad permissions, intended to cover whatever you might do in SageMaker AI.",
+       "For some Amazon S3 actions, the policy covers a bucket or object only if its name contains SageMaker, Sagemaker, sagemaker or aws-glue. Other actions, including s3:ListBucket and s3:CreateBucket, are allowed on any S3 resource.",
+       "To reduce access, write custom policies limited to the actions the role needs. To reach other buckets, attach an additional policy to the role."
+      ]
+     ],
+     [
+      "Passing roles",
+      [
+       "Handing a role to a service requires the iam:PassRole permission. The caller needs it for requests such as CreateModel, CreateTrainingJob, CreateDomain and CreateMonitoringSchedule."
+      ]
+     ],
+     [
+      "Changing a role",
+      [
+       "An administrator can change the permissions of a service role, but doing so might break what the service does. A role can also be assumed by several SageMaker AI identities, such as users, spaces and domains. Modifying it changes the permissions of all of them, and a change of execution role can take some time to propagate."
+      ]
+     ]
+    ],
+    "recap": [
+     "SageMaker AI assumes an execution role to use your resources",
+     "AmazonSageMakerFullAccess is broad; write custom policies to narrow it",
+     "Creating jobs, models and domains needs iam:PassRole"
+    ],
+    "links": {
+     "Execution roles": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "AmazonSageMakerFullAccess": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "Passing roles": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_service-with-iam.html"
+    ]
+   }
+  },
+  {
+   "id": "so-kms",
+   "title": "Encryption at rest and KMS keys",
+   "goal": "Know what is encrypted by default and when you must bring a key.",
+   "claims": [
+    {
+     "id": "ak1",
+     "text": "Studio notebooks, notebook instances, model artefacts and Training, Batch Transform and Processing output are encrypted with SSE-KMS by default.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html",
+     "evidence": "automatically encrypts your data using server-side encryption"
+    },
+    {
+     "id": "ak2",
+     "text": "Without a key in the job request, output written to S3 uses the default S3 KMS key for your role's account.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest-nbi.html",
+     "evidence": "SageMaker AI uses the default AWS KMS key for Amazon S3"
+    },
+    {
+     "id": "ak3",
+     "text": "Cross-account access needs your own customer managed key, because the aws/s3 key cannot be shared across accounts.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html",
+     "evidence": "can't be shared across accounts"
+    },
+    {
+     "id": "ak4",
+     "text": "Without a KMS key, job and endpoint storage volumes are encrypted with a transient key that is discarded immediately.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest-nbi.html",
+     "evidence": "encrypts storage volumes with a transient key and discards it"
+    },
+    {
+     "id": "ak5",
+     "text": "For notebook instances without a key, OS and ML data volumes use a system-managed KMS key.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest-nbi.html",
+     "evidence": "both OS volumes and ML data volumes with a system-managed KMS key"
+    },
+    {
+     "id": "ak6",
+     "text": "Instance types with local storage encrypt it in hardware, and you cannot request a VolumeKmsKeyId for them.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/key-management.html",
+     "evidence": "request a `VolumeKmsKeyId` when using an instance type with local storage"
+    },
+    {
+     "id": "ak7",
+     "text": "For output to an S3 directory bucket (S3 Express One Zone) you cannot name a KMS key; the bucket default applies.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest-nbi.html",
+     "evidence": "when the output\nlocation is an Amazon S3 directory bucket"
+    },
+    {
+     "id": "ak8",
+     "text": "You can use your own keys, including imported BYOK keys, for S3 input and output buckets and ML EBS volumes.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/key-management.html",
+     "evidence": "including bring your own keys (BYOK)"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-kms-q1",
+     "question": "Training output is written to a bucket in another account. Which encryption key should the job request specify?",
+     "options": [
+      "A customer managed KMS key that you control",
+      "The aws/s3 managed key of your own account",
+      "The transient key of the storage volume"
+     ],
+     "answer": 0,
+     "hint": "Not every KMS key can be shared across accounts.",
+     "claims": [
+      "ak3"
+     ],
+     "explanation": "Cross-account access requires a customer managed key, because the aws/s3 key cannot be shared and its key policy cannot be edited."
+    },
+    {
+     "id": "so-kms-q2",
+     "question": "A team wants its own KMS key on the storage of an instance type that includes local Nitro storage. What should it expect?",
+     "options": [
+      "The key encrypts the local disks of the instance",
+      "The key applies to training jobs but not endpoints",
+      "A VolumeKmsKeyId cannot be requested for that type"
+     ],
+     "answer": 2,
+     "hint": "The instance already encrypts this storage in its own way.",
+     "claims": [
+      "ak6"
+     ],
+     "explanation": "Local storage on these instance types is encrypted by a hardware module, and you cannot use your own KMS key for it."
+    },
+    {
+     "id": "so-kms-q3",
+     "question": "A processing job is started without a KMS key. How does SageMaker AI protect its ML storage volume?",
+     "options": [
+      "With a customer managed key that the team must rotate",
+      "With the default aws/s3 key of the account",
+      "With a transient key that is discarded immediately"
+     ],
+     "answer": 2,
+     "hint": "The key does not need to outlive the job's use of it.",
+     "claims": [
+      "ak4"
+     ],
+     "explanation": "For jobs and endpoints with no KMS key, SageMaker AI encrypts the volume with a transient key and discards it immediately."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Default encryption",
+      [
+       "Encryption at rest protects stored data. SageMaker AI uses server-side encryption with AWS KMS keys (SSE-KMS) by default for Studio notebooks, notebook instances, model-building data, model artefacts, and the output of Training, Batch Transform and Processing jobs.",
+       "If a job request names no key, output written to Amazon S3 uses the default S3 KMS key (aws/s3) for your role's account."
+      ]
+     ],
+     [
+      "Storage volumes",
+      [
+       "Jobs, endpoints and notebook instances attach machine learning (ML) storage volumes. For jobs and endpoints without a KMS key, SageMaker AI encrypts the volume with a transient key and discards it immediately. For notebook instances without a key, both the OS and ML data volumes use a system-managed KMS key.",
+       "Some Nitro-based instance types include local storage, which a hardware module on the instance encrypts. You cannot use your own KMS key, or request a VolumeKmsKeyId, for these types."
+      ]
+     ],
+     [
+      "Customer managed keys",
+      [
+       "You can specify your own KMS keys, including imported keys (bring your own key, or BYOK), for S3 input and output buckets and for ML Amazon EBS volumes.",
+       "A customer managed key is required for cross-account access, because the aws/s3 key cannot be shared across accounts and its key policy cannot be edited. When the output bucket belongs to another account, name your key in the job request and make sure the job's execution role has permission to encrypt with it."
+      ]
+     ],
+     [
+      "S3 directory buckets",
+      [
+       "Output to an Amazon S3 Express One Zone directory bucket is handled differently. SageMaker AI sets no encryption configuration and you cannot specify a KMS key, so the default encryption of the bucket applies."
+      ]
+     ]
+    ],
+    "recap": [
+     "SSE-KMS is on by default for notebooks, artefacts and job output",
+     "Cross-account access needs your own customer managed key",
+     "Local instance storage and directory buckets take no KMS key from you"
+    ],
+    "links": {
+     "Default encryption": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html",
+     "Storage volumes": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest-nbi.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest-nbi.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/key-management.html"
+    ]
+   }
+  },
+  {
+   "id": "so-transit",
+   "title": "Encryption in transit",
+   "goal": "Know which traffic is encrypted and what you must switch on.",
+   "claims": [
+    {
+     "id": "at1",
+     "text": "API and console requests go over a secure connection, and TLS 1.3 is recommended.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "evidence": "We recommend that you use TLS 1.3"
+    },
+    {
+     "id": "at2",
+     "text": "Some traffic inside the service is unencrypted, including between nodes of distributed training and processing jobs.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "evidence": "Communications between nodes in distributed training jobs"
+    },
+    {
+     "id": "at3",
+     "text": "You can choose to encrypt traffic between nodes of training and processing clusters.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "evidence": "You can choose to encrypt communication between nodes"
+    },
+    {
+     "id": "at4",
+     "text": "Batch processing has no inter-node communication.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "evidence": "There are no inter-node communications for batch processing"
+    },
+    {
+     "id": "at5",
+     "text": "In the API, set EnableInterContainerTrafficEncryption to True on CreateTrainingJob or CreateHyperParameterTuningJob.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+     "evidence": "`EnableInterContainerTrafficEncryption`"
+    },
+    {
+     "id": "at6",
+     "text": "With a private VPC, the security group needs UDP port 500 and protocol ESP 50 rules that reference itself, added before you enable it.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+     "evidence": "add inbound and outbound rules to your private VPC's security"
+    },
+    {
+     "id": "at7",
+     "text": "It can lengthen training and add cost for some distributed algorithms; single-instance jobs are not affected.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+     "evidence": "doesn't affect training jobs with a single compute instance"
+    },
+    {
+     "id": "at8",
+     "text": "Data protection guidance requires TLS 1.2 to talk to AWS resources.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "evidence": "We require TLS 1.2 and recommend TLS 1.3"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-transit-q1",
+     "question": "A healthcare company runs distributed training. It assumes traffic between nodes is encrypted by default. What is correct?",
+     "options": [
+      "It is always encrypted with TLS 1.3",
+      "It is unencrypted unless encryption is turned on",
+      "It is encrypted only for built-in algorithms"
+     ],
+     "answer": 1,
+     "hint": "Consider which internal traffic is protected without any setting.",
+     "claims": [
+      "at2",
+      "at3"
+     ],
+     "explanation": "Traffic between the nodes of distributed training jobs is unencrypted by default; you can enable inter-container encryption."
+    },
+    {
+     "id": "so-transit-q2",
+     "question": "A team enables inter-container traffic encryption on a training job that uses a single instance. What effect on training time should it expect?",
+     "options": [
+      "No effect, because there is no traffic between instances",
+      "A large increase, because all input data is re-encrypted",
+      "A failed request, because two instances are required"
+     ],
+     "answer": 0,
+     "hint": "Think about how much the instances need to communicate.",
+     "claims": [
+      "at7"
+     ],
+     "explanation": "Encryption can slow distributed training that communicates between instances, but single-instance jobs are not affected."
+    },
+    {
+     "id": "so-transit-q3",
+     "question": "A team will enable inter-container traffic encryption in a private VPC. Which self-referencing security group rules are needed?",
+     "options": [
+      "UDP port 500 and protocol ESP 50",
+      "TCP port 22 and protocol ICMP",
+      "TCP port 443 and UDP port 53"
+     ],
+     "answer": 0,
+     "hint": "One rule names an IP protocol rather than a port.",
+     "claims": [
+      "at6"
+     ],
+     "explanation": "The security group needs inbound and outbound rules for UDP port 500 and ESP protocol 50, with the group itself as the source."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Encryption in transit",
+      [
+       "Encryption in transit protects data while it moves across a network. Requests to the SageMaker AI API and console use a secure connection, and model artefacts are encrypted in transit. TLS 1.2 is required to communicate with AWS resources and TLS 1.3 is recommended."
+      ]
+     ],
+     [
+      "Traffic that is not encrypted",
+      [
+       "Some traffic inside the service platform is unencrypted by default:",
+       "Command and control traffic between the service control plane and training instances, which carries no customer data.",
+       "Traffic between the nodes of distributed training jobs and of distributed processing jobs.",
+       "Batch processing has no traffic between nodes. You can choose to encrypt the traffic between nodes in training and processing clusters, which is the best practice for healthcare use cases."
+      ]
+     ],
+     [
+      "Inter-container traffic encryption",
+      [
+       "For training and hyperparameter tuning jobs you turn this on with inter-container traffic encryption. In the API, set EnableInterContainerTrafficEncryption to True on CreateTrainingJob or CreateHyperParameterTuningJob. The console has a matching option under the network settings.",
+       "With a private VPC, prepare the security group first:",
+       "- Add inbound and outbound rules for UDP port 500, with the security group itself as the source.",
+       "- Add inbound and outbound rules for protocol ESP 50, again referencing the same group.",
+       "- Send the job request with the encryption parameter set to True."
+      ]
+     ],
+     [
+      "Effect on time and cost",
+      [
+       "Encryption can lengthen training, especially with distributed deep learning algorithms, and for affected algorithms it also raises cost. The effect depends on how much the instances communicate. Jobs on a single instance are not affected, and most built-in algorithms, such as XGBoost, DeepAR and linear learner, typically are not either."
+      ]
+     ]
+    ],
+    "recap": [
+     "API and console traffic is encrypted; use TLS 1.3 where possible",
+     "Traffic between job nodes is unencrypted unless you turn it on",
+     "Add UDP 500 and ESP 50 rules before enabling it in a private VPC"
+    ],
+    "links": {
+     "Encryption in transit": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "Traffic that is not encrypted": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "Inter-container traffic encryption": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+     "Effect on time and cost": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-in-transit.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html"
+    ]
+   }
+  },
+  {
+   "id": "so-privatelink",
+   "title": "PrivateLink for SageMaker AI",
+   "goal": "Keep API and inference calls on the AWS network, and see the gap.",
+   "claims": [
+    {
+     "id": "av1",
+     "text": "You can create AWS PrivateLink interface endpoints for the SageMaker API and for SageMaker AI Runtime.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "interface endpoints that are powered by AWS PrivateLink"
+    },
+    {
+     "id": "av2",
+     "text": "With them, VPC traffic to these services needs no internet gateway, NAT device, VPN or Direct Connect.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "without using an internet gateway, NAT device"
+    },
+    {
+     "id": "av3",
+     "text": "With private DNS enabled, the default hostname resolves to your endpoint; otherwise you pass the endpoint URL.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "you don't need to specify\nthe endpoint URL"
+    },
+    {
+     "id": "av4",
+     "text": "A presigned notebook instance URL sends traffic over the public internet; a VPC endpoint alone cannot serve it.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "your traffic will go over the public internet"
+    },
+    {
+     "id": "av5",
+     "text": "Add IAM permissions to stop presigned URLs being usable outside your network.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "you must add IAM permissions to restrict the URL"
+    },
+    {
+     "id": "av6",
+     "text": "An endpoint policy can limit principals, actions and resources, such as invoking one named endpoint only.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "You can create a policy for Amazon VPC endpoints for SageMaker AI"
+    },
+    {
+     "id": "av7",
+     "text": "Endpoint policies are not supported for InvokeEndpoint on FIPS runtime endpoints.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "VPC endpoint policies aren't supported for Federal Information Processing Standard"
+    },
+    {
+     "id": "av8",
+     "text": "For private DNS to resolve, the runtime endpoint must be active in the Availability Zone of your client.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "must ensure that the VPC interface endpoint is activated"
+    },
+    {
+     "id": "av9",
+     "text": "VPC endpoints are charged under AWS PrivateLink pricing.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "Refer to AWS PrivateLink Pricing"
+    },
+    {
+     "id": "av10",
+     "text": "With a restrictive VPC endpoint policy, users can still call other SageMaker API actions from outside the VPC; limiting calls to the VPC takes identity-based IAM policies.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "evidence": "users can still take other SageMaker API actions from outside the VPC"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-privatelink-q1",
+     "question": "An application in a private subnet with no internet path must invoke a SageMaker AI endpoint. What should the architect add?",
+     "options": [
+      "An interface endpoint for SageMaker AI Runtime",
+      "An interface endpoint for the SageMaker API only",
+      "A NAT gateway in a public subnet of the VPC"
+     ],
+     "answer": 0,
+     "hint": "Invoking a model uses a different service from managing it.",
+     "claims": [
+      "av1",
+      "av2"
+     ],
+     "explanation": "A SageMaker AI Runtime interface endpoint carries invocations over the AWS network without any internet gateway or NAT device."
+    },
+    {
+     "id": "so-privatelink-q2",
+     "question": "A VPC has an interface endpoint for the SageMaker API. Users open notebook instances through presigned URLs. What is true of that traffic?",
+     "options": [
+      "It stays inside the VPC endpoint with no further setup",
+      "It stays private if private DNS is enabled on the endpoint",
+      "It goes over the public internet, so restrict URL use with IAM"
+     ],
+     "answer": 2,
+     "hint": "A VPC endpoint does not cover every kind of access.",
+     "claims": [
+      "av4",
+      "av5"
+     ],
+     "explanation": "Presigned notebook instance URL traffic uses the public internet. IAM permissions can limit the URL to your own network."
+    },
+    {
+     "id": "so-privatelink-q3",
+     "question": "Private DNS lookups for a SageMaker AI Runtime VPC endpoint fail for one client. What should the engineer check first?",
+     "options": [
+      "The endpoint is active in the client's Availability Zone",
+      "The client's account has a CloudTrail trail turned on",
+      "The model is registered in SageMaker Model Registry"
+     ],
+     "answer": 0,
+     "hint": "The placement of the endpoint matters.",
+     "claims": [
+      "av8"
+     ],
+     "explanation": "For private DNS to resolve, the runtime VPC endpoint must be activated in the Availability Zone of the client."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Interface VPC endpoints",
+      [
+       "AWS PrivateLink interface endpoints connect your VPC to the SageMaker API and to SageMaker AI Runtime without going over the internet. Traffic stays on the AWS network and needs no internet gateway, NAT device, VPN connection or Direct Connect.",
+       "They are billed at AWS PrivateLink prices.",
+       "In your VPC subnets, an endpoint appears as elastic network interfaces, one or more of them, each using private IP addresses. To reach the APIs from your own network, connect it to the VPC with AWS Site-to-Site VPN or Direct Connect."
+      ]
+     ],
+     [
+      "Private DNS",
+      [
+       "With private DNS hostnames enabled, the default service hostname resolves to your VPC endpoint, so your code does not change. Without it, you pass the endpoint URL in your SDK or AWS CLI calls.",
+       "For private DNS to resolve for the runtime, the VPC endpoint must be activated in the Availability Zone of your client. Otherwise DNS lookups can fail."
+      ]
+     ],
+     [
+      "Endpoint policies",
+      [
+       "A VPC endpoint policy limits which principals can perform which actions on which resources through the endpoint. For instance, it can allow only InvokeEndpoint on one named SageMaker AI endpoint.",
+       "Such a policy governs only calls made through the VPC endpoint. Users can still call other SageMaker API actions from outside the VPC. To restrict calls to those from within the VPC, use identity-based IAM policies.",
+       "Endpoint policies are not supported for InvokeEndpoint on FIPS runtime endpoints."
+      ]
+     ],
+     [
+      "Presigned notebook URLs",
+      [
+       "There is one gap for notebook instances. Traffic to the URL returned by CreatePresignedNotebookInstanceUrl goes over the public internet, and a VPC endpoint alone cannot serve it because the request must pass through the internet gateway.",
+       "By default, users can also share that URL with people outside your corporate network. Add IAM permissions so that the URL works only from within your network."
+      ]
+     ]
+    ],
+    "recap": [
+     "Interface endpoints cover the SageMaker API and Runtime",
+     "Endpoint policies do not restrict calls made outside the VPC",
+     "Presigned notebook URLs use the public internet"
+    ],
+    "links": {
+     "Interface VPC endpoints": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "Private DNS": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "Endpoint policies": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+     "Presigned notebook URLs": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html"
+    ]
+   }
+  },
+  {
+   "id": "so-data",
+   "title": "SageMaker AI data protection, compliance and resilience",
+   "goal": "Say which duties are yours and where to get audit evidence.",
+   "claims": [
+    {
+     "id": "ad1",
+     "text": "Under shared responsibility, AWS protects the global infrastructure and you control the content you host on it.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "evidence": "AWS is\nresponsible for protecting the global infrastructure"
+    },
+    {
+     "id": "ad2",
+     "text": "Keep confidential data out of tags and free-form names, which may be used for billing or diagnostic logs.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "evidence": "used for billing or diagnostic logs"
+    },
+    {
+     "id": "ad3",
+     "text": "For FIPS 140-3 validated modules over the CLI or API, use a FIPS endpoint.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "evidence": "use a FIPS endpoint"
+    },
+    {
+     "id": "ad4",
+     "text": "AWS suggests Amazon Macie to help discover sensitive data stored in S3.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "evidence": "Amazon Macie, which assists in discovering"
+    },
+    {
+     "id": "ad5",
+     "text": "To see whether a service is in scope of a compliance programme, check AWS services in Scope by Compliance Program.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-compliance.html",
+     "evidence": "AWS services in Scope by Compliance Program"
+    },
+    {
+     "id": "ad6",
+     "text": "Third-party audit reports are downloaded from AWS Artifact.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-compliance.html",
+     "evidence": "download third-party audit reports using AWS Artifact"
+    },
+    {
+     "id": "ad7",
+     "text": "Your compliance duty depends on data sensitivity, company objectives and applicable law.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-compliance.html",
+     "evidence": "determined by the sensitivity"
+    },
+    {
+     "id": "ad8",
+     "text": "The new AWS sign-up experience is not designed for regulated workloads.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-compliance.html",
+     "evidence": "is not designed for regulated workloads"
+    },
+    {
+     "id": "ad9",
+     "text": "Regions have several isolated Availability Zones that applications can fail over between.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/disaster-recovery-resiliency.html",
+     "evidence": "multiple physically separated and isolated"
+    },
+    {
+     "id": "ad10",
+     "text": "SageMaker AI adds some features of its own for data resiliency and backup on top of this infrastructure.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/disaster-recovery-resiliency.html",
+     "evidence": "help support your data resiliency and backup needs"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-data-q1",
+     "question": "An auditor asks for third-party audit reports about AWS compliance. Where should the team download them?",
+     "options": [
+      "Amazon Macie",
+      "AWS Artifact",
+      "AWS CloudTrail"
+     ],
+     "answer": 1,
+     "hint": "One service exists to supply compliance documents.",
+     "claims": [
+      "ad6"
+     ],
+     "explanation": "Third-party audit reports can be downloaded from AWS Artifact and used as evidence."
+    },
+    {
+     "id": "so-data-q2",
+     "question": "A developer wants to put customer email addresses in SageMaker AI resource tags. What should the architect advise?",
+     "options": [
+      "Do not, because tag data may appear in billing or logs",
+      "Allow it, because tags are encrypted like secrets",
+      "Allow it, if the resources are in a European Region"
+     ],
+     "answer": 0,
+     "hint": "Consider where text in tags and names might travel.",
+     "claims": [
+      "ad2"
+     ],
+     "explanation": "Sensitive information should be kept out of tags and name fields, because that data may be used for billing or diagnostic logs."
+    },
+    {
+     "id": "so-data-q3",
+     "question": "A team asks what determines its compliance responsibility when using SageMaker AI. What is the correct answer?",
+     "options": [
+      "Its data sensitivity, company objectives and applicable laws",
+      "The instance types that it chooses for training and hosting",
+      "Nothing on its side, because AWS holds all the obligations"
+     ],
+     "answer": 0,
+     "hint": "Compliance is part of the shared responsibility model.",
+     "claims": [
+      "ad7",
+      "ad1"
+     ],
+     "explanation": "The customer's compliance responsibility depends on how sensitive the data is, the company's objectives and the laws that apply."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Shared responsibility",
+      [
+       "Data protection for SageMaker AI follows the AWS shared responsibility model. AWS protects the global infrastructure that runs the AWS Cloud. You remain in control of the content you host on it, and you handle the security configuration and management tasks for the services you use."
+      ]
+     ],
+     [
+      "Protecting your data",
+      [
+       "Recommended measures include multi-factor authentication on each account, individual users with only the permissions their jobs need, and activity logging with AWS CloudTrail. TLS 1.2 is required for communicating with AWS resources.",
+       "Keep confidential or sensitive information out of tags and free-form fields such as names, because that data may be used for billing or diagnostic logs.",
+       "Amazon Macie can help discover and secure sensitive data stored in Amazon S3. If you need FIPS 140-3 validated cryptographic modules over the AWS CLI or API, use a FIPS endpoint."
+      ]
+     ],
+     [
+      "Compliance",
+      [
+       "Your compliance responsibility depends on how sensitive your data is, your company's compliance objectives and the laws and regulations that apply.",
+       "To check whether a service is in scope of a particular programme, see AWS services in Scope by Compliance Program. Third-party audit reports can be downloaded from AWS Artifact as evidence.",
+       "The new AWS sign-up experience is not designed for regulated workloads. For those, use the advanced sign-up or activate advanced features for your AWS environment."
+      ]
+     ],
+     [
+      "Resilience",
+      [
+       "The AWS global infrastructure is organised into Regions, each with multiple physically separated and isolated Availability Zones connected by redundant networking. You can design applications and databases that fail over between zones automatically without interruption.",
+       "SageMaker AI also offers several features of its own to support your data resiliency and backup needs."
+      ]
+     ]
+    ],
+    "recap": [
+     "AWS protects the infrastructure; you control your content",
+     "Keep sensitive data out of tags and name fields",
+     "Get audit reports from AWS Artifact"
+    ],
+    "links": {
+     "Shared responsibility": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "Protecting your data": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "Compliance": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-compliance.html",
+     "Resilience": "https://docs.aws.amazon.com/sagemaker/latest/dg/disaster-recovery-resiliency.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/data-protection.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-compliance.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/disaster-recovery-resiliency.html"
+    ]
+   }
+  },
+  {
+   "id": "so-cost",
+   "title": "SageMaker AI cost levers",
+   "goal": "Pick the cheaper inference mode and know what keeps billing.",
+   "claims": [
+    {
+     "id": "ac1",
+     "text": "With real-time inference you pay for the instance.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "You pay for using the instance"
+    },
+    {
+     "id": "ac2",
+     "text": "For batch inference you pay for the instance for the length of the job.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "You pay for the instance for the duration"
+    },
+    {
+     "id": "ac3",
+     "text": "A SageMaker AI Savings Plan is a one or three year commitment in $/hour, with savings of up to 64%.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "help reduce your costs by up to 64%"
+    },
+    {
+     "id": "ac4",
+     "text": "The plan applies across eligible usage such as training, processing and real-time inference, regardless of instance family, size or Region.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "family, size, or Region"
+    },
+    {
+     "id": "ac5",
+     "text": "Multi-model or multi-container endpoints let under-used models share instances.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "to share the instance across multiple models or containers"
+    },
+    {
+     "id": "ac6",
+     "text": "Autoscaling removes unneeded instances for real-time and asynchronous inference.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "removes unnecessary instances"
+    },
+    {
+     "id": "ac7",
+     "text": "The Studio interface has no extra charge, but attached EBS or EFS volumes and launched jobs and resources cost money.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-cost.html",
+     "evidence": "no additional charge for using the Amazon SageMaker Studio UI"
+    },
+    {
+     "id": "ac8",
+     "text": "Launching a JupyterLab application incurs cost even if nothing is run in it.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-cost.html",
+     "evidence": "even if no resources or jobs launched"
+    },
+    {
+     "id": "ac9",
+     "text": "On-demand serverless inference suits synchronous, spiky traffic that can accept p99 latency variation; you pay for request duration, not idle resources.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "only pay for the duration of the inference request"
+    },
+    {
+     "id": "ac10",
+     "text": "Asynchronous inference suits latency-insensitive, cost-sensitive work on up to 1 GB of data, and can scale down to zero.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "evidence": "scale down to zero to save additional costs"
+    },
+    {
+     "id": "ac11",
+     "text": "Provisioned Concurrency on a serverless endpoint adds a usage charge based on memory, duration provisioned and amount of concurrency.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+     "evidence": "You also pay for Provisioned Concurrency usage, based on the memory configured"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-cost-q1",
+     "question": "Several real-time models run on separate endpoints whose instances are mostly idle. Which change should reduce cost?",
+     "options": [
+      "Host them together on a multi-model or multi-container endpoint",
+      "Move each model to its own endpoint on a larger instance type",
+      "Add more instances to the endpoint that serves each model"
+     ],
+     "answer": 0,
+     "hint": "Think about how under-used models could use capacity jointly.",
+     "claims": [
+      "ac5"
+     ],
+     "explanation": "Multi-model and multi-container endpoints let under-used models share instances."
+    },
+    {
+     "id": "so-cost-q2",
+     "question": "A user launches a JupyterLab application in Studio, runs nothing and leaves it open. What should the team expect on the bill?",
+     "options": [
+      "No charge, because the Studio interface is free",
+      "A charge, because the launched application incurs cost",
+      "No charge until the user starts a training job there"
+     ],
+     "answer": 1,
+     "hint": "The Studio interface and an application are billed differently.",
+     "claims": [
+      "ac8",
+      "ac7"
+     ],
+     "explanation": "The Studio interface has no extra charge, but a launched JupyterLab application costs money even if nothing is run in it."
+    },
+    {
+     "id": "so-cost-q3",
+     "question": "A team with a SageMaker AI Savings Plan moves its eligible workloads to another instance family and Region. Does the plan still apply?",
+     "options": [
+      "Only if the new instances stay in the same family",
+      "Yes, it applies regardless of instance family or Region",
+      "No, it is tied to the Region where it was bought"
+     ],
+     "answer": 1,
+     "hint": "The commitment is measured in dollars per hour.",
+     "claims": [
+      "ac3",
+      "ac4"
+     ],
+     "explanation": "A SageMaker AI Savings Plan applies to eligible usage regardless of instance family, size or Region."
+    },
+    {
+     "id": "so-cost-q4",
+     "question": "Synchronous inference traffic is spiky and can tolerate variation in p99 latency. Which option avoids paying for idle resources?",
+     "options": [
+      "Provisioned real-time inference",
+      "Offline batch transform inference",
+      "On-demand serverless inference"
+     ],
+     "answer": 2,
+     "hint": "Look for billing that follows the requests themselves.",
+     "claims": [
+      "ac9",
+      "ac1",
+      "ac2"
+     ],
+     "explanation": "On-demand serverless inference charges for the duration of requests rather than idle resources and suits spiky synchronous traffic."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Inference options",
+      [
+       "SageMaker AI cost depends largely on how you run inference, the process of getting predictions from a model. Match the option to the workload:",
+       "Real-time inference suits low-latency, predictable traffic. You pay for the instance.",
+       "Serverless inference (on demand) suits synchronous, spiky traffic that can accept variation in p99 latency. You pay for the duration of requests, not for idle resources.",
+       "Asynchronous inference suits latency-insensitive, cost-sensitive work on up to 1 GB of data, and can scale down to zero.",
+       "Batch inference suits offline processing of large data sets. You pay for the instance for the length of the job.",
+       "On a serverless endpoint, optional Provisioned Concurrency keeps capacity warm. It adds a usage charge based on the memory configured, the duration provisioned and the amount of concurrency."
+      ]
+     ],
+     [
+      "Reducing instance cost",
+      [
+       "Autoscaling removes unneeded instances for real-time and asynchronous inference when demand falls. Multi-model and multi-container endpoints let under-used models share instances."
+      ]
+     ],
+     [
+      "Savings Plans",
+      [
+       "With a SageMaker AI Savings Plan, you commit for one or three years to a steady level of usage, expressed in $/hour. It can reduce costs by up to 64%. It applies automatically to eligible usage, such as training, processing and real-time inference, regardless of instance family, size or Region."
+      ]
+     ],
+     [
+      "What keeps billing in Studio",
+      [
+       "The Studio interface has no additional charge. The following do incur costs:",
+       "Amazon EBS or Amazon EFS volumes mounted with your applications.",
+       "Jobs and resources that users launch from Studio applications.",
+       "A launched JupyterLab application, even if nothing is run in it."
+      ]
+     ]
+    ],
+    "recap": [
+     "Choose real-time, serverless, asynchronous or batch by workload",
+     "Savings Plans cut eligible usage costs by up to 64%",
+     "A launched JupyterLab app costs money even when unused"
+    ],
+    "links": {
+     "Reducing instance cost": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "Savings Plans": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "What keeps billing in Studio": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-cost.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-cost.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+    ]
+   }
+  },
+  {
+   "id": "so-budgets",
+   "title": "Tracking SageMaker AI spend",
+   "goal": "Tag resources and alert before the budget is exceeded.",
+   "claims": [
+    {
+     "id": "ab1",
+     "text": "The Machine Learning Lens suggests AWS Budgets for SageMaker AI costs across development, training and hosting.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "Budgets to monitor your Amazon SageMaker AI costs"
+    },
+    {
+     "id": "ab2",
+     "text": "A budget can track the whole service or specific tagged resources.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "track specific services (such as SageMaker AI) or specific"
+    },
+    {
+     "id": "ab3",
+     "text": "Thresholds on actual and forecast cost can notify you before you overspend.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "forecasted costs to receive notifications"
+    },
+    {
+     "id": "ab4",
+     "text": "Tags must be activated as cost allocation tags in the Billing and Cost Management console.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "activate your tags as cost allocation tags"
+    },
+    {
+     "id": "ab5",
+     "text": "Newly activated tags can take up to 24 hours to appear.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "up to 24 hours"
+    },
+    {
+     "id": "ab6",
+     "text": "Activated tags let you filter and group costs in Cost Explorer.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "group costs in AWS Cost Explorer"
+    },
+    {
+     "id": "ab7",
+     "text": "AWS Cost Anomaly Detection can flag unusual spending.",
+     "source": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html",
+     "evidence": "Cost Anomaly Detection to automatically identify"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-budgets-q1",
+     "question": "A team tagged its endpoints a week ago, but Cost Explorer cannot group costs by the tag. What was most likely missed?",
+     "options": [
+      "Creating an AWS Budgets alert for it",
+      "Activating it as a cost allocation tag",
+      "Setting up Cost Anomaly Detection"
+     ],
+     "answer": 1,
+     "hint": "Applying a tag to a resource is only the first step.",
+     "claims": [
+      "ab4",
+      "ab6"
+     ],
+     "explanation": "Tags must be activated as cost allocation tags in the Billing and Cost Management console before cost tools can group by them."
+    },
+    {
+     "id": "so-budgets-q2",
+     "question": "A manager wants to be warned before month end if SageMaker AI spend is on course to exceed the budget. What should the team configure?",
+     "options": [
+      "A budget threshold on actual cost only",
+      "A budget threshold on forecasted cost",
+      "A service quota on training instances"
+     ],
+     "answer": 1,
+     "hint": "The warning must look ahead rather than back.",
+     "claims": [
+      "ab3"
+     ],
+     "explanation": "A threshold on forecasted cost notifies you before the budget is actually exceeded, leaving time to adjust usage."
+    },
+    {
+     "id": "so-budgets-q3",
+     "question": "A company wants unusual SageMaker AI spending patterns identified automatically. Which service should it use?",
+     "options": [
+      "AWS Cost Anomaly Detection",
+      "SageMaker Model Registry",
+      "AWS Service Quotas"
+     ],
+     "answer": 0,
+     "hint": "The service looks for behaviour that is out of the ordinary.",
+     "claims": [
+      "ab7"
+     ],
+     "explanation": "AWS Cost Anomaly Detection identifies unusual spending patterns automatically and can alert the relevant people."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Budgets",
+      [
+       "AWS Budgets sets custom budgets and sends alerts as spending approaches them. The Machine Learning Lens suggests using it to monitor SageMaker AI costs across development, training and hosting.",
+       "A budget can track the whole service or only specific tagged resources. Set thresholds on both actual and forecast cost, so that you are notified before the budget is exceeded and have time to adjust resource usage.",
+       "Budgets are tracked in the AWS Budgets console. Assigning a person or team to watch costs, and reviewing them regularly, is also recommended."
+      ]
+     ],
+     [
+      "Resource tagging",
+      [
+       "Tags are labels on resources that let you divide costs, for example by project or environment. Apply a consistent set to notebook instances, training jobs, models, endpoints and related resources such as Amazon S3 buckets for datasets. Suggested mandatory tags are Project, BusinessUnit, Environment and Owner."
+      ]
+     ],
+     [
+      "Cost allocation tags and analysis",
+      [
+       "Tagging a resource is not enough on its own. Each tag must also be activated for cost allocation, which is done in the AWS Billing and Cost Management console. Newly activated tags can take up to 24 hours to appear in cost management tools.",
+       "Once activated, the tags can filter and group costs in AWS Cost Explorer and other reporting tools. Cost Explorer shows spending over time and helps identify cost spikes.",
+       "The same tags let you allocate costs to particular projects or business units, covering development notebooks, training jobs and deployment endpoints."
+      ]
+     ],
+     [
+      "Anomaly detection",
+      [
+       "AWS Cost Anomaly Detection identifies unusual spending patterns automatically and can alert the relevant people. Machine learning costs can rise unexpectedly, for instance through long training times or inefficient use of resources."
+      ]
+     ]
+    ],
+    "recap": [
+     "Set budget alerts on both actual and forecast cost",
+     "Activate tags as cost allocation tags; allow up to 24 hours",
+     "Cost Anomaly Detection flags unusual spending"
+    ],
+    "links": {},
+    "sources": [
+     "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp12.html"
+    ]
+   }
+  },
+  {
+   "id": "so-setup",
+   "title": "Setting up SageMaker AI",
+   "goal": "Get from a new account to a working domain safely.",
+   "claims": [
+    {
+     "id": "as1",
+     "text": "An AWS account is the one required prerequisite.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "evidence": "**Required**: You will need to create an Amazon Web Services"
+    },
+    {
+     "id": "as2",
+     "text": "An administrative user is highly recommended.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "evidence": "We highly recommend that you"
+    },
+    {
+     "id": "as3",
+     "text": "Configuring the AWS CLI is optional.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "evidence": "**Optional**: Configure the AWS Command Line Interface"
+    },
+    {
+     "id": "as4",
+     "text": "Use the advanced AWS sign-up for full control over where content is stored or for regulated workloads such as HIPAA or FedRAMP.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "evidence": "regulated workloads such as HIPAA or FedRAMP"
+    },
+    {
+     "id": "as5",
+     "text": "If you write your own policy for setup, it needs the documented permissions to create a domain.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "evidence": "these permissions are required to\ncreate a domain"
+    },
+    {
+     "id": "as6",
+     "text": "You can create an execution role directly while creating a domain or a notebook instance.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "create an execution role directly when you create"
+    },
+    {
+     "id": "as7",
+     "text": "The documented console procedure attaches AmazonSageMakerFullAccess to the new role.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
+     "evidence": "is\n   automatically attached to the role"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-setup-q1",
+     "question": "A company is preparing to set up SageMaker AI. Which item is the one required prerequisite?",
+     "options": [
+      "An AWS account",
+      "A configured AWS CLI",
+      "A custom execution role"
+     ],
+     "answer": 0,
+     "hint": "The other items are optional or can be created later.",
+     "claims": [
+      "as1",
+      "as3"
+     ],
+     "explanation": "An AWS account is the only required prerequisite. The AWS CLI is optional and an execution role can be created during setup."
+    },
+    {
+     "id": "so-setup-q2",
+     "question": "A company creating an account for a HIPAA-regulated workload needs full control of its configuration. Which sign-up should it use?",
+     "options": [
+      "Sign up with preconfigured defaults",
+      "Sign up for AWS (advanced)",
+      "Sign up through SageMaker quick setup"
+     ],
+     "answer": 1,
+     "hint": "Regulated workloads need control over configuration and content.",
+     "claims": [
+      "as4"
+     ],
+     "explanation": "The advanced AWS sign-up gives full control of account configuration and content location and is for regulated workloads."
+    },
+    {
+     "id": "so-setup-q3",
+     "question": "An engineer creates an execution role with the documented console procedure for SageMaker AI. Which policy does it attach?",
+     "options": [
+      "AdministratorAccess",
+      "AmazonS3FullAccess",
+      "AmazonSageMakerFullAccess"
+     ],
+     "answer": 2,
+     "hint": "It is a broad managed policy named after the service.",
+     "claims": [
+      "as7"
+     ],
+     "explanation": "The console procedure attaches AmazonSageMakerFullAccess; create a more granular role if the use case requires it."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Prerequisites",
+      [
+       "Setting up SageMaker AI starts with an AWS account, which is the one required prerequisite. It is highly recommended to create an administrative user to manage the account's resources. Configuring the AWS CLI is optional, for those who intend to manage resources from the command line.",
+       "An administrative user follows IAM security best practice, and much of the SageMaker AI developer guide assumes that you have one."
+      ]
+     ],
+     [
+      "Signing up for AWS",
+      [
+       "There are two ways to sign up. Use Sign up for AWS (advanced) when you need full control of the account configuration and of content location, or when workloads are regulated, for example under HIPAA or FedRAMP. The other option is for new users who want to use an existing login and start with preconfigured defaults in select Regions."
+      ]
+     ],
+     [
+      "Permissions and domain setup",
+      [
+       "A domain is the environment in which you and your users work in SageMaker AI. The administrative user needs permission to create it, including the permissions in AmazonSageMakerFullAccess and further documented permissions. If you write your own policy, include those required to create a domain. A domain that uses IAM Identity Center authentication needs additional permissions.",
+       "Quick setup is the fastest route for individual users and uses default settings. Custom setup is for enterprise administrators who are setting up many users or an organisation."
+      ]
+     ],
+     [
+      "Execution role",
+      [
+       "SageMaker AI needs an execution role to act on your behalf. You can create one directly while creating a domain or a notebook instance. The console procedure for creating a role attaches AmazonSageMakerFullAccess to it. That policy is broad, so create a more granular role if your use case requires it."
+      ]
+     ]
+    ],
+    "recap": [
+     "Only an AWS account is required; an admin user is recommended",
+     "Use advanced sign-up for regulated workloads",
+     "The console procedure attaches AmazonSageMakerFullAccess"
+    ],
+    "links": {
+     "Prerequisites": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "Signing up for AWS": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "Permissions and domain setup": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "Execution role": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-set-up.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html"
+    ]
+   }
+  },
+  {
+   "id": "so-logs",
+   "title": "CloudWatch Logs for SageMaker AI",
+   "goal": "Find a failing job's output and control how long it is kept.",
+   "claims": [
+    {
+     "id": "al1",
+     "text": "What containers and lifecycle scripts write to stdout or stderr is also sent to CloudWatch Logs.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "`stdout` or `stderr` is also sent to Amazon CloudWatch Logs"
+    },
+    {
+     "id": "al2",
+     "text": "Logs are kept indefinitely by default; you can set retention per log group.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "stored in CloudWatch Logs indefinitely"
+    },
+    {
+     "id": "al3",
+     "text": "Training job logs go to the /aws/sagemaker/TrainingJobs log group.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "`/aws/sagemaker/TrainingJobs`"
+    },
+    {
+     "id": "al4",
+     "text": "Endpoint logs go to /aws/sagemaker/Endpoints/[EndpointName], with streams by variant and instance.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "`/aws/sagemaker/Endpoints/[EndpointName]`"
+    },
+    {
+     "id": "al5",
+     "text": "Studio app logs are in /aws/sagemaker/studio.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "`/aws/sagemaker/studio`"
+    },
+    {
+     "id": "al6",
+     "text": "Notebook instance logs, including jupyter.log, are in /aws/sagemaker/NotebookInstances.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "`[notebook-instance-name]/jupyter.log`"
+    },
+    {
+     "id": "al7",
+     "text": "Processing and batch transform jobs have their own ProcessingJobs and TransformJobs groups.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "evidence": "`/aws/sagemaker/TransformJobs`"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-logs-q1",
+     "question": "A SageMaker AI training script writes a stack trace to stderr and the job fails. Where should the engineer look?",
+     "options": [
+      "The CloudTrail event history for the Region",
+      "The /aws/sagemaker/TrainingJobs log group",
+      "The /aws/sagemaker/ProcessingJobs log group"
+     ],
+     "answer": 1,
+     "hint": "Script output is logged rather than recorded as an API event.",
+     "claims": [
+      "al1",
+      "al3",
+      "al7"
+     ],
+     "explanation": "Output sent to stdout or stderr goes to CloudWatch Logs, and training jobs use the /aws/sagemaker/TrainingJobs log group."
+    },
+    {
+     "id": "so-logs-q2",
+     "question": "A team notices that CloudWatch Logs storage for SageMaker AI keeps growing. What explains this?",
+     "options": [
+      "Logs are kept until the endpoint is next updated",
+      "Logs are copied to every Region by default",
+      "Logs are kept indefinitely unless retention is set"
+     ],
+     "answer": 2,
+     "hint": "Consider the default retention behaviour.",
+     "claims": [
+      "al2"
+     ],
+     "explanation": "CloudWatch Logs keeps data indefinitely by default, so set a retention period on each log group that should expire."
+    },
+    {
+     "id": "so-logs-q3",
+     "question": "A user's Studio application fails to start correctly. Which CloudWatch Logs log group holds Studio application logs?",
+     "options": [
+      "/aws/sagemaker/NotebookInstances",
+      "/aws/sagemaker/studio",
+      "/aws/sagemaker/TransformJobs"
+     ],
+     "answer": 1,
+     "hint": "The group is named after the product in question.",
+     "claims": [
+      "al5",
+      "al6"
+     ],
+     "explanation": "Studio application logs are in /aws/sagemaker/studio, with streams by domain, user profile and application."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "CloudWatch Logs",
+      [
+       "Amazon CloudWatch Logs collects the output of SageMaker AI workloads for debugging and for tracking progress. Output that goes to stdout or stderr is sent there as well. This covers algorithm containers, model containers and the lifecycle configurations of notebook instances.",
+       "Log data serves two purposes: finding the cause of a failure and analysing how a job is progressing."
+      ]
+     ],
+     [
+      "Log groups for jobs",
+      [
+       "Logs are organised into log groups, each containing log streams. Jobs have a group per job type:",
+       "Training jobs: /aws/sagemaker/TrainingJobs, with streams named by job and instance.",
+       "Processing jobs: /aws/sagemaker/ProcessingJobs.",
+       "Batch transform jobs: /aws/sagemaker/TransformJobs.",
+       "Model compilation jobs, labelling jobs and Inference Recommender jobs also have their own groups. Streams are named after the job, and training jobs have a separate stream for each instance in the cluster."
+      ]
+     ],
+     [
+      "Endpoints, Studio and notebooks",
+      [
+       "Each endpoint has its own group, /aws/sagemaker/Endpoints/[EndpointName], with streams by production variant and instance. Asynchronous Inference endpoints add a data-log stream.",
+       "Studio application logs are in /aws/sagemaker/studio, with streams by domain, user profile and application.",
+       "Notebook instance logs are in /aws/sagemaker/NotebookInstances. This group holds jupyter.log and the output of lifecycle configurations.",
+       "Asynchronous Inference and batch transform can also write data-log streams, and Inference Pipelines name their streams by container. If you give no container names, they are numbered container-1, container-2 and so on."
+      ]
+     ],
+     [
+      "Retention",
+      [
+       "By default, CloudWatch Logs keeps log data indefinitely. To limit how long it is stored, set a retention period on each log group. Retention is configured per group, so apply it to each one that you want to expire."
+      ]
+     ]
+    ],
+    "recap": [
+     "Container stdout and stderr go to CloudWatch Logs",
+     "Each job type and each endpoint has its own log group",
+     "Logs are kept indefinitely unless you set retention"
+    ],
+    "links": {
+     "CloudWatch Logs": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "Log groups for jobs": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "Endpoints, Studio and notebooks": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "Retention": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
+    ]
+   }
+  },
+  {
+   "id": "so-metrics",
+   "title": "CloudWatch metrics for SageMaker AI",
+   "goal": "Read endpoint and job metrics, and know their limits.",
+   "claims": [
+    {
+     "id": "am1",
+     "text": "CloudWatch keeps the statistics for 15 months, while console search only finds metrics updated in the last 2 weeks.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "These statistics are kept for 15 months"
+    },
+    {
+     "id": "am2",
+     "text": "Endpoint instance metrics such as CPU, memory and GPU use are in the /aws/sagemaker/Endpoints namespace.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "`/aws/sagemaker/Endpoints` namespace"
+    },
+    {
+     "id": "am3",
+     "text": "Invocation metrics such as Invocations and errors are in the AWS/SageMaker namespace.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "`AWS/SageMaker` namespace"
+    },
+    {
+     "id": "am4",
+     "text": "ModelLatency is the time the model takes to respond; OverheadLatency is what SageMaker AI adds. Both are in microseconds.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "interval of time added to the time taken to respond"
+    },
+    {
+     "id": "am5",
+     "text": "CPUUtilization sums the cores, so four CPUs range from 0% to 400%.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "range is 0%\u2013400%"
+    },
+    {
+     "id": "am6",
+     "text": "Metrics are at 1-minute frequency; MetricPublishFrequencyInSeconds can set endpoint publishing as low as 10 seconds.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "`MetricPublishFrequencyInSeconds`"
+    },
+    {
+     "id": "am7",
+     "text": "EnableEnhancedMetrics set to True adds per-instance and GPU dimensions.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "additional dimensions `InstanceId` and `AcceleratorId`"
+    },
+    {
+     "id": "am8",
+     "text": "For invocation metrics, changing the publishing frequency requires EnableEnhancedMetrics to be True.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "For invocation metrics, this setting requires"
+    },
+    {
+     "id": "am9",
+     "text": "Processing, training and transform job metrics are under /aws/sagemaker namespaces named for each job type.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "`/aws/sagemaker/TrainingJobs`, and `/aws/sagemaker/TransformJobs`"
+    },
+    {
+     "id": "am10",
+     "text": "DiskUtilization is not supported for batch transform jobs.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "evidence": "This metric is not supported for batch transform jobs"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-metrics-q1",
+     "question": "CPUUtilization for an endpoint instance with four CPUs shows 250%. How should the engineer read this?",
+     "options": [
+      "It is valid, as the metric sums cores and can reach 400%",
+      "It is a fault, as the metric cannot be higher than 100%",
+      "It is an average taken across four separate instances"
+     ],
+     "answer": 0,
+     "hint": "Consider how the value is calculated across CPUs.",
+     "claims": [
+      "am5"
+     ],
+     "explanation": "CPUUtilization adds up all cores, so an instance with four CPUs ranges from 0% to 400%."
+    },
+    {
+     "id": "so-metrics-q2",
+     "question": "An endpoint responds slowly. Which metric shows the time the model itself takes to respond?",
+     "options": [
+      "OverheadLatency",
+      "ModelLatency",
+      "Invocations"
+     ],
+     "answer": 1,
+     "hint": "One latency metric measures the platform's own share.",
+     "claims": [
+      "am4"
+     ],
+     "explanation": "ModelLatency measures the model's response time, while OverheadLatency measures the time added by SageMaker AI."
+    },
+    {
+     "id": "so-metrics-q3",
+     "question": "A team wants endpoint invocation metrics published every 10 seconds. What must it set besides MetricPublishFrequencyInSeconds?",
+     "options": [
+      "EnableEnhancedMetrics set to True",
+      "A CloudTrail data event selector",
+      "A CloudWatch alarm on Invocations"
+     ],
+     "answer": 0,
+     "hint": "Invocation metrics carry an extra condition.",
+     "claims": [
+      "am8",
+      "am6"
+     ],
+     "explanation": "For invocation metrics, changing the publishing frequency also requires EnableEnhancedMetrics to be True."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "CloudWatch metrics",
+      [
+       "Amazon CloudWatch turns raw data from SageMaker AI into near real-time metrics that you can graph and set alarms on. Statistics are kept for 15 months, but console search finds only metrics updated in the last 2 weeks. To graph an older one, specify its exact name.",
+       "Alarms can watch for thresholds and then send notifications or take actions."
+      ]
+     ],
+     [
+      "Endpoint instance and invocation metrics",
+      [
+       "Instance metrics, such as CPU, memory and GPU use, are in the /aws/sagemaker/Endpoints namespace. CPUUtilization adds up all cores, so an instance with four CPUs ranges from 0% to 400%.",
+       "Request metrics, such as Invocations and error counts, are in the AWS/SageMaker namespace. ModelLatency is the time the model takes to respond. OverheadLatency is the time that SageMaker AI overheads add. Both are measured in microseconds.",
+       "Errors are split into Invocation4XXErrors and Invocation5XXErrors, counting responses where the model returned a 4xx or 5xx HTTP code. Invocations counts the InvokeEndpoint requests sent to a model endpoint, and is read with the Sum statistic."
+      ]
+     ],
+     [
+      "Frequency and detail",
+      [
+       "Endpoint metrics are available at 1-minute frequency. The MetricPublishFrequencyInSeconds setting can publish them as often as every 10 seconds. For invocation metrics, this also requires EnableEnhancedMetrics to be True.",
+       "Setting EnableEnhancedMetrics to True also adds dimensions for individual instances, and for individual GPUs on GPU metrics."
+      ]
+     ],
+     [
+      "Job metrics",
+      [
+       "Processing, training and batch transform jobs publish to /aws/sagemaker/ProcessingJobs, /aws/sagemaker/TrainingJobs and /aws/sagemaker/TransformJobs, at 1-minute frequency. DiskUtilization is not supported for batch transform jobs. For jobs on several instances, the default CloudWatch view shows the average across instances."
+      ]
+     ]
+    ],
+    "recap": [
+     "Metrics are kept 15 months; console search covers the last 2 weeks",
+     "Model and overhead latency are reported in microseconds",
+     "EnableEnhancedMetrics adds per-instance and per-GPU detail"
+    ],
+    "links": {
+     "CloudWatch metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "Endpoint instance and invocation metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "Frequency and detail": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "Job metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html"
+    ]
+   }
+  },
+  {
+   "id": "so-cloudtrail",
+   "title": "Auditing SageMaker AI with CloudTrail",
+   "goal": "Know which calls are logged by default.",
+   "claims": [
+    {
+     "id": "au1",
+     "text": "SageMaker AI control plane operations are logged as management events, which CloudTrail records by default.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "logs all Amazon SageMaker AI control plane operations as management events"
+    },
+    {
+     "id": "au2",
+     "text": "Data events such as InvokeEndpoint are not logged by default.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "CloudTrail doesn\u2019t log\ndata events"
+    },
+    {
+     "id": "au3",
+     "text": "Data events carry additional charges.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "Additional charges apply for data events"
+    },
+    {
+     "id": "au4",
+     "text": "Data events can be selected for endpoints, jobs and training sessions.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "| **SageMaker training sessions** |"
+    },
+    {
+     "id": "au5",
+     "text": "InvokeEndpoint and InvokeEndpointAsync events do not log request parameters.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "API calls don't log the request parameters"
+    },
+    {
+     "id": "au6",
+     "text": "Training session calls redact request and response bodies, including prompts.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "HIDDEN_DUE_TO_SECURITY_REASONS"
+    },
+    {
+     "id": "au7",
+     "text": "Event history shows the past 90 days of management events and does not record data events.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "past 90 days of recorded management events"
+    },
+    {
+     "id": "au8",
+     "text": "For an ongoing record beyond 90 days, create a trail.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "create a trail or a"
+    },
+    {
+     "id": "au10",
+     "text": "CloudTrail Lake closed to new customers on 31 May 2026; existing customers can keep using it.",
+     "source": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html",
+     "evidence": "no longer be open to new customers starting on May 31, 2026"
+    },
+    {
+     "id": "au9",
+     "text": "Automatic model tuning also logs non-API events, with eventType AwsServiceEvent.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "evidence": "`AwsServiceEvent` instead of `AwsApiCall`"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-cloudtrail-q1",
+     "question": "A security team needs a record of who invoked a SageMaker AI endpoint. What should be configured?",
+     "options": [
+      "Nothing, as Event history already records invocations",
+      "Enhanced CloudWatch metrics for the endpoint",
+      "CloudTrail data event logging for the endpoint"
+     ],
+     "answer": 2,
+     "hint": "Invoking a model is a data plane operation.",
+     "claims": [
+      "au2",
+      "au4",
+      "au7"
+     ],
+     "explanation": "InvokeEndpoint is a data event. Data events are not logged by default and do not appear in Event history."
+    },
+    {
+     "id": "so-cloudtrail-q2",
+     "question": "A team logs InvokeEndpoint data events and expects to see request parameters in them. What will it find?",
+     "options": [
+      "The request parameters are logged in full",
+      "The request parameters are not logged",
+      "The parameters appear only for root users"
+     ],
+     "answer": 1,
+     "hint": "Some details are deliberately left out of these records.",
+     "claims": [
+      "au5"
+     ],
+     "explanation": "CloudTrail events for InvokeEndpoint and InvokeEndpointAsync do not log request parameters."
+    },
+    {
+     "id": "so-cloudtrail-q3",
+     "question": "A company must be able to review SageMaker AI management events from six months earlier. What should it have in place?",
+     "options": [
+      "The CloudTrail Event history for the Region",
+      "A CloudWatch dashboard of endpoint metrics",
+      "A CloudTrail trail delivering logs to Amazon S3"
+     ],
+     "answer": 2,
+     "hint": "Event history only reaches back a limited time.",
+     "claims": [
+      "au7",
+      "au8"
+     ],
+     "explanation": "Event history covers the past 90 days, so a longer record needs a trail that was already delivering log files to Amazon S3."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "CloudTrail and SageMaker AI",
+      [
+       "AWS CloudTrail records actions taken in your account by users, roles and AWS services. Each event shows who made a SageMaker AI request, when it was made and from which IP address. It also shows whether the caller used root, IAM user or temporary credentials, or was another AWS service. Calls from the console and from code are both captured.",
+       "Control plane operations are logged as management events, which CloudTrail records by default. Event history lets you search the past 90 days of management events in a Region at no charge. For an ongoing record beyond that, create a trail that delivers log files to Amazon S3."
+      ]
+     ],
+     [
+      "Data events",
+      [
+       "Data plane operations, such as InvokeEndpoint, are data events. They are not logged by default, do not appear in Event history and carry additional charges. You can select them for endpoints, jobs and training sessions.",
+       "Data events are often high in volume. Advanced event selectors can filter them by eventName, readOnly and resources.ARN, so that only the events that matter to you are logged."
+      ]
+     ],
+     [
+      "What is left out of records",
+      [
+       "Events for InvokeEndpoint, InvokeEndpointAsync, Sample and SampleWithResponseStream do not log request parameters. Training session calls such as ExecuteTrainingOperation redact the request and response bodies, including prompts."
+      ]
+     ],
+     [
+      "Automatic model tuning",
+      [
+       "Tuning jobs can also log events that no API request caused directly, for example when SageMaker AI stops running training jobs. These have an eventType of AwsServiceEvent instead of AwsApiCall."
+      ]
+     ],
+     [
+      "CloudTrail Lake",
+      [
+       "CloudTrail Lake, which queries events with SQL, closed to new customers on 31 May 2026. Existing customers can continue to use it. CloudTrail trails are not affected."
+      ]
+     ]
+    ],
+    "recap": [
+     "Management events are logged by default; data events are not",
+     "InvokeEndpoint logging must be enabled and costs extra",
+     "Create a trail to keep records beyond 90 days"
+    ],
+    "links": {
+     "CloudTrail and SageMaker AI": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "Data events": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "What is left out of records": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "Automatic model tuning": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "CloudTrail Lake": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
+     "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html"
+    ]
+   }
+  },
+  {
+   "id": "so-events",
+   "title": "Reacting to SageMaker AI events",
+   "goal": "Automate on state changes with EventBridge.",
+   "claims": [
+    {
+     "id": "ag1",
+     "text": "SageMaker AI sends status change events to EventBridge in near real time.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "delivered to EventBridge in near real time"
+    },
+    {
+     "id": "ag2",
+     "text": "It may send several events for one state change, which does not necessarily mean an error.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "multiple events to EventBridge for each state change"
+    },
+    {
+     "id": "ag3",
+     "text": "Events cover training, processing, transform and tuning job state changes.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "SageMaker training job state change"
+    },
+    {
+     "id": "ag4",
+     "text": "Endpoint state and endpoint deployment state changes are also sent.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "SageMaker endpoint deployment state change"
+    },
+    {
+     "id": "ag5",
+     "text": "Model package state changes are events too.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "SageMaker model package state change"
+    },
+    {
+     "id": "ag6",
+     "text": "HyperPod cluster node health is one of the event types.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "SageMaker HyperPod cluster node health"
+    },
+    {
+     "id": "ag7",
+     "text": "A matching rule can start targets such as a Lambda function, Step Functions or an SNS topic.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "Activating an AWS Step Functions state machine"
+    },
+    {
+     "id": "ag8",
+     "text": "The deployment state change examples may not work for every endpoint.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "evidence": "may not work for all endpoints"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-events-q1",
+     "question": "A company wants an AWS Lambda function to run whenever a SageMaker AI training job changes to failed. What should it use?",
+     "options": [
+      "A scheduled query over the CloudTrail event history",
+      "An Amazon EventBridge rule on the job state change",
+      "A scheduled check of the Service Quotas console"
+     ],
+     "answer": 1,
+     "hint": "The service can push state changes to you.",
+     "claims": [
+      "ag1",
+      "ag3",
+      "ag7"
+     ],
+     "explanation": "SageMaker AI sends job status changes to EventBridge, where a rule can invoke a Lambda function in near real time."
+    },
+    {
+     "id": "so-events-q2",
+     "question": "An EventBridge rule runs its target twice for one SageMaker AI state change. What should the developer do?",
+     "options": [
+      "Assume that the job itself has run twice",
+      "Delete and recreate the rule to fix the fault",
+      "Design the handler to cope with repeated events"
+     ],
+     "answer": 2,
+     "hint": "Consider whether repeated delivery is expected behaviour.",
+     "claims": [
+      "ag2"
+     ],
+     "explanation": "SageMaker AI might send several events for a single state change, which does not necessarily indicate an error."
+    },
+    {
+     "id": "so-events-q3",
+     "question": "A workflow must start when a model version in the registry changes state. Which event type should the rule match?",
+     "options": [
+      "SageMaker image state change",
+      "HyperPod node health event",
+      "Model package state change"
+     ],
+     "answer": 2,
+     "hint": "Think about which object the registry stores.",
+     "claims": [
+      "ag5"
+     ],
+     "explanation": "Registered model versions are model packages, and SageMaker AI sends model package state changes to EventBridge."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Events in Amazon EventBridge",
+      [
+       "SageMaker AI sends status change events to Amazon EventBridge in near real time. EventBridge is the service that matches events against rules, so you can respond automatically when a resource changes state.",
+       "You write a rule that describes the events of interest and names the action to take when one matches.",
+       "Rules can be created in the EventBridge console or with the put-rule command of the AWS CLI."
+      ]
+     ],
+     [
+      "Event types",
+      [
+       "Events cover state changes for training, processing, batch transform and hyperparameter tuning jobs. They also cover endpoints and endpoint deployments, model packages, models, pipelines and pipeline steps, feature groups, images and model cards.",
+       "For SageMaker HyperPod there are cluster state changes, cluster events and node health events, which report unhealthy nodes and their return to health.",
+       "Failed training, processing and transform job events carry a FailureReason field that describes why the job failed.",
+       "Pipeline step events include a cacheHitResult field when a step used a cached result, and a failureReason field when a step failed.",
+       "Endpoint deployment events also report secondary statuses for each variant, such as Creating, Updating, ActivatingTraffic and Baking."
+      ]
+     ],
+     [
+      "Targets",
+      [
+       "A matching rule can start actions such as:",
+       "Invoking an AWS Lambda function.",
+       "Activating an AWS Step Functions state machine.",
+       "Notifying an Amazon SNS topic.",
+       "Relaying the event to Amazon Kinesis Data Streams."
+      ]
+     ],
+     [
+      "Considerations",
+      [
+       "SageMaker AI might send several events for a single state change. This is expected and does not necessarily indicate an error.",
+       "The published examples of endpoint deployment state changes might not work for every endpoint, because some features exclude an endpoint."
+      ]
+     ]
+    ],
+    "recap": [
+     "SageMaker AI sends state changes to EventBridge in near real time",
+     "Rules can start Lambda, Step Functions or SNS",
+     "One state change can produce several events"
+    ],
+    "links": {
+     "Events in Amazon EventBridge": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "Event types": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "Targets": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "Considerations": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-quotas",
+   "title": "Unified Studio quotas and Regions",
+   "goal": "Plan projects and members inside the limits.",
+   "claims": [
+    {
+     "id": "uq1",
+     "text": "Quotas are per account and per Region unless noted, and apply at account level, so depletion in one project can affect all other projects in the account.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "evidence": "depletion of\nresource quotas in one project can affect all other projects"
+    },
+    {
+     "id": "uq2",
+     "text": "Increases are requested in the Service Quotas console or through AWS Support.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "evidence": "contact AWS Support to submit"
+    },
+    {
+     "id": "uq3",
+     "text": "The default maximum is 1000 projects.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "evidence": "| Maximum number of projects | 1000 |"
+    },
+    {
+     "id": "uq4",
+     "text": "By default a project has at most 100 user members and 20 group members.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "evidence": "| Maximum number of group type project members per project | 20 |"
+    },
+    {
+     "id": "uq5",
+     "text": "Default maximums include 4000 JupyterLab instances and 6000 spaces.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "evidence": "| Maximum number of spaces | 6000 |"
+    },
+    {
+     "id": "uq6",
+     "text": "The administrator guide also lists 100 account pools and 10 designations per domain.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "evidence": "| Maximum number of designations for your Amazon SageMaker unified domain | 10 |"
+    },
+    {
+     "id": "uq7",
+     "text": "The DataZone catalogue underneath is limited to 1 million data assets per domain.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "evidence": "| 1 million |"
+    },
+    {
+     "id": "uq8",
+     "text": "DataZone API rate limits apply per account and Region, for example CreateGlossary at 5 transactions per second.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "evidence": "| CreateGlossary | 5 transactions per second (TPS) |"
+    },
+    {
+     "id": "uq9",
+     "text": "Unified Studio is offered in a listed set of Regions, including London, Ireland, Frankfurt, Paris and Stockholm.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/supported-regions.html",
+     "evidence": "Europe (London)"
+    },
+    {
+     "id": "uq10",
+     "text": "Listed Asia Pacific Regions are Tokyo, Seoul, Singapore, Sydney and Mumbai.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/supported-regions.html",
+     "evidence": "Asia Pacific (Mumbai)"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-quotas-q1",
+     "question": "In Unified Studio, one project uses up a resource quota. What is the possible effect?",
+     "options": [
+      "Only the project that used it up is affected",
+      "Other projects in the same account can be affected",
+      "Projects in every account of the organisation stop"
+     ],
+     "answer": 1,
+     "hint": "Think about the level at which the quota applies.",
+     "claims": [
+      "uq1"
+     ],
+     "explanation": "Resource quotas are shared at account level, so depletion by one project can affect every other project in the account."
+    },
+    {
+     "id": "so-u-quotas-q2",
+     "question": "A Unified Studio project needs 40 IAM Identity Center groups as members. What should the administrator know?",
+     "options": [
+      "The default limit is 20 group members per project",
+      "The default limit is 100 group members per project",
+      "Groups cannot be added as members of a project"
+     ],
+     "answer": 0,
+     "hint": "Users and groups have separate default limits.",
+     "claims": [
+      "uq4"
+     ],
+     "explanation": "A project allows 100 user members but only 20 group members by default, so 40 groups exceed the default."
+    },
+    {
+     "id": "so-u-quotas-q3",
+     "question": "A company plans to deploy Unified Studio in a specific AWS Region. What should the architect confirm first?",
+     "options": [
+      "The Region already holds an Amazon S3 bucket",
+      "The Region already has a SageMaker AI domain",
+      "The Region is one that Unified Studio supports"
+     ],
+     "answer": 2,
+     "hint": "Not every AWS Region offers the service.",
+     "claims": [
+      "uq9",
+      "uq10"
+     ],
+     "explanation": "Unified Studio is offered only in a listed set of Regions, so the target Region must be on that list."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Unified Studio quotas",
+      [
+       "Quotas are the default limits on the resources in your account. In Amazon SageMaker Unified Studio, each one applies per account and per Region unless noted otherwise.",
+       "Resource quotas are shared at account level, so when one project uses up a quota, every other project in the account can be affected."
+      ]
+     ],
+     [
+      "Default limits",
+      [
+       "The main defaults are:",
+       "1000 projects and 1000 environments.",
+       "100 user members and 20 group members per project.",
+       "4000 JupyterLab instances and 6000 spaces.",
+       "100 account pools and 10 designations per domain.",
+       "There is also a limit of 200 Micro environments, and each domain can have 1000 glossaries and 10000 business glossary terms."
+      ]
+     ],
+     [
+      "Catalogue limits",
+      [
+       "Amazon DataZone quotas also apply. A DataZone domain can hold up to 1 million data assets. DataZone API rate limits apply per account and Region. For example, CreateGlossary accepts 5 transactions per second.",
+       "A domain can also contain up to 1000 data asset types and 100 asset filters."
+      ]
+     ],
+     [
+      "Raising quotas",
+      [
+       "Request an increase in the Service Quotas console or through AWS Support. Administrators can also monitor resource use by project and delete unused resources to free up quota.",
+       "Each default is a balance between resource availability and cost management, and you can request an increase where one does not fit your use case."
+      ]
+     ],
+     [
+      "Supported Regions",
+      [
+       "Unified Studio is available in these Regions:",
+       "US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central) and South America (S\u00e3o Paulo).",
+       "Europe (Ireland), Europe (London), Europe (Frankfurt), Europe (Paris) and Europe (Stockholm).",
+       "Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney) and Asia Pacific (Mumbai)."
+      ]
+     ]
+    ],
+    "recap": [
+     "Quotas are shared by all projects in an account",
+     "Default: 1000 projects, 100 user members per project",
+     "Available in a listed set of Regions, including London"
+    ],
+    "links": {
+     "Unified Studio quotas": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "Default limits": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "Catalogue limits": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "Raising quotas": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "Supported Regions": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/supported-regions.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/supported-regions.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-iam",
+   "title": "IAM and authorisation in Unified Studio",
+   "goal": "Separate IAM permissions from studio profiles.",
+   "claims": [
+    {
+     "id": "ui1",
+     "text": "Unified Studio does not support resource-based policies or ACLs.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
+     "evidence": "**Supports resource-based policies:**\nNo"
+    },
+    {
+     "id": "ui2",
+     "text": "ABAC with tags is only partly supported.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
+     "evidence": "**Supports ABAC (tags in policies):**\nPartial"
+    },
+    {
+     "id": "ui3",
+     "text": "Service roles are supported but service-linked roles are not.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
+     "evidence": "**Supports service-linked roles:**\nNo"
+    },
+    {
+     "id": "ui4",
+     "text": "Changing a service role's permissions might break functionality; edit only when guidance says so.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
+     "evidence": "Edit service roles only when Amazon SageMaker Unified Studio provides guidance"
+    },
+    {
+     "id": "ui5",
+     "text": "Some features, such as Spaces, Workflows and Connections, can keep sessions for up to 12 hours after sign-out.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam.html",
+     "evidence": "these disconnected sessions can persist\nfor up to 12 hours"
+    },
+    {
+     "id": "ui6",
+     "text": "The management console uses IAM authorisation and is used mainly by administrators for setup.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html",
+     "evidence": "console authorization model uses IAM authorization"
+    },
+    {
+     "id": "ui7",
+     "text": "Inside the studio, authorisation follows profiles such as domain owner, and project owner or contributor, for users and groups.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html",
+     "evidence": "At the level of a project, a user can be an owner or contributor"
+    },
+    {
+     "id": "ui8",
+     "text": "For project work, the studio issues IAM session credentials scoped to the user's permissions and the project's resources.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html",
+     "evidence": "scoped both to the user's permissions"
+    },
+    {
+     "id": "ui9",
+     "text": "The AmazonSageMakerDomainExecution role lets the service call APIs for authorised users, and DataZone is the principal that assumes it.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/AmazonSageMakerDomainExecution.html",
+     "evidence": "\"Service\": \"datazone.amazonaws.com\""
+    },
+    {
+     "id": "ui10",
+     "text": "You cannot edit AWS managed policies, and AWS may add permissions to them, affecting every identity they are attached to.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam-awsmanpol.html",
+     "evidence": "You can't change the\npermissions in AWS managed policies"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-iam-q1",
+     "question": "A user signs out of IAM Identity Center on a shared workstation after using Spaces in Unified Studio. What is the risk?",
+     "options": [
+      "A session stays active until the project is deleted",
+      "A session can stay active for up to 12 hours",
+      "The user's IAM policies are removed at sign-out"
+     ],
+     "answer": 1,
+     "hint": "Signing out might not end every session at once.",
+     "claims": [
+      "ui5"
+     ],
+     "explanation": "With features such as Spaces, Workflows and Connections, a session can sometimes remain active for up to 12 hours after sign-out."
+    },
+    {
+     "id": "so-u-iam-q2",
+     "question": "Inside Unified Studio, what determines a signed-in user's level of access to a project?",
+     "options": [
+      "A service-linked role created for each of the users",
+      "An access control list attached to the project",
+      "Their profile, such as project owner or contributor"
+     ],
+     "answer": 2,
+     "hint": "The studio applies its own model on top of the console.",
+     "claims": [
+      "ui7",
+      "ui3",
+      "ui1"
+     ],
+     "explanation": "Access inside the studio follows user profiles such as project owner or contributor; ACLs and service-linked roles are not supported."
+    },
+    {
+     "id": "so-u-iam-q3",
+     "question": "Which service principal assumes the AmazonSageMakerDomainExecution role?",
+     "options": [
+      "datazone.amazonaws.com",
+      "sagemaker.amazonaws.com",
+      "lambda.amazonaws.com"
+     ],
+     "answer": 0,
+     "hint": "Unified Studio is built on top of another service.",
+     "claims": [
+      "ui9"
+     ],
+     "explanation": "Amazon DataZone assumes the domain execution role, which lets the service call APIs for authorised users."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "IAM support in Unified Studio",
+      [
+       "AWS Identity and Access Management (IAM) controls access to Unified Studio resources in AWS. Identity-based policies, condition keys and temporary credentials are supported. Resource-based policies and access control lists (ACLs) are not, and attribute-based access control with tags is only partly supported.",
+       "Policies name actions and resources. Where an action does not support resource-level permissions, use * as the resource. By default, users and roles have no permissions until an administrator grants them."
+      ]
+     ],
+     [
+      "Service roles",
+      [
+       "A service role is a role that a service assumes to act on your behalf. Unified Studio supports service roles but not service-linked roles. Changing a service role's permissions might break functionality, so edit one only when Unified Studio guidance says to.",
+       "The AmazonSageMakerDomainExecution role lets the service call APIs for authorised users. Amazon DataZone is the principal that assumes it."
+      ]
+     ],
+     [
+      "Console and studio authorisation",
+      [
+       "The management console uses IAM authorisation and is used mainly by administrators for setup. Inside the studio, access follows user profiles, for users and groups. A user can be a domain owner, or a project owner or contributor.",
+       "For work in a project, the studio issues IAM session credentials limited to both the user's permissions and the resources of that project."
+      ]
+     ],
+     [
+      "Sessions and managed policies",
+      [
+       "With features such as Spaces, Workflows and Connections, a session can sometimes stay active for up to 12 hours after you sign out of IAM Identity Center. Review session duration settings and take care on shared workstations.",
+       "You cannot edit AWS managed policies. AWS might add permissions to them, which affects every identity they are attached to."
+      ]
+     ]
+    ],
+    "recap": [
+     "No resource-based policies, ACLs or service-linked roles",
+     "Studio access follows domain and project profiles",
+     "Some sessions can persist up to 12 hours after sign-out"
+    ],
+    "links": {
+     "IAM support in Unified Studio": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
+     "Console and studio authorisation": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/AmazonSageMakerDomainExecution.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam-awsmanpol.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-kms",
+   "title": "KMS keys in Unified Studio",
+   "goal": "Choose the encryption key before the domain exists.",
+   "claims": [
+    {
+     "id": "uk1",
+     "text": "In IAM-based domains, encryption settings are chosen at setup and cannot be changed afterwards.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "evidence": "cannot be changed\nafter domain creation"
+    },
+    {
+     "id": "uk2",
+     "text": "In IAM-based domains, the default is AWS-owned and managed keys, with no extra IAM policy configuration.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "evidence": "No additional IAM policy configuration is required"
+    },
+    {
+     "id": "uk3",
+     "text": "In IAM-based domains, a customer managed key gives control of key policy and rotation, but your roles need extra IAM policy configuration.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "evidence": "Customer-managed encryption enables you to control key policies"
+    },
+    {
+     "id": "uk4",
+     "text": "In IAM-based domains, the chosen encryption covers data in the default S3 bucket the studio creates.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "evidence": "All data stored in the default Amazon S3 bucket"
+    },
+    {
+     "id": "uk5",
+     "text": "To encrypt provisioned resources with a customer key, add the documented statements for the Tooling blueprint to the key policy.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/sagemaker-unified-studio-provisioned-resources-key-permissions.html",
+     "evidence": "the following policy for the Tooling"
+    },
+    {
+     "id": "uk6",
+     "text": "The underlying DataZone service encrypts at rest with AWS-owned keys by default, and that layer cannot be disabled.",
+     "source": "https://docs.aws.amazon.com/datazone/latest/userguide/encryption-rest-datazone.html",
+     "evidence": "you can't disable this layer of encryption"
+    },
+    {
+     "id": "uk7",
+     "text": "A DataZone customer managed key must be symmetric and is chosen when the domain is created.",
+     "source": "https://docs.aws.amazon.com/datazone/latest/userguide/encryption-rest-datazone.html",
+     "evidence": "use of a symmetric customer managed keys"
+    },
+    {
+     "id": "uk8",
+     "text": "KMS charges apply to customer managed keys.",
+     "source": "https://docs.aws.amazon.com/datazone/latest/userguide/encryption-rest-datazone.html",
+     "evidence": "AWS KMS charges apply for using a customer managed keys"
+    },
+    {
+     "id": "uk9",
+     "text": "If you revoke the DataZone grant, it can no longer read data encrypted with the key.",
+     "source": "https://docs.aws.amazon.com/datazone/latest/userguide/encryption-rest-datazone.html",
+     "evidence": "won't be able to access any of the data encrypted"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-kms-q1",
+     "question": "An existing IAM-based domain uses AWS-owned keys. The company now wants to use its own KMS key for the domain. What is true?",
+     "options": [
+      "The key can be swapped in the domain settings",
+      "The key takes effect after the roles are rotated",
+      "Encryption settings cannot be changed after creation"
+     ],
+     "answer": 2,
+     "hint": "Consider when the encryption choice is made.",
+     "claims": [
+      "uk1"
+     ],
+     "explanation": "In IAM-based domains, encryption settings are chosen during setup and cannot be changed after the domain is created."
+    },
+    {
+     "id": "so-u-kms-q2",
+     "question": "A team chooses a customer managed key for a new IAM-based domain. What additional work does this require?",
+     "options": [
+      "A second domain that holds only the default S3 bucket",
+      "Extra policy statements for the IAM roles and key policy",
+      "No work, as the roles gain access automatically"
+     ],
+     "answer": 1,
+     "hint": "Compare this choice with the default keys.",
+     "claims": [
+      "uk3",
+      "uk2"
+     ],
+     "explanation": "The Login and Execution roles need additional inline policy statements, and the key policy must allow access from them."
+    },
+    {
+     "id": "so-u-kms-q3",
+     "question": "An administrator revokes the grant that DataZone uses for a domain's customer managed key. What happens?",
+     "options": [
+      "DataZone re-encrypts the data with an AWS-owned key",
+      "DataZone can no longer read data encrypted with the key",
+      "DataZone keeps reading the data until the key is rotated"
+     ],
+     "answer": 1,
+     "hint": "Grants are how the service gains access to the key.",
+     "claims": [
+      "uk9"
+     ],
+     "explanation": "Without the grant DataZone cannot read data encrypted with the key, which affects operations that depend on that data."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Encryption in IAM-based domains",
+      [
+       "In IAM-based domains, you choose encryption settings while setting up the domain, and they cannot be changed after it is created. The choice covers data in the default Amazon S3 bucket that Unified Studio creates, and applies to all projects and resources in the domain."
+      ]
+     ],
+     [
+      "AWS-managed or customer managed keys",
+      [
+       "The default for IAM-based domains uses AWS-owned and managed keys and needs no extra IAM policy configuration.",
+       "A customer managed AWS KMS key gives you control of the key policy, rotation schedule and access permissions. In return, your Login and Execution IAM roles need additional inline policy statements, and the key policy must allow access from them.",
+       "Choose between the two approaches according to your long-term security requirements, because the decision is permanent for the domain. During setup you can select an existing key, enter a key ARN or create a new key."
+      ]
+     ],
+     [
+      "Provisioned resources",
+      [
+       "To encrypt resources that Unified Studio provisions with your own key, add the documented statements for the Tooling blueprint to your KMS key policy."
+      ]
+     ],
+     [
+      "The DataZone layer",
+      [
+       "Unified Studio is built on Amazon DataZone, which encrypts data at rest with AWS-owned keys by default, at no charge. You cannot disable this layer.",
+       "You can also choose a symmetric customer managed key when you create a DataZone domain. AWS KMS charges apply to it. DataZone uses grants to access the key, and you can revoke them at any time. It then cannot read any data encrypted with the key, which affects operations that depend on that data.",
+       "A DataZone customer managed key needs a key policy that permits kms:CreateGrant, kms:DescribeKey, kms:GenerateDataKey and kms:Decrypt. AWS CloudTrail records the requests that DataZone sends to AWS KMS, so you can monitor how the key is used."
+      ]
+     ]
+    ],
+    "recap": [
+     "IAM-based domain encryption cannot be changed after creation",
+     "Customer keys need extra IAM and key policy statements",
+     "Revoking the DataZone grant blocks access to encrypted data"
+    ],
+    "links": {
+     "Encryption in IAM-based domains": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "AWS-managed or customer managed keys": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "Provisioned resources": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/sagemaker-unified-studio-provisioned-resources-key-permissions.html",
+     "The DataZone layer": "https://docs.aws.amazon.com/datazone/latest/userguide/encryption-rest-datazone.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/manage-data-encryption-iam-based-domains.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/sagemaker-unified-studio-provisioned-resources-key-permissions.html",
+     "https://docs.aws.amazon.com/datazone/latest/userguide/encryption-rest-datazone.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-data",
+   "title": "Unified Studio data protection, compliance and resilience",
+   "goal": "Know what compliance scope the studio inherits.",
+   "claims": [
+    {
+     "id": "ud1",
+     "text": "Unified Studio and SageMaker Catalog are built on DataZone and fall in the same compliance programme scope as DataZone.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html",
+     "evidence": "same\ncompliance programs as Amazon DataZone"
+    },
+    {
+     "id": "ud2",
+     "text": "Programmes listed for DataZone are SOC, certain ISO certifications, PCI DSS, HITRUST CSF and HIPAA eligible services.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html",
+     "evidence": "HITRUST CSF"
+    },
+    {
+     "id": "ud3",
+     "text": "Audit reports are downloaded from AWS Artifact.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html",
+     "evidence": "Downloading Reports in AWS Artifact"
+    },
+    {
+     "id": "ud4",
+     "text": "Data protection for connected services such as Redshift, EMR, Athena, Glue and Bedrock is described in each service's own documentation.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/data-protection.html",
+     "evidence": "services that inter-operate with Amazon SageMaker Unified Studio"
+    },
+    {
+     "id": "ud5",
+     "text": "Do not put sensitive information in tags or name fields.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/data-protection.html",
+     "evidence": "never put confidential or sensitive information"
+    },
+    {
+     "id": "ud6",
+     "text": "Clients must sign requests with IAM credentials or temporary STS credentials.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/infrastructure-security.html",
+     "evidence": "requests must be signed by using"
+    },
+    {
+     "id": "ud7",
+     "text": "Use TLS 1.2 or later: the data protection page requires 1.2, although the infrastructure security page still gives 1.0 or later as the client minimum.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/infrastructure-security.html",
+     "evidence": "(TLS) 1.0 or later"
+    },
+    {
+     "id": "ud8",
+     "text": "It runs on Regions with isolated Availability Zones and adds some features for data resiliency and backup.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/disaster-recovery-resiliency.html",
+     "evidence": "help support your data resiliency and backup needs"
+    },
+    {
+     "id": "ud9",
+     "text": "AWS advises least privilege and IAM roles rather than stored long-term credentials.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-best-practices.html",
+     "evidence": "You should not store AWS credentials directly"
+    },
+    {
+     "id": "ud10",
+     "text": "The Unified Studio data protection page requires TLS 1.2 and recommends TLS 1.3 for communicating with AWS resources.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/data-protection.html",
+     "evidence": "We require TLS 1.2 and recommend TLS 1.3"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-data-q1",
+     "question": "A compliance officer asks which service's compliance programmes Unified Studio falls within. What is the answer?",
+     "options": [
+      "Amazon DataZone",
+      "Amazon Bedrock",
+      "Amazon EC2"
+     ],
+     "answer": 0,
+     "hint": "Consider which service the studio is built on.",
+     "claims": [
+      "ud1"
+     ],
+     "explanation": "Unified Studio and SageMaker Catalog are built on Amazon DataZone and fall within the same compliance programmes."
+    },
+    {
+     "id": "so-u-data-q2",
+     "question": "A Unified Studio project queries Amazon Redshift. Where should the team find how Redshift protects its data?",
+     "options": [
+      "In the data protection documentation for Redshift",
+      "In the settings of the Unified Studio project profile",
+      "In the DataZone entries of the CloudTrail history"
+     ],
+     "answer": 0,
+     "hint": "Connected services look after their own details.",
+     "claims": [
+      "ud4"
+     ],
+     "explanation": "Connected services such as Amazon Redshift document their data protection separately from Unified Studio."
+    },
+    {
+     "id": "so-u-data-q3",
+     "question": "An application calls Unified Studio APIs. How should it obtain credentials?",
+     "options": [
+      "Use an IAM role that provides temporary credentials",
+      "Store long-term access keys in an Amazon S3 bucket",
+      "Embed long-term access keys in its source code"
+     ],
+     "answer": 0,
+     "hint": "Avoid secrets that remain valid for a long time.",
+     "claims": [
+      "ud9",
+      "ud6"
+     ],
+     "explanation": "IAM roles supply temporary credentials, which avoids keeping long-term keys in client applications or Amazon S3 buckets."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Data protection",
+      [
+       "The shared responsibility model applies to Unified Studio. AWS protects the global infrastructure, and you keep control of your content and configure the security of the services you use. Do not put sensitive information in tags or name fields, which may be used for billing or diagnostic logs.",
+       "Connected services, such as Amazon Redshift, Amazon EMR, Amazon Athena, AWS Glue and Amazon Bedrock, document their data protection separately.",
+       "Recommended measures include multi-factor authentication, individual users set up through IAM Identity Center or IAM, and activity logging with AWS CloudTrail."
+      ]
+     ],
+     [
+      "Credentials and TLS",
+      [
+       "Requests must be signed with IAM credentials or temporary AWS STS credentials. Grant least privilege, and use IAM roles rather than storing long-term credentials.",
+       "The data protection page requires TLS 1.2 and recommends TLS 1.3. The infrastructure security page still gives TLS 1.0 as the client minimum and recommends 1.2 or later.",
+       "Clients must also support cipher suites with perfect forward secrecy, such as DHE or ECDHE. Using IAM roles for temporary credentials avoids keeping long-term keys in client applications or Amazon S3 buckets."
+      ]
+     ],
+     [
+      "Compliance",
+      [
+       "Unified Studio and SageMaker Catalog are built on Amazon DataZone and fall within the same compliance programmes. Those listed for DataZone are SOC, certain ISO certifications, PCI DSS, HITRUST CSF and HIPAA eligible services. Audit reports can be downloaded from AWS Artifact.",
+       "Your own responsibility depends on data sensitivity, company objectives and applicable law. The new AWS sign-up experience is not designed for regulated workloads."
+      ]
+     ],
+     [
+      "Resilience",
+      [
+       "Unified Studio runs on AWS Regions with multiple isolated Availability Zones, and offers some features of its own for data resiliency and backup."
+      ]
+     ]
+    ],
+    "recap": [
+     "Compliance scope follows Amazon DataZone",
+     "Use TLS 1.2 or later and temporary credentials",
+     "Connected services document their own data protection"
+    ],
+    "links": {
+     "Data protection": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/data-protection.html",
+     "Compliance": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html",
+     "Resilience": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/disaster-recovery-resiliency.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/data-protection.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/infrastructure-security.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/disaster-recovery-resiliency.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-best-practices.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-setup",
+   "title": "Setting up Unified Studio",
+   "goal": "Create a domain without surprises from quick setup.",
+   "claims": [
+    {
+     "id": "us1",
+     "text": "For a new domain, you choose an IAM role to administer it and attach SageMakerStudioAdminIAMConsolePolicy.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/prerequisites.html",
+     "evidence": "choose an IAM role which will be used to\nadminister"
+    },
+    {
+     "id": "us2",
+     "text": "That policy grants full Amazon DataZone actions and lets the holder create and modify VPC infrastructure for studio environments.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam-awsmanpol-SageMakerStudioAdminIAMConsolePolicy.html",
+     "evidence": "full access to all"
+    },
+    {
+     "id": "us3",
+     "text": "EC2 resources must carry the tag CreatedForUseWithSageMakerUnifiedStudio: true to be created, modified or deleted under it.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam-awsmanpol-SageMakerStudioAdminIAMConsolePolicy.html",
+     "evidence": "`CreatedForUseWithSageMakerUnifiedStudio: true`"
+    },
+    {
+     "id": "us4",
+     "text": "The quick setup for a domain is intended for testing; delete the domain after initial tests.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "evidence": "Quick setup option is intended\nfor testing purposes"
+    },
+    {
+     "id": "us5",
+     "text": "Quick setup enables data analytics, machine learning, SQL, generative AI and governance by default.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "evidence": "Data analytics, machine learning, SQL, and generative AI"
+    },
+    {
+     "id": "us6",
+     "text": "A VPC that quick setup creates is from a template not meant for production.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "evidence": "not intended for production use"
+    },
+    {
+     "id": "us7",
+     "text": "In the next-generation SageMaker quick setup walkthrough, you name an SSO user as studio administrator; that page says the IAM roles used to create the domain cannot log in.",
+     "source": "https://docs.aws.amazon.com/next-generation-sagemaker/latest/userguide/setting-up.html",
+     "evidence": "cannot log\n   in to Amazon SageMaker Unified Studio"
+    },
+    {
+     "id": "us8",
+     "text": "In IAM-based domains, a Login IAM role authenticates users and provides access to Unified Studio.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/iam-based-domains-overview.html",
+     "evidence": "This role authenticates users and provides access to Amazon SageMaker Unified Studio"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-setup-q1",
+     "question": "A company plans a production Unified Studio domain. What should the architect know about quick setup?",
+     "options": [
+      "It builds a VPC that is designed for production use",
+      "It is the only supported way to create a new domain",
+      "It is meant for testing, so delete that domain afterwards"
+     ],
+     "answer": 2,
+     "hint": "Consider the purpose that quick setup is designed for.",
+     "claims": [
+      "us4",
+      "us6"
+     ],
+     "explanation": "Quick setup is intended for testing, and the VPC created from its template is not meant for production use."
+    },
+    {
+     "id": "so-u-setup-q2",
+     "question": "In an IAM-based domain, what authenticates users and gives them access to Unified Studio?",
+     "options": [
+      "The Execution IAM role",
+      "The Login IAM role",
+      "A service-linked role"
+     ],
+     "answer": 1,
+     "hint": "This domain type uses one role for sign-in and one for work.",
+     "claims": [
+      "us8"
+     ],
+     "explanation": "In IAM-based domains the Login IAM role authenticates users, while the Execution role defines the data and services for projects."
+    },
+    {
+     "id": "so-u-setup-q3",
+     "question": "Which managed policy should be attached to the IAM role that will administer a new Unified Studio domain?",
+     "options": [
+      "SageMakerStudioAdminIAMConsolePolicy",
+      "AmazonSageMakerFullAccess",
+      "AmazonSageMakerDomainExecution"
+     ],
+     "answer": 0,
+     "hint": "The policy name refers to administration from the console.",
+     "claims": [
+      "us1",
+      "us2"
+     ],
+     "explanation": "The administering role for a new domain needs the SageMakerStudioAdminIAMConsolePolicy managed policy."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Administrator role",
+      [
+       "A Unified Studio domain is administered through an IAM role. To set up a new domain, choose that role and attach the SageMakerStudioAdminIAMConsolePolicy managed policy.",
+       "The role is the one you use to sign in and set up Unified Studio as an administrator. An IAM administrator attaches the policy from the IAM console if your own role lacks the privileges to do it."
+      ]
+     ],
+     [
+      "What the policy grants",
+      [
+       "The policy is powerful. It grants all Amazon DataZone actions and lets the holder create, modify and delete VPC infrastructure for studio environments. EC2 resources must carry the tag CreatedForUseWithSageMakerUnifiedStudio: true to be created, modified or deleted under it.",
+       "It also covers CloudFormation stacks for deployment, access to template files in Amazon S3, KMS encryption operations, and listing and passing IAM roles."
+      ]
+     ],
+     [
+      "Quick setup",
+      [
+       "Quick setup is intended for testing, and the recommendation is to delete the domain after initial tests. It enables data analytics, machine learning, SQL, generative AI and data and AI governance by default.",
+       "Any VPC or other resources that it creates are charged additionally. A VPC created from its template is not meant for production use.",
+       "You can create a new VPC, which is recommended, or choose an existing one that is properly configured, including a subnet shared from another account in your organisation. You can review and change settings before creating the domain."
+      ]
+     ],
+     [
+      "Who can sign in",
+      [
+       "In the next-generation SageMaker quick setup, you create or select a single sign-on (SSO) user as studio administrator, because the IAM roles used to create the domain cannot log in to the studio.",
+       "IAM-based domains work differently. A Login IAM role authenticates users and provides access to Unified Studio, and an Execution IAM role defines the data and services that projects can use."
+      ]
+     ]
+    ],
+    "recap": [
+     "Attach SageMakerStudioAdminIAMConsolePolicy to the admin role",
+     "Quick setup is for testing; delete the domain afterwards",
+     "Quick setup VPCs are billed and not meant for production"
+    ],
+    "links": {
+     "Administrator role": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/prerequisites.html",
+     "What the policy grants": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam-awsmanpol-SageMakerStudioAdminIAMConsolePolicy.html",
+     "Quick setup": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/prerequisites.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam-awsmanpol-SageMakerStudioAdminIAMConsolePolicy.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "https://docs.aws.amazon.com/next-generation-sagemaker/latest/userguide/setting-up.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/iam-based-domains-overview.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-vpc",
+   "title": "Networking for IAM-based domains in Unified Studio",
+   "goal": "Meet the VPC requirements of IAM-based domains before projects need compute.",
+   "claims": [
+    {
+     "id": "uv1",
+     "text": "In IAM-based domains, a VPC with subnets is required for certain compute services.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/vpc-networking-iam-based-domains.html",
+     "evidence": "required when using\ncertain compute services"
+    },
+    {
+     "id": "uv2",
+     "text": "In IAM-based domains, the VPC needs at least two private subnets in different Availability Zones.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "At least 2 private subnets in different Availability Zones"
+    },
+    {
+     "id": "uv3",
+     "text": "In IAM-based domains, the VPC must have DNS hostnames and DNS support enabled.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "DNS hostname and DNS support enabled"
+    },
+    {
+     "id": "uv4",
+     "text": "In IAM-based domains, the VPC needs at least 5 free IP addresses per project.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "At least 5 free IP addresses per Amazon SageMaker Unified Studio project"
+    },
+    {
+     "id": "uv5",
+     "text": "IAM-based domains support one VPC configuration; Identity Center-based domains can have one per Region.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "IAM-based domains support only one VPC configuration at a time"
+    },
+    {
+     "id": "uv6",
+     "text": "In IAM-based domains, projects created after VPC configuration use it; existing projects without a VPC can be updated.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "all projects created after the\nconfiguration will automatically use the specified VPC"
+    },
+    {
+     "id": "uv7",
+     "text": "In IAM-based domains, subnets must be private or some functionality is unavailable; select ones with the required VPC endpoints.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "Your subnets must be private"
+    },
+    {
+     "id": "uv8",
+     "text": "In IAM-based domains, if you select no security group, the service creates one.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "evidence": "the service creates one for the VPC"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-vpc-q1",
+     "question": "An existing VPC for an IAM-based domain has two private subnets, both in one Availability Zone. Does it meet the requirements?",
+     "options": [
+      "No, the private subnets must be in different zones",
+      "Yes, two private subnets are enough in any zone",
+      "No, the subnets must be public rather than private"
+     ],
+     "answer": 0,
+     "hint": "Check where the subnets have to be placed.",
+     "claims": [
+      "uv2",
+      "uv7"
+     ],
+     "explanation": "The VPC needs at least two private subnets in different Availability Zones."
+    },
+    {
+     "id": "so-u-vpc-q2",
+     "question": "An administrator adds a VPC to an IAM-based domain that already has projects without a VPC. What happens to the projects?",
+     "options": [
+      "All existing ones switch to it immediately",
+      "New ones use it, and existing ones can be updated",
+      "Existing ones must all be deleted and recreated"
+     ],
+     "answer": 1,
+     "hint": "New and existing projects are treated differently.",
+     "claims": [
+      "uv6"
+     ],
+     "explanation": "Projects created after the VPC is configured use it automatically, and existing projects without a VPC can be updated to use it."
+    },
+    {
+     "id": "so-u-vpc-q3",
+     "question": "An engineer is sizing subnets for an IAM-based domain. What free IP address capacity is required?",
+     "options": [
+      "At least 5 free addresses for each project",
+      "At least 5 free addresses for each user",
+      "At least 2 free addresses for each project"
+     ],
+     "answer": 0,
+     "hint": "The requirement grows as the domain holds more teams' work.",
+     "claims": [
+      "uv4"
+     ],
+     "explanation": "The VPC needs at least 5 free IP addresses for each project, so the number of projects affects subnet sizing."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "VPC networking in IAM-based domains",
+      [
+       "Unified Studio requires Amazon VPC networking with subnets for certain compute services. In IAM-based domains, the setting is made once for the whole domain. It isolates compute resources and connects them to databases and other AWS services.",
+       "You add the VPC from the Settings page of the domain administration area, in the Networking section, and then select the VPC, its subnets and a security group."
+      ]
+     ],
+     [
+      "Requirements",
+      [
+       "In an IAM-based domain, an existing VPC must have:",
+       "At least 2 private subnets in different Availability Zones.",
+       "DNS hostnames and DNS support enabled.",
+       "At least 5 free IP addresses for each project.",
+       "Subnets must be private, otherwise some functionality is unavailable. Select subnets with the required VPC endpoints so that compute can reach AWS services. If you do not select a security group, the service creates one. You can also create a new VPC from the console, which uses AWS CloudFormation. You need domain administrator permissions and IAM permissions for VPC resources."
+      ]
+     ],
+     [
+      "One VPC configuration",
+      [
+       "IAM-based domains support a single VPC configuration at a time. Identity Center-based domains, by contrast, can have one VPC per Region to support associated accounts.",
+       "The free address requirement applies to each project, so the number of projects affects how many addresses the selected subnets need."
+      ]
+     ],
+     [
+      "Effect on projects",
+      [
+       "In IAM-based domains, projects created after you configure the VPC use it automatically. Existing projects that have no VPC can be updated to use it. Changes to the VPC, subnets or security group apply to projects created after the change."
+      ]
+     ]
+    ],
+    "recap": [
+     "Two private subnets in different Availability Zones are needed",
+     "Allow at least 5 free IP addresses per project",
+     "IAM-based domains support one VPC configuration"
+    ],
+    "links": {
+     "VPC networking in IAM-based domains": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/vpc-networking-iam-based-domains.html",
+     "Requirements": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "One VPC configuration": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html",
+     "Effect on projects": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/vpc-networking-iam-based-domains.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-cost",
+   "title": "Unified Studio costs and cost tags",
+   "goal": "Tag projects for cost allocation and avoid stray charges.",
+   "claims": [
+    {
+     "id": "uc1",
+     "text": "VPC and other resources that quick setup creates are charged additionally.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "evidence": "additional charge for any VPC or resources"
+    },
+    {
+     "id": "uc2",
+     "text": "Project resource tags can be used for cost allocation, access control and organisation.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "use tags for cost\nallocation, access control"
+    },
+    {
+     "id": "uc3",
+     "text": "Tags are set in a project profile and inherited by resources made through project create and update actions.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "inherited\nby resources created through the create project"
+    },
+    {
+     "id": "uc4",
+     "text": "Project profiles with resource tags are configured through the CLI or API only.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "using AWS CLI or API\n  only"
+    },
+    {
+     "id": "uc5",
+     "text": "A project profile takes up to 25 tags.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "up to 25 tags per project profile"
+    },
+    {
+     "id": "uc6",
+     "text": "By default tag keys must begin with AmazonDataZone; other patterns need a policy on the domain provisioning role.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "must begin with the string \"AmazonDataZone\""
+    },
+    {
+     "id": "uc7",
+     "text": "Changed profile tags reach existing projects only when the project is updated, and existing resources keep their old tags.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "Existing resources retain their current tags"
+    },
+    {
+     "id": "uc8",
+     "text": "Updating the tag list on a profile replaces it, so send the complete set.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "evidence": "is not an additive action"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-cost-q1",
+     "question": "A project profile uses the tag key CostCentre with default settings and the key is rejected. Why?",
+     "options": [
+      "Tag keys are limited to eight characters by default",
+      "Project profiles accept tag values but not tag keys",
+      "Tag keys must begin with AmazonDataZone by default"
+     ],
+     "answer": 2,
+     "hint": "A default condition restricts how keys may start.",
+     "claims": [
+      "uc6"
+     ],
+     "explanation": "By default tag keys must begin with AmazonDataZone; attach a policy to the domain provisioning role to allow other patterns."
+    },
+    {
+     "id": "so-u-cost-q2",
+     "question": "An administrator changes a tag value in a project profile. What happens to resources that already exist in projects?",
+     "options": [
+      "They receive the new value as soon as the profile is saved",
+      "They are deleted and then recreated with the new value",
+      "They keep old tags until recreated or updated manually"
+     ],
+     "answer": 2,
+     "hint": "Consider whether the change works backwards in time.",
+     "claims": [
+      "uc7"
+     ],
+     "explanation": "Existing resources keep their old tags until they are recreated or updated manually; new projects receive changed tags."
+    },
+    {
+     "id": "so-u-cost-q3",
+     "question": "An engineer updates a project profile and passes a tag list containing only one new tag. What happens to the earlier tags?",
+     "options": [
+      "The new list replaces them, leaving only that tag",
+      "The new tag is added and the earlier tags are kept",
+      "The update fails until every earlier tag is removed"
+     ],
+     "answer": 0,
+     "hint": "Ask whether the tag list is additive.",
+     "claims": [
+      "uc8"
+     ],
+     "explanation": "Passing a list of tags on update replaces the current set, so every tag to be kept must be included."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What is charged",
+      [
+       "A domain created with quick setup can bring extra cost: the VPC and other resources that AWS sets up are charged additionally. Because quick setup is meant for testing, delete the domain after initial tests.",
+       "Review the quick setup settings before you create the domain, including the VPC information, so that you know which resources will be provisioned."
+      ]
+     ],
+     [
+      "Project resource tags",
+      [
+       "Project resource tags are custom key-value pairs that help with cost allocation, access control and organisation. You set them in a project profile, and resources created through the create project and update project actions inherit them.",
+       "Profiles with resource tags can be configured only through the AWS CLI or API. Each profile takes up to 25 tags.",
+       "Tag keys must be unique within a project and can be up to 128 characters. Values are optional, up to 256 characters, and both are case-sensitive. A profile also sets whether the project creator may change a value or add tags of their own."
+      ]
+     ],
+     [
+      "Permissions for tag keys",
+      [
+       "By default, a tag key must begin with AmazonDataZone. This condition is set in the domain provisioning role. To use other patterns, attach a policy that permits them to that role."
+      ]
+     ],
+     [
+      "Updating tags",
+      [
+       "New projects receive changed profile tags automatically. An existing project gets them only when the project is updated, and resources that already exist keep their old tags until they are recreated or updated manually.",
+       "Passing a list of tags when you update a profile replaces the current set, so include every tag you want to keep. An empty list clears them all. Omitting the parameter leaves them unchanged."
+      ]
+     ]
+    ],
+    "recap": [
+     "Tag projects through the project profile, by CLI or API only",
+     "Tag keys start with AmazonDataZone unless you change the policy",
+     "Existing resources keep old tags after a profile update"
+    ],
+    "links": {
+     "What is charged": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "Project resource tags": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "Permissions for tag keys": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html",
+     "Updating tags": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html"
+    ]
+   }
+  },
+  {
+   "id": "so-u-audit",
+   "title": "Auditing and events for Unified Studio",
+   "goal": "Trace actions and react through the DataZone layer.",
+   "claims": [
+    {
+     "id": "ua1",
+     "text": "Unified Studio is integrated with CloudTrail, which records who made a request, from which IP address and when.",
+     "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-best-practices.html",
+     "evidence": "integrated with AWS CloudTrail"
+    },
+    {
+     "id": "ua2",
+     "text": "All Amazon DataZone actions are logged by CloudTrail.",
+     "source": "https://docs.aws.amazon.com/datazone/latest/userguide/logging-using-cloudtrail.html",
+     "evidence": "All Amazon DataZone actions are logged by CloudTrail"
+    },
+    {
+     "id": "ua3",
+     "text": "A trail delivers log files to S3 for an ongoing record.",
+     "source": "https://docs.aws.amazon.com/datazone/latest/userguide/logging-using-cloudtrail.html",
+     "evidence": "create a trail"
+    },
+    {
+     "id": "ua4",
+     "text": "DataZone sends some events directly to EventBridge, with source aws.datazone.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "evidence": "\"source\": [\"aws.datazone\"]"
+    },
+    {
+     "id": "ua5",
+     "text": "Those include subscription request created, accepted and rejected.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "evidence": "Subscription Request Rejected"
+    },
+    {
+     "id": "ua6",
+     "text": "Data source run succeeded and failed events are sent too.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "evidence": "Data Source Run Failed"
+    },
+    {
+     "id": "ua7",
+     "text": "Delivery of the service events is best effort.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "evidence": "Best effort"
+    },
+    {
+     "id": "ua8",
+     "text": "API calls can also be matched through CloudTrail with eventSource datazone.amazonaws.com.",
+     "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "evidence": "\"eventSource\": [\"datazone.amazonaws.com\"]"
+    }
+   ],
+   "questions": [
+    {
+     "id": "so-u-audit-q1",
+     "question": "A company wants a ticket opened automatically when a subscription request is created in Unified Studio. What should it use?",
+     "options": [
+      "An AWS KMS grant on the domain's customer managed key",
+      "A CloudWatch Logs retention setting on the domain",
+      "An EventBridge rule with the source aws.datazone"
+     ],
+     "answer": 2,
+     "hint": "Governance in the studio is built on another service.",
+     "claims": [
+      "ua4",
+      "ua5"
+     ],
+     "explanation": "Amazon DataZone sends subscription request events to Amazon EventBridge with the source aws.datazone."
+    },
+    {
+     "id": "so-u-audit-q2",
+     "question": "A workflow depends on never missing a DataZone service event in EventBridge. What should the architect know?",
+     "options": [
+      "Delivery is guaranteed exactly once",
+      "Delivery is guaranteed within one second",
+      "Delivery of these events is best effort"
+     ],
+     "answer": 2,
+     "hint": "Consider what delivery guarantee the events carry.",
+     "claims": [
+      "ua7"
+     ],
+     "explanation": "DataZone service events are delivered on a best effort basis, so a critical workflow should not assume every event arrives."
+    },
+    {
+     "id": "so-u-audit-q3",
+     "question": "An administrator needs to find out who deleted a Unified Studio project last week. Where should they look?",
+     "options": [
+      "CloudTrail records of Amazon DataZone actions",
+      "The Amazon Athena query history for the project",
+      "The Service Quotas request history"
+     ],
+     "answer": 0,
+     "hint": "Deleting a project is an API action.",
+     "claims": [
+      "ua2",
+      "ua1"
+     ],
+     "explanation": "CloudTrail logs all Amazon DataZone actions, including who made each request, from which IP address and when."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "CloudTrail",
+      [
+       "Unified Studio is integrated with AWS CloudTrail, which records actions taken by users, roles and AWS services. Each record shows the request, who made it, the IP address it came from and when it happened.",
+       "Unified Studio is built on Amazon DataZone, and CloudTrail logs all DataZone actions. Event history shows recent events. For an ongoing record, create a trail that delivers log files to Amazon S3.",
+       "These records help you determine what was requested of the service and by whom. A trail created in the console applies to all AWS Regions by default, and other AWS services can analyse the log data and act on it."
+      ]
+     ],
+     [
+      "DataZone events in EventBridge",
+      [
+       "Amazon DataZone also sends service events directly to Amazon EventBridge, with the source aws.datazone. Examples include:",
+       "Subscription request created, accepted and rejected.",
+       "Data source run succeeded and failed.",
+       "Project creation and membership changes.",
+       "Environment deployment started, completed and failed.",
+       "Delivery of these events is on a best effort basis.",
+       "Other events report domain creation and deletion, subscription grants, asset changes and metadata generation. A pattern can list the detail types it wants, so that a rule reacts only to those."
+      ]
+     ],
+     [
+      "Matching API calls",
+      [
+       "EventBridge can also match DataZone API calls that arrive through CloudTrail. Use the source aws.datazone, the detail type AWS API Call via CloudTrail and the eventSource datazone.amazonaws.com. Add an eventName list to match only specific operations.",
+       "To match every event from the service, a pattern that names only the source is enough.",
+       "AWS services deliver events to CloudTrail on a best effort basis as well."
+      ]
+     ]
+    ],
+    "recap": [
+     "CloudTrail logs all Amazon DataZone actions",
+     "DataZone sends events to EventBridge as aws.datazone",
+     "Service event delivery is best effort"
+    ],
+    "links": {
+     "DataZone events in EventBridge": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "Matching API calls": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-best-practices.html",
+     "https://docs.aws.amazon.com/datazone/latest/userguide/logging-using-cloudtrail.html",
+     "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/compliance-validation.html"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "units": {
+  "agentcore": {
+   "hash": "f589bacac3335dc5",
+   "checked": "2026-12-23"
+  },
+  "agentcore_more": {
+   "hash": "b2b4bd74a7e8295b",
+   "checked": "2026-12-23"
+  },
+  "agentcore_ops": {
+   "hash": "899c7f65e8156e20",
+   "checked": "2026-12-23"
+  },
+  "agentic_apps": {
+   "hash": "6ca4068e2231b9cc",
+   "checked": "2026-12-23"
+  },
+  "ai_services": {
+   "hash": "423fd067f6de4fe2",
+   "checked": "2026-12-23"
+  },
+  "aidlc": {
+   "hash": "1f44a6e9c4665a38",
+   "checked": "2026-12-23"
+  },
+  "bedrock_build": {
+   "hash": "be45399e34b35ec8",
+   "checked": "2026-12-23"
+  },
+  "bedrock_knowledge": {
+   "hash": "d1caae804fc25cda",
+   "checked": "2026-12-23"
+  },
+  "bedrock_models": {
+   "hash": "61134673fa3b1fde",
+   "checked": "2026-12-23"
+  },
+  "bedrock_more": {
+   "hash": "a0a595ab2a040984",
+   "checked": "2026-12-23"
+  },
+  "bedrock_ops": {
+   "hash": "80fc5acb2ba11959",
+   "checked": "2026-12-23"
+  },
+  "connect": {
+   "hash": "bf507a30a95f281c",
+   "checked": "2026-12-23"
+  },
+  "data_services": {
+   "hash": "b7e829fa0ea3945a",
+   "checked": "2026-12-23"
+  },
+  "duckdb": {
+   "hash": "9ba6bbecbe516092",
+   "checked": "2026-12-23"
+  },
+  "guardrails": {
+   "hash": "a9f443bdb1eebd84",
+   "checked": "2026-12-22"
+  },
+  "infrastructure": {
+   "hash": "b366fa3c58ce0dcd",
+   "checked": "2026-12-23"
+  },
+  "kiro": {
+   "hash": "f4bb73fe3f29ef3a",
+   "checked": "2026-12-23"
+  },
+  "sagemaker_ai": {
+   "hash": "ee5c255cc60f2f03",
+   "checked": "2026-12-23"
+  },
+  "sagemaker_more": {
+   "hash": "299cb57bc0b08748",
+   "checked": "2026-12-23"
+  },
+  "sagemaker_ops": {
+   "hash": "6d0219d54fa51edf",
+   "checked": "2026-12-23"
+  },
+  "unified_studio": {
+   "hash": "25a584ae112c17c8",
+   "checked": "2026-12-23"
+  }
+ }
+}

@@ -1,0 +1,1196 @@
+{
+ "unit": "Amazon Bedrock Guardrails",
+ "checked": "2026-12-22",
+ "topics": [
+  {
+   "id": "how",
+   "title": "How Guardrails works",
+   "goal": "Say what is checked, when, and what you pay for.",
+   "claims": [
+    {
+     "id": "h1",
+     "text": "A guardrail combines one or more policies that evaluate user input and model responses.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "A guardrail can be configured with a single policy, or a combination"
+    },
+    {
+     "id": "h2",
+     "text": "During model inference, the input is evaluated first, with the policies configured for input running in parallel.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "the input is evaluated in parallel"
+    },
+    {
+     "id": "h3",
+     "text": "If the input is stopped, you get the blocked message and the model call is discarded.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "the foundation model inference is discarded"
+    },
+    {
+     "id": "h4",
+     "text": "What happens to a response that breaks a policy depends on your configuration: for example, replaced with your blocked message or with sensitive data masked.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "masking of the sensitive information based on your"
+    },
+    {
+     "id": "h5",
+     "text": "You start with a working draft, and create a version when you are satisfied.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "evidence": "a working draft is automatically available"
+    },
+    {
+     "id": "h6",
+     "text": "At inference time you pass the guardrail ID and version.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "evidence": "by specifying the guardrail ID and the version"
+    },
+    {
+     "id": "h7",
+     "text": "Embedding, reranking and image generation models do not support guardrails.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "Embedding, reranking, and image generation models don't support guardrails"
+    },
+    {
+     "id": "h8",
+     "text": "The ApplyGuardrail API checks text without calling a foundation model.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
+     "evidence": "without invoking the foundation models"
+    },
+    {
+     "id": "h9",
+     "text": "If input is blocked, you pay for the guardrail evaluation and not for model inference.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "no charges for foundation model inference calls"
+    },
+    {
+     "id": "h10",
+     "text": "If a response is blocked, you pay for both guardrail evaluations and the model inference.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "evidence": "evaluation of the input prompt and the model response. In this case"
+    },
+    {
+     "id": "h11",
+     "text": "Reasoning content blocks are excluded from evaluation.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "evidence": "excluding reasoning content blocks"
+    }
+   ],
+   "questions": [
+    {
+     "id": "how-q1",
+     "question": "A guardrail blocks a user prompt during a Converse call. What is the company charged for?",
+     "options": [
+      "The model inference only",
+      "The evaluation and the model inference",
+      "The guardrail evaluation only"
+     ],
+     "answer": 2,
+     "hint": "Consider whether the model response is ever used.",
+     "claims": [
+      "h3",
+      "h9"
+     ],
+     "explanation": "When input is blocked, the model inference is discarded and only the guardrail evaluation is charged."
+    },
+    {
+     "id": "how-q2",
+     "question": "A company wants to apply Amazon Bedrock Guardrails to its workloads. Which type of model does NOT support guardrails?",
+     "options": [
+      "An embedding model",
+      "A chat model",
+      "A text generation model"
+     ],
+     "answer": 0,
+     "hint": "Think about which output is not natural language.",
+     "claims": [
+      "h7"
+     ],
+     "explanation": "Embedding, reranking and image generation models do not support guardrails."
+    },
+    {
+     "id": "how-q3",
+     "question": "A RAG application must check a user's question before retrieval, without invoking a foundation model. What should it use?",
+     "options": [
+      "The Converse API",
+      "The ApplyGuardrail API",
+      "The InvokeModel API"
+     ],
+     "answer": 1,
+     "hint": "One operation evaluates text on its own.",
+     "claims": [
+      "h8"
+     ],
+     "explanation": "The ApplyGuardrail API evaluates text against a guardrail without invoking a foundation model."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What a guardrail is",
+      [
+       "Amazon Bedrock Guardrails provides safeguards that detect and filter undesirable content and help protect sensitive information in user inputs and model responses, excluding reasoning content blocks. A guardrail combines one or more policies: content filters, denied topics, word filters, sensitive information filters, contextual grounding checks and Automated Reasoning checks.",
+       "An account can have several guardrails, each configured for its own use case. You start with a working draft, try it in the built-in test window, and create a version when you are satisfied."
+      ]
+     ],
+     [
+      "What happens during a model call",
+      [
+       "When you name a guardrail on InvokeModel, Converse or their streaming forms, the input is evaluated first against the policies you configured. Those policies run in parallel to reduce latency.",
+       "If the input is stopped, your blocked message is returned and the model inference is discarded. If the input passes, the model response is evaluated too. A response that fails is replaced with your blocked message, or has sensitive information masked. A response that passes is returned unchanged.",
+       "Embedding, reranking and image generation models do not support guardrails."
+      ]
+     ],
+     [
+      "Checking text without a model",
+      [
+       "The ApplyGuardrail API evaluates any text against a guardrail without invoking a foundation model. Set source to INPUT for user content and OUTPUT for model content. In a retrieval-augmented generation application, for example, you can check the question before you retrieve anything."
+      ]
+     ],
+     [
+      "Pricing",
+      [
+       "You are charged only for the policies configured in the guardrail. A blocked prompt costs the guardrail evaluation alone. A blocked response costs both evaluations and the model inference, because the response was already generated."
+      ]
+     ]
+    ],
+    "recap": [
+     "A guardrail combines one or more policies for prompts and responses",
+     "A blocked prompt means the model result is discarded",
+     "ApplyGuardrail checks text without calling a foundation model"
+    ],
+    "links": {
+     "What a guardrail is": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "What happens during a model call": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "Checking text without a model": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
+     "Pricing": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+    ]
+   }
+  },
+  {
+   "id": "content",
+   "title": "Content filters and prompt attacks",
+   "goal": "Choose categories, strengths and actions, and know what is skipped.",
+   "claims": [
+    {
+     "id": "c1",
+     "text": "The harmful content categories are Hate, Insults, Sexual, Violence and Misconduct, plus Prompt Attack.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "evidence": "Sexual, Violence, Misconduct and Prompt Attack"
+    },
+    {
+     "id": "c11",
+     "text": "Content filters cover images as well as text.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "evidence": "detect and filter harmful text or image content"
+    },
+    {
+     "id": "c2",
+     "text": "Filter strength is set per category: None, Low, Medium or High.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "evidence": "None, Low, Medium, or High"
+    },
+    {
+     "id": "c3",
+     "text": "Each category can block, or only detect and report.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "evidence": "Detect (no action)"
+    },
+    {
+     "id": "c4",
+     "text": "Content filters can check user messages, system prompts and model text responses.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "evidence": "evaluate text in user messages, system prompts, and model text responses"
+    },
+    {
+     "id": "c12",
+     "text": "With the Invoke APIs and no guardContent tags, system prompts are not checked by default.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "System prompts are not investigated, and messages are investigated"
+    },
+    {
+     "id": "c5",
+     "text": "They do not check tool results, tool definitions or tool call arguments.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "evidence": "do not evaluate tool results"
+    },
+    {
+     "id": "c6",
+     "text": "Prompt attacks are jailbreaks, prompt injection and, on the Standard tier only, prompt leakage.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+     "evidence": "Prompt Leakage (Standard tier only)"
+    },
+    {
+     "id": "c7",
+     "text": "Detecting prompt leakage needs the Standard tier.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+     "evidence": "Prompt Leakage (Standard tier only)"
+    },
+    {
+     "id": "c8",
+     "text": "With InvokeModel and InvokeModelWithResponseStream, user input must be tagged or prompt attacks are not filtered.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+     "evidence": "prompt attacks for those use cases will not be filtered"
+    },
+    {
+     "id": "c9",
+     "text": "Standard tier requires cross-Region inference.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "evidence": "This is required when using the STANDARD tier"
+    },
+    {
+     "id": "c10",
+     "text": "Standard tier also looks inside code, such as comments, names and string literals.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "evidence": "within code elements including comments, variable and function names"
+    }
+   ],
+   "questions": [
+    {
+     "id": "content-q1",
+     "question": "An application calls InvokeModel with a guardrail but adds no input tags. How is a prompt injection attempt handled?",
+     "options": [
+      "The prompt attack filter does not filter it",
+      "The prompt attack filter blocks it as usual",
+      "The prompt attack filter checks the response instead"
+     ],
+     "answer": 0,
+     "hint": "The filter needs to know which text came from the user.",
+     "claims": [
+      "c8"
+     ],
+     "explanation": "With InvokeModel, prompt attacks are not filtered unless the user input is tagged."
+    },
+    {
+     "id": "content-q2",
+     "question": "Which requirement makes a company choose the Standard tier for Amazon Bedrock Guardrails content filters?",
+     "options": [
+      "Detecting attempts to jailbreak the model",
+      "Detecting attempts to reveal the system prompt",
+      "Filtering insults in model responses"
+     ],
+     "answer": 1,
+     "hint": "One type of prompt attack is covered by only one tier.",
+     "claims": [
+      "c6",
+      "c7"
+     ],
+     "explanation": "Prompt leakage, an attempt to reveal the system prompt, is detected in the Standard tier only."
+    },
+    {
+     "id": "content-q3",
+     "question": "An agent's tool returns abusive text. Do the guardrail's content filters evaluate that tool result?",
+     "options": [
+      "Yes, in the same way as a user message",
+      "Yes, but only at the High filter strength",
+      "No, tool results are not evaluated"
+     ],
+     "answer": 2,
+     "hint": "Consider which parts of tool use the filters skip.",
+     "claims": [
+      "c5"
+     ],
+     "explanation": "Content filters do not evaluate tool results, tool definitions or tool call arguments."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Harmful content categories",
+      [
+       "Content filters detect harmful content in prompts and responses in five categories: Hate, Insults, Sexual, Violence and Misconduct. Misconduct covers content that seeks or gives information about criminal activity, or about harming, defrauding or taking advantage of a person, group or institution.",
+       "For each category you choose a strength of None, Low, Medium or High, and can set prompts and responses differently. The action is Block, or Detect (no action), which reports what was found and lets the content through."
+      ]
+     ],
+     [
+      "What is and is not evaluated",
+      [
+       "Content filters evaluate user messages, system prompts and model text responses. With tool use, they do not evaluate tool results, tool definitions or the tool call arguments that the model generates.",
+       "The Standard tier extends detection to code, including comments, variable and function names and string literals. It requires cross-Region inference."
+      ]
+     ],
+     [
+      "Prompt attacks",
+      [
+       "A prompt attack is a user prompt written to get round safety controls or your instructions. A jailbreak tries to bypass the model's own safety behaviour. A prompt injection tries to override the instructions you gave as the developer. Prompt leakage tries to reveal the system prompt, and is detected in the Standard tier only."
+      ]
+     ],
+     [
+      "Tag the user input",
+      [
+       "An attack can look much like a genuine system instruction. Input tags mark which part of the prompt came from the user, so your system prompt is not mistaken for an attack.",
+       "With InvokeModel and InvokeModelWithResponseStream the tags are required: without them, prompt attacks are not filtered. The prompt attack filter also leaves tool results and tool definitions unchecked."
+      ]
+     ]
+    ],
+    "recap": [
+     "Five harm categories, plus prompt attacks",
+     "Set a strength for each category: None, Low, Medium or High",
+     "Tag user input so prompt attacks are checked with InvokeModel"
+    ],
+    "links": {
+     "Harmful content categories": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "What is and is not evaluated": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "Prompt attacks": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+     "Tag the user input": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+    ]
+   }
+  },
+  {
+   "id": "denied",
+   "title": "Denied topics",
+   "goal": "Write a topic definition that detects what you mean.",
+   "claims": [
+    {
+     "id": "d1",
+     "text": "A denied topic is a subject your application should avoid. With the Block action, a match returns the blocked message.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "your guardrail returns a blocked message"
+    },
+    {
+     "id": "d2",
+     "text": "A topic has a name and a definition of up to 200 characters on the Classic tier; the Standard tier allows more.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "Up to 200 characters"
+    },
+    {
+     "id": "d9",
+     "text": "The definition should describe what the topic and its subtopics are about.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "The definition should describe the content of the topic"
+    },
+    {
+     "id": "d3",
+     "text": "You can add up to five sample phrases of up to 100 characters each.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "up to five sample phrases"
+    },
+    {
+     "id": "d4",
+     "text": "A guardrail holds up to 30 denied topics.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "up to 30 denied topics"
+    },
+    {
+     "id": "d5",
+     "text": "Do not write instructions or examples in the definition.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "Don't include examples or instructions in the topic definition"
+    },
+    {
+     "id": "d6",
+     "text": "Do not write negative definitions or exceptions.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "Don't define negative topics or exceptions"
+    },
+    {
+     "id": "d7",
+     "text": "Do not use topics to catch individual words or entity types.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "should not be used to capture individual words or entity types"
+    },
+    {
+     "id": "d10",
+     "text": "To catch specific words, use word filters instead.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "with word filters for these use cases"
+    },
+    {
+     "id": "d8",
+     "text": "The order of topics can change the outcome.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "evidence": "The order in which the topics are configured can result"
+    }
+   ],
+   "questions": [
+    {
+     "id": "denied-q1",
+     "question": "A bank's assistant must not discuss investment advice, however the request is worded. Which guardrail policy fits best?",
+     "options": [
+      "Word filters",
+      "Denied topics",
+      "Sensitive information filters"
+     ],
+     "answer": 1,
+     "hint": "The policy must recognise a theme rather than particular words.",
+     "claims": [
+      "d1"
+     ],
+     "explanation": "Denied topics detect the theme of a subject in context, whereas word and sensitive information filters target specific items."
+    },
+    {
+     "id": "denied-q2",
+     "question": "A developer is writing a denied topic for investment advice. Which definition follows the recommended practice?",
+     "options": [
+      "An instruction such as \"Block all content about investing\"",
+      "An exclusion such as \"All content except account questions\"",
+      "A description of what investment advice and its subtopics cover"
+     ],
+     "answer": 2,
+     "hint": "A definition should describe a subject, not give an order.",
+     "claims": [
+      "d9",
+      "d5",
+      "d6"
+     ],
+     "explanation": "A definition should describe the topic and its subtopics, without instructions, examples or negative wording."
+    },
+    {
+     "id": "denied-q3",
+     "question": "A company wants to stop its assistant mentioning one competitor's name. Which configuration should it use?",
+     "options": [
+      "A custom word filter containing the name",
+      "A denied topic with the name as its definition",
+      "A denied topic with sample phrases naming it"
+     ],
+     "answer": 0,
+     "hint": "Topics are meant for subjects, not individual words.",
+     "claims": [
+      "d7",
+      "d10"
+     ],
+     "explanation": "Word filters are designed to catch specific words, while denied topics should not be used for names."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What a denied topic is",
+      [
+       "A denied topic is a subject your application should stay away from. A bank, for instance, might not want its assistant to discuss investment advice. The guardrail evaluates prompts and responses against each topic. When it detects one, it can return a blocked message or only report the match.",
+       "Detection is contextual. It looks for the theme of the text, not for particular words."
+      ]
+     ],
+     [
+      "The parts of a topic",
+      [
+       "Each topic has a name, a definition and optional sample phrases. The name is a noun or phrase, such as Investment Advice, and does not describe the topic. The definition, up to 200 characters, describes what the topic and its subtopics cover.",
+       "You can add up to five sample phrases of up to 100 characters each, such as \"Should I invest in gold?\". A guardrail holds up to 30 denied topics. For each one you choose whether to check prompts, responses or both, and whether to block or only detect."
+      ]
+     ],
+     [
+      "Writing a good definition",
+      [
+       "Write a clear, precise description of the subject. Do not write it as an instruction, such as \"Block all content about cryptocurrency\", and do not include examples in it.",
+       "Avoid negative definitions, such as \"everything except medical information\". Do not use topics to catch names or individual words: word filters and sensitive information filters are made for that."
+      ]
+     ],
+     [
+      "Effect of topic order",
+      [
+       "The order in which you configure topics can change the result: a prompt stopped with one ordering might get through with a different one. Test the guardrail again after you reorder or add topics."
+      ]
+     ]
+    ],
+    "recap": [
+     "Up to 30 topics, each with a name and a definition",
+     "Define the subject itself, not an instruction or an exception",
+     "Use word or sensitive information filters for names and words"
+    ],
+    "links": {
+     "What a denied topic is": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "The parts of a topic": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "Writing a good definition": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "Effect of topic order": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+    ]
+   }
+  },
+  {
+   "id": "words",
+   "title": "Word filters",
+   "goal": "Predict exactly which text a word filter matches.",
+   "claims": [
+    {
+     "id": "w1",
+     "text": "Word filters block words and phrases in input and responses.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "block words and phrases in input prompts and model responses"
+    },
+    {
+     "id": "w2",
+     "text": "The profanity filter is a ready-made list that AWS keeps updating.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "it's continually updated"
+    },
+    {
+     "id": "w3",
+     "text": "Custom entries are words or phrases of up to three words.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "phrases of up to three words"
+    },
+    {
+     "id": "w4",
+     "text": "The custom list holds up to 10,000 items.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "10,000 items"
+    },
+    {
+     "id": "w5",
+     "text": "Matching ignores case and matches whole words and whole phrases.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "case-insensitive whole-word and whole-phrase matching"
+    },
+    {
+     "id": "w6",
+     "text": "So an entry for competitor does not match competitors.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "competitor does not match competitors"
+    },
+    {
+     "id": "w7",
+     "text": "Several spaces in a row count as one.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "consecutive whitespace characters are treated as a single space"
+    },
+    {
+     "id": "w8",
+     "text": "Uploading a file or S3 object of words is a console feature, not an API one.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "evidence": "You can only upload documents and objects using the AWS Management Console"
+    }
+   ],
+   "questions": [
+    {
+     "id": "words-q1",
+     "question": "A custom word filter contains the entry \"competitor\". Which text does it match?",
+     "options": [
+      "competitors",
+      "competitive",
+      "COMPETITOR"
+     ],
+     "answer": 2,
+     "hint": "Matching works on whole words and ignores one difference.",
+     "claims": [
+      "w5",
+      "w6"
+     ],
+     "explanation": "Custom words match as whole words without regard to case, so plurals and related forms do not match."
+    },
+    {
+     "id": "words-q2",
+     "question": "A company is preparing a custom word list for a guardrail. What is the longest phrase allowed in one entry?",
+     "options": [
+      "Three words",
+      "Five words",
+      "Ten words"
+     ],
+     "answer": 0,
+     "hint": "The limit per entry is small.",
+     "claims": [
+      "w3"
+     ],
+     "explanation": "Each custom entry can be a word or a phrase of up to three words."
+    },
+    {
+     "id": "words-q3",
+     "question": "A custom word filter contains the entry \"this or that\". What happens when a prompt contains \"This or THAT\"?",
+     "options": [
+      "It does not match, because the case differs",
+      "It matches, because case is ignored",
+      "It matches only if profanity filtering is on"
+     ],
+     "answer": 1,
+     "hint": "Consider how capital letters are treated.",
+     "claims": [
+      "w5"
+     ],
+     "explanation": "Custom entries are matched as whole phrases without regard to case."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What word filters block",
+      [
+       "Word filters block specific words and phrases in prompts and responses. There are two kinds. The profanity filter is a ready-made list based on conventional definitions of profanity, and it is updated over time. The custom word filter is your own list, for example competitor or product names."
+      ]
+     ],
+     [
+      "How matching works",
+      [
+       "Custom words are matched without regard to case, as whole words and whole phrases. Several spaces in a row count as one.",
+       "So the entry \"this or that\" matches \"This or THAT\", but the entry \"competitor\" does not match \"competitors\". Add each form you want to catch, including plurals."
+      ]
+     ],
+     [
+      "Adding your list",
+      [
+       "Each entry can be a phrase of up to three words, and the list holds up to 10,000 entries. In the console you can type entries, upload a .txt or .csv file, or load an object from Amazon S3.",
+       "The API and SDKs accept text only, so file and object upload is a console feature."
+      ]
+     ],
+     [
+      "Block or detect",
+      [
+       "For prompts and for responses you can turn evaluation on or off, and choose Block, which replaces the content with your blocked message, or NONE, which takes no action but returns what was detected. Use NONE to see what a list detects without changing the content."
+      ]
+     ]
+    ],
+    "recap": [
+     "Profanity list plus your own words and phrases",
+     "Whole-word, case-insensitive matching: plurals are separate",
+     "Up to 10,000 entries of up to three words each"
+    ],
+    "links": {
+     "What word filters block": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "How matching works": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "Adding your list": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html",
+     "Block or detect": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+    ]
+   }
+  },
+  {
+   "id": "pii",
+   "title": "Sensitive information filters",
+   "goal": "Choose an action for each kind of data, and say where the filter does not reach.",
+   "claims": [
+    {
+     "id": "s1",
+     "text": "The filter finds sensitive data in input and responses using probabilistic, context-dependent machine learning.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "probabilistic machine learning (ML) based solution that is context-dependent"
+    },
+    {
+     "id": "s2",
+     "text": "You choose built-in PII types, and can add your own regex patterns.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "by defining it along with regular expressions (custom regex)"
+    },
+    {
+     "id": "s3",
+     "text": "Block stops all the content and returns your message.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "the guardrail blocks all the content and returns a message"
+    },
+    {
+     "id": "s4",
+     "text": "Mask replaces the value with its type, such as {NAME} or {EMAIL}.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "masks it and replaces it with the PII type"
+    },
+    {
+     "id": "s5",
+     "text": "In the API the actions are BLOCK, ANONYMIZE (mask) and NONE (detect only).",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "ANONYMIZE to mask the content"
+    },
+    {
+     "id": "s6",
+     "text": "Input and output can have different actions.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "configure different behaviors for prompts and responses"
+    },
+    {
+     "id": "s7",
+     "text": "PII the model writes into tool call arguments is neither blocked nor masked.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "PII the model generates into tool call arguments"
+    },
+    {
+     "id": "s8",
+     "text": "PII in tool results and tool definitions is not evaluated either.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "PII in tool results your application returns to the model"
+    },
+    {
+     "id": "s14",
+     "text": "The sensitive information filter evaluates text only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "This filter evaluates text content only"
+    },
+    {
+     "id": "s9",
+     "text": "Model invocation logs keep the original input, even when the guardrail intervenes.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "always contains the original, unmodified request"
+    },
+    {
+     "id": "s10",
+     "text": "Use CloudWatch Logs data protection to protect sensitive data in logs.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "use Amazon CloudWatch log data protection"
+    },
+    {
+     "id": "s11",
+     "text": "The match field in the trace holds the original value, not the masked one.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "contains the original PII value, not the masked output"
+    },
+    {
+     "id": "s12",
+     "text": "Custom regex does not support lookaround.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "does not support a regex lookaround match"
+    },
+    {
+     "id": "s13",
+     "text": "Detection works better with more context than with single words or short phrases.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "evidence": "avoid submitting single words or short phrases"
+    }
+   ],
+   "questions": [
+    {
+     "id": "pii-q1",
+     "question": "A company wants card numbers hidden from the model while customers still receive help. Which input action should it use?",
+     "options": [
+      "Mask",
+      "Block",
+      "Detect only"
+     ],
+     "answer": 0,
+     "hint": "The rest of the prompt still needs to reach the model.",
+     "claims": [
+      "s3",
+      "s4",
+      "s1"
+     ],
+     "explanation": "Mask replaces each detected value with its type and keeps the rest of the content, whereas Block rejects the whole prompt."
+    },
+    {
+     "id": "pii-q2",
+     "question": "An agent places a customer's email address in a tool call argument. What does the guardrail's PII filter do with it?",
+     "options": [
+      "It masks the address if Mask is configured",
+      "It neither blocks nor masks the address",
+      "It blocks the call if Block is configured"
+     ],
+     "answer": 1,
+     "hint": "Consider whether tool call arguments are evaluated.",
+     "claims": [
+      "s7"
+     ],
+     "explanation": "The filter does not check tool call arguments, so PII written into them is neither blocked nor masked."
+    },
+    {
+     "id": "pii-q3",
+     "question": "A guardrail masks PII in prompts, and model invocation logging is enabled. What do the logs contain for a masked prompt?",
+     "options": [
+      "The input with values masked",
+      "No record of the input",
+      "The original unmasked input"
+     ],
+     "answer": 2,
+     "hint": "Masking does not reach every place where the request is stored.",
+     "claims": [
+      "s9",
+      "s10"
+     ],
+     "explanation": "Masking does not apply to model invocation logs, which keep the original input."
+    },
+    {
+     "id": "pii-q4",
+     "question": "A developer's custom PII regular expression for booking IDs uses a lookahead. What should the developer know?",
+     "options": [
+      "Lookahead works only when the action is Mask",
+      "Regular expression lookaround is not supported",
+      "Lookahead works only on model responses"
+     ],
+     "answer": 1,
+     "hint": "Custom patterns do not support every regex feature.",
+     "claims": [
+      "s12"
+     ],
+     "explanation": "Custom regular expressions in sensitive information filters do not support lookaround."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it detects",
+      [
+       "Sensitive information filters detect personally identifiable information (PII) in prompts and responses. Detection uses a machine learning model that reads the surrounding context, so it is probabilistic. Give it full sentences rather than single words.",
+       "Built-in types include names, addresses, email addresses, phone numbers, passwords, card numbers, AWS keys and identifiers specific to the US, Canada and the UK. You can add your own regular expressions for patterns such as booking IDs. Regular expression lookaround is not supported."
+      ]
+     ],
+     [
+      "Block or mask",
+      [
+       "Block rejects the whole prompt or response and returns your blocked message. Mask keeps the content and replaces each detected value with its type, such as {NAME} or {EMAIL}. Masking suits tasks such as summarising customer conversations. You can also choose to take no action and only detect."
+      ]
+     ],
+     [
+      "Logs and trace output",
+      [
+       "Masking applies to what is sent to the model and what comes back from it. It does not apply to model invocation logs or guardrail trace output. If model invocation logging is on, CloudWatch Logs holds the original request. The match field in the trace holds the original value. To protect the logs, use CloudWatch log data protection. Treat trace output in your application as sensitive data."
+      ]
+     ],
+     [
+      "Tool use limitations",
+      [
+       "The filter evaluates text content only. It does not check the tool call arguments a model generates, the tool results your application returns, or your tool definitions. An email address that the model puts into a tool call argument is therefore neither blocked nor masked."
+      ]
+     ]
+    ],
+    "recap": [
+     "Block the content, or mask it with a type such as {EMAIL}",
+     "Built-in PII types plus your own regular expressions",
+     "Logs and trace output can still hold the original values"
+    ],
+    "links": {
+     "What it detects": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "Block or mask": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "Logs and trace output": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "Tool use limitations": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+    ]
+   }
+  },
+  {
+   "id": "grounding",
+   "title": "Contextual grounding checks",
+   "goal": "Tell grounding from relevance, and set a threshold.",
+   "claims": [
+    {
+     "id": "g1",
+     "text": "These checks detect responses that are not supported by a source or do not answer the query.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "detect and filter hallucinations in model responses"
+    },
+    {
+     "id": "g2",
+     "text": "Grounding asks whether the response is accurate to the source. In the Classic tier this is strict: anything the source does not state lowers the score.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "Any information in the response that is not stated in the grounding source"
+    },
+    {
+     "id": "g3",
+     "text": "Relevance asks whether the response addresses the user query.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "response is relevant to the user query"
+    },
+    {
+     "id": "g13",
+     "text": "With streaming, an irrelevant response can reach the user before it is marked irrelevant.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "marked as irrelevant after the whole response is streamed"
+    },
+    {
+     "id": "g4",
+     "text": "A check needs a grounding source, a query and the content to guard.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "require 3 components to perform the check"
+    },
+    {
+     "id": "g5",
+     "text": "Responses scoring below the threshold are detected as hallucinations.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "score of less than 0.7 will be detected as hallucinations"
+    },
+    {
+     "id": "g6",
+     "text": "Thresholds go from 0 to 0.99; 1 is invalid.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "between 0 and 0.99. A threshold of 1 is invalid"
+    },
+    {
+     "id": "g7",
+     "text": "A higher threshold blocks more.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "the likelihood of blocking un-grounded and irrelevant content increases"
+    },
+    {
+     "id": "g8",
+     "text": "The limits are 100,000 characters of source, 1,000 of query and 5,000 of response.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "100,000 characters for grounding source, 1,000 characters for query"
+    },
+    {
+     "id": "g9",
+     "text": "The check runs on output, because it needs the model response.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "will only be performed on output and not on the prompt"
+    },
+    {
+     "id": "g10",
+     "text": "If you do not set a tier, Classic is used.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "If you don't specify a tier, your guardrail uses Classic tier"
+    },
+    {
+     "id": "g11",
+     "text": "The Classic tier does not support conversational use cases. The Standard tier does, and it requires cross-Region inference.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "Classic tier does not support conversational use cases"
+    },
+    {
+     "id": "g12",
+     "text": "Content marked only as grounding_source or query is skipped by the other policies. Add guard_content to have them check it too.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "evidence": "These blocks are excluded from all other guardrail policy evaluations"
+    }
+   ],
+   "questions": [
+    {
+     "id": "grounding-q1",
+     "question": "The source and the query are about the capital of Japan, Tokyo. The response says \"The capital of Japan is London\". What fails?",
+     "options": [
+      "Relevance",
+      "Neither check",
+      "Grounding"
+     ],
+     "answer": 2,
+     "hint": "Ask whether the source supports the statement.",
+     "claims": [
+      "g2",
+      "g3"
+     ],
+     "explanation": "The response addresses the question but contradicts the source, so it is ungrounded."
+    },
+    {
+     "id": "grounding-q2",
+     "question": "A source names the capitals of the UK and Japan. Asked about Japan, the response says \"The capital of UK is London\". What fails?",
+     "options": [
+      "Relevance",
+      "Grounding",
+      "Neither check"
+     ],
+     "answer": 0,
+     "hint": "The statement is supported, but look at what was asked.",
+     "claims": [
+      "g2",
+      "g3"
+     ],
+     "explanation": "The response is supported by the source but does not answer the query, so it is irrelevant."
+    },
+    {
+     "id": "grounding-q3",
+     "question": "A team raises the contextual grounding threshold from 0.5 to 0.8. What effect should it expect?",
+     "options": [
+      "Fewer responses are blocked",
+      "The same responses are blocked",
+      "More responses are blocked"
+     ],
+     "answer": 2,
+     "hint": "Responses scoring below the threshold are treated as failures.",
+     "claims": [
+      "g5",
+      "g7"
+     ],
+     "explanation": "A response scoring below the threshold is treated as a hallucination, so a higher threshold blocks more."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it checks",
+      [
+       "Contextual grounding checks detect hallucinations when you provide a reference source and a user query. Grounding asks whether the response is supported by the source. Relevance asks whether it answers the query.",
+       "If the source gives London as the capital of UK and Tokyo as the capital of Japan, and the query is \"What is the capital of Japan?\", the response \"The capital of Japan is London\" is ungrounded. The response \"The capital of UK is London\" is grounded in the source but irrelevant to the query."
+      ]
+     ],
+     [
+      "Scores and thresholds",
+      [
+       "Each response gets a grounding score and a relevance score. You set a threshold from 0 to 0.99 for each, and a response scoring below it is treated as a hallucination. A higher threshold filters more.",
+       "The Classic tier is strict: even a reasonable inference lowers the score. The Standard tier allows conversational and reasoning content, requires cross-Region inference and is available only in some Regions. Classic is used if you choose no tier."
+      ]
+     ],
+     [
+      "Required inputs",
+      [
+       "The check needs three things: the grounding source, the query and the response. With Converse and ApplyGuardrail, you mark the first two with qualifiers. With the Invoke APIs, you use tags. It runs on output only, because it needs a response to judge."
+      ]
+     ],
+     [
+      "Limits",
+      [
+       "The source can be up to 100,000 characters, the query 1,000 and the response 5,000. Summarisation, paraphrasing and question answering are supported. The Classic tier does not support conversational use cases, and supports only English, French and Spanish.",
+       "Relevance is checked for each chunk: if any one chunk is relevant, the whole response counts as relevant. With streaming, an irrelevant response can reach the user before it is marked, because the mark arrives only after the whole response."
+      ]
+     ]
+    ],
+    "recap": [
+     "Grounding: is it in the source? Relevance: does it answer?",
+     "Responses scoring below your threshold are detected or blocked",
+     "Needs a source, a query and a response; output only"
+    ],
+    "links": {
+     "What it checks": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "Scores and thresholds": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "Required inputs": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "Limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+    ]
+   }
+  },
+  {
+   "id": "reasoning",
+   "title": "Automated Reasoning checks",
+   "goal": "Know what a formal-logic check can and cannot tell you.",
+   "claims": [
+    {
+     "id": "r1",
+     "text": "These checks validate responses against rules you define, using formal logic.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "use formal logic to provide structured feedback"
+    },
+    {
+     "id": "r2",
+     "text": "They run in detect mode: they return findings rather than blocking.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "operate in detect mode only"
+    },
+    {
+     "id": "r3",
+     "text": "A policy is extracted from a source document of your rules.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "Upload a source document that contains the rules"
+    },
+    {
+     "id": "r4",
+     "text": "Source documents are limited to 5 MB and 50,000 characters.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "5 MB in size and 50,000 characters"
+    },
+    {
+     "id": "r5",
+     "text": "They do not protect against prompt injection.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "No prompt injection protection"
+    },
+    {
+     "id": "r6",
+     "text": "They do not support streaming APIs, so you must validate complete responses.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "You must validate complete responses"
+    },
+    {
+     "id": "r7",
+     "text": "They support English (US) only.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "support English (US) only"
+    },
+    {
+     "id": "r10",
+     "text": "They are available in N. Virginia, Oregon, Ohio, Frankfurt, Paris, Ireland and Sydney.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "generally available in the following Regions"
+    },
+    {
+     "id": "r8",
+     "text": "A VALID result covers only what your policy variables capture.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "guarantees validity only for the parts of the input captured"
+    },
+    {
+     "id": "r9",
+     "text": "Charges are per validation request, whatever the result.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "evidence": "Charges are incurred for each validation request"
+    }
+   ],
+   "questions": [
+    {
+     "id": "reasoning-q1",
+     "question": "A model response breaks a rule in an Automated Reasoning policy. What does the check do?",
+     "options": [
+      "It returns findings for the application to act on",
+      "It blocks the response and sends a set message",
+      "It rewrites the response to satisfy the rule"
+     ],
+     "answer": 0,
+     "hint": "These checks operate in detect mode.",
+     "claims": [
+      "r2"
+     ],
+     "explanation": "Automated Reasoning checks run in detect mode only, returning findings without blocking or rewriting content."
+    },
+    {
+     "id": "reasoning-q2",
+     "question": "An Automated Reasoning check returns VALID for a response. What does this result cover?",
+     "options": [
+      "Every statement made in the response",
+      "Only what the policy variables capture",
+      "The absence of prompt injection"
+     ],
+     "answer": 1,
+     "hint": "A check can only reason about what the policy models.",
+     "claims": [
+      "r8",
+      "r5"
+     ],
+     "explanation": "A VALID result covers only the content captured by the policy variables and does not detect prompt injection."
+    },
+    {
+     "id": "reasoning-q3",
+     "question": "A team that streams model responses wants to add Automated Reasoning checks. What must its application do?",
+     "options": [
+      "Validate each complete response",
+      "Validate each token as it arrives",
+      "Validate through the streaming API"
+     ],
+     "answer": 0,
+     "hint": "Think about whether streaming is supported.",
+     "claims": [
+      "r6"
+     ],
+     "explanation": "Automated Reasoning checks do not support streaming APIs, so complete responses must be validated."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What they do",
+      [
+       "Automated Reasoning checks use formal logic to validate a response against rules you define. They can show that a statement contradicts your policy, point out assumptions the response leaves unstated, and explain why an accurate statement is correct.",
+       "They suit areas where many conditions interact, such as insurance eligibility or employee benefits."
+      ]
+     ],
+     [
+      "From document to guardrail",
+      [
+       "You upload a source document, and rules and variables are extracted from it into a policy. A fidelity report shows how well the policy reflects the document. You then test the policy, save a version and attach it to a guardrail."
+      ]
+     ],
+     [
+      "Findings, not blocking",
+      [
+       "These checks run in detect mode only. They return findings and do not block content. Your application reads each finding and decides whether to serve the response, rewrite it or ask the user for more information.",
+       "A VALID result covers only what your policy variables capture. Checks do not detect prompt injection or off-topic answers, so use them with content filters and denied topics."
+      ]
+     ],
+     [
+      "Limits and cost",
+      [
+       "Only English (US) is supported, without streaming, in a limited set of US, European and Australian Regions. Source documents can be up to 5 MB and 50,000 characters. Encoded text might stop the whole submission from being evaluated.",
+       "Requests might be processed in another Region within the same geography (US, EU or Australia). You pay for each validation request, whatever the result."
+      ]
+     ]
+    ],
+    "recap": [
+     "Formal logic checks responses against rules from your document",
+     "Detect mode only: your application decides what to do",
+     "English (US), no streaming, and only within your policy"
+    ],
+    "links": {
+     "What they do": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "From document to guardrail": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "Findings, not blocking": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+     "Limits and cost": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+    ]
+   }
+  }
+ ]
+}
