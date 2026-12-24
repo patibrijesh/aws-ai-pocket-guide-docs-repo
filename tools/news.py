@@ -26,6 +26,12 @@ def plain(text, limit=200):
     return text if len(text) <= limit else text[:limit].rsplit(' ', 1)[0] + '…'
 
 
+def picture(item):
+    body = (item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded') or '') + (item.findtext('description') or '')
+    found = re.search(r'<img[^>]+src="(https://[^"]+\.(?:png|jpe?g|webp))"', body, re.I)
+    return found[1] if found else None
+
+
 def rss(source, url):
     for item in ET.fromstring(fetch(url)).iter('item'):
         title = plain(item.findtext('title'), 300)
@@ -33,7 +39,8 @@ def rss(source, url):
         link = (item.findtext('link') or '').strip()
         if link.startswith('https://aws.amazon.com/') and AI.search(f'{title} {summary}'):
             date = email.utils.parsedate_to_datetime(item.findtext('pubDate')).astimezone(datetime.timezone.utc)
-            yield {'title': title, 'summary': summary, 'link': link, 'source': source, 'date': date.isoformat()}
+            image = picture(item)
+            yield {'title': title, 'summary': summary, 'link': link, 'source': source, 'date': date.isoformat(), **({'image': image} if image else {})}
 
 
 def channel(source, handle):
