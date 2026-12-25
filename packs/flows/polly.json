@@ -1,0 +1,519 @@
+{
+ "id": "polly",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and secure",
+   "sub": "Access, network and monitoring",
+   "intro": "What to put in place before making speech.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Polly actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the polly actions it will call."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/security-iam.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Add a VPC endpoint",
+       "why": "Call Polly privately",
+       "kind": "steps",
+       "do": [
+        "Create an interface VPC endpoint for Polly.",
+        "Attach an endpoint policy."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/using-polly-with-vpc-endpoints.html"
+      },
+      {
+       "title": "Protect the data",
+       "why": "Text in, audio out",
+       "kind": "steps",
+       "do": [
+        "Keep personal data out of lexicon and tag names.",
+        "Encrypt any bucket that stores audio."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/data-protection.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Record the API calls",
+       "why": "Who called what",
+       "kind": "steps",
+       "do": [
+        "Make sure a CloudTrail trail covers the Region."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/logging-using-cloudtrail.html"
+      },
+      {
+       "title": "Watch usage and errors",
+       "why": "Characters, latency and errors",
+       "kind": "steps",
+       "do": [
+        "View Polly metrics in CloudWatch and set alarms."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/cloud-watch.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voices",
+   "title": "Voices and engines",
+   "sub": "Choose how it sounds",
+   "intro": "Picks a voice, language and engine that suit the job.",
+   "apis": [
+    "polly"
+   ],
+   "match": "DescribeVoices",
+   "groups": [
+    {
+     "title": "Choose",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Polly actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the polly actions it will call."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/security-iam.html"
+      },
+      {
+       "title": "List the voices",
+       "why": "Filter by language and engine",
+       "kind": "api",
+       "api": "polly",
+       "op": "DescribeVoices",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html"
+      },
+      {
+       "title": "Pick the engine",
+       "why": "Generative, long-form, neural, standard",
+       "kind": "steps",
+       "do": [
+        "Check the engine is offered in your Region.",
+        "Check that your chosen voice supports it.",
+        "Listen to samples before you decide."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/voice-engines-polly.html"
+      }
+     ]
+    },
+    {
+     "title": "A voice just for you",
+     "steps": [
+      {
+       "title": "Ask about a brand voice",
+       "why": "Built with the Polly team",
+       "kind": "steps",
+       "do": [
+        "Contact your AWS account team about an exclusive brand voice."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speech",
+   "title": "Make speech",
+   "sub": "Text to audio in one call",
+   "intro": "Turns short text into audio you can play at once.",
+   "apis": [
+    "polly"
+   ],
+   "match": "SynthesizeSpeech",
+   "groups": [
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Polly actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the polly actions it will call."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/security-iam.html"
+      },
+      {
+       "title": "Pick a voice",
+       "why": "Engine and language must match",
+       "kind": "api",
+       "api": "polly",
+       "op": "DescribeVoices",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/how-text-to-speech-works.html"
+      },
+      {
+       "title": "Synthesise",
+       "why": "Plain text or SSML to an audio stream",
+       "kind": "api",
+       "api": "polly",
+       "op": "SynthesizeSpeech",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/how-text-to-speech-works.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long",
+   "title": "Long text to S3",
+   "sub": "Background tasks for large text",
+   "intro": "Writes audio for long documents into a bucket.",
+   "apis": [
+    "polly"
+   ],
+   "match": "SpeechSynthesisTask",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow tasks and output",
+       "why": "Polly writes to your bucket",
+       "kind": "steps",
+       "do": [
+        "Create the output S3 bucket.",
+        "Allow the synthesis task actions and writing to the bucket.",
+        "Add sns:Publish if you want a finish notice."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/asynchronous-iam.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the task",
+       "why": "Give the output bucket",
+       "kind": "api",
+       "api": "polly",
+       "op": "StartSpeechSynthesisTask",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/asynchronous.html"
+      },
+      {
+       "title": "Check the task",
+       "why": "Status and where the audio went",
+       "kind": "api",
+       "api": "polly",
+       "op": "GetSpeechSynthesisTask",
+       "source": "https://docs.aws.amazon.com/polly/latest/APIReference/API_GetSpeechSynthesisTask.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stream",
+   "title": "Two-way streaming",
+   "sub": "Send text as it arrives, hear audio",
+   "intro": "For voice agents that speak while text is generated.",
+   "apis": [
+    "polly"
+   ],
+   "match": "Stream",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Polly actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the polly actions it will call.",
+        "Allow polly:StartSpeechSynthesisStream."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/security-iam.html"
+      },
+      {
+       "title": "Choose an SDK and voice",
+       "why": "Generative engine only",
+       "kind": "steps",
+       "do": [
+        "Use an SDK with HTTP/2 event streams, such as Java 2.x or JavaScript v3. The CLI and Python cannot.",
+        "Choose a voice that supports the generative engine."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/bidirectional-streaming.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Open the stream",
+       "why": "Send text events, receive audio",
+       "kind": "api",
+       "api": "polly",
+       "op": "StartSpeechSynthesisStream",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/bidirectional-streaming.html"
+      },
+      {
+       "title": "Flush and close",
+       "why": "Controls when audio comes out",
+       "kind": "steps",
+       "do": [
+        "Set FlushStreamConfiguration with Force to get audio for text sent so far.",
+        "Send CloseStreamEvent when the text ends."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/APIReference/API_StartSpeechSynthesisStream.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ssml",
+   "title": "SSML and speech marks",
+   "sub": "Control pauses, pace and timing",
+   "intro": "Marks up text, and gets timing for lips or highlights.",
+   "apis": [
+    "polly"
+   ],
+   "match": "SynthesizeSpeech",
+   "groups": [
+    {
+     "title": "Shape the speech",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Polly actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the polly actions it will call."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/security-iam.html"
+      },
+      {
+       "title": "Write SSML",
+       "why": "Pauses, emphasis, pronunciation",
+       "kind": "steps",
+       "do": [
+        "Wrap the text in speak tags.",
+        "Add tags such as break or say-as.",
+        "Check the tags your engine supports."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/ssml.html"
+      },
+      {
+       "title": "Send it as SSML",
+       "why": "Set TextType to ssml",
+       "kind": "api",
+       "api": "polly",
+       "op": "SynthesizeSpeech",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/ssml.html"
+      }
+     ]
+    },
+    {
+     "title": "Get the timing",
+     "steps": [
+      {
+       "title": "Ask for speech marks",
+       "why": "OutputFormat json; not with generative voices",
+       "kind": "api",
+       "api": "polly",
+       "op": "SynthesizeSpeech",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/speechmarks.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lexicons",
+   "title": "Lexicons",
+   "sub": "Fix how words are said",
+   "intro": "A pronunciation list for names and acronyms.",
+   "apis": [
+    "polly"
+   ],
+   "match": "Lexicon",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Polly actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the polly actions it will call."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/security-iam.html"
+      },
+      {
+       "title": "Write the lexicon",
+       "why": "A PLS XML file for one language",
+       "kind": "steps",
+       "do": [
+        "List each written form with its pronunciation or alias."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+      },
+      {
+       "title": "Upload it",
+       "why": "Stored per Region",
+       "kind": "api",
+       "api": "polly",
+       "op": "PutLexicon",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+      },
+      {
+       "title": "Check the list",
+       "why": "See what is stored",
+       "kind": "api",
+       "api": "polly",
+       "op": "ListLexicons",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Name it when speaking",
+       "why": "Pass LexiconNames",
+       "kind": "api",
+       "api": "polly",
+       "op": "SynthesizeSpeech",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the lexicon",
+       "why": "When no longer needed",
+       "kind": "api",
+       "api": "polly",
+       "op": "DeleteLexicon",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cloning",
+   "title": "Voice cloning",
+   "sub": "Your own voice (preview)",
+   "intro": "Makes a custom voice from one consenting speaker.",
+   "apis": [
+    "polly"
+   ],
+   "match": "Voice",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Get access",
+       "why": "Approved accounts only in preview",
+       "kind": "steps",
+       "do": [
+        "Ask your AWS account team, or apply for access."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      },
+      {
+       "title": "Get written consent",
+       "why": "You must confirm you have it",
+       "kind": "steps",
+       "do": [
+        "Obtain the consents that law requires from the speaker.",
+        "Keep the record with the voice ID."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      },
+      {
+       "title": "Allow and upload",
+       "why": "Polly reads the recordings from S3",
+       "kind": "steps",
+       "do": [
+        "Record the speaker to the recording requirements and upload to S3.",
+        "Allow polly:CreateVoice and s3:GetObject on the recordings."
+       ],
+       "source": "https://docs.aws.amazon.com/polly/latest/APIReference/API_CreateVoice.html"
+      }
+     ]
+    },
+    {
+     "title": "Create and use",
+     "steps": [
+      {
+       "title": "Create the voice",
+       "why": "TermsAccepted confirms consent",
+       "kind": "api",
+       "api": "polly",
+       "op": "CreateVoice",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      },
+      {
+       "title": "Wait until active",
+       "why": "Usually 5 to 10 minutes",
+       "kind": "api",
+       "api": "polly",
+       "op": "GetVoice",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      },
+      {
+       "title": "Speak with it",
+       "why": "Generative engine only",
+       "kind": "api",
+       "api": "polly",
+       "op": "SynthesizeSpeech",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the voice",
+       "why": "At once if consent is withdrawn",
+       "kind": "api",
+       "api": "polly",
+       "op": "DeleteVoice",
+       "source": "https://docs.aws.amazon.com/polly/latest/dg/custom-voices.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

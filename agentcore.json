@@ -304,6 +304,18 @@
       [
        "The harness has no charge of its own. You pay for what it uses, such as Runtime compute, model tokens, Memory, tools and CloudWatch data. Viewing traces requires CloudWatch Transaction Search to be turned on. In CloudTrail, harness resources are recorded under the AgentCore Runtime resource type."
       ]
+     ],
+     [
+      "Where the harness still needs code",
+      [
+       "Most harness features need only configuration. Inline or client-side tools need your own code. A custom container image or environment, and lifecycle hooks, are mixed: configuration enables them, but code is required to use them fully."
+      ]
+     ],
+     [
+      "Token budget and limit rules",
+      [
+       "A third cost limit, maxTokens, sets a token budget for each invocation and has no default. You can override maxIterations, timeoutSeconds or maxTokens on a single invocation. idleRuntimeSessionTimeout and maxLifetime accept 60 to 28800 seconds, and the idle timeout must be less than or equal to the maximum lifetime."
+      ]
      ]
     ],
     "recap": [
@@ -316,7 +328,9 @@
      "Sessions, models and tools": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
      "Versions and limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
      "Harness or Runtime": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html",
-     "Pricing and logging": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html"
+     "Pricing and logging": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
+     "Where the harness still needs code": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html",
+     "Token budget and limit rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html",
@@ -370,7 +384,7 @@
      "id": "n7",
      "text": "By default AgentCore creates and operates the gateway and target resources behind a connection; an administrator can instead choose an existing gateway.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html",
-     "evidence": "Existing gateway \u2013 Choose a gateway from the list"
+     "evidence": "Existing gateway – Choose a gateway from the list"
     },
     {
      "id": "n8",
@@ -783,6 +797,12 @@
        "Choose Instances for longer sessions, several collaborating agents, or GPUs, which microVMs do not have. Supported accelerators include NVIDIA families such as g5 and g6, and inf2, subject to Amazon EC2 availability in the Region.",
        "Instances do not support lifecycle hooks or session pinning, so your client backend must tie each session to its user. You cannot change the compute type after creating a runtime."
       ]
+     ],
+     [
+      "Architectures and what you can deploy",
+      [
+       "Instances run Linux on x86_64 or arm64, whereas microVMs run Linux containers on arm64. Both accept a container image or Amazon S3 source, serve API and CLI agents, and work with any models and frameworks."
+      ]
      ]
     ],
     "recap": [
@@ -794,7 +814,8 @@
      "Instances compute type": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
      "Capacity providers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
      "Sessions and agents": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
-     "Choosing a compute type": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+     "Choosing a compute type": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html",
+     "Architectures and what you can deploy": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
@@ -1334,7 +1355,7 @@
     },
     {
      "id": "d9",
-     "text": "A Consent Portal is a hosted page where end users approve an agent\u2019s access; it needs a gateway with JWT inbound authentication and an identity provider whose permitted scopes include openid.",
+     "text": "A Consent Portal is a hosted page where end users approve an agent’s access; it needs a gateway with JWT inbound authentication and an identity provider whose permitted scopes include openid.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
      "evidence": "permitted scopes include openid"
     },
@@ -1499,7 +1520,7 @@
      "id": "y9",
      "text": "Wallet and payment provider credentials are stored in AgentCore Identity; AWS Billing connectors use none.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html",
-     "evidence": "AWS Billing connectors don\u2019t use credentials"
+     "evidence": "AWS Billing connectors don’t use credentials"
     }
    ],
    "questions": [
@@ -1953,13 +1974,13 @@
      "id": "q5",
      "text": "The search text must be 1 to 200 characters.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
-     "evidence": "The text must be 1\u2013200 characters long"
+     "evidence": "The text must be 1–200 characters long"
     },
     {
      "id": "q6",
      "text": "The API returns at most 25 results and does not paginate.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
-     "evidence": "The API doesn\u2019t paginate"
+     "evidence": "The API doesn’t paginate"
     },
     {
      "id": "q7",
@@ -1977,7 +1998,7 @@
      "id": "q9",
      "text": "The API is not available in AWS GovCloud (US-West), where the connector is.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
-     "evidence": "The API isn\u2019t"
+     "evidence": "The API isn’t"
     }
    ],
    "questions": [
@@ -2055,6 +2076,18 @@
        "The API is available in US East (N. Virginia and Ohio), US West (Oregon), Asia Pacific (Sydney and Tokyo) and Europe (Ireland). It is not available in AWS GovCloud (US-West), where the connector is.",
        "The default quota is 10 requests per second per account and Region. Free monthly queries are shared with the connector and do not apply in AWS GovCloud (US). Output shown to users must keep and display the source citations and links, and you must not extract results in bulk or build a competing index."
       ]
+     ],
+     [
+      "Request rules",
+      [
+       "The webSearchId of the AWS managed tool is web-search.v1. A domain is given without a scheme or path. A date without a time means midnight UTC at the start of that day, so to include a whole day in publishedBefore use its last second. A publishedAfter later than publishedBefore, or any top-level body field other than searchQuery, maxResults and filters, returns a ValidationException. The request body can be up to 32 KiB."
+      ]
+     ],
+     [
+      "How the connector differs from the API",
+      [
+       "The connector's MCP tool takes the search text in query rather than searchQuery, and bounds publication time with from and to rather than publishedAfter and publishedBefore, both inclusive. Without maxResults it returns up to 10 results, while the API returns up to 25. A to date includes that whole day, but a publishedBefore date sent by the AWS SDKs or CLI means midnight UTC at the start of the day."
+      ]
      ]
     ],
     "recap": [
@@ -2066,7 +2099,9 @@
      "AgentCore Web Search": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
      "API or Gateway connector": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
      "Request fields and filters": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
-     "Regions, quotas and use": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html"
+     "Regions, quotas and use": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
+     "Request rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-reference.html",
+     "How the connector differs from the API": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html",
@@ -2413,7 +2448,7 @@
      "id": "l2",
      "text": "Enforcement is outside the agent's code.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
-     "evidence": "outside of agent\u2019s code"
+     "evidence": "outside of agent’s code"
     },
     {
      "id": "l3",
@@ -2449,7 +2484,7 @@
      "id": "l8",
      "text": "Temporal policies decide using the history of actions in a session, for example requiring an earlier approval.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
-     "evidence": "depend on the history of an agent\u2019s actions within a session"
+     "evidence": "depend on the history of an agent’s actions within a session"
     },
     {
      "id": "l9",
@@ -2467,7 +2502,7 @@
      "id": "l11",
      "text": "Third-party guardrail providers can be called from policies; a check that cannot return a result fails closed and the request is denied.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
-     "evidence": "A check that can\u2019t return a result fails closed"
+     "evidence": "A check that can’t return a result fails closed"
     },
     {
      "id": "l12",
@@ -2552,6 +2587,12 @@
        "The gateway's engine mode is ENFORCE (default) or LOG_ONLY, and LOG_ONLY enforces no policy at all, including existing forbid rules. Anyone with UpdateGateway permission can change the mode or remove the engine, so restrict it.",
        "Each policy also has its own enforcementMode, ACTIVE (default) or LOG_ONLY. A LOG_ONLY policy is recorded in traces and metrics while ACTIVE policies still enforce. When LogOnlyDecisionFlips stays at zero, promoting it will not block current traffic."
       ]
+     ],
+     [
+      "Who the principal is",
+      [
+       "The principal in a policy depends on how the gateway authenticates callers. With OAuth it is AgentCore::OAuthUser, created from the JWT token's sub claim, with tags that hold claims such as username, scope and role. With AWS_IAM it is AgentCore::IamEntity, whose id attribute holds the caller's IAM ARN."
+      ]
      ]
     ],
     "recap": [
@@ -2563,7 +2604,8 @@
      "Policy in AgentCore": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
      "Writing and evaluating policies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html",
      "Temporal and guardrail conditions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
-     "Safe rollout": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html"
+     "Safe rollout": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html",
+     "Who the principal is": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
@@ -2740,7 +2782,7 @@
      "id": "t2",
      "text": "A system prompt recommendation needs one numerical evaluator; failure analysis is not a numerical signal.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html",
-     "evidence": "isn\u2019t a numerical optimization signal"
+     "evidence": "isn’t a numerical optimization signal"
     },
     {
      "id": "t3",
@@ -2859,6 +2901,12 @@
        "Check a change with offline batch evaluation before testing it on live traffic. AgentCore Gateway then splits traffic between a control and a treatment. Assignment is sticky, so a session ID always reaches the same variant. Online evaluation scores each session, and a p-value below 0.05 is reported as statistically significant.",
        "Use configuration bundle variants when only configuration differs on the same runtime. Use target-based variants, pointing to different runtime endpoints, for code or framework changes. After the test, a gateway rule sends traffic to the winner, and the cycle repeats."
       ]
+     ],
+     [
+      "What is inside a bundle",
+      [
+       "A bundle holds components, each keyed by the ARN of the AgentCore resource it configures, such as a runtime ARN, with a configuration object of key-value pairs. Every update creates a new version with its own UUID, linked to its parents, and branches such as mainline or experiment-1 organise the lineage. A bundle name must start with a letter and can contain letters, digits and underscores, but no hyphens."
+      ]
      ]
     ],
     "recap": [
@@ -2870,7 +2918,8 @@
      "AgentCore optimisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html",
      "Find and recommend": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html",
      "Configuration bundles": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/configuration-bundles.html",
-     "A/B testing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html"
+     "A/B testing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
+     "What is inside a bundle": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/configuration-bundles.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html",
@@ -3229,7 +3278,7 @@
      "id": "f5",
      "text": "It is installed by adding it to the MCP client's configuration file.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html",
-     "evidence": "add it to your MCP client\u2019s configuration file"
+     "evidence": "add it to your MCP client’s configuration file"
     },
     {
      "id": "f6",

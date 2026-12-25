@@ -125,7 +125,7 @@
      [
       "Pricing",
       [
-       "Costs and AWS Free Tier limits for SageMaker AI are listed on the Amazon SageMaker AI pricing page."
+       "Amazon SageMaker AI pricing sets the costs and AWS Free Tier limits."
       ]
      ]
     ],
@@ -1596,7 +1596,7 @@
      [
       "Pricing",
       [
-       "Charges for notebook instances are listed on the Amazon SageMaker pricing page."
+       "Notebook instances are charged under Amazon SageMaker pricing."
       ]
      ]
     ],
@@ -1644,7 +1644,7 @@
      "id": "rstudio-4",
      "text": "Users do not have access to the RStudio configuration files.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/rstudio.html",
-     "evidence": "don\u2019t have access to the RStudio configuration files"
+     "evidence": "don’t have access to the RStudio configuration files"
     },
     {
      "id": "rstudio-5",
@@ -1892,6 +1892,12 @@
       [
        "Canvas is available only in certain Regions, including Europe (London), Europe (Ireland), US East (N. Virginia) and US West (Oregon). Charges are on the SageMaker Canvas pricing page."
       ]
+     ],
+     [
+      "Full Region list and other uses",
+      [
+       "SageMaker Canvas is available in these Regions: US East (Ohio), US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Mumbai), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Canada (Central), Europe (Frankfurt), Europe (Ireland), Europe (London), Europe (Paris), Europe (Stockholm) and South America (São Paulo). Its other example uses include optimising price and revenue, improving on-time deliveries and identifying objects and text in images."
+      ]
      ]
     ],
     "recap": [
@@ -1903,7 +1909,8 @@
      "Amazon SageMaker Canvas": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
      "Chat and Ready-to-use models": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
      "Custom models": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
-     "Regions and pricing": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
+     "Regions and pricing": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
+     "Full Region list and other uses": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
@@ -4798,6 +4805,12 @@
       [
        "The SageMaker AI distributed data parallelism (SMDDP) library addresses that overhead. It is optimised for AWS network infrastructure and SageMaker AI instance topology, and provides AllReduce and AllGather collective communication operations built for AWS infrastructure. These combine and exchange results between nodes."
       ]
+     ],
+     [
+      "Batch and training terms",
+      [
+       "The per-replica batch size is the number of records sent to each model replica in data parallelism. A micro-batch is a subset of the mini-batch (or of the per-replica batch in hybrid parallelism), which the model parallelism library feeds into the training pipeline one at a time. An epoch is one cycle through the whole dataset. An iteration is one forward and backward pass over a global batch, so 5,000 samples with a global batch size of 500 take 10 iterations per epoch. The learning rate influences how much the weights change in response to the model's error."
+      ]
      ]
     ],
     "recap": [
@@ -4809,7 +4822,8 @@
      "Distributed training options": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html",
      "Data and model parallelism": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html",
      "Cluster size and overhead": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html",
-     "The SMDDP library": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-parallel.html"
+     "The SMDDP library": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-parallel.html",
+     "Batch and training terms": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html",
@@ -4932,7 +4946,7 @@
       "Where it runs and versions",
       [
        "SMP v2 can be used in SageMaker Training jobs and in distributed training workloads on SageMaker HyperPod clusters.",
-       "Version 2.0.0 of the library was released on December 19, 2023, and the documentation was renewed to describe version 2. Documentation for the earlier v1.x versions is archived."
+       "Version 2.0.0 of the library was released on December 19, 2023. Documentation for the earlier v1.x versions is archived."
       ]
      ]
     ],
@@ -6422,6 +6436,12 @@
        "After each epoch, SageMaker AI compares the job's objective metric with the median of the running averages of earlier jobs up to the same epoch. A job that is worse than this median is stopped.",
        "An algorithm must therefore emit objective metrics every epoch. Supported built-in algorithms include XGBoost, LightGBM, CatBoost and Linear Learner (only with objective_loss as the metric)."
       ]
+     ],
+     [
+      "Other algorithms with early stopping",
+      [
+       "Besides XGBoost, LightGBM, CatBoost and Linear Learner, the built-in algorithms that support early stopping are AutoGluon-Tabular, TabTransformer, Image Classification - MXNet, Object Detection - MXNet, Sequence-to-Sequence and IP Insights. AWS dates this list to 13 December 2018 and says others might be supported later."
+      ]
      ]
     ],
     "recap": [
@@ -6432,7 +6452,8 @@
     "links": {
      "Search strategies": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html",
      "Hyperband": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html",
-     "Early stopping": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html"
+     "Early stopping": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html",
+     "Other algorithms with early stopping": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html",
@@ -7011,7 +7032,7 @@
       [
        "Features powered by Amazon Bedrock Evaluations may send data across Regions within your geography for processing.",
        "For encryption, a serverless fine-tuning job takes a KMS key for output only, and a request with VolumeKmsKeyId is rejected. That volume key parameter works in serverless evaluation only when an LLM is used as the judge.",
-       "Charges are listed on the Model Customisation tab of the SageMaker AI pricing page."
+       "Charges are under Model Customisation in SageMaker AI pricing."
       ]
      ]
     ],
@@ -7309,6 +7330,12 @@
        "Serverless customisation exposes a defined set of hyperparameters, such as learning rate, number of epochs and batch size, and presets the rest. SageMaker AI training jobs and HyperPod give access to the full list in the recipes.",
        "Both variants work with LoRA or full fine-tuning. For full fine-tuning, remove the LoRA settings lora_rank and lora_alpha."
       ]
+     ],
+     [
+      "RLVR LoRA hyperparameter ranges",
+      [
+       "Serverless RLVR with LoRA requires: preset_reward_function (gsm8k, prime_code, prime_math); learning_rate 1e-07 to 1e-03; lr_warmup_steps_ratio 0 to 1; max_epochs 1 to 100; global_batch_size 128, 256, 512 or 1024; max_prompt_length 512 to 16384; weight_decay 0.0 to 1.0; clip_ratio 0.1 to 1.5; kl_loss_coef 0 to 0.1; rollout_n 1, 2, 4, 8, 16 or 32; rollout_temperature 0.01 to 2.0; lora_rank 8, 16, 32, 64 or 128; lora_alpha 16, 32, 64, 128 or 256; warmup_steps -1 to 100 (-1 for auto); min_lr 0.0 to 1.0; clip_ratio_high and clip_ratio_low 0.0 to 0.5; temperature 0.0 to 2.0; use_kl_loss true or false. train_val_split_ratio (0.0 to 1.0) is optional."
+      ]
      ]
     ],
     "recap": [
@@ -7319,7 +7346,8 @@
     "links": {
      "RLVR": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-rft.html",
      "RLAIF": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-rft.html",
-     "Hyperparameters and training types": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-rft.html"
+     "Hyperparameters and training types": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-rft.html",
+     "RLVR LoRA hyperparameter ranges": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-rft.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-rft.html"
@@ -10367,6 +10395,12 @@
       [
        "Steps with no dependencies run as soon as the execution starts. Running many at once can quickly exhaust available resources, so you can use ParallelismConfiguration to limit how many steps of an execution run concurrently."
       ]
+     ],
+     [
+      "Conditional step arguments",
+      [
+       "With If, ElseIf and Omit (SageMaker Python SDK v3.30.0 or later) you can choose a step argument's value, or leave it out, at run time from pipeline parameters, without a separate condition step. condition, then and else_ are required and else_if is optional. Omit() is valid only as a complete then or else_ value, cannot remove a required member, and If expressions can be nested at most two levels deep. Some members do not accept conditional arguments, in Processing, AutoML, EMR, EMR Serverless, Lineage and Cleanup steps; the SageMaker pipeline steps documentation lists them."
+      ]
      ]
     ],
     "recap": [
@@ -10378,7 +10412,8 @@
      "SageMaker Pipelines": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html",
      "Data and custom dependencies": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
      "Conditions": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
-     "Parallel steps": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html"
+     "Parallel steps": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
+     "Conditional step arguments": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html",

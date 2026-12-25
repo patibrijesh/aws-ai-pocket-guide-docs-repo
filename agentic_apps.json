@@ -339,6 +339,12 @@
        "An agent hour measures the time used by AI features, including chat, Research, Flows, Automate, artifact generation and custom agents or apps. The monthly allowance per user is 1 hour on Essentials (3 until January 31, 2027), 8 on Professional and 18 on Enterprise.",
        "Extra hours are $3 each, metered per second. The pricing FAQ says Essentials and Professional users can exceed the allowance only up to a limit profile an administrator sets, and Enterprise users without one. The limit profiles page instead applies the subscription allowance when no profile is in effect, so set a profile to make the cap explicit."
       ]
+     ],
+     [
+      "Quick Sight add-ons",
+      [
+       "Quick Sight has optional extras. SPICE, the in-memory calculation engine, is $0.38 per GB a month with no minimum. Pixel-Perfect Reports, for formatted multi-page reports and scheduled exports, is $1 per report unit a month with a minimum of 500 report units. Alerts & Anomaly Detection, both threshold-based and machine learning, is priced on the number of metrics evaluated."
+      ]
      ]
     ],
     "recap": [
@@ -347,7 +353,8 @@
      "AWS accounts pay per user, a $250 fee and any extra agent hours"
     ],
     "links": {
-     "When charges start and stop": "https://docs.aws.amazon.com/quick/latest/userguide/understanding-user-billing.html"
+     "When charges start and stop": "https://docs.aws.amazon.com/quick/latest/userguide/understanding-user-billing.html",
+     "Quick Sight add-ons": "https://aws.amazon.com/quick/pricing/"
     },
     "sources": [
      "https://docs.aws.amazon.com/quick/latest/userguide/standalone-plans.html",
@@ -507,6 +514,12 @@
        "At 100% of the storage limit, the user cannot upload files or ingest into knowledge bases. At 100% of the agent-hour limit, new agent invocations are blocked until the next billing cycle begins.",
        "Existing content is preserved, and tightening a limit never deletes files or knowledge bases. Usage in any Region counts towards the same limit. After you change an assignment, the new limits can take up to 15 minutes to apply."
       ]
+     ],
+     [
+      "Other fixed limits",
+      [
+       "A user can also have 30 concurrent agent runs and 20 tools running at once, and an approval stays valid for 12 hours. For files and storage: 50 MB for a reference file, 500 MB for one generated artifact, 50 GB of artifacts in total and 2 GB of memory and knowledge graph. Voice mode sessions close after 15 minutes without activity. You can have 100 custom agents, 1,000 skills of up to 6 MB each and 100 installed connectors."
+      ]
      ]
     ],
     "recap": [
@@ -517,7 +530,8 @@
     "links": {
      "Per-user usage limits": "https://docs.aws.amazon.com/quick/latest/userguide/usage-limits.html",
      "Which limit applies": "https://docs.aws.amazon.com/quick/latest/userguide/managing-limit-profiles.html",
-     "Enforcement": "https://docs.aws.amazon.com/quick/latest/userguide/managing-limit-profiles.html"
+     "Enforcement": "https://docs.aws.amazon.com/quick/latest/userguide/managing-limit-profiles.html",
+     "Other fixed limits": "https://docs.aws.amazon.com/quick/latest/userguide/usage-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/quick/latest/userguide/usage-limits.html",
@@ -645,7 +659,7 @@
      [
       "Allocation",
       [
-       "On AWS accounts, storage comes with subscriptions. Each Professional user brings 25 GB and each Enterprise user 50 GB, and the pricing page gives Essentials 1 GB per user. Quick Sight authors with promotional access to Enterprise capabilities receive no index allocation on the capacity page, whereas the pricing FAQ says upgraded BI Author licences get the Enterprise allowances until March 31, 2027.",
+       "On AWS accounts, storage comes with subscriptions. Each Professional user brings 25 GB, each Enterprise user 50 GB and each Essentials user 1 GB. Quick Sight authors with promotional access to Enterprise capabilities receive no index allocation on the capacity page, whereas the pricing FAQ says upgraded BI Author licences get the Enterprise allowances until March 31, 2027.",
        "The allocation and any overage are pooled at payer account level. Overage costs $5 per GB per month. The allocation applies to your home Region, so capacity provisioned in other Regions counts as overage."
       ]
      ],
@@ -954,7 +968,7 @@
       "File limits",
       [
        "Uploads of PDF, Word and PowerPoint files are limited to 500 MB, and other supported types to 50 MB. Uploads are rejected when index storage capacity is full.",
-       "A space takes up to 10,000 files. The total size is stated in two ways: the user guide allows under 10 GB, while the AWS quota table gives 1 GB of uploaded files per space and marks it as not adjustable. The two sources do not agree."
+       "A space takes up to 10,000 files. AWS gives two size limits: under 10 GB in total, or 1 GB of uploaded files per space, which cannot be raised. Plan for the lower one. The two sources do not agree."
       ]
      ],
      [
@@ -1117,6 +1131,12 @@
        "Administrators restrict flows with custom permissions applied at account, role or user level. If a flow step uses a disabled capability, such as a connector, that step is blocked at run time.",
        "In chat, response modes trade speed for depth: Fast for short tasks, Balanced for most work and Smart for complex analysis and reasoning."
       ]
+     ],
+     [
+      "Actions on a skill",
+      [
+       "A skill's detail panel offers, depending on your role, Try it, Edit, Publish, Duplicate, Add to favorites, Share, Export, Enable or disable, and Uninstall or Delete. A disabled skill stays in your list but is not loaded. Uninstall removes a skill shared with you from your list only; Delete removes your own skill permanently for everyone it is shared with."
+      ]
      ]
     ],
     "recap": [
@@ -1127,7 +1147,8 @@
     "links": {
      "Agents": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html",
      "Skills": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-skills.html",
-     "Flows": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html"
+     "Flows": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html",
+     "Actions on a skill": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-skills.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html",
@@ -1572,6 +1593,12 @@
        "The desktop application can also add an MCP server as a local connector, including one run as a command on your computer that communicates over stdio. A local connector belongs to the user who added it, and only that user can use it. Its tools are available only while the computer is on and connected, and they run with the signed-in user's operating system permissions.",
        "Administrators can allow or deny local connectors with custom permissions, but cannot see which ones a user adds. To use a server across web, mobile and desktop, set it up as a cloud connector instead."
       ]
+     ],
+     [
+      "Managing installed connectors",
+      [
+       "Each connector has a type (Cloud, Local or System tools), an owner and a status. You can search, filter and Sort it, sign in, Enable or disable a connector without removing it, Create one, or Browse all in the catalogue. Cloud connectors offer Try it, About connector, Sign out and Uninstall; local ones Try it, Edit and Delete; system tools only Try it."
+      ]
      ]
     ],
     "recap": [
@@ -1581,7 +1608,8 @@
     ],
     "links": {
      "What MCP connectors are": "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html",
-     "Keeping tools up to date": "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html"
+     "Keeping tools up to date": "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html",
+     "Managing installed connectors": "https://docs.aws.amazon.com/quick/latest/userguide/integrations-connectors.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html",
@@ -1610,7 +1638,7 @@
     },
     {
      "id": "aq102",
-     "text": "Cross-Region inference stays in your geography for the listed US, European, Sydney and Tokyo Regions, but Mumbai, Singapore and S\u00e3o Paulo accounts use Global CRIS.",
+     "text": "Cross-Region inference stays in your geography for the listed US, European, Sydney and Tokyo Regions, but Mumbai, Singapore and São Paulo accounts use Global CRIS.",
      "source": "https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html",
      "evidence": "Asia Pacific (Singapore) (ap-southeast-1) | Global CRIS"
     },
@@ -1705,14 +1733,14 @@
       "Where Quick runs",
       [
        "Quick runs in many AWS Regions, but its agentic features are not available in all of them. Europe (London) offers them, as do Ireland, Frankfurt, Paris and Spain, while Stockholm, Milan and Zurich do not.",
-       "In the US, N. Virginia and Oregon have agentic features and Ohio does not. Other Regions with them include Mumbai, Singapore, Sydney, Tokyo, S\u00e3o Paulo and AWS GovCloud (US-West)."
+       "In the US, N. Virginia and Oregon have agentic features and Ohio does not. Other Regions with them include Mumbai, Singapore, Sydney, Tokyo, São Paulo and AWS GovCloud (US-West)."
       ]
      ],
      [
       "Cross-Region inference",
       [
        "With cross-Region inference, Quick selects a Region to process each request, which gives access to more compute and models. Data is stored only in your primary Region, but prompts and results might move to another Region during inference. Data sent across the Amazon network is encrypted, and there is no additional cost.",
-       "For the listed US, European, Sydney and Tokyo Regions, requests stay within Regions in the same geography. A London account can use Frankfurt, Ireland, London, Paris, Stockholm, Milan and Spain. Mumbai, Singapore and S\u00e3o Paulo accounts use Global CRIS (global cross-Region inference)."
+       "For the listed US, European, Sydney and Tokyo Regions, requests stay within Regions in the same geography. A London account can use Frankfurt, Ireland, London, Paris, Stockholm, Milan and Spain. Mumbai, Singapore and São Paulo accounts use Global CRIS (global cross-Region inference)."
       ]
      ],
      [
@@ -2155,7 +2183,7 @@
      [
       "Rule limits",
       [
-       "The table holds up to 100 IP and VPC endpoint rules combined, and AWS Support can raise the limit. IP rules use public IPv4 CIDR ranges. Rules are global and apply to all Regions, and a new, changed or deleted rule can take up to 10 minutes to take effect.",
+       "You can have up to 100 IP and VPC endpoint rules combined, and AWS Support can raise the limit. IP rules use public IPv4 CIDR ranges. Rules are global and apply to all Regions, and a new, changed or deleted rule can take up to 10 minutes to take effect.",
        "You cannot save changes unless a rule allows your own traffic. Anyone connecting from an unlisted source when the restrictions are turned on loses access."
       ]
      ],
@@ -2480,6 +2508,12 @@
       [
        "Being in scope means that the programme's audits and assessments include Quick. It does not make your own workload compliant: meeting your requirements still depends on how you set up the service and handle your data. Scope and audit reports change, so confirm current status and authorised Regions, and download reports from AWS Artifact."
       ]
+     ],
+     [
+      "Other places to look",
+      [
+       "AWS Quick analytics gives IAM administrators usage, adoption, feedback and selected security insights. Feature-specific reports, such as knowledge base sync reports, give detail for one feature. CloudTrail events also reach Amazon EventBridge on a best-effort basis, where rules can send them to Lambda, SNS or SQS. How users rated responses and why is in the FEEDBACK_LOGS vended logs or in analytics."
+      ]
      ]
     ],
     "recap": [
@@ -2491,7 +2525,8 @@
      "Choosing a log": "https://docs.aws.amazon.com/quick/latest/userguide/monitoring.html",
      "Setting up vended logs": "https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.html",
      "Compliance scope": "https://docs.aws.amazon.com/quick/latest/userguide/compliance-validation.html",
-     "Shared responsibility": "https://docs.aws.amazon.com/quick/latest/userguide/compliance-validation.html"
+     "Shared responsibility": "https://docs.aws.amazon.com/quick/latest/userguide/compliance-validation.html",
+     "Other places to look": "https://docs.aws.amazon.com/quick/latest/userguide/monitoring.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/quick/latest/userguide/monitoring.html",
@@ -3089,6 +3124,12 @@
        "The access token lasts up to one hour and comes without a refresh token. When it expires, the agent requests a new grant, so the employee is not asked to sign in again while the identity provider session is active. This relies on the sign-in application for the agent issuing refresh tokens.",
        "The role must allow signin:CreateOAuth2Token, and the agent can do only what the role allows. IAM policies, service control policies, resource control policies and permission boundaries still apply. AWS CloudTrail records each token request as a CreateOAuth2Token event."
       ]
+     ],
+     [
+      "What to set up in the identity provider",
+      [
+       "The identity provider needs four settings for each agent, whatever it calls them. The Agent sign-in application is an OIDC application with the authorization code and refresh token grants, the agent's redirect URI and the allowed employees. The Authorization server issuer is https://region.oauth.signin.aws. The Resource identifier is the MCP server URL. The Agent client ID is one you choose, set identically in the agent."
+      ]
      ]
     ],
     "recap": [
@@ -3097,7 +3138,8 @@
      "AWS Sign-In access tokens for MCP last up to one hour"
     ],
     "links": {
-     "Enterprise-managed authorization": "https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html"
+     "Enterprise-managed authorization": "https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html",
+     "What to set up in the identity provider": "https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/ai-application-access.html",
@@ -3679,6 +3721,12 @@
        "Assessment and the Windows, mainframe and cloud migration agents are free. Custom transformations and continuous modernization are paid. The exception is the AWS-managed .NET transformation in Transform custom, which is free up to an adjustable monthly cap on agent minutes.",
        "Resources that you create, or keep using, in your AWS account from Transform output are charged at their standard prices."
       ]
+     ],
+     [
+      "What you see in the web application",
+      [
+       "A narrow view control pane on the left switches views, with a View pane beside it, the Chat pane in the centre and a Collaboration pane on the right. The standard views are Job Plan, Dashboard, Approvals, Artifacts and Worklog, and some workflows add more. In a job plan the views are Chat, Approvals, Artifact store and Worklog. In a workspace they are Jobs, Artifacts, Collaborators (Users), Connectors and Settings. The Collaboration pane appears when a human in the loop (HITL) activity is needed, such as Uploading data files or reviewing information and plans from AWS Transform."
+      ]
      ]
     ],
     "recap": [
@@ -3687,7 +3735,8 @@
      "Several agents are free; custom and continuous work is paid"
     ],
     "links": {
-     "Pricing": "https://aws.amazon.com/transform/pricing/"
+     "Pricing": "https://aws.amazon.com/transform/pricing/",
+     "What you see in the web application": "https://docs.aws.amazon.com/transform/latest/userguide/transform-environment.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/what-is-service.html",
@@ -3813,7 +3862,7 @@
       "Critical actions",
       [
        "Only Approvers and Administrators can perform critical HITL actions, such as merging code to a main branch or deploying to production. Server migration is stricter: only the Admin role can approve deployment requests.",
-       "Approvers cannot update or delete workspaces or manage users' roles. The documentation pages conflict on connectors: the glossary says that Approvers and Contributors cannot change them, while the permissions table lets both create, update and delete them."
+       "Approvers cannot update or delete workspaces or manage users' roles. Whether Approvers and Contributors can change connectors is unclear, so test their permissions before you rely on either answer."
       ]
      ],
      [
@@ -3982,8 +4031,14 @@
      [
       "Running and cost",
       [
-       "You can run a transformation conversationally, interactively or without prompts in a pipeline. The --limit option caps the Agent Minutes for a session. The user guide states that conversations can be resumed only within 30 days of creation, while the pricing page gives a 24 hour window for paused or interrupted transformations.",
+       "You can run a transformation conversationally, interactively or without prompts in a pipeline. The --limit option caps the Agent Minutes for a session. A conversation can be resumed only within 30 days of creation, but a paused or interrupted transformation may have a window of only 24 hours.",
        "Custom transformations are listed at $0.035 per agent minute. Only active agent work counts, not local builds or tests. The AWS/dotnet-modernization transformation includes up to 50,000 agent minutes a month at no charge, with no carry-over. Check current prices."
+      ]
+     ],
+     [
+      "Managed runtime upgrades",
+      [
+       "Generally available: AWS/java-version-upgrade, AWS/python-version-upgrade (from Python 3.8, 3.9 or 3.10 to 3.11, 3.12 or 3.13), AWS/nodejs-version-upgrade, AWS/dotnet-lambda-upgrade (to .NET 10), AWS/php-version-upgrade and AWS/dotnet-modernization (.NET Framework to modern .NET). Early access: AWS/lambda-nodejs-runtime-upgrade (to nodejs24.x), AWS/oracle-java-to-corretto, AWS/ruby-upgrade and AWS/eks-kubernetes-version-upgrade, which edits infrastructure code only and never changes a live cluster."
       ]
      ]
     ],
@@ -3992,7 +4047,9 @@
      "Validation commands and lessons improve results",
      "Priced per agent minute, and you can cap a session"
     ],
-    "links": {},
+    "links": {
+     "Managed runtime upgrades": "https://docs.aws.amazon.com/transform/latest/userguide/transform-aws-customs.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/custom.html",
      "https://docs.aws.amazon.com/transform/latest/userguide/transform-aws-customs.html",
@@ -4409,6 +4466,12 @@
       [
        "Remediations and analyses other than security analyses are billed in agent minutes, at the Transform custom rate. Security analyses are billed only by AWS Security Agent."
       ]
+     ],
+     [
+      "Every analysis type",
+      [
+       "Tech debt (rapid) finds stale versions in package manifests, while Tech debt (comprehensive) examines source code for debt patterns, quality and architecture issues. Security finds insecure patterns. Agentic readiness scores readiness for AI agents on 56 criteria in five categories. Modernization readiness finds candidates for containers, serverless and platform upgrades. Graviton readiness checks Java applications for Arm64 compatibility. AWS Health readiness and Custom complete the list."
+      ]
      ]
     ],
     "recap": [
@@ -4417,7 +4480,8 @@
      "Security analyses are billed by AWS Security Agent"
     ],
     "links": {
-     "Billing": "https://aws.amazon.com/transform/pricing/"
+     "Billing": "https://aws.amazon.com/transform/pricing/",
+     "Every analysis type": "https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html",
@@ -4986,6 +5050,12 @@
       [
        "Each job is limited to 30,000,000 lines of code, which cannot be raised. A job that uses the preview build agent is limited to 500,000 input lines. Lines transformed in a calendar month default to 10,000,000 in each supported Region, and this quota is adjustable."
       ]
+     ],
+     [
+      "Reading the requirements coverage report",
+      [
+       "The report counts Business rules and Code coverage by disposition, with detail By business function, By program or in the Code explorer. Every line of code gets one Disposition. In supported programs it is Traced (linked to a requirement), Cited as open question (drafted but not confirmed), Technical (boilerplate, unreachable or not code) or Unresolved (a gap). Code that is not analysed is Unsupported or Out of scope. You download the report from Amazon S3; the web application cannot show it."
+      ]
      ]
     ],
     "recap": [
@@ -4994,7 +5064,8 @@
      "A job is capped at 30 million lines; the build agent is preview"
     ],
     "links": {
-     "Quotas": "https://docs.aws.amazon.com/transform/latest/userguide/transform-limits.html"
+     "Quotas": "https://docs.aws.amazon.com/transform/latest/userguide/transform-limits.html",
+     "Reading the requirements coverage report": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe-workflow.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe.html",
@@ -5717,6 +5788,12 @@
       [
        "To check whether a service is in scope for a compliance programme, use the AWS Services in Scope list, and download audit reports from AWS Artifact. The new AWS sign-up experience is not designed for regulated workloads. Resilience rests on AWS Regions, each with multiple isolated Availability Zones."
       ]
+     ],
+     [
+      "Which IAM features are supported",
+      [
+       "Supported: Identity-based policies, Policy actions (with the transform prefix), Policy resources, Policy condition keys, Temporary credentials, Principal permissions, Service roles and Service-linked roles. ABAC (tags in policies) is only partly supported. Not supported: Resource-based policies and ACLs."
+      ]
      ]
     ],
     "recap": [
@@ -5724,7 +5801,9 @@
      "Opt out of content use with an Organizations policy",
      "Background sessions attribute actions to Identity Center users"
     ],
-    "links": {},
+    "links": {
+     "Which IAM features are supported": "https://docs.aws.amazon.com/transform/latest/userguide/security_iam_service-with-iam.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/data-encryption.html",
      "https://docs.aws.amazon.com/transform/latest/userguide/service-improvement.html",
@@ -5854,6 +5933,12 @@
        "You can also use Transform from development tools. The Kiro Power for the Kiro IDE and the agent plugin for Claude Code, Codex and Cursor install the Transform MCP server for you. An IDE plugin for VS Code and Open VSX editors covers custom and mainframe features.",
        "To use the MCP server on its own, install it from PyPI with Python 3.10 or later. It authenticates with IAM Identity Center single sign-on or an IAM role."
       ]
+     ],
+     [
+      "Egress cost breakdown",
+      [
+       "AWS's approximate figures are: Network Firewall about $0.395 an hour (about $288 a month) for each Availability Zone; NAT Gateway about $0.045 an hour (about $33 a month) plus data processing; and Elastic IP (public IPv4) about $0.005 an hour (about $3.60 a month). Network Firewall data processing is $0.065 per GB and NAT Gateway data processing is $0.045 per GB. For production, deploy the firewall, NAT Gateway and their subnets in each Availability Zone that has private subnets."
+      ]
      ]
     ],
     "recap": [
@@ -5863,7 +5948,8 @@
     ],
     "links": {
      "Web application egress": "https://docs.aws.amazon.com/transform/latest/userguide/vpc-webapp-access.html",
-     "IDE and agent tools": "https://docs.aws.amazon.com/transform/latest/userguide/developer-tools.html"
+     "IDE and agent tools": "https://docs.aws.amazon.com/transform/latest/userguide/developer-tools.html",
+     "Egress cost breakdown": "https://docs.aws.amazon.com/transform/latest/userguide/vpc-webapp-access.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/vpc-interface-endpoints.html",
@@ -5909,7 +5995,7 @@
     },
     {
      "id": "is6",
-     "text": "Each person signs in to the plugin\u2019s connectors with their own account.",
+     "text": "Each person signs in to the plugin’s connectors with their own account.",
      "source": "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-for-industries.html",
      "evidence": "Each person signs in to the plugin's connectors with their own account"
     },
@@ -6024,7 +6110,13 @@
       "Preview status and responsibility",
       [
        "The content is starter content that you must test, validate, secure and adapt. Output is probabilistic, so review it and apply human oversight before consequential decisions. Preview features are subject to change and are not typically recommended for critical or production workloads.",
-       "The preview is available in commercial Regions where Quick agentic features are offered. The announcement names US East (N. Virginia), US West (Oregon), Europe (Ireland, London, Paris and Frankfurt), Canada (Central), South America (S\u00e3o Paulo) and Asia Pacific (Mumbai, Sydney, Tokyo and Singapore)."
+       "The preview is available in commercial Regions where Quick agentic features are offered. The announcement names US East (N. Virginia), US West (Oregon), Europe (Ireland, London, Paris and Frankfurt), Canada (Central), South America (São Paulo) and Asia Pacific (Mumbai, Sydney, Tokyo and Singapore)."
+      ]
+     ],
+     [
+      "What Customize puts in your account",
+      [
+       "The Setup skill is installed first and runs the interview. Skills are saved as your own, and agents are created as your drafts, linked to the skills they list. Connectors are only checked: Quick notes whether you already have a matching one and creates nothing yet. A Configuration skill is installed for the chat to write your answers into later. Installing never changes or reuses anything you already have."
       ]
      ]
     ],
@@ -6036,7 +6128,8 @@
     "links": {
      "Installing a template": "https://docs.aws.amazon.com/quick/latest/userguide/installing-quick-for-industries.html",
      "Sharing and updates": "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-for-industries.html",
-     "Governance": "https://docs.aws.amazon.com/quick/latest/userguide/quick-for-industries-governance.html"
+     "Governance": "https://docs.aws.amazon.com/quick/latest/userguide/quick-for-industries-governance.html",
+     "What Customize puts in your account": "https://docs.aws.amazon.com/quick/latest/userguide/installing-quick-for-industries.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/quick/latest/userguide/quick-for-industries.html",
@@ -6078,9 +6171,9 @@
     },
     {
      "id": "il5",
-     "text": "Connectors include Benchling, Causaly, BioTuring, Seqera and Wiley, each using the customer\u2019s existing licence.",
+     "text": "Connectors include Benchling, Causaly, BioTuring, Seqera and Wiley, each using the customer’s existing licence.",
      "source": "https://aws.amazon.com/blogs/industries/aws-quick-for-life-sciences-specialized-ai-for-research-teams/",
-     "evidence": "Each connector uses the customer\u2019s existing license"
+     "evidence": "Each connector uses the customer’s existing license"
     },
     {
      "id": "il6",
@@ -6090,15 +6183,15 @@
     },
     {
      "id": "il7",
-     "text": "Agents act only with the signed-in user\u2019s permissions, and every answer carries source citations.",
+     "text": "Agents act only with the signed-in user’s permissions, and every answer carries source citations.",
      "source": "https://aws.amazon.com/blogs/industries/aws-quick-for-life-sciences-specialized-ai-for-research-teams/",
-     "evidence": "Agents act only with the signed-in user\u2019s permissions"
+     "evidence": "Agents act only with the signed-in user’s permissions"
     },
     {
      "id": "il8",
      "text": "Outputs that feed a regulated record should go through your existing qualified review.",
      "source": "https://aws.amazon.com/blogs/industries/aws-quick-for-life-sciences-specialized-ai-for-research-teams/",
-     "evidence": "should go through your organization\u2019s existing qualified review"
+     "evidence": "should go through your organization’s existing qualified review"
     },
     {
      "id": "il9",
@@ -6361,7 +6454,7 @@
     },
     {
      "id": "io3",
-     "text": "Before submitting a seismic processing job, the agent checks input readiness and an engineer\u2019s approval of scope, cost and output destination.",
+     "text": "Before submitting a seismic processing job, the agent checks input readiness and an engineer’s approval of scope, cost and output destination.",
      "source": "https://aws.amazon.com/blogs/industries/reviewing-energy-operation-decisions-with-aws-quick-for-industries/",
      "evidence": "engineer approval for the project, workflow, scope, cost"
     },
@@ -6794,6 +6887,12 @@
       [
        "Keep final trading, investment and underwriting decisions with qualified staff. Require a source behind every figure and limit each agent to the data it needs. Retain outputs, inputs and reasoning steps for audit. Test with de-identified data and apply your controls for personal and health information."
       ]
+     ],
+     [
+      "What each package contains",
+      [
+       "Post-trade reconciliation: the Post Trade Reconciliation Agent (orchestrator), the Reconciliation-analyst skill and the Duco MCP connector. Investment research: the Investment Research Agent with the FactSet MCP and Morningstar MCP connectors. Portfolio construction: the Portfolio Construction Insights Agent, plus Theme Analyst, Fund Scout and Fund Fit Scorer agents on the same two connectors. Underwriting: Detect Impairments, Score, Act and Chat agents, with Query Data as the interface AWS Quick uses to query live submissions."
+      ]
      ]
     ],
     "recap": [
@@ -6802,7 +6901,8 @@
      "Qualified staff keep the final decisions"
     ],
     "links": {
-     "Starter packages": "https://aws.amazon.com/blogs/industries/accelerating-financial-services-workflows-with-aws-quick-for-industries/"
+     "Starter packages": "https://aws.amazon.com/blogs/industries/accelerating-financial-services-workflows-with-aws-quick-for-industries/",
+     "What each package contains": "https://aws.amazon.com/blogs/industries/accelerating-financial-services-workflows-with-aws-quick-for-industries/"
     },
     "sources": [
      "https://aws.amazon.com/blogs/industries/accelerating-financial-services-workflows-with-aws-quick-for-industries/",
@@ -6813,13 +6913,13 @@
   {
    "id": "aq-ind-auto",
    "title": "Quick for industries: automotive (preview)",
-   "goal": "Explain how Automotive Customer Intelligence joins partners\u2019 data without sharing records.",
+   "goal": "Explain how Automotive Customer Intelligence joins partners’ data without sharing records.",
    "claims": [
     {
      "id": "iu1",
-     "text": "Automotive Customer Intelligence is a preview use case that measures media\u2019s effect on vehicle sales across OEM, dealer and lender data.",
+     "text": "Automotive Customer Intelligence is a preview use case that measures media’s effect on vehicle sales across OEM, dealer and lender data.",
      "source": "https://aws.amazon.com/blogs/industries/make-smarter-media-investments-with-automotive-customer-intelligence-in-aws-quick/",
-     "evidence": "measure media\u2019s impact on vehicle sales"
+     "evidence": "measure media’s impact on vehicle sales"
     },
     {
      "id": "iu2",
@@ -6835,7 +6935,7 @@
     },
     {
      "id": "iu4",
-     "text": "The connector is the AWS MCP Server, which runs Clean Rooms skills with the signed-in user\u2019s permissions.",
+     "text": "The connector is the AWS MCP Server, which runs Clean Rooms skills with the signed-in user’s permissions.",
      "source": "https://aws.amazon.com/blogs/industries/make-smarter-media-investments-with-automotive-customer-intelligence-in-aws-quick/",
      "evidence": "Runs the Clean Rooms skills as the signed-in user"
     },
@@ -6859,7 +6959,7 @@
     },
     {
      "id": "iu8",
-     "text": "The discovery step reads only the collaboration\u2019s structure and marks each of 15 use cases Ready, Partial or Not available.",
+     "text": "The discovery step reads only the collaboration’s structure and marks each of 15 use cases Ready, Partial or Not available.",
      "source": "https://aws.amazon.com/blogs/industries/make-smarter-media-investments-with-automotive-customer-intelligence-in-aws-quick/",
      "evidence": "marked Ready, Partial, or Not available"
     },
@@ -7085,7 +7185,7 @@
      [
       "Obligations calendar and known issue",
       [
-       "The user guide also names an Obligations calendar template. It and the contract template run large flows, and Quick might repeatedly show a message that something is over the 64 KB size limit and was not sent. The flow still runs normally and results are not affected."
+       "There is also an Obligations calendar template. It and the contract template run large flows, and Quick might repeatedly show a message that something is over the 64 KB size limit and was not sent. The flow still runs normally and results are not affected."
       ]
      ],
      [

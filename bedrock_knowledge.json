@@ -473,6 +473,24 @@
        "The query for a Retrieve or AgenticRetrieveStream request can contain up to 10,000 characters of English text, and that quota cannot be changed.",
        "Each knowledge base can also hold up to 10 TB of raw data by default, which can be raised."
       ]
+     ],
+     [
+      "Managed compared with customer-managed",
+      [
+       "Only the managed type supports Agentic retrieval, AgentCore Gateway integration, a built-in managed embedding model and Managed Reranking, and it can be associated natively as a knowledge base within Amazon Quick. Both allow Customized Reranking with Bedrock models. Managed has 7 native connectors and built-in Data parsing for multimodal files; customer-managed has S3 and Custom connectors and a choice of default, foundation model or Bedrock Data Automation parsing. Infrastructure management: none for managed, whereas you provision and maintain the vector database yourself in the other. Best for: end-to-end managed RAG, against custom vector database configurations."
+      ]
+     ],
+     [
+      "Supported custom embedding models",
+      [
+       "A custom text embedding model can be Amazon Titan Text Embeddings V2, Cohere Embed English v3, Cohere Embed Multilingual v3, Cohere Embed v4 or Amazon Nova Multimodal Embeddings."
+      ]
+     ],
+     [
+      "Indexing images, audio and video",
+      [
+       "By default, content indexing covers text-based content from common documents. Under Advanced configurations you can add Visual content in documents (standalone .png, .jpg, .jpeg, .jpe, .tif, .tiff, .gif, .bmp, .webp, .svg, .jp2 and .heic files, and visuals embedded in .pdf, .docx, .ppt and .pptx), Audio files (.mp3, .wav, .m4a, .flac, .ogg) and Video files (.mp4, .mov, .m4v). You can also set a maximum file size and a document deletion safeguard."
+      ]
      ]
     ],
     "recap": [
@@ -483,7 +501,10 @@
     "links": {
      "What is managed for you": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
      "Embedding model choices": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
-     "Service quotas": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html"
+     "Service quotas": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "Managed compared with customer-managed": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
+     "Supported custom embedding models": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
+     "Indexing images, audio and video": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
@@ -1960,6 +1981,12 @@
       [
        "For a structured data store, GenerateQuery converts a natural language question into a SQL query without retrieving data. You can pass the result to a later Retrieve or RetrieveAndGenerate request, or use it in your own workflow. Questions for this operation must be written in English."
       ]
+     ],
+     [
+      "Request fields and image queries",
+      [
+       "knowledgeBaseId and retrievalQuery are required fields. guardrailsConfiguration applies a guardrail to the request, nextToken returns the next batch of results and retrievalConfiguration customises the vector search. With a multimodal embedding model, retrievalQuery can carry an image in multimodalInputList: one image per query, only with Titan G1 or Cohere Embed v3, and a text-only embedding model returns a 4xx error. Multimodal results add a Source URI (the original in S3), a Supplemental URI (the copy in the multimodal storage bucket) and Timestamp metadata for video and audio chunks."
+      ]
      ]
     ],
     "recap": [
@@ -1970,7 +1997,8 @@
     "links": {
      "Retrieve": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
      "RetrieveAndGenerate": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
-     "GenerateQuery": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html"
+     "GenerateQuery": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "Request fields and image queries": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html",
@@ -2128,6 +2156,18 @@
       [
        "A guardrail is supported only when foundationModelType is CUSTOM, which means naming a model by its ARN. Only the BLOCK action is supported; masking is not, and a guardrail that anonymises sensitive information makes the request fail validation."
       ]
+     ],
+     [
+      "Request fields",
+      [
+       "An AgenticRetrieveStream request requires messages (query and conversation history), retrievers and agenticRetrieveConfiguration (the planning model and, optionally, a reranking model and maximum iterations). Optional fields are policyConfiguration (guardrail, supported only when foundationModelType is CUSTOM), userContext (access control filtering), memoryConfiguration (AgentCore Memory), generateResponse (true by default) and retrievalInstructionConfiguration (an instruction that steers how the agent searches and answers)."
+      ]
+     ],
+     [
+      "What the response stream carries",
+      [
+       "The final Result event holds the Retrieval results (deduplicated chunks) and, when generation is on, a generated answer with citations that point to those results by index. Response events stream the answer text as it is produced. Trace events show each step: Planning, Retrieval, Speculative retrieval (an initial search before the first plan, to reduce latency), Full document expansion and Session history load."
+      ]
      ]
     ],
     "recap": [
@@ -2139,7 +2179,9 @@
      "What agentic retrieval does": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
      "How a request runs": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
      "Retrievers and memory": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
-     "Guardrails": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
+     "Guardrails": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "Request fields": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "What the response stream carries": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
@@ -2452,6 +2494,12 @@
       [
        "Customer-managed knowledge bases reserve metadata names that begin with x-amz-bedrock. Managed knowledge bases use an underscore prefix for reserved fields, such as _source_uri. You cannot override reserved fields in either type."
       ]
+     ],
+     [
+      "The full set of filter operators",
+      [
+       "The API names are equals, notEquals, greaterThan, greaterThanOrEquals, lessThan, lessThanOrEquals, in, notIn, stringContains and listContains. The four greater-than and less-than operators work on numbers. in and notIn take a string list and are currently best supported on OpenSearch Serverless and Neptune Analytics GraphRAG. stringContains and listContains are not offered in the console."
+      ]
      ]
     ],
     "recap": [
@@ -2463,7 +2511,8 @@
      "Metadata files in Amazon S3": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
      "Manual filtering": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
      "Implicit filtering": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
-     "Reserved fields": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+     "Reserved fields": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "The full set of filter operators": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
@@ -2597,7 +2646,7 @@
      [
       "Models and Regions",
       [
-       "The models are Amazon Rerank 1.0 and Cohere Rerank 3.5, and each is supported in only some Regions. Amazon Rerank 1.0 is not supported in US East (N. Virginia), where only Cohere Rerank 3.5 can be used. Amazon Rerank 1.0 is available in the Tokyo, Canada (Central), Frankfurt and Oregon Regions, and Cohere Rerank 3.5 in those Regions and US East (N. Virginia). Charges for reranker models are listed on the Amazon Bedrock pricing page."
+       "The models are Amazon Rerank 1.0 and Cohere Rerank 3.5, and each is supported in only some Regions. Amazon Rerank 1.0 is not supported in US East (N. Virginia), where only Cohere Rerank 3.5 can be used. Amazon Rerank 1.0 is available in the Tokyo, Canada (Central), Frankfurt and Oregon Regions, and Cohere Rerank 3.5 in those Regions and US East (N. Virginia). Reranker models are charged under Amazon Bedrock pricing."
       ]
      ],
      [
@@ -3244,6 +3293,12 @@
       [
        "Filtering fails closed: if an ACL check hits an error, the affected documents are withheld. Retrieve does not report an error, so an empty result can mean either an ACL failure or no matching documents. GetDocumentContent does return an error when the real-time check fails. You are also responsible for detecting when an email address is reassigned to another person."
       ]
+     ],
+     [
+      "Connector support and required authentication",
+      [
+       "Pre-retrieval filtering and real-time checks are both supported for SharePoint (ENTRA_ID_APP_ONLY), OneDrive (ENTRA_APP_ID), Google Drive (SERVICE_ACCOUNT), Confluence (BASIC), Confluence Data Center (BASIC or PERSONAL_TOKEN, over a VPC configuration), ServiceNow (OAUTH2), Box (CCG), Zendesk (OAUTH2), Salesforce (OAUTH2_WITH_JWT_BEARER; Experience Cloud users are not supported) and Dropbox (TEAM_ADMIN). Amazon S3 and Custom support pre-retrieval filtering only, and Web Crawler supports neither."
+      ]
      ]
     ],
     "recap": [
@@ -3255,7 +3310,8 @@
      "What ACL awareness does": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
      "Identity and matching": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
      "Real-time verification": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
-     "Failure behaviour": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
+     "Failure behaviour": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html",
+     "Connector support and required authentication": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"

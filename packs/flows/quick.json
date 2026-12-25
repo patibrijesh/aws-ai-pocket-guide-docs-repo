@@ -1,0 +1,567 @@
+{
+ "id": "quick",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and govern",
+   "sub": "Account, sign-in, limits, logs",
+   "intro": "You choose how people sign in, create the account and put limits and logging in place.",
+   "groups": [
+    {
+     "title": "Before you sign up",
+     "steps": [
+      {
+       "title": "Set up IAM Identity Center",
+       "why": "You cannot change sign-in later",
+       "kind": "steps",
+       "do": [
+        "Set up IAM Identity Center in your AWS account.",
+        "Connect your identity provider, such as Okta or Entra ID.",
+        "Create groups for Quick administrators and users."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/configuring-iam-identity-center.html"
+      }
+     ]
+    },
+    {
+     "title": "Create the account",
+     "steps": [
+      {
+       "title": "Sign up from the console",
+       "why": "Quick Automate needs an account made this way",
+       "kind": "steps",
+       "do": [
+        "Open Quick in the AWS console and sign up.",
+        "Pick the identity method and Region. Both are permanent.",
+        "Map your groups to Quick roles."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/choosing-an-identity-method.html"
+      }
+     ]
+    },
+    {
+     "title": "Secure and limit",
+     "steps": [
+      {
+       "title": "Choose your own encryption key",
+       "why": "Enterprise only. Set it before people add data",
+       "kind": "steps",
+       "do": [
+        "Create a symmetric KMS key if you need your own.",
+        "Allow the Quick service principals in the key policy.",
+        "Add the key in Quick. Chat memory is then not supported."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/managing-aws-kms-keys.html"
+      },
+      {
+       "title": "Restrict capabilities",
+       "why": "Enterprise only. Turn off what people should not use",
+       "kind": "steps",
+       "do": [
+        "Create a custom permissions profile.",
+        "Select the features to restrict, such as web search or flows.",
+        "Apply it to the account, a role or a user."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/managing-custom-permissions.html"
+      },
+      {
+       "title": "Restrict network access",
+       "why": "Only your networks can sign in",
+       "kind": "steps",
+       "do": [
+        "Add allowed IP ranges, VPC IDs or endpoint IDs.",
+        "Include your own address, or you cannot save the change.",
+        "Turn the rules on.",
+        "Note that the public API is not covered."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/managing-ip-and-vpc-endpoint-restrictions.html"
+      },
+      {
+       "title": "Set usage limits",
+       "why": "Agent hours and storage cost money",
+       "kind": "steps",
+       "do": [
+        "Create a limit profile for agent hours and index storage.",
+        "Assign it to the account, roles, groups or users."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/managing-limit-profiles.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Turn on chat logs",
+       "why": "Logs are not back filled",
+       "kind": "steps",
+       "do": [
+        "Set up log delivery to CloudWatch Logs, S3 or Firehose.",
+        "Filter or mask personal data.",
+        "Use CloudTrail for API calls."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/monitoring-with-cloudwatch-logs.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the account",
+       "why": "Instant and cannot be undone",
+       "kind": "steps",
+       "do": [
+        "Back up anything you need.",
+        "Turn off account termination protection.",
+        "Type the confirmation word and delete."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/managing-account-settings.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "title": "Spaces and agents",
+   "sub": "Ground answers in your own content",
+   "intro": "You connect content and tools, group them in a space and build an agent on top.",
+   "groups": [
+    {
+     "title": "Connect content and tools",
+     "steps": [
+      {
+       "title": "Create a knowledge base",
+       "why": "Quick indexes your content",
+       "kind": "steps",
+       "do": [
+        "Choose a source such as S3 or SharePoint and connect it.",
+        "Choose what to include and how often it syncs.",
+        "Share it with the people who may query it."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/knowledge-base-integrations.html"
+      },
+      {
+       "title": "Add an MCP connector",
+       "why": "Lets agents act in other systems",
+       "kind": "steps",
+       "do": [
+        "Have a remote MCP server and its sign-in details. Enterprise is needed.",
+        "Choose Customize, Connectors, Create, then Cloud connector.",
+        "Choose Model Context Protocol and enter the endpoint.",
+        "Enter the authentication and review the discovered tools.",
+        "Share it with the people who need it."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html"
+      }
+     ]
+    },
+    {
+     "title": "Organise",
+     "steps": [
+      {
+       "title": "Create a space",
+       "why": "Groups what one team needs",
+       "kind": "steps",
+       "do": [
+        "Choose Spaces, then Create space.",
+        "Choose Add knowledge and add files, dashboards, knowledge bases or actions.",
+        "Share it. Everyone with access can read uploaded files.",
+        "Grant access to linked resources separately."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-spaces.html"
+      }
+     ]
+    },
+    {
+     "title": "Build the agent",
+     "steps": [
+      {
+       "title": "Create the agent",
+       "why": "Its own instructions and tools",
+       "kind": "steps",
+       "do": [
+        "Choose Customize, then Agents, then Create, From chat.",
+        "Describe its goal, who uses it and what it produces.",
+        "Edit the name, description and instructions.",
+        "Under Capabilities add spaces, skills and connectors."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html"
+      },
+      {
+       "title": "Test, publish and share it",
+       "why": "A new agent is private until you publish it",
+       "kind": "steps",
+       "do": [
+        "Test the draft in chat with real questions.",
+        "Check the sources it cites.",
+        "Choose Publish.",
+        "Share it with users."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "title": "Flows",
+   "sub": "Repeatable tasks built from chat",
+   "intro": "You describe a process, check each step, test it and publish it.",
+   "groups": [
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Describe the process",
+       "why": "Quick builds the steps",
+       "kind": "steps",
+       "do": [
+        "Choose Customize, then Flows, then Create.",
+        "Describe what should happen, and when.",
+        "Ask for changes in chat."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/flows-creating.html"
+      },
+      {
+       "title": "Limit what each step can use",
+       "why": "Each step has its own access",
+       "kind": "steps",
+       "do": [
+        "Check each step.",
+        "Give it none, any or only the items you add."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/flows-creating.html"
+      }
+     ]
+    },
+    {
+     "title": "Test and publish",
+     "steps": [
+      {
+       "title": "Test with safe data",
+       "why": "A test run really sends and updates",
+       "kind": "steps",
+       "do": [
+        "Use test recipients and sample data.",
+        "Choose Run and check every step."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/flows-creating.html"
+      },
+      {
+       "title": "Publish and share",
+       "why": "Teammates can then run it",
+       "kind": "steps",
+       "do": [
+        "Publish the flow.",
+        "Share it with your teammates."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "automate",
+   "title": "Quick Automate",
+   "sub": "Longer business processes",
+   "intro": "You create a project, build the automation, test it and deploy it on a trigger.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check your account",
+       "why": "Not on Free or Plus accounts",
+       "kind": "steps",
+       "do": [
+        "Use an account set up through the AWS console with Enterprise.",
+        "Free and Plus accounts made at aws.com/quick cannot use it."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/using-amazon-quick-automate.html"
+      },
+      {
+       "title": "Connect the systems",
+       "why": "The steps call them",
+       "kind": "steps",
+       "do": [
+        "Open Manage account, Permissions, AWS Actions.",
+        "Add the action connectors the process needs.",
+        "Share them with the people who build and run it."
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/build-an-end-to-end-rfi-questionnaire-workflow-using-amazon-quick-automate/"
+      },
+      {
+       "title": "Create an automation group",
+       "why": "It controls access to actions and projects",
+       "kind": "steps",
+       "do": [
+        "Go to Automations and choose Create Group.",
+        "Name the group.",
+        "Add the actions its automations may use."
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/build-an-end-to-end-rfi-questionnaire-workflow-using-amazon-quick-automate/"
+      }
+     ]
+    },
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Create a project",
+       "why": "Holds the automation and its history",
+       "kind": "steps",
+       "do": [
+        "On Automations open Projects and choose Create Project.",
+        "Name it, pick the group and upload any process document."
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/build-an-end-to-end-rfi-questionnaire-workflow-using-amazon-quick-automate/"
+      },
+      {
+       "title": "Build the automation",
+       "why": "Describe it, then edit on the canvas",
+       "kind": "steps",
+       "do": [
+        "Describe the process or upload a document.",
+        "Check the plan and its steps.",
+        "Add human in the loop tasks where someone must approve."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/using-amazon-quick-automate.html"
+      }
+     ]
+    },
+    {
+     "title": "Test and deploy",
+     "steps": [
+      {
+       "title": "Test it",
+       "why": "Find errors before it runs for real",
+       "kind": "steps",
+       "do": [
+        "Choose Debug or Test on the canvas.",
+        "Check each step output in the logs."
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/automating-customer-retention-workflows-in-amazon-quick/"
+      },
+      {
+       "title": "Commit and deploy",
+       "why": "A version is what runs",
+       "kind": "steps",
+       "do": [
+        "Choose Commit to make a version.",
+        "Choose Deploy, pick the version and confirm connections.",
+        "On Deployment choose Create Trigger for a schedule."
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/automating-customer-retention-workflows-in-amazon-quick/"
+      }
+     ]
+    },
+    {
+     "title": "Run it",
+     "steps": [
+      {
+       "title": "Monitor and handle tasks",
+       "why": "People approve where asked",
+       "kind": "steps",
+       "do": [
+        "Review logs and metrics for each run.",
+        "Act on approvals in the Task Center."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/hitl-task-center.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "title": "Quick Research",
+   "sub": "Cited reports from many sources",
+   "intro": "You state the goal, pick the sources, check the plan and refine the report.",
+   "groups": [
+    {
+     "title": "Start",
+     "steps": [
+      {
+       "title": "Write the research objective",
+       "why": "A vague goal gives a shallow report",
+       "kind": "steps",
+       "do": [
+        "Choose Research, then New Research.",
+        "Say what, why, for whom and what period.",
+        "Choose Fast or Deep."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/enter-research-objective.html"
+      },
+      {
+       "title": "Choose the sources",
+       "why": "Keeps it relevant",
+       "kind": "steps",
+       "do": [
+        "Add files, spaces, knowledge bases or web search.",
+        "Leave out sources that do not fit."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/using-amazon-quick-research.html"
+      },
+      {
+       "title": "Check the plan",
+       "why": "Fix the direction before it spends time",
+       "kind": "steps",
+       "do": [
+        "Choose Review plan.",
+        "Change anything that misses your goal.",
+        "Choose Start researching."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/enter-research-objective.html"
+      }
+     ]
+    },
+    {
+     "title": "Finish",
+     "steps": [
+      {
+       "title": "Review the report",
+       "why": "Check claims against citations",
+       "kind": "steps",
+       "do": [
+        "Open the cited sources.",
+        "Ask for changes."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/using-amazon-quick-research.html"
+      },
+      {
+       "title": "Compare versions",
+       "why": "Each update keeps the old one",
+       "kind": "steps",
+       "do": [
+        "Open the version history.",
+        "Pick the version to use."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/research-versions.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quicksight",
+   "title": "Quick Sight dashboards",
+   "sub": "Charts from your data",
+   "intro": "You prepare a dataset, build an analysis and publish it as a dashboard.",
+   "groups": [
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Create a dataset",
+       "why": "The data the visuals use",
+       "kind": "steps",
+       "do": [
+        "Add a data source or upload a file.",
+        "Prepare the fields and save the dataset."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/example-analysis.html"
+      },
+      {
+       "title": "Create an analysis",
+       "why": "Where you design the visuals",
+       "kind": "steps",
+       "do": [
+        "Create an analysis from the dataset.",
+        "Add visuals and filters."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/quick-sight-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Publish",
+     "steps": [
+      {
+       "title": "Publish the dashboard",
+       "why": "A read only copy to share",
+       "kind": "steps",
+       "do": [
+        "In the analysis choose Publish, then Publish dashboard.",
+        "Name it and pick the sheets.",
+        "Set the generative options you want.",
+        "Share it with users or groups."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/example-create-a-dashboard.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "industries",
+   "title": "Quick for Industries (preview)",
+   "sub": "Ready made industry templates",
+   "intro": "You pick a template, answer its setup questions and get a plugin you own.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Read the limits",
+       "why": "Starter content that you must validate",
+       "kind": "steps",
+       "do": [
+        "Use the desktop app or web.",
+        "Check the life sciences and other warnings for your use.",
+        "Plan human review for consequential decisions."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/quick-for-industries.html"
+      }
+     ]
+    },
+    {
+     "title": "Install",
+     "steps": [
+      {
+       "title": "Choose a template",
+       "why": "Customize installs without asking again",
+       "kind": "steps",
+       "do": [
+        "Choose Customize, then Discover.",
+        "Under Browse by industry open a template.",
+        "Choose Customize."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/installing-quick-for-industries.html"
+      },
+      {
+       "title": "Answer the setup questions",
+       "why": "Your thresholds and systems",
+       "kind": "steps",
+       "do": [
+        "Answer the required questions.",
+        "Sign in to or add each connector, and approve any server URL.",
+        "Let it publish the skills, agents and plugin."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/installing-quick-for-industries.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and share",
+     "steps": [
+      {
+       "title": "Test, then share",
+       "why": "Everyone you share with can read your setup answers",
+       "kind": "steps",
+       "do": [
+        "Try it on sample data and check the results.",
+        "Remove anything sensitive from the setup answers.",
+        "Share the plugin. Each person signs in to connectors."
+       ],
+       "source": "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-for-industries.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

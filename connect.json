@@ -283,6 +283,18 @@
        "You can switch an instance to Customer Basic from the same page by choosing Disable and confirming. You then lose the features that only Connect Customer provides, and some capabilities that you use today might no longer be available.",
        "Check your flows first. If they are configured with features that only Connect Customer has, you might get runtime errors after the switch."
       ]
+     ],
+     [
+      "The full list of what Customer Basic lacks",
+      [
+       "Agentic customer experience designer (ACXD): no-code visual canvas, Blended AI logic and live sync of a web or mobile app. Agentic voice: 50+ languages, 100+ voices and third-party speech-to-text and text-to-speech models. AI agent observability: performance metrics judged by an LLM. AI assistant for natural language configuration: step-by-step guides and Workspace pages. Queue management: contact estimated wait time and customer-first callbacks. Outbound calling: answering machine detection and agent whisper after it. Conversational analytics: real-time analytics of automated voice interactions, email analytics, case summarisation, information extraction and recording ingestion. Also evaluations of self-service interactions and AI agents, flow designer analytics, custom metrics in dashboards and APIs, live screen monitoring, automatic form population in step-by-step guides using AI agents or conversational analytics, and the agentic layout for the agent workspace."
+      ]
+     ],
+     [
+      "AI capabilities Connect Customer includes",
+      [
+       "The AI capabilities listed are end-customer self-service (agentic voice and chat), generative speech, real-time agent assistance, conversational analytics and post-contact summaries, AI-powered case summarisation, performance evaluations, forecasting and agent scheduling, and flow designer analytics."
+      ]
      ]
     ],
     "recap": [
@@ -294,7 +306,9 @@
      "What Connect Customer is": "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
      "Features only in Connect Customer": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html",
      "Updating an existing instance": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html",
-     "Switching to Customer Basic": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html"
+     "Switching to Customer Basic": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html",
+     "The full list of what Customer Basic lacks": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html",
+     "AI capabilities Connect Customer includes": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
@@ -456,6 +470,18 @@
        "After creating an AI agent, you can create a version, which is a fixed snapshot that cannot change and can be used at runtime. A version can be set on the assistant or on an individual session. The session setting wins over the assistant setting, which in turn wins over the system default. This lets you, for instance, use different versions for particular queues.",
        "An account can have 100 AI agents, and that quota is adjustable. The quota of 5 assistants cannot be adjusted."
       ]
+     ],
+     [
+      "Which prompts each agent uses",
+      [
+       "Connect Customer also lists an Agent Assistance system AI agent. Orchestration agents use the Orchestration prompt type. Answer recommendation uses Intent labelling generation, Query reformulation and Answer generation; Manual search uses Answer generation; and Self-service uses Self-service answer generation and Self-service pre-processing. The other types include Email response, Email overview and Email generative answer. Creating an agent needs the AI agent designer - AI agents - Create permission."
+      ]
+     ],
+     [
+      "More AI agent quotas",
+      [
+       "An account also has, by default, 10 knowledge bases, 100 AI prompts, 5 collaborators per AI agent, 10 handoffs per customer turn and 5 concurrent outbound third-party agent connections per instance, all adjustable, plus 20 assistant associations, which cannot be adjusted."
+      ]
      ]
     ],
     "recap": [
@@ -466,7 +492,9 @@
     "links": {
      "What an AI agent is": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html",
      "Customising an AI agent": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html",
-     "Using agents in flows": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html"
+     "Using agents in flows": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html",
+     "Which prompts each agent uses": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html",
+     "More AI agent quotas": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html",
@@ -624,6 +652,12 @@
       [
        "An account can hold 100 AI prompts. The quota is adjustable."
       ]
+     ],
+     [
+      "All the prompt types",
+      [
+       "Orchestration orchestrates use cases to suit customer needs. Answer generation answers a query from knowledge base excerpts. Intent labelling generation produces the intents agents can select in the assistant widget. Query reformulation builds a search query. Self-service pre-processing evaluates the conversation and selects a tool, and Self-service answer generation answers from excerpts. Note taking and Case Summarisation are further types, and the email types are Email response, Email overview, Email generative answer and Email query reformulation. Creating a prompt needs the AI agent designer - AI prompts - Create permission."
+      ]
      ]
     ],
     "recap": [
@@ -635,7 +669,8 @@
      "What an AI prompt is": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html",
      "Saving and publishing": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html",
      "Model exceptions": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html",
-     "Variables and prompt caching": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html"
+     "Variables and prompt caching": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html",
+     "All the prompt types": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html",
@@ -964,6 +999,12 @@
       [
        "An AI agent can control how it searches the knowledge base. You can filter by content tag, limit the number of results and choose semantic search, which uses vector embeddings, or hybrid search, which also uses the raw text."
       ]
+     ],
+     [
+      "Quick response, template and request limits",
+      [
+       "By default a knowledge base holds 1,000 quick responses and 200 message (email, SMS, WhatsApp) templates, both adjustable. A template can have 20 versions and an email template 10 attachments, neither adjustable. The APIs are limited to 10 TPS, except DeleteQuickResponse and SearchQuickResponses at 20 TPS and SendMessage at 1 to 2 TPS depending on the Region."
+      ]
      ]
     ],
     "recap": [
@@ -974,7 +1015,8 @@
     "links": {
      "Domains": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html",
      "Content and integrations": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html",
-     "Encryption and Regions": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+     "Encryption and Regions": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html",
+     "Quick response, template and request limits": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html",
@@ -1010,7 +1052,7 @@
      "id": "ss4",
      "text": "The three tool types are MCP, Return to Control and Constant.",
      "source": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-self-service.html",
-     "evidence": "Constant \u2013 Return a configured static string value"
+     "evidence": "Constant – Return a configured static string value"
     },
     {
      "id": "ss5",
@@ -1433,6 +1475,12 @@
       [
        "Administrators are granted access to AI agents, AI prompts and AI guardrails under AI agent designer. Creating an AI agent requires the AI agents Create permission there. Building bots, flows and flow modules needs the matching permissions under Channels and Flows."
       ]
+     ],
+     [
+      "Permissions for the other built-in tools",
+      [
+       "A human agent also needs Customer Profiles - View when the AI agent uses a Customer Profiles tool, and Tasks - Create when it uses the Tasks (StartTaskContact) tool."
+      ]
      ]
     ],
     "recap": [
@@ -1443,7 +1491,8 @@
     "links": {
      "Security profiles for AI agents": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html",
      "Business context is separate": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html",
-     "Agent assistance": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html"
+     "Agent assistance": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html",
+     "Permissions for the other built-in tools": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html",
@@ -2568,7 +2617,7 @@
      "id": "vo7",
      "text": "The end-of-turn confidence threshold defaults to 0.7 and the silence timeout to 640 ms.",
      "source": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html",
-     "evidence": "| 640 ms | 500\u201310,000 ms |"
+     "evidence": "| 640 ms | 500–10,000 ms |"
     },
     {
      "id": "vo8",
@@ -2672,6 +2721,12 @@
       [
        "By default, recognition leans towards the language of the bot locale. The locale-override attribute lists the languages you expect, and replaces that bias without restricting recognition. At most 10 hints apply. Include the bot's own language if callers use it. Do not add an intent and slot suffix to this attribute, otherwise the hints are not applied."
       ]
+     ],
+     [
+      "Settings for particular situations",
+      [
+       "For natural conversation, keep the defaults (0.7 and 640 ms). For sensitive or dictated input, such as a one-time password or account number, use a threshold of 0.9 and a timeout of 6,000 to 8,000 ms, then reset for the next slot. For short exchanges such as yes or no, use about 0.5 and about 500 ms, after testing for premature cut-offs. The attributes are x-amz-lex:audio:end-confidence-threshold and x-amz-lex:audio:end-timeout-ms. A threshold outside 0.5 to 0.9 is rejected with an error; a timeout outside 500 to 10,000 ms is rejected by the speech model, which keeps the previous setting."
+      ]
      ]
     ],
     "recap": [
@@ -2683,7 +2738,8 @@
      "What agentic voice is": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html",
      "Configuration": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-configuration-guide.html",
      "Turn taking": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html",
-     "Language hints": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html"
+     "Language hints": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html",
+     "Settings for particular situations": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-voice-best-practices.html",
@@ -3118,6 +3174,12 @@
        "This agent node uses a large language model to complete a task through conversation, data capture and tools. It suits tasks whose steps may not happen in a fixed order. Tools include data requests, knowledge bases, screen elements such as cards and other flows.",
        "The node keeps control until it leaves through a configured path, calls a handover flow tool, fails or times out. The Failure path runs when the agent or a required tool fails. The Timeout path runs when the agent does not respond within the configured period, and every path should be connected."
       ]
+     ],
+     [
+      "What to put in a tool prompt",
+      [
+       "Add only the tools a Generative Journey agent needs, because too many can make it harder to control and test. Give each tool a short prompt saying when and how to use it. A good one explains when to call the tool, what information is required first, what the tool returns or does, any rules for using the result, and what to do if it fails or returns no data."
+      ]
      ]
     ],
     "recap": [
@@ -3128,7 +3190,8 @@
     "links": {
      "What Agentic CX designer is": "https://docs.aws.amazon.com/connect/latest/adminguide/acxd.html",
      "Building and deploying": "https://docs.aws.amazon.com/connect/latest/adminguide/acxd.html",
-     "Generative Journey node": "https://docs.aws.amazon.com/connect/latest/adminguide/acxd-generative-journey.html"
+     "Generative Journey node": "https://docs.aws.amazon.com/connect/latest/adminguide/acxd-generative-journey.html",
+     "What to put in a tool prompt": "https://docs.aws.amazon.com/connect/latest/adminguide/acxd-generative-journey.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/acxd.html",
@@ -3557,6 +3620,12 @@
        "For Connect AI agents, the contact must carry the profile ID in the CustomerId field or in a CustomerId contact attribute. A recommender must be in ACTIVE status before an AI agent can deliver recommendations from it.",
        "Profile context given to an AI agent is best effort. It can be truncated or have missing sections because of latency limits, context size or API throttling, and an intent can arrive one turn late."
       ]
+     ],
+     [
+      "All the recommendation types",
+      [
+       "There are five types. Recommended for you personalises items from a customer's past interactions. Similar items finds thematically similar items, for upsell or substitutes. Frequently paired items finds items customers often interact with together, for cross-sell. Popular items lists those interacted with most, suited to new or anonymous customers. Trending now lists items whose engagement is rising fastest."
+      ]
      ]
     ],
     "recap": [
@@ -3567,7 +3636,8 @@
     "links": {
      "Predictive Intents": "https://docs.aws.amazon.com/connect/latest/adminguide/customer-profiles-predictive-insights.html",
      "Product recommendations": "https://docs.aws.amazon.com/connect/latest/adminguide/customer-profiles-predictive-insights.html",
-     "Use in flows and AI agents": "https://docs.aws.amazon.com/connect/latest/adminguide/predictive-insights-connect-ai-agents.html"
+     "Use in flows and AI agents": "https://docs.aws.amazon.com/connect/latest/adminguide/predictive-insights-connect-ai-agents.html",
+     "All the recommendation types": "https://docs.aws.amazon.com/connect/latest/adminguide/customer-profiles-predictive-insights.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/customer-profiles-predictive-insights.html",
@@ -3676,7 +3746,7 @@
       "Questions and outputs",
       [
        "Questions can draw on over 150 metrics, both standard and custom. The areas covered include agent performance, queue health, contact volume, self-service optimisation and evaluations. Follow-up questions let you move from a summary to a particular queue, agent or hour.",
-       "Results can be presented as charts, tables and written summaries. When a metric changes unexpectedly, you can ask for an investigation and receive recommendations in priority order. Definitions for each metric are listed in the Connect Customer metric definitions, which help when interpreting an answer."
+       "Results can be presented as charts, tables and written summaries. When a metric changes unexpectedly, you can ask for an investigation and receive recommendations in priority order. The Connect Customer metric definitions explain each metric, which helps when interpreting an answer."
       ]
      ],
      [
@@ -4140,6 +4210,18 @@
        "Natural language semantic match is offered for post-call and post-chat rules but not real-time ones, with 1 such condition per rule.",
        "The feature specifications list 500 rules each for post-call, post-chat, real-time call and real-time chat analysis, and 20 conditions in a rule. Rules with a natural language condition are limited to 100 for post-call analysis, with separate limits of 100 for post-chat and email analysis."
       ]
+     ],
+     [
+      "All the rule conditions",
+      [
+       "Speech and text: Words or phrases (exact, pattern or semantic match) and Natural Language - Semantic Match. People and routing: Agent, Agent hierarchy, AI agent, AI agent - Escalation, Queues and Routing profile. Conversation behaviour: Sentiment - Time period, Sentiment - Entire contact, Interruptions, Non-talk time, Hold time, Response time, Highest loudness score, Talk time, Agent interaction duration and After contact work (ACW). Contact details: Contact attributes (up to five in a rule), Contact segment attributes, Initiation method, Disconnect reason and Potential disconnect issue. Interruptions and Agent interaction duration apply to calls only. Where a contact has no sentiment data, neutral is used."
+      ]
+     ],
+     [
+      "Limits for each condition and event source",
+      [
+       "Entries per condition: exact match and pattern match 100 each, semantic match on words or phrases 4, natural language semantic match 1, queues 200, agents 100, custom attributes 5, sentiment over a time period 5, sentiment over the entire contact 5, interruptions 5, response time 4 hours, non-talk time 5 hours and each evaluation score or results condition 20. In real time, either kind of semantic match, entire-contact sentiment, interruptions, response time and non-talk time are not supported. Response time is for post-chat only and non-talk time for post-call only. Rules for case, ticket and evaluation events (OnCaseCreate, OnCaseUpdate, OnContactEvaluationSubmit, OnSalesforceCaseCreate, OnZendeskTicketCreate, OnZendeskTicketStatus) are limited to 500 each, and OnMetricDataUpdate to 100."
+      ]
      ]
     ],
     "recap": [
@@ -4150,7 +4232,9 @@
     "links": {
      "Conversational analytics rules": "https://docs.aws.amazon.com/connect/latest/adminguide/build-rules-for-contact-lens.html",
      "Natural language semantic match": "https://docs.aws.amazon.com/connect/latest/adminguide/natural-language-semantic-match.html",
-     "Limits": "https://docs.aws.amazon.com/connect/latest/adminguide/feature-limits.html"
+     "Limits": "https://docs.aws.amazon.com/connect/latest/adminguide/feature-limits.html",
+     "All the rule conditions": "https://docs.aws.amazon.com/connect/latest/adminguide/build-rules-for-contact-lens.html",
+     "Limits for each condition and event source": "https://docs.aws.amazon.com/connect/latest/adminguide/feature-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/build-rules-for-contact-lens.html",
@@ -4716,7 +4800,7 @@
       "Generative AI evaluations",
       [
        "Generative AI can automate evaluation of up to 100% of interactions, answering questions from the conversation transcript with justification. Ask AI recommends answers for up to 30 questions per contact.",
-       "For automatically submitted evaluations, the feature page gives a limit of 10 generative AI questions per contact, which does not cover automation using contact categories or metrics. The quotas table instead lists an adjustable default of 15.",
+       "Automatically submitted evaluations allow up to 10 generative AI questions per contact; automation using contact categories or metrics is not covered by this limit. The quotas table instead lists an adjustable default of 15.",
        "If the AI cannot pick an answer option, it selects Not Applicable and the question leaves the score."
       ]
      ],
@@ -4999,6 +5083,12 @@
       [
        "Users need either the Access metrics permission or the Dashboard access permission. They also need at least one view permission, for AI agent, AI prompt, AI guardrails or Connect assistant. The Lifetime value and Repeat caller filters additionally need Customer segments view permission. Those two segments let you group or filter contacts by customer value tier or by whether someone has called before."
       ]
+     ],
+     [
+      "Metrics in the AI agents performance table",
+      [
+       "The table drills down from use case to agent version. Activity: AI agent invocation count, AI agent invocation success rate, Avg. AI agent conversation turns and Avg. AI agent invocation latency. Quality, scored 0 to 1: Goal success rate, Faithfulness score, Completeness score, Tool selection accuracy, Tool parameter accuracy and Tool use accuracy. Multi-agent: AI agent collaborators, AI agent collaboration invocations, AI agent selection accuracy and Context fidelity score. Feedback: Helpful response and Unhelpful response. The summaries also show AI involved contacts, Active AI agents and, for agent assistance, Response completion rate and Proactive intent engagement rate."
+      ]
      ]
     ],
     "recap": [
@@ -5009,7 +5099,8 @@
     "links": {
      "AI Agent performance dashboard": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html",
      "Summary metrics": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html",
-     "Access": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html"
+     "Access": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html",
+     "Metrics in the AI agents performance table": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html",
@@ -6679,7 +6770,7 @@
      [
       "Quotas",
       [
-       "An instance has 100 email addresses by default, which can be raised to 500. The quotas page lists a default maximum size of 20 MB for each attachment, configurable up to 100 MB.",
+       "An instance has 100 email addresses by default, which can be raised to 500. Each attachment can be up to 20 MB by default, and you can raise this to 100 MB.",
        "An active email contact expires after 14 days by default, and you can set up to 90 days. The default quota for concurrent active emails per instance is 1000. BCC is not supported."
       ]
      ],
@@ -6687,6 +6778,12 @@
       "Analytics",
       [
        "Conversational analytics for email, including sensitive data redaction, summarisation, categorisation and rule-based actions, is available only in Connect Customer. Connect Customer Basic does not include it."
+      ]
+     ],
+     [
+      "Addressing limits",
+      [
+       "An email message can have 50 addresses in total across To and CC, a limit that cannot be adjusted. An instance has 1 Connect Customer email domain and can have 100 custom email domains."
       ]
      ]
     ],
@@ -6697,7 +6794,8 @@
     ],
     "links": {
      "Receiving email": "https://docs.aws.amazon.com/connect/latest/adminguide/email-capabilities.html",
-     "Analytics": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html"
+     "Analytics": "https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html",
+     "Addressing limits": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/email-capabilities.html",
@@ -6840,6 +6938,12 @@
       [
        "Tasks is approved for SOC, PCI, HITRUST, ISO and HIPAA, and can be used in compliance with GDPR."
       ]
+     ],
+     [
+      "Flow blocks that work with tasks",
+      [
+       "Tasks can use these blocks: Change routing priority/age, Check contact attributes, Check hours of operation, Check queue status, Check staffing, Create task, Disconnect / hang up, Distribute by percentage, End flow / resume, Get queue metrics, Invoke AWS Lambda function, Loop, Set contact attributes, Set customer queue flow, Set disconnect flow, Set working queue, Transfer to flow, Transfer to queue and Wait."
+      ]
      ]
     ],
     "recap": [
@@ -6850,7 +6954,8 @@
     "links": {
      "What a task is": "https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html",
      "Creating tasks": "https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html",
-     "Routing tasks in flows": "https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html"
+     "Routing tasks in flows": "https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html",
+     "Flow blocks that work with tasks": "https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html",
@@ -7116,6 +7221,12 @@
        "Cases quotas apply at the account level. By default, an AWS account can have 5 Cases domains, and a domain can have 500 fields, 100 layouts and 100 templates. These are adjustable.",
        "A case layout can hold 100 case fields, and this limit cannot be raised. A contact can be associated with up to 64 cases, which is also fixed. Other adjustable defaults include 200 related items, 50 attached files and 30 SLAs for each case. API request rates have their own limits; for example, CreateCase has a default rate of 2 requests per second with a burst of 10."
       ]
+     ],
+     [
+      "What agents can do with a case",
+      [
+       "In the agent workspace, agents can use Cases on a contact, edit a case, add comments, associate a contact with a case, create a task from a case, export cases to CSV, merge cases and link related cases."
+      ]
      ]
     ],
     "recap": [
@@ -7126,7 +7237,8 @@
     "links": {
      "What Cases is": "https://docs.aws.amazon.com/connect/latest/adminguide/cases.html",
      "Creating and working cases": "https://docs.aws.amazon.com/connect/latest/adminguide/cases.html",
-     "Encryption": "https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html"
+     "Encryption": "https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html",
+     "What agents can do with a case": "https://docs.aws.amazon.com/connect/latest/adminguide/cases.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/cases.html",
@@ -7859,6 +7971,18 @@
       [
        "Use CloudWatch metrics to see how much of a concurrency quota you use. For concurrent emails, configure alerts at 80% of the quota so that you have time to request an increase."
       ]
+     ],
+     [
+      "Other instance quotas by default",
+      [
+       "Routing and agents: 2 instances per Region, 500 users, 10 phone numbers, 100 queues, 500 routing profiles, 50 queue and channel combinations per routing profile, 10 proficiencies per agent, 50 agent statuses, 100 security profiles, 500 user hierarchy groups and 10 contacts in each agent queue. Flows and hours: 100 flows, 200 modules, 500 prompts, 100 quick connects, 100 hours of operation with 50 overrides each, 150 predefined attributes. Integration: 50 Lambda functions, 70 Amazon Lex bots, 100 Amazon Lex V2 bot aliases, 100 data requests. Data tables: 100, each with 100 attributes, 5 primary attributes and 1,000 values. Tasks: 2,500 concurrent, 50 templates with 50 custom fields each, scheduling up to 90 days ahead. Reporting: 2,000 reports, 100 scheduled reports, 1,000 custom metrics. Email: 14 days contact expiry (up to 90), 90 days thread expiry. Some of these limits can be adjusted."
+      ]
+     ],
+     [
+      "Request rates that differ from the default",
+      [
+       "For the metrics operations, GetMetricData allows 5 requests per second with a burst of 8, GetMetricDataV2 10 with a burst of 10, and GetCurrentMetricData 5 with a burst of 8. All Evaluations actions allow 3 with a burst of 5. Many other operations have their own limits."
+      ]
      ]
     ],
     "recap": [
@@ -7870,7 +7994,9 @@
      "How quotas work": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html",
      "Concurrent contacts": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html",
      "API throttling": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html",
-     "Monitoring": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
+     "Monitoring": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html",
+     "Other instance quotas by default": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html",
+     "Request rates that differ from the default": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
@@ -8010,6 +8136,12 @@
       [
        "Under the shared responsibility model, you control your content and the security configuration of the service. Never put confidential information, such as customer email addresses, into tags or free-form name fields, because that data may be used in billing or diagnostic logs. Use MFA, give each user only the permissions their job needs and record activity with CloudTrail."
       ]
+     ],
+     [
+      "Kinds of data Connect Customer handles",
+      [
+       "The categories include resources and configurations (queues, flows, users, routing profiles, task templates), contact metadata, agent performance data, phone call audio streams and recordings, chat transcripts, screen recordings, attachments, integration configuration, knowledge documents, Voice ID voiceprints and the speaker and fraudster audio stored for re-enrolment, and forecasts, capacity plans and schedules. Recordings and transcripts depend on what you enable. Customers' phone numbers are stored as personally identifiable information."
+      ]
      ]
     ],
     "recap": [
@@ -8019,7 +8151,8 @@
     ],
     "links": {
      "Keys for your S3 storage": "https://docs.aws.amazon.com/connect/latest/adminguide/key-management.html",
-     "Your responsibilities": "https://docs.aws.amazon.com/connect/latest/adminguide/data-protection.html"
+     "Your responsibilities": "https://docs.aws.amazon.com/connect/latest/adminguide/data-protection.html",
+     "Kinds of data Connect Customer handles": "https://docs.aws.amazon.com/connect/latest/adminguide/data-handled-by-connect.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/data-handled-by-connect.html",
@@ -8356,7 +8489,7 @@
      "id": "bi1",
      "text": "Voice bills as telephony and service minutes, chat by messages, tasks by units and email by messages.",
      "source": "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html",
-     "evidence": "Chat \u2013 by messages"
+     "evidence": "Chat – by messages"
     },
     {
      "id": "bi2",
@@ -8475,6 +8608,12 @@
       [
        "View tagged costs in AWS Cost Explorer. You can also enable Cost and Usage reports, delivered to your S3 bucket, and include contact resource IDs to see usage for each contact. Resource IDs can make the reports much larger."
       ]
+     ],
+     [
+      "Another system tag and more about your own tags",
+      [
+       "A third system tag, aws:connect:transferredFromEndpoint, gives the outbound caller ID a call was transferred from, and is added only to third-party external transfer calls. The phone number tag is aws:connect:systemEndpoint and the instance tag is aws:connect:instanceId. User-defined tags are copied automatically to new contact segments, such as transfers. They work only for cost allocation, not for tag-based access control on contacts."
+      ]
      ]
     ],
     "recap": [
@@ -8485,7 +8624,8 @@
     "links": {
      "How usage is billed": "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html",
      "Cost allocation tags": "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html",
-     "Detailed reports": "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html"
+     "Detailed reports": "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html",
+     "Another system tag and more about your own tags": "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html",
@@ -9187,7 +9327,7 @@
      [
       "Default and session versions",
       [
-       "When an instance is created, each use case is set to a specific system AI agent version. A version that you pin explicitly stays until you change it. The documentation is inconsistent on whether use cases that you never changed upgrade automatically, so check the selected version for each one.",
+       "When an instance is created, each use case is set to a specific system AI agent version. A version that you pin explicitly stays until you change it. Use cases you never changed may not upgrade automatically, so check the selected version for each one.",
        "Versions set on a session take precedence over assistant defaults, which take precedence over system defaults, so update session references too. Model availability depends on the Region of the instance."
       ]
      ],
@@ -9614,6 +9754,18 @@
        "A model invocation event, TRANSCRIPT_LARGE_LANGUAGE_MODEL_INVOCATION, records the inputs to and outputs from the large language model (LLM). An orchestration message event, TRANSCRIPT_ORCHESTRATION_MESSAGE, is logged for each step of an Orchestration AI agent's loop and captures customer messages, bot responses, reasoning, tool use requests and tool results.",
        "Other events mark new sessions, detected intents, recommendations, utterances, feedback and orchestration errors. A trace event captures each execution span, including token usage and guardrail assessment results. Input messages in a trace record can be truncated to fit the 256KB record limit."
       ]
+     ],
+     [
+      "All the event types",
+      [
+       "The event types are TRANSCRIPT_CREATE_SESSION, TRANSCRIPT_INTENT_TRIGGERING_REFERENCE, TRANSCRIPT_LARGE_LANGUAGE_MODEL_INVOCATION, TRANSCRIPT_QUERY_ASSISTANT (logged when an answer recommendation, case summarisation, email, manual search or note taking agent is invoked), TRANSCRIPT_RECOMMENDATION, TRANSCRIPT_RESULT_FEEDBACK, TRANSCRIPT_SELF_SERVICE_MESSAGE, TRANSCRIPT_SESSION_POLLED (an agent is connected to a session, shown by a GetRecommendations call), TRANSCRIPT_TRIGGER_DETECTION_MODEL_INVOCATION (checks whether a conversation has intents), TRANSCRIPT_UTTERANCE (a message from any participant), TRANSCRIPT_ORCHESTRATION_MESSAGE, TRANSCRIPT_ORCHESTRATION_ERROR and TRANSCRIPT_AI_AGENT_TRACE."
+      ]
+     ],
+     [
+      "Fields in the log records",
+      [
+       "Identifiers: assistant_id, ai_agent_id, session_id, session_name, session_event_id, session_event_ids, session_message_id, connect_user_arn, generation_id, recommendation_id, intent_id, model_id, orchestration_id, orchestration_iteration and ai_agent_orchestration_use_case. Time and type: event_timestamp (Unix time in milliseconds), event_type, prompt_type and participant. Content: prompt, completion, parsed_response, response, recommendation, utterance, intent, values and span. Judgements and errors: issue_probability (above 0.5 invokes intent generation), is_valid_trigger, intent_clicked, is_recommendation_useful, guardrail_blocked and orchestration_error. Which fields appear depends on the event type."
+      ]
      ]
     ],
     "recap": [
@@ -9621,7 +9773,10 @@
      "Send logs to CloudWatch Logs, Amazon S3 or Data Firehose",
      "Delivery needs wisdom:AllowVendedLogDeliveryForResource"
     ],
-    "links": {},
+    "links": {
+     "All the event types": "https://docs.aws.amazon.com/connect/latest/adminguide/monitor-ai-agents.html",
+     "Fields in the log records": "https://docs.aws.amazon.com/connect/latest/adminguide/monitor-ai-agents.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/monitor-ai-agents.html"
     ]
@@ -10029,6 +10184,12 @@
        "Agents need View and Edit on Cases and View on Connect Assistant; without them the controls do not appear. View on Audit History lets the case's history be read as well.",
        "The feature draws on your existing Cases API quotas. AI auto-fill uses more of them than Generate because it runs on every create or edit."
       ]
+     ],
+     [
+      "Re-generate and Clear form",
+      [
+       "Re-generate fills the fields again with the latest context and keeps the agent's edits. Clear form empties every editable field, not only those that Connect Customer filled."
+      ]
      ]
     ],
     "recap": [
@@ -10037,7 +10198,8 @@
      "It shares your existing Cases API quotas"
     ],
     "links": {
-     "What is filled": "https://docs.aws.amazon.com/connect/latest/adminguide/cases-ai-auto-field-population.html"
+     "What is filled": "https://docs.aws.amazon.com/connect/latest/adminguide/cases-ai-auto-field-population.html",
+     "Re-generate and Clear form": "https://docs.aws.amazon.com/connect/latest/adminguide/cases-ai-auto-field-population.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/connect/latest/adminguide/cases-ai-auto-field-population.html"
@@ -12428,7 +12590,7 @@
      [
       "Feature availability by Region",
       [
-       "Connect Customer features are not all offered in every AWS Region. The Region availability page lists them feature by feature, so check it before you design a solution around one, because a Region that hosts Connect Customer might lack a particular capability."
+       "Connect Customer features are not all offered in every AWS Region. Capabilities differ by Region, so check yours before you design a solution around one."
       ]
      ],
      [

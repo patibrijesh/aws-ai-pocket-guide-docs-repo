@@ -1,0 +1,414 @@
+{
+ "id": "aidlc",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up",
+   "sub": "Install AI-DLC into your project",
+   "intro": "You install one tool, configure your project for your coding agent and check it.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Have a coding agent signed in",
+       "why": "AI-DLC runs inside it",
+       "kind": "steps",
+       "do": [
+        "Install Claude Code, Kiro, Codex CLI, Cursor, opencode or GitHub Copilot and sign in.",
+        "For Kiro use CLI 2.24.1 or later, or IDE 1.1.70 or later.",
+        "For Codex and Cursor, run git init in a new folder first."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      }
+     ]
+    },
+    {
+     "title": "Install",
+     "steps": [
+      {
+       "title": "Install AI-DLC",
+       "why": "No Bun or Node.js needed",
+       "kind": "cli",
+       "code": "curl -fsSL \\\n  https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh",
+       "notes": [
+        {
+         "line": 1,
+         "title": "install.sh",
+         "text": "For macOS, Linux and WSL. Windows uses install.ps1 from the same place."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      },
+      {
+       "title": "Configure the project",
+       "why": "Run it in the project root",
+       "kind": "cli",
+       "code": "cd /path/to/your-project\naidlc config --harness kiro",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--harness",
+         "text": "claude, kiro, kiro-v2, codex, cursor, opencode or copilot. Without it you are asked."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
+      },
+      {
+       "title": "Choose the model provider",
+       "why": "Only if you want Amazon Bedrock",
+       "kind": "steps",
+       "do": [
+        "Kiro needs no provider choice.",
+        "For Claude Code, Codex or opencode, keep your provider or run aidlc config providers.",
+        "For Bedrock, enable model access and set up AWS credentials.",
+        "Keep credentials out of shared settings files."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      }
+     ]
+    },
+    {
+     "title": "Check and share",
+     "steps": [
+      {
+       "title": "Check the setup",
+       "why": "Fix any fail before you start",
+       "kind": "cli",
+       "code": "aidlc doctor",
+       "notes": [
+        {
+         "line": 0,
+         "title": "doctor",
+         "text": "Checks the machine, the project and the framework files."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      },
+      {
+       "title": "Review the pre-approved actions",
+       "why": "Hooks and tools run on your machine",
+       "kind": "steps",
+       "do": [
+        "Read the permissions and hooks AI-DLC added.",
+        "Trust the folder only if you are happy with them.",
+        "Enable only the MCP servers you have credentials for."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      },
+      {
+       "title": "Commit the setup",
+       "why": "So your team gets the same one",
+       "kind": "steps",
+       "do": [
+        "Commit the harness folder, the aidlc folder, .gitattributes, .gitignore and aidlc.settings.json.",
+        "Commit .mcp.json if you chose MCP servers.",
+        "Leave the local settings files out."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workflow",
+   "title": "Run a workflow",
+   "sub": "From a request to approved work",
+   "intro": "You describe the work, pick a plan and approve each stage.",
+   "groups": [
+    {
+     "title": "Before the first run",
+     "steps": [
+      {
+       "title": "Add your standards as knowledge",
+       "why": "Agents then read them",
+       "kind": "cli",
+       "code": "/aidlc knowledge onboard docs/standards.md\n/aidlc knowledge list",
+       "notes": [
+        {
+         "line": 0,
+         "title": "onboard",
+         "text": "Indexes your document. Codex uses $aidlc instead of /aidlc."
+        },
+        {
+         "line": 1,
+         "title": "list",
+         "text": "Shows each document and its state."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      }
+     ]
+    },
+    {
+     "title": "Start",
+     "steps": [
+      {
+       "title": "Open your coding agent",
+       "why": "In the configured project",
+       "kind": "steps",
+       "do": [
+        "Claude Code: run claude.",
+        "Kiro IDE: choose aidlc in the agent picker.",
+        "Kiro CLI: run kiro-cli --v3 and trust the folder if you know it."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      },
+      {
+       "title": "Describe what to build",
+       "why": "A plan is proposed from your words",
+       "kind": "cli",
+       "code": "/aidlc Build a REST API for inventory management",
+       "notes": [
+        {
+         "line": 0,
+         "title": "/aidlc",
+         "text": "Followed by your request. A scope name such as /aidlc classic also works."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      },
+      {
+       "title": "Or tailor the plan",
+       "why": "When no ready plan fits",
+       "kind": "cli",
+       "code": "/aidlc compose \"harden the deployment pipeline\"",
+       "notes": [
+        {
+         "line": 0,
+         "title": "compose",
+         "text": "Proposes which stages to run and which to skip."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      }
+     ]
+    },
+    {
+     "title": "Work through the stages",
+     "steps": [
+      {
+       "title": "Answer the questions",
+       "why": "They shape every document",
+       "kind": "steps",
+       "do": [
+        "Choose Guide me, edit the file, or chat.",
+        "Check the summary of your answers before you confirm."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      },
+      {
+       "title": "Approve or request changes",
+       "why": "You are the gate at every stage",
+       "kind": "steps",
+       "do": [
+        "Open the documents the stage wrote.",
+        "Read the reviewer findings.",
+        "Choose Approve, or Request Changes and say what to change.",
+        "Keep a correction as a rule when asked."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
+      },
+      {
+       "title": "Check progress",
+       "why": "Read only",
+       "kind": "cli",
+       "code": "/aidlc --status",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--status",
+         "text": "Shows where the workflow stands."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      }
+     ]
+    },
+    {
+     "title": "With several teams",
+     "steps": [
+      {
+       "title": "Share the plan",
+       "why": "Lets other teams take Units",
+       "kind": "cli",
+       "code": "/aidlc unit share --plan",
+       "notes": [
+        {
+         "line": 0,
+         "title": "share --plan",
+         "text": "Pushes the plan as a git ref; no branch or files change. Everyone needs 2.12 or later."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      },
+      {
+       "title": "Take a Unit",
+       "why": "Run by the team that builds it",
+       "kind": "cli",
+       "code": "/aidlc unit take <unit> \\\n  --plan <work id> --from <address>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "unit take",
+         "text": "The Unit to build."
+        },
+        {
+         "line": 1,
+         "title": "--from",
+         "text": "The code repository that holds the shared plan."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      },
+      {
+       "title": "Send the result back",
+       "why": "From the Unit build",
+       "kind": "cli",
+       "code": "/aidlc unit push",
+       "notes": [
+        {
+         "line": 0,
+         "title": "unit push",
+         "text": "Commits and pushes the Unit files on its branch."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      }
+     ]
+    },
+    {
+     "title": "Pause and resume",
+     "steps": [
+      {
+       "title": "Park the work",
+       "why": "For later or for someone else",
+       "kind": "cli",
+       "code": "/aidlc park",
+       "notes": [
+        {
+         "line": 0,
+         "title": "park",
+         "text": "Stops at the current stage boundary."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      },
+      {
+       "title": "Resume",
+       "why": "State is kept in the project",
+       "kind": "cli",
+       "code": "/aidlc",
+       "notes": [
+        {
+         "line": 0,
+         "title": "/aidlc",
+         "text": "With no words, resumes the open workflow."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maintain",
+   "title": "Maintain and remove",
+   "sub": "Update, diagnose and take it out",
+   "intro": "You keep the tool current, share problems safely and remove it cleanly.",
+   "groups": [
+    {
+     "title": "Update",
+     "steps": [
+      {
+       "title": "Update AI-DLC",
+       "why": "Projects catch up when next opened",
+       "kind": "cli",
+       "code": "aidlc update --check\naidlc update",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--check",
+         "text": "Looks for a newer release."
+        },
+        {
+         "line": 1,
+         "title": "update",
+         "text": "Installs it on this machine."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md"
+      },
+      {
+       "title": "Pin a version",
+       "why": "So the team runs the same one",
+       "kind": "cli",
+       "code": "aidlc config --pin <version>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--pin",
+         "text": "Writes .aidlc-version for this project."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md"
+      }
+     ]
+    },
+    {
+     "title": "Diagnose",
+     "steps": [
+      {
+       "title": "Export a diagnostic report",
+       "why": "Redacted, for sharing",
+       "kind": "cli",
+       "code": "/aidlc --doctor --export",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--export",
+         "text": "Runs a health check and writes a small report."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+      }
+     ]
+    },
+    {
+     "title": "Remove",
+     "steps": [
+      {
+       "title": "Remove it from a project",
+       "why": "Keep your records first",
+       "kind": "steps",
+       "do": [
+        "Run aidlc config --unpin if the project is pinned.",
+        "Turn off the Claude Code status line if you use it.",
+        "Archive the aidlc folder: it holds your work and audit trail.",
+        "Delete only AI-DLC files, using the script in the guide.",
+        "Take its blocks out of shared files and check with git status."
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md"
+      },
+      {
+       "title": "Uninstall from the machine",
+       "why": "Leaves project files alone",
+       "kind": "cli",
+       "code": "aidlc uninstall",
+       "notes": [
+        {
+         "line": 0,
+         "title": "uninstall",
+         "text": "Removes the machine install. Add --purge --yes to remove settings and cache too."
+        }
+       ],
+       "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

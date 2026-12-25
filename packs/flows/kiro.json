@@ -1,0 +1,921 @@
+{
+ "id": "kiro",
+ "parts": [
+  {
+   "id": "cli",
+   "title": "Kiro CLI",
+   "sub": "The coding agent in your terminal",
+   "intro": "You install it, sign in, work in a project folder and keep it under control.",
+   "groups": [
+    {
+     "title": "Install and sign in",
+     "steps": [
+      {
+       "title": "Install the CLI",
+       "why": "On macOS, from the official script",
+       "kind": "cli",
+       "code": "curl -fsSL https://cli.kiro.dev/install | bash",
+       "notes": [
+        {
+         "line": 0,
+         "title": "install",
+         "text": "Downloads and installs Kiro CLI. Other platforms have their own packages on the same page."
+        }
+       ],
+       "source": "https://kiro.dev/docs/getting-started/installation/"
+      },
+      {
+       "title": "Sign in",
+       "why": "Every chat needs an account",
+       "kind": "cli",
+       "code": "kiro-cli login\n# on a remote machine\nkiro-cli login --use-device-flow\nkiro-cli whoami",
+       "notes": [
+        {
+         "line": 0,
+         "title": "login",
+         "text": "Choose Builder ID, Google, GitHub or your organisation."
+        },
+        {
+         "line": 2,
+         "title": "--use-device-flow",
+         "text": "Shows a URL and a one-time code to enter in any browser."
+        },
+        {
+         "line": 3,
+         "title": "whoami",
+         "text": "Shows how you are signed in."
+        }
+       ],
+       "source": "https://kiro.dev/docs/getting-started/authentication/"
+      }
+     ]
+    },
+    {
+     "title": "Set the safety limits first",
+     "steps": [
+      {
+       "title": "Trust the folder only if you know it",
+       "why": "Untrusted folders load no .kiro files",
+       "kind": "steps",
+       "do": [
+        "Open a chat in the project folder.",
+        "Read the Trust this workspace screen and check the .kiro folder of code you did not write.",
+        "Trust it only if you do. Until then custom agents, steering, MCP config and skills stay off."
+       ],
+       "source": "https://kiro.dev/docs/permissions/"
+      },
+      {
+       "title": "Write permission rules",
+       "why": "Say what runs without asking",
+       "kind": "steps",
+       "do": [
+        "Edit ~/.kiro/settings/permissions.yaml for rules that apply to every project.",
+        "Give each rule a capability, a match list and an effect of allow, ask or deny.",
+        "Remember that a deny rule always wins over an allow rule."
+       ],
+       "source": "https://kiro.dev/docs/permissions/"
+      },
+      {
+       "title": "Turn on the sandbox",
+       "why": "Keeps agent commands within limits",
+       "kind": "cli",
+       "code": "/sandbox\n/sandbox project on\n/sandbox network",
+       "notes": [
+        {
+         "line": 0,
+         "title": "/sandbox",
+         "text": "Opens the sandbox settings. It applies to local V3 sessions."
+        },
+        {
+         "line": 1,
+         "title": "project on",
+         "text": "Turns it on for this project."
+        },
+        {
+         "line": 2,
+         "title": "network",
+         "text": "Chooses the network mode."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/slash-commands/"
+      }
+     ]
+    },
+    {
+     "title": "Work",
+     "steps": [
+      {
+       "title": "Start a chat",
+       "why": "Run it from your project folder",
+       "kind": "cli",
+       "code": "cd my-project\nkiro-cli",
+       "notes": [
+        {
+         "line": 1,
+         "title": "kiro-cli",
+         "text": "Opens the terminal chat."
+        }
+       ],
+       "source": "https://kiro.dev/docs/cli/setup/"
+      },
+      {
+       "title": "Plan before changing code",
+       "why": "Agree the approach first",
+       "kind": "cli",
+       "code": "/plan",
+       "notes": [
+        {
+         "line": 0,
+         "title": "/plan",
+         "text": "Switches to planning before any change is made."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/slash-commands/"
+      },
+      {
+       "title": "Add files to the context",
+       "why": "Point the agent at what matters",
+       "kind": "cli",
+       "code": "/context show\n/context add src/**/*.js",
+       "notes": [
+        {
+         "line": 0,
+         "title": "show",
+         "text": "Lists the rules and matched files."
+        },
+        {
+         "line": 1,
+         "title": "add",
+         "text": "A file or glob. It does not persist across sessions."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/slash-commands/"
+      },
+      {
+       "title": "Resume or save a session",
+       "why": "Pick up where you left off",
+       "kind": "cli",
+       "code": "/chat resume\n/chat save ./session.zip\n/chat load ./session.zip",
+       "notes": [
+        {
+         "line": 0,
+         "title": "resume",
+         "text": "Opens a picker of saved sessions."
+        },
+        {
+         "line": 1,
+         "title": "save",
+         "text": "Writes the session to a path."
+        },
+        {
+         "line": 2,
+         "title": "load",
+         "text": "Loads a saved session."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/slash-commands/"
+      }
+     ]
+    },
+    {
+     "title": "Automate",
+     "steps": [
+      {
+       "title": "Run without a person",
+       "why": "For CI. API keys need Kiro Pro or above",
+       "kind": "cli",
+       "code": "export KIRO_API_KEY=<your-key>\nkiro-cli chat --v3 --no-interactive \\\n  --trust-tools=read_file,grep_search \\\n  \"Find all TODO comments in src/\"",
+       "notes": [
+        {
+         "line": 0,
+         "title": "KIRO_API_KEY",
+         "text": "Key for headless sign-in. Keep it in your CI secret store."
+        },
+        {
+         "line": 1,
+         "title": "--no-interactive",
+         "text": "Prints the answer and exits."
+        },
+        {
+         "line": 2,
+         "title": "--trust-tools",
+         "text": "Approves only the listed tools. Safer than --trust-all-tools."
+        }
+       ],
+       "source": "https://kiro.dev/docs/cli/headless/"
+      }
+     ]
+    },
+    {
+     "title": "Look after it",
+     "steps": [
+      {
+       "title": "Update the CLI",
+       "why": "Get fixes and new features",
+       "kind": "cli",
+       "code": "kiro-cli update --check\nkiro-cli update",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--check",
+         "text": "Looks for an update without installing."
+        },
+        {
+         "line": 1,
+         "title": "update",
+         "text": "Installs the latest version."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      },
+      {
+       "title": "Collect diagnostics",
+       "why": "When something is wrong",
+       "kind": "cli",
+       "code": "kiro-cli diagnostic --format json-pretty",
+       "notes": [
+        {
+         "line": 0,
+         "title": "diagnostic",
+         "text": "Makes a system report for troubleshooting."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      },
+      {
+       "title": "Sign out",
+       "why": "On shared or retired machines",
+       "kind": "cli",
+       "code": "kiro-cli logout",
+       "notes": [
+        {
+         "line": 0,
+         "title": "logout",
+         "text": "Removes the stored sign-in."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ide",
+   "title": "Kiro IDE",
+   "sub": "Steering, specs and hooks in the editor",
+   "intro": "You teach Kiro about the project, plan work as specs and automate checks with hooks.",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Install and sign in",
+       "why": "The editor itself",
+       "kind": "steps",
+       "do": [
+        "Download the installer for your system from kiro.dev and run it.",
+        "Sign in with Google, GitHub, AWS Builder ID or your organisation.",
+        "Open your project folder."
+       ],
+       "source": "https://kiro.dev/docs/getting-started/installation/"
+      }
+     ]
+    },
+    {
+     "title": "Teach it the project",
+     "steps": [
+      {
+       "title": "Generate the foundation steering",
+       "why": "So every chat knows the project",
+       "kind": "steps",
+       "do": [
+        "Open the Steering section in the Kiro panel.",
+        "Choose Generate Steering Docs.",
+        "Read and correct product.md, tech.md and structure.md in .kiro/steering.",
+        "Commit them so your team shares them."
+       ],
+       "source": "https://kiro.dev/docs/steering/"
+      },
+      {
+       "title": "Add your own rules",
+       "why": "Standards the code must follow",
+       "kind": "steps",
+       "do": [
+        "In the Steering section choose +, pick workspace or global, and name the file.",
+        "Write the rule in Markdown.",
+        "Set inclusion in the front matter to always, fileMatch, manual or auto."
+       ],
+       "source": "https://kiro.dev/docs/steering/"
+      }
+     ]
+    },
+    {
+     "title": "Build with specs",
+     "steps": [
+      {
+       "title": "Start a spec",
+       "why": "Agree what to build before code",
+       "kind": "steps",
+       "do": [
+        "Choose + under Specs in the Kiro panel, or choose Spec in chat.",
+        "Choose Feature or Bug.",
+        "For a feature, pick Requirements-First or Design-First, or use Quick Spec to skip approvals."
+       ],
+       "source": "https://kiro.dev/docs/specs/"
+      },
+      {
+       "title": "Review each document",
+       "why": "Mistakes are cheap to fix here",
+       "kind": "steps",
+       "do": [
+        "Read requirements.md, or bugfix.md for a bug.",
+        "Optionally choose Analyze Requirements before design.",
+        "Approve, then review design.md and tasks.md."
+       ],
+       "source": "https://kiro.dev/docs/specs/feature-specs/"
+      },
+      {
+       "title": "Run the tasks",
+       "why": "Kiro writes the code task by task",
+       "kind": "steps",
+       "do": [
+        "Run tasks one at a time, or all at once.",
+        "Check each change before moving on.",
+        "Sub-tasks marked with * are optional."
+       ],
+       "source": "https://kiro.dev/docs/specs/"
+      }
+     ]
+    },
+    {
+     "title": "Automate with hooks",
+     "steps": [
+      {
+       "title": "Create a hook",
+       "why": "Run a check or prompt on an event",
+       "kind": "steps",
+       "do": [
+        "Choose + in the Agent Hooks section and select Ask Kiro to create a hook.",
+        "Describe when it should run and what it should do.",
+        "Review the JSON file it writes in .kiro/hooks.",
+        "Set enabled to false to switch it off without deleting it."
+       ],
+       "source": "https://kiro.dev/docs/hooks/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "title": "Custom agents",
+   "sub": "Agents with their own tools and rules",
+   "intro": "You write one file that fixes an agent's prompt, tools and permissions.",
+   "groups": [
+    {
+     "title": "Create it",
+     "steps": [
+      {
+       "title": "Create the agent file",
+       "why": "The file name is the agent name",
+       "kind": "cli",
+       "code": "kiro-cli agent create my-agent",
+       "notes": [
+        {
+         "line": 0,
+         "title": "create",
+         "text": "Makes a new agent configuration called my-agent. Or add a Markdown or JSON file to .kiro/agents yourself."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      },
+      {
+       "title": "Set prompt, tools and permissions",
+       "why": "Give it only what the job needs",
+       "kind": "steps",
+       "do": [
+        "Open the file in .kiro/agents, or ~/.kiro/agents for every project.",
+        "Set name, description, model and the instructions.",
+        "List only the tools it needs.",
+        "Add a permissions block for the few actions it may do without asking."
+       ],
+       "source": "https://kiro.dev/docs/custom-agents/creating/"
+      },
+      {
+       "title": "Check the file",
+       "why": "Catch mistakes before you use it",
+       "kind": "cli",
+       "code": "kiro-cli agent validate \\\n  --path ./.kiro/agents/my-agent.json",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--path",
+         "text": "The configuration file to check."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      }
+     ]
+    },
+    {
+     "title": "Use and share it",
+     "steps": [
+      {
+       "title": "Start a chat with it",
+       "why": "Choose the agent for the session",
+       "kind": "cli",
+       "code": "kiro-cli chat --agent my-agent",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--agent",
+         "text": "Uses this agent. Inside a chat, /agent swap <name> changes it."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      },
+      {
+       "title": "Make it the default",
+       "why": "Every new session then uses it",
+       "kind": "cli",
+       "code": "kiro-cli settings chat.defaultAgent \"my-agent\"",
+       "notes": [
+        {
+         "line": 0,
+         "title": "chat.defaultAgent",
+         "text": "The agent new sessions start with. Add --workspace for this project only."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/settings/"
+      },
+      {
+       "title": "Share it with the team",
+       "why": "Same agent for everyone",
+       "kind": "steps",
+       "do": [
+        "Commit the file in .kiro/agents.",
+        "Ask teammates to trust the workspace, or it will not load."
+       ],
+       "source": "https://kiro.dev/docs/custom-agents/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mcp",
+   "title": "MCP servers",
+   "sub": "Give Kiro extra tools",
+   "intro": "You add a server, keep its secrets out of files and control which tools run.",
+   "groups": [
+    {
+     "title": "Add a server",
+     "steps": [
+      {
+       "title": "Add it",
+       "why": "Local command or remote URL",
+       "kind": "cli",
+       "code": "kiro-cli mcp add \\\n  --name reports \\\n  --url https://mcp.example.com/mcp \\\n  --scope workspace",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "Your name for the server."
+        },
+        {
+         "line": 2,
+         "title": "--url",
+         "text": "For a remote server. Use --command for a local one."
+        },
+        {
+         "line": 3,
+         "title": "--scope",
+         "text": "workspace for this project, global for all."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      },
+      {
+       "title": "Keep secrets out of the file",
+       "why": "Config files get committed",
+       "kind": "steps",
+       "do": [
+        "Open .kiro/settings/mcp.json, or ~/.kiro/settings/mcp.json.",
+        "Refer to tokens as ${API_TOKEN}, never type the value.",
+        "In the IDE, add each variable to Mcp Approved Env Vars.",
+        "Never commit a file that holds credentials."
+       ],
+       "source": "https://kiro.dev/docs/mcp/configuration/"
+      }
+     ]
+    },
+    {
+     "title": "Control and check",
+     "steps": [
+      {
+       "title": "Limit what runs unasked",
+       "why": "Each tool is a new risk",
+       "kind": "steps",
+       "do": [
+        "Put only safe tools in autoApprove.",
+        "Turn off tools you do not need with disabledTools.",
+        "Set disabled to true to switch a server off."
+       ],
+       "source": "https://kiro.dev/docs/mcp/configuration/"
+      },
+      {
+       "title": "Check it connected",
+       "why": "A failed server gives no tools",
+       "kind": "cli",
+       "code": "kiro-cli mcp list\nkiro-cli mcp status --name reports",
+       "notes": [
+        {
+         "line": 0,
+         "title": "list",
+         "text": "Shows the configured servers."
+        },
+        {
+         "line": 1,
+         "title": "status",
+         "text": "Shows one server."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Remove a server",
+       "why": "Drop tools you no longer use",
+       "kind": "cli",
+       "code": "kiro-cli mcp remove \\\n  --name reports --scope workspace",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "The server to remove, and the scope it was added to."
+        }
+       ],
+       "source": "https://kiro.dev/docs/reference/cli-commands/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crew",
+   "title": "Kiro Crew",
+   "sub": "An agent that keeps working on your machine",
+   "intro": "You install it, lock down approvals, then give it Bots, skills, schedules and channels.",
+   "groups": [
+    {
+     "title": "Install",
+     "steps": [
+      {
+       "title": "Install Kiro Crew",
+       "why": "Do not use pip install kirocrew",
+       "kind": "cli",
+       "code": "curl -fsSL https://download.crew.kiro.dev/cli.sh | sh",
+       "notes": [
+        {
+         "line": 0,
+         "title": "cli.sh",
+         "text": "Installs a signed kirocrew package. The PyPI package of that name is a different project."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/getting-started.md"
+      },
+      {
+       "title": "Sign in to Kiro",
+       "why": "Chats and jobs use this account",
+       "kind": "cli",
+       "code": "kirocrew kas login",
+       "notes": [
+        {
+         "line": 0,
+         "title": "kas login",
+         "text": "Signs in for the bundled engine. The dashboard Kiro account page does the same."
+        }
+       ],
+       "source": "https://kiro.dev/docs/crew/installation/"
+      },
+      {
+       "title": "Set up, check and start",
+       "why": "Starts the dashboard",
+       "kind": "cli",
+       "code": "kirocrew setup\nkirocrew doctor\nkirocrew gateway",
+       "notes": [
+        {
+         "line": 0,
+         "title": "setup",
+         "text": "First-run setup."
+        },
+        {
+         "line": 1,
+         "title": "doctor",
+         "text": "Checks the install."
+        },
+        {
+         "line": 2,
+         "title": "gateway",
+         "text": "Runs it. Open http://localhost:5476."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/README.md"
+      }
+     ]
+    },
+    {
+     "title": "Lock it down",
+     "steps": [
+      {
+       "title": "Ask before tools run",
+       "why": "The default approves everything",
+       "kind": "cli",
+       "code": "kirocrew config set \\\n  agent.approval_mode interactive\nkirocrew restart",
+       "notes": [
+        {
+         "line": 0,
+         "title": "config set",
+         "text": "The shipped value is auto, which approves tool calls without asking."
+        },
+        {
+         "line": 2,
+         "title": "restart",
+         "text": "Restarts Kiro Crew so the new setting applies."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/configuration.md"
+      }
+     ]
+    },
+    {
+     "title": "Give it a job",
+     "steps": [
+      {
+       "title": "Create a Bot",
+       "why": "Its own role, workspace and memory",
+       "kind": "cli",
+       "code": "kirocrew agent create --name oncall",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--name",
+         "text": "The Bot name. It gets its own workspace and memory unless you pass --workspace."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/docs/system-specs/modules/cli.md"
+      },
+      {
+       "title": "Set each Bot's permissions",
+       "why": "New Bots start in Trust, acting without asking",
+       "kind": "steps",
+       "do": [
+        "Open the Bot and set its Permissions mode.",
+        "Choose Normal or Reads so that it asks before making changes.",
+        "Keep Trust for work where a mistake is safe."
+       ],
+       "source": "https://kiro.dev/docs/crew/bots/manage-bots/"
+      },
+      {
+       "title": "Teach it a skill",
+       "why": "Repeatable instructions",
+       "kind": "steps",
+       "do": [
+        "In the dashboard open Agent Capabilities, Skills and choose New.",
+        "Or write ~/.kiro/crew/skills/my-skill/SKILL.md yourself.",
+        "Give the file a name and a description so it can be found.",
+        "Review pending generated skills before you approve them."
+       ],
+       "source": "https://kiro.dev/docs/crew/capabilities/skills/"
+      },
+      {
+       "title": "Connect Slack",
+       "why": "Talk to it from your phone",
+       "kind": "steps",
+       "do": [
+        "Open Settings, Messaging Channels, Slack and choose Connect.",
+        "Create the Slack app from the link and generate its App Token.",
+        "Install it to your workspace and copy the Bot Token.",
+        "Paste both tokens and your Slack Member ID, then Save.",
+        "Check that the status badge turns green."
+       ],
+       "source": "https://kiro.dev/docs/crew/interfaces/slack/"
+      },
+      {
+       "title": "Schedule work",
+       "why": "Runs while you are away",
+       "kind": "cli",
+       "code": "kirocrew cron add \"pipeline-check\" \\\n  \"check pipeline health\" --every 1800\nkirocrew cron list",
+       "notes": [
+        {
+         "line": 0,
+         "title": "cron add",
+         "text": "Name of the job."
+        },
+        {
+         "line": 1,
+         "title": "--every",
+         "text": "Seconds between runs, or a unit such as 30m. --cron and --at also work."
+        },
+        {
+         "line": 2,
+         "title": "cron list",
+         "text": "Shows the jobs."
+        }
+       ],
+       "source": "https://kiro.dev/docs/crew/features/cron/"
+      }
+     ]
+    },
+    {
+     "title": "Run it",
+     "steps": [
+      {
+       "title": "Start at boot",
+       "why": "Keeps it running after restarts",
+       "kind": "cli",
+       "code": "kirocrew service install\nkirocrew service status\nkirocrew logs -f",
+       "notes": [
+        {
+         "line": 0,
+         "title": "service install",
+         "text": "Registers a boot service."
+        },
+        {
+         "line": 2,
+         "title": "logs -f",
+         "text": "Follows the log."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/README.md"
+      },
+      {
+       "title": "Audit its memory",
+       "why": "Stored text can carry instructions",
+       "kind": "cli",
+       "code": "kirocrew memory stats\nkirocrew memory audit",
+       "notes": [
+        {
+         "line": 0,
+         "title": "stats",
+         "text": "Counts facts and episodes."
+        },
+        {
+         "line": 1,
+         "title": "audit",
+         "text": "Scans for suspicious content."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/docs/system-specs/modules/cli.md"
+      }
+     ]
+    },
+    {
+     "title": "Stop and remove",
+     "steps": [
+      {
+       "title": "Stop it and remove the service",
+       "why": "Otherwise it starts again at boot",
+       "kind": "cli",
+       "code": "kirocrew stop\nkirocrew service uninstall",
+       "notes": [
+        {
+         "line": 0,
+         "title": "stop",
+         "text": "Stops the running gateway."
+        },
+        {
+         "line": 1,
+         "title": "service uninstall",
+         "text": "Removes the boot service that Kiro Crew installed."
+        }
+       ],
+       "source": "https://github.com/kirodotdev/KiroCrew/blob/main/README.md"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sap",
+   "title": "Kiro for SAP ABAP",
+   "sub": "Eclipse plug-in for ABAP development",
+   "intro": "You add the plug-in to Eclipse, describe your standards and build with specs against your SAP system.",
+   "groups": [
+    {
+     "title": "Before you install",
+     "steps": [
+      {
+       "title": "Check the prerequisites",
+       "why": "Older tools hide the SAP features",
+       "kind": "steps",
+       "do": [
+        "Have Eclipse 2026-06 or later with SAP ADT 3.60.0 or later.",
+        "Define and open an SAP connection in ADT.",
+        "Install Kiro CLI 2.19.0 or later, sign in and have a Kiro plan."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/getting-started.html"
+      },
+      {
+       "title": "Release open transports",
+       "why": "Keeps agent changes separate",
+       "kind": "steps",
+       "do": [
+        "Release your open transports before you start.",
+        "Keep agentic work in its own transport."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/best-practices.html"
+      }
+     ]
+    },
+    {
+     "title": "Install",
+     "steps": [
+      {
+       "title": "Install the plug-in",
+       "why": "From the AWS update site",
+       "kind": "steps",
+       "do": [
+        "In Eclipse choose Help, then Install New Software.",
+        "Enter https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current",
+        "Select the plug-in, accept the licence and restart.",
+        "Complete the onboarding wizard and sign in."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Set it up",
+     "steps": [
+      {
+       "title": "Record your standards and system",
+       "why": "Written as steering for later chats",
+       "kind": "steps",
+       "do": [
+        "Open the chat view with Ctrl+3, or Cmd+3 on a Mac.",
+        "Answer /workspace-init about your standards.",
+        "Answer /sap-discover about the connected system.",
+        "Commit the .kiro folder."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/getting-started.html"
+      },
+      {
+       "title": "Set permissions",
+       "why": "Every write runs as your SAP user",
+       "kind": "steps",
+       "do": [
+        "Start with Ask for approval, the default.",
+        "Use Always Allow or Always Deny to save a rule.",
+        "Use Approve for me only where deny rules cover the risk."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/kiro-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Run a spec",
+       "why": "Requirements, design, tasks, then code",
+       "kind": "steps",
+       "do": [
+        "Describe the change in the chat.",
+        "Review the requirements, design and tasks.",
+        "Choose Run All Tasks and approve each tool call."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/getting-started.html"
+      },
+      {
+       "title": "Activate and test",
+       "why": "Edits stay inactive until activated",
+       "kind": "steps",
+       "do": [
+        "Activate the changed objects.",
+        "Run ABAP Unit tests and ATC checks.",
+        "Review the changes yourself, as the plug-in has no code review."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/abap-development.html"
+      },
+      {
+       "title": "Release the transport",
+       "why": "Moves the change onwards",
+       "kind": "steps",
+       "do": [
+        "Check the objects in the transport.",
+        "Release it with ADT, or with SAP GUI on older systems."
+       ],
+       "source": "https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/transports-and-version-control.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

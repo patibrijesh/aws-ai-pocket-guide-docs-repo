@@ -1,0 +1,2321 @@
+{
+ "skip": "Continuum",
+ "names": {
+  "bedrock": "Amazon Bedrock",
+  "bda": "Bedrock Data Automation",
+  "agentcore": "Bedrock AgentCore",
+  "sagemaker": "SageMaker AI",
+  "studio": "SageMaker Unified Studio",
+  "connect": "Amazon Connect",
+  "quick": "AWS Quick",
+  "kiro": "Kiro",
+  "aidlc": "AI-DLC",
+  "transform": "AWS Transform",
+  "s3": "Amazon S3",
+  "glue": "AWS Glue",
+  "lake": "AWS Lake Formation",
+  "search": "Amazon OpenSearch Service",
+  "context": "AWS Context",
+  "athena": "Amazon Athena",
+  "duckdb": "DuckDB on AWS",
+  "textract": "Amazon Textract",
+  "comprehend": "Amazon Comprehend",
+  "transcribe": "Amazon Transcribe",
+  "polly": "Amazon Polly",
+  "translate": "Amazon Translate",
+  "lex": "Amazon Lex",
+  "rekognition": "Amazon Rekognition"
+ },
+ "units": {
+  "models": {
+   "service": "bedrock",
+   "fallback": "models",
+   "rules": [
+    [
+     "Automated Reasoning",
+     "i",
+     "automated-reasoning"
+    ],
+    [
+     "Gateway",
+     "i",
+     "gateway"
+    ],
+    [
+     "Claude Managed",
+     "i",
+     "managed-claude"
+    ],
+    [
+     "Managed Agents for OpenAI|Managed agents \\(",
+     "i",
+     "managed-openai"
+    ],
+    [
+     "guardrail|content filter|denied topic|word filter|sensitive information|grounding",
+     "i",
+     "guardrails"
+    ],
+    [
+     "Agents Classic|^Agent memory",
+     "i",
+     "agents"
+    ],
+    [
+     "^Flow|flow exec|Flow node",
+     "i",
+     "flows"
+    ],
+    [
+     "Prompt management|Prompt Optimization|prompt optimization",
+     "i",
+     "prompts"
+    ],
+    [
+     "Session management",
+     "i",
+     "sessions"
+    ],
+    [
+     "Custom Model Import",
+     "i",
+     "import"
+    ],
+    [
+     "Marketplace|entitlement",
+     "i",
+     "marketplace"
+    ],
+    [
+     "evaluation",
+     "i",
+     "evaluation"
+    ],
+    [
+     "customisation|fine-tuning|distillation|custom models",
+     "i",
+     "customisation"
+    ],
+    [
+     "Batch (inference|jobs|API)",
+     "i",
+     "batch"
+    ],
+    [
+     "Provisioned",
+     "i",
+     "throughput"
+    ],
+    [
+     "Managed Knowledge|Managed knowledge|managed connectors",
+     "i",
+     "kb-managed"
+    ],
+    [
+     "knowledge|chunking|parsing|embedding|vector|retriev|rerank|GraphRAG|data sources|\\bsync\\b|multimodal|metadata and filtering|query config|transformation Lambda",
+     "i",
+     "kb"
+    ],
+    [
+     "Tool use|Structured output|Web Search|Computer use",
+     "i",
+     "tools"
+    ],
+    [
+     "IAM|PrivateLink|encryption|protection|retention|abuse|compliance|access programs|resilience",
+     "i",
+     "security"
+    ],
+    [
+     "metric|logging|logs|CloudTrail|quota|cost|spend|attribut|burndown|latency|metadata|usage report|error|scaling",
+     "i",
+     "monitoring"
+    ],
+    [
+     "model|inference|Converse|Invoke|Responses|Chat Completions|Messages|token|streaming|profile|tier|cach|routing|charged|reasoning|thinking",
+     "i",
+     "models"
+    ]
+   ]
+  },
+  "knowledge": {
+   "service": "bedrock",
+   "fallback": "kb",
+   "rules": [
+    [
+     "Automated Reasoning",
+     "i",
+     "automated-reasoning"
+    ],
+    [
+     "Gateway",
+     "i",
+     "gateway"
+    ],
+    [
+     "Claude Managed",
+     "i",
+     "managed-claude"
+    ],
+    [
+     "Managed Agents for OpenAI|Managed agents \\(",
+     "i",
+     "managed-openai"
+    ],
+    [
+     "guardrail|content filter|denied topic|word filter|sensitive information|grounding",
+     "i",
+     "guardrails"
+    ],
+    [
+     "Agents Classic|^Agent memory",
+     "i",
+     "agents"
+    ],
+    [
+     "^Flow|flow exec|Flow node",
+     "i",
+     "flows"
+    ],
+    [
+     "Prompt management|Prompt Optimization|prompt optimization",
+     "i",
+     "prompts"
+    ],
+    [
+     "Session management",
+     "i",
+     "sessions"
+    ],
+    [
+     "Custom Model Import",
+     "i",
+     "import"
+    ],
+    [
+     "Marketplace|entitlement",
+     "i",
+     "marketplace"
+    ],
+    [
+     "evaluation",
+     "i",
+     "evaluation"
+    ],
+    [
+     "customisation|fine-tuning|distillation|custom models",
+     "i",
+     "customisation"
+    ],
+    [
+     "Batch (inference|jobs|API)",
+     "i",
+     "batch"
+    ],
+    [
+     "Provisioned",
+     "i",
+     "throughput"
+    ],
+    [
+     "Managed Knowledge|Managed knowledge|managed connectors",
+     "i",
+     "kb-managed"
+    ],
+    [
+     "knowledge|chunking|parsing|embedding|vector|retriev|rerank|GraphRAG|data sources|\\bsync\\b|multimodal|metadata and filtering|query config|transformation Lambda",
+     "i",
+     "kb"
+    ],
+    [
+     "Tool use|Structured output|Web Search|Computer use",
+     "i",
+     "tools"
+    ],
+    [
+     "IAM|PrivateLink|encryption|protection|retention|abuse|compliance|access programs|resilience",
+     "i",
+     "security"
+    ],
+    [
+     "metric|logging|logs|CloudTrail|quota|cost|spend|attribut|burndown|latency|metadata|usage report|error|scaling",
+     "i",
+     "monitoring"
+    ],
+    [
+     "model|inference|Converse|Invoke|Responses|Chat Completions|Messages|token|streaming|profile|tier|cach|routing|charged|reasoning|thinking",
+     "i",
+     "models"
+    ]
+   ]
+  },
+  "guardrails": {
+   "service": "bedrock",
+   "fallback": "guardrails",
+   "rules": [
+    [
+     "Automated Reasoning",
+     "i",
+     "automated-reasoning"
+    ],
+    [
+     "Gateway",
+     "i",
+     "gateway"
+    ],
+    [
+     "Claude Managed",
+     "i",
+     "managed-claude"
+    ],
+    [
+     "Managed Agents for OpenAI|Managed agents \\(",
+     "i",
+     "managed-openai"
+    ],
+    [
+     "guardrail|content filter|denied topic|word filter|sensitive information|grounding",
+     "i",
+     "guardrails"
+    ],
+    [
+     "Agents Classic|^Agent memory",
+     "i",
+     "agents"
+    ],
+    [
+     "^Flow|flow exec|Flow node",
+     "i",
+     "flows"
+    ],
+    [
+     "Prompt management|Prompt Optimization|prompt optimization",
+     "i",
+     "prompts"
+    ],
+    [
+     "Session management",
+     "i",
+     "sessions"
+    ],
+    [
+     "Custom Model Import",
+     "i",
+     "import"
+    ],
+    [
+     "Marketplace|entitlement",
+     "i",
+     "marketplace"
+    ],
+    [
+     "evaluation",
+     "i",
+     "evaluation"
+    ],
+    [
+     "customisation|fine-tuning|distillation|custom models",
+     "i",
+     "customisation"
+    ],
+    [
+     "Batch (inference|jobs|API)",
+     "i",
+     "batch"
+    ],
+    [
+     "Provisioned",
+     "i",
+     "throughput"
+    ],
+    [
+     "Managed Knowledge|Managed knowledge|managed connectors",
+     "i",
+     "kb-managed"
+    ],
+    [
+     "knowledge|chunking|parsing|embedding|vector|retriev|rerank|GraphRAG|data sources|\\bsync\\b|multimodal|metadata and filtering|query config|transformation Lambda",
+     "i",
+     "kb"
+    ],
+    [
+     "Tool use|Structured output|Web Search|Computer use",
+     "i",
+     "tools"
+    ],
+    [
+     "IAM|PrivateLink|encryption|protection|retention|abuse|compliance|access programs|resilience",
+     "i",
+     "security"
+    ],
+    [
+     "metric|logging|logs|CloudTrail|quota|cost|spend|attribut|burndown|latency|metadata|usage report|error|scaling",
+     "i",
+     "monitoring"
+    ],
+    [
+     "model|inference|Converse|Invoke|Responses|Chat Completions|Messages|token|streaming|profile|tier|cach|routing|charged|reasoning|thinking",
+     "i",
+     "models"
+    ]
+   ]
+  },
+  "bedrock-build": {
+   "service": "bedrock",
+   "rules": [
+    [
+     "Automated Reasoning",
+     "i",
+     "automated-reasoning"
+    ],
+    [
+     "Gateway",
+     "i",
+     "gateway"
+    ],
+    [
+     "Claude Managed",
+     "i",
+     "managed-claude"
+    ],
+    [
+     "Managed Agents for OpenAI|Managed agents \\(",
+     "i",
+     "managed-openai"
+    ],
+    [
+     "guardrail|content filter|denied topic|word filter|sensitive information|grounding",
+     "i",
+     "guardrails"
+    ],
+    [
+     "Agents Classic|^Agent memory",
+     "i",
+     "agents"
+    ],
+    [
+     "^Flow|flow exec|Flow node",
+     "i",
+     "flows"
+    ],
+    [
+     "Prompt management|Prompt Optimization|prompt optimization",
+     "i",
+     "prompts"
+    ],
+    [
+     "Session management",
+     "i",
+     "sessions"
+    ],
+    [
+     "Custom Model Import",
+     "i",
+     "import"
+    ],
+    [
+     "Marketplace|entitlement",
+     "i",
+     "marketplace"
+    ],
+    [
+     "evaluation",
+     "i",
+     "evaluation"
+    ],
+    [
+     "customisation|fine-tuning|distillation|custom models",
+     "i",
+     "customisation"
+    ],
+    [
+     "Batch (inference|jobs|API)",
+     "i",
+     "batch"
+    ],
+    [
+     "Provisioned",
+     "i",
+     "throughput"
+    ],
+    [
+     "Managed Knowledge|Managed knowledge|managed connectors",
+     "i",
+     "kb-managed"
+    ],
+    [
+     "knowledge|chunking|parsing|embedding|vector|retriev|rerank|GraphRAG|data sources|\\bsync\\b|multimodal|metadata and filtering|query config|transformation Lambda",
+     "i",
+     "kb"
+    ],
+    [
+     "Tool use|Structured output|Web Search|Computer use",
+     "i",
+     "tools"
+    ],
+    [
+     "IAM|PrivateLink|encryption|protection|retention|abuse|compliance|access programs|resilience",
+     "i",
+     "security"
+    ],
+    [
+     "metric|logging|logs|CloudTrail|quota|cost|spend|attribut|burndown|latency|metadata|usage report|error|scaling",
+     "i",
+     "monitoring"
+    ],
+    [
+     "model|inference|Converse|Invoke|Responses|Chat Completions|Messages|token|streaming|profile|tier|cach|routing|charged|reasoning|thinking",
+     "i",
+     "models"
+    ]
+   ]
+  },
+  "bedrock-more": {
+   "service": "bedrock",
+   "rules": [
+    [
+     "Automated Reasoning",
+     "i",
+     "automated-reasoning"
+    ],
+    [
+     "Gateway",
+     "i",
+     "gateway"
+    ],
+    [
+     "Claude Managed",
+     "i",
+     "managed-claude"
+    ],
+    [
+     "Managed Agents for OpenAI|Managed agents \\(",
+     "i",
+     "managed-openai"
+    ],
+    [
+     "guardrail|content filter|denied topic|word filter|sensitive information|grounding",
+     "i",
+     "guardrails"
+    ],
+    [
+     "Agents Classic|^Agent memory",
+     "i",
+     "agents"
+    ],
+    [
+     "^Flow|flow exec|Flow node",
+     "i",
+     "flows"
+    ],
+    [
+     "Prompt management|Prompt Optimization|prompt optimization",
+     "i",
+     "prompts"
+    ],
+    [
+     "Session management",
+     "i",
+     "sessions"
+    ],
+    [
+     "Custom Model Import",
+     "i",
+     "import"
+    ],
+    [
+     "Marketplace|entitlement",
+     "i",
+     "marketplace"
+    ],
+    [
+     "evaluation",
+     "i",
+     "evaluation"
+    ],
+    [
+     "customisation|fine-tuning|distillation|custom models",
+     "i",
+     "customisation"
+    ],
+    [
+     "Batch (inference|jobs|API)",
+     "i",
+     "batch"
+    ],
+    [
+     "Provisioned",
+     "i",
+     "throughput"
+    ],
+    [
+     "Managed Knowledge|Managed knowledge|managed connectors",
+     "i",
+     "kb-managed"
+    ],
+    [
+     "knowledge|chunking|parsing|embedding|vector|retriev|rerank|GraphRAG|data sources|\\bsync\\b|multimodal|metadata and filtering|query config|transformation Lambda",
+     "i",
+     "kb"
+    ],
+    [
+     "Tool use|Structured output|Web Search|Computer use",
+     "i",
+     "tools"
+    ],
+    [
+     "IAM|PrivateLink|encryption|protection|retention|abuse|compliance|access programs|resilience",
+     "i",
+     "security"
+    ],
+    [
+     "metric|logging|logs|CloudTrail|quota|cost|spend|attribut|burndown|latency|metadata|usage report|error|scaling",
+     "i",
+     "monitoring"
+    ],
+    [
+     "model|inference|Converse|Invoke|Responses|Chat Completions|Messages|token|streaming|profile|tier|cach|routing|charged|reasoning|thinking",
+     "i",
+     "models"
+    ]
+   ]
+  },
+  "bedrock-ops": {
+   "service": "bedrock",
+   "rules": [
+    [
+     "Automated Reasoning",
+     "i",
+     "automated-reasoning"
+    ],
+    [
+     "Gateway",
+     "i",
+     "gateway"
+    ],
+    [
+     "Claude Managed",
+     "i",
+     "managed-claude"
+    ],
+    [
+     "Managed Agents for OpenAI|Managed agents \\(",
+     "i",
+     "managed-openai"
+    ],
+    [
+     "guardrail|content filter|denied topic|word filter|sensitive information|grounding",
+     "i",
+     "guardrails"
+    ],
+    [
+     "Agents Classic|^Agent memory",
+     "i",
+     "agents"
+    ],
+    [
+     "^Flow|flow exec|Flow node",
+     "i",
+     "flows"
+    ],
+    [
+     "Prompt management|Prompt Optimization|prompt optimization",
+     "i",
+     "prompts"
+    ],
+    [
+     "Session management",
+     "i",
+     "sessions"
+    ],
+    [
+     "Custom Model Import",
+     "i",
+     "import"
+    ],
+    [
+     "Marketplace|entitlement",
+     "i",
+     "marketplace"
+    ],
+    [
+     "evaluation",
+     "i",
+     "evaluation"
+    ],
+    [
+     "customisation|fine-tuning|distillation|custom models",
+     "i",
+     "customisation"
+    ],
+    [
+     "Batch (inference|jobs|API)",
+     "i",
+     "batch"
+    ],
+    [
+     "Provisioned",
+     "i",
+     "throughput"
+    ],
+    [
+     "Managed Knowledge|Managed knowledge|managed connectors",
+     "i",
+     "kb-managed"
+    ],
+    [
+     "knowledge|chunking|parsing|embedding|vector|retriev|rerank|GraphRAG|data sources|\\bsync\\b|multimodal|metadata and filtering|query config|transformation Lambda",
+     "i",
+     "kb"
+    ],
+    [
+     "Tool use|Structured output|Web Search|Computer use",
+     "i",
+     "tools"
+    ],
+    [
+     "IAM|PrivateLink|encryption|protection|retention|abuse|compliance|access programs|resilience",
+     "i",
+     "security"
+    ],
+    [
+     "metric|logging|logs|CloudTrail|quota|cost|spend|attribut|burndown|latency|metadata|usage report|error|scaling",
+     "i",
+     "monitoring"
+    ],
+    [
+     "model|inference|Converse|Invoke|Responses|Chat Completions|Messages|token|streaming|profile|tier|cach|routing|charged|reasoning|thinking",
+     "i",
+     "models"
+    ]
+   ]
+  },
+  "data-automation": {
+   "service": "bda",
+   "fallback": "processing",
+   "rules": [
+    [
+     "blueprint",
+     "i",
+     "blueprints"
+    ],
+    [
+     "Library",
+     "i",
+     "library"
+    ]
+   ]
+  },
+  "agentcore": {
+   "service": "agentcore",
+   "rules": [
+    [
+     "Greenlight",
+     "i",
+     "greenlight"
+    ],
+    [
+     "Runtime Instances|^Instances|Virtual machines|privilege",
+     "i",
+     "instances"
+    ],
+    [
+     "Harness connections|^Connections",
+     "i",
+     "connections"
+    ],
+    [
+     "Harness",
+     "i",
+     "harness"
+    ],
+    [
+     "Box",
+     "",
+     "box"
+    ],
+    [
+     "Registry|fleet view|quarantine",
+     "i",
+     "registry"
+    ],
+    [
+     "Fleet cost|cost visibility|Cost estimates|AgentCore cost",
+     "i",
+     "cost"
+    ],
+    [
+     "memory",
+     "i",
+     "memory"
+    ],
+    [
+     "Web (Search|Answer)",
+     "i",
+     "websearch"
+    ],
+    [
+     "Gateway|interceptor|Rate limit",
+     "i",
+     "gateway"
+    ],
+    [
+     "Identity|OAuth|token|JWT|consent|authorization|Credential Broker|IAM for agents|Agent identity|outbound|inbound",
+     "i",
+     "identity"
+    ],
+    [
+     "Payment|wallet|commerce|capture",
+     "i",
+     "payments"
+    ],
+    [
+     "Code Interpreter",
+     "i",
+     "code"
+    ],
+    [
+     "Browser",
+     "i",
+     "browser"
+    ],
+    [
+     "Policy|Policies|Screening|Masking",
+     "i",
+     "policy"
+    ],
+    [
+     "Evaluat|simulation|Dataset|Telemetry",
+     "i",
+     "evaluations"
+    ],
+    [
+     "Insights",
+     "i",
+     "insights"
+    ],
+    [
+     "Optimi[sz]ation|experiment",
+     "i",
+     "optimisation"
+    ],
+    [
+     "Observability",
+     "i",
+     "observability"
+    ],
+    [
+     "MCP Server$",
+     "i",
+     "mcp"
+    ],
+    [
+     "Runtime|Long running|WebSocket|WebRTC|Shell|code deployment|Invoking",
+     "i",
+     "runtime"
+    ]
+   ]
+  },
+  "agentcore-more": {
+   "service": "agentcore",
+   "rules": [
+    [
+     "Greenlight",
+     "i",
+     "greenlight"
+    ],
+    [
+     "Runtime Instances|^Instances|Virtual machines|privilege",
+     "i",
+     "instances"
+    ],
+    [
+     "Harness connections|^Connections",
+     "i",
+     "connections"
+    ],
+    [
+     "Harness",
+     "i",
+     "harness"
+    ],
+    [
+     "Box",
+     "",
+     "box"
+    ],
+    [
+     "Registry|fleet view|quarantine",
+     "i",
+     "registry"
+    ],
+    [
+     "Fleet cost|cost visibility|Cost estimates|AgentCore cost",
+     "i",
+     "cost"
+    ],
+    [
+     "memory",
+     "i",
+     "memory"
+    ],
+    [
+     "Web (Search|Answer)",
+     "i",
+     "websearch"
+    ],
+    [
+     "Gateway|interceptor|Rate limit",
+     "i",
+     "gateway"
+    ],
+    [
+     "Identity|OAuth|token|JWT|consent|authorization|Credential Broker|IAM for agents|Agent identity|outbound|inbound",
+     "i",
+     "identity"
+    ],
+    [
+     "Payment|wallet|commerce|capture",
+     "i",
+     "payments"
+    ],
+    [
+     "Code Interpreter",
+     "i",
+     "code"
+    ],
+    [
+     "Browser",
+     "i",
+     "browser"
+    ],
+    [
+     "Policy|Policies|Screening|Masking",
+     "i",
+     "policy"
+    ],
+    [
+     "Evaluat|simulation|Dataset|Telemetry",
+     "i",
+     "evaluations"
+    ],
+    [
+     "Insights",
+     "i",
+     "insights"
+    ],
+    [
+     "Optimi[sz]ation|experiment",
+     "i",
+     "optimisation"
+    ],
+    [
+     "Observability",
+     "i",
+     "observability"
+    ],
+    [
+     "MCP Server$",
+     "i",
+     "mcp"
+    ],
+    [
+     "Runtime|Long running|WebSocket|WebRTC|Shell|code deployment|Invoking",
+     "i",
+     "runtime"
+    ]
+   ]
+  },
+  "agentcore-ops": {
+   "service": "agentcore",
+   "rules": [
+    [
+     "Greenlight",
+     "i",
+     "greenlight"
+    ],
+    [
+     "Runtime Instances|^Instances|Virtual machines|privilege",
+     "i",
+     "instances"
+    ],
+    [
+     "Harness connections|^Connections",
+     "i",
+     "connections"
+    ],
+    [
+     "Harness",
+     "i",
+     "harness"
+    ],
+    [
+     "Box",
+     "",
+     "box"
+    ],
+    [
+     "Registry|fleet view|quarantine",
+     "i",
+     "registry"
+    ],
+    [
+     "Fleet cost|cost visibility|Cost estimates|AgentCore cost",
+     "i",
+     "cost"
+    ],
+    [
+     "memory",
+     "i",
+     "memory"
+    ],
+    [
+     "Web (Search|Answer)",
+     "i",
+     "websearch"
+    ],
+    [
+     "Gateway|interceptor|Rate limit",
+     "i",
+     "gateway"
+    ],
+    [
+     "Identity|OAuth|token|JWT|consent|authorization|Credential Broker|IAM for agents|Agent identity|outbound|inbound",
+     "i",
+     "identity"
+    ],
+    [
+     "Payment|wallet|commerce|capture",
+     "i",
+     "payments"
+    ],
+    [
+     "Code Interpreter",
+     "i",
+     "code"
+    ],
+    [
+     "Browser",
+     "i",
+     "browser"
+    ],
+    [
+     "Policy|Policies|Screening|Masking",
+     "i",
+     "policy"
+    ],
+    [
+     "Evaluat|simulation|Dataset|Telemetry",
+     "i",
+     "evaluations"
+    ],
+    [
+     "Insights",
+     "i",
+     "insights"
+    ],
+    [
+     "Optimi[sz]ation|experiment",
+     "i",
+     "optimisation"
+    ],
+    [
+     "Observability",
+     "i",
+     "observability"
+    ],
+    [
+     "MCP Server$",
+     "i",
+     "mcp"
+    ],
+    [
+     "Runtime|Long running|WebSocket|WebRTC|Shell|code deployment|Invoking",
+     "i",
+     "runtime"
+    ]
+   ]
+  },
+  "sagemaker": {
+   "service": "sagemaker",
+   "rules": [
+    [
+     "Regions and endpoints",
+     "i",
+     "setup"
+    ],
+    [
+     "Data Wrangler(?! in Canvas)|SQL extension|Amazon EMR|Glue interactive",
+     "i",
+     "data-prep"
+    ],
+    [
+     "HyperPod.*EKS|Ray on|GPU partitioning|Karpenter",
+     "i",
+     "hyperpod-eks"
+    ],
+    [
+     "HyperPod|Checkpointless|Elastic training",
+     "i",
+     "hyperpod-slurm"
+    ],
+    [
+     "Ground Truth",
+     "i",
+     "ground-truth"
+    ],
+    [
+     "Augmented AI",
+     "i",
+     "a2i"
+    ],
+    [
+     "Feature Store",
+     "i",
+     "feature-store"
+    ],
+    [
+     "Autopilot|Canvas",
+     "i",
+     "automl"
+    ],
+    [
+     "Notebook instances",
+     "i",
+     "notebook-instances"
+    ],
+    [
+     "Studio|JupyterLab|Code Editor|spaces|lifecycle config",
+     "i",
+     "studio-spaces"
+    ],
+    [
+     "Processing|processor",
+     "i",
+     "processing"
+    ],
+    [
+     "model tuning",
+     "i",
+     "tuning"
+    ],
+    [
+     "JumpStart",
+     "i",
+     "jumpstart"
+    ],
+    [
+     "customi[sz]ation|Reinforcement fine|GenAI Eval",
+     "i",
+     "customisation"
+    ],
+    [
+     "MLflow",
+     "i",
+     "mlflow"
+    ],
+    [
+     "Pipeline(?!s and multi)|step caching",
+     "i",
+     "pipelines"
+    ],
+    [
+     "Model Registry|staging|Collections",
+     "i",
+     "registry"
+    ],
+    [
+     "Inference components|scale to zero|to zero",
+     "i",
+     "inference-components"
+    ],
+    [
+     "Serverless Inference",
+     "i",
+     "serverless"
+    ],
+    [
+     "Asynchronous",
+     "i",
+     "async"
+    ],
+    [
+     "Batch transform",
+     "i",
+     "batch"
+    ],
+    [
+     "Multi-model|multi-container",
+     "i",
+     "multi-model"
+    ],
+    [
+     "Blue\\/green|Rolling|Shadow",
+     "i",
+     "safe-deploy"
+    ],
+    [
+     "optimi[sz]ation|Recommender|recommendations|\\bNeo\\b",
+     "i",
+     "optimise"
+    ],
+    [
+     "Model Monitor",
+     "i",
+     "monitor"
+    ],
+    [
+     "Clarify",
+     "i",
+     "clarify"
+    ],
+    [
+     "Lineage|Model Cards|Dashboard|Role Manager",
+     "i",
+     "governance"
+    ],
+    [
+     "Projects|Partner",
+     "i",
+     "projects"
+    ],
+    [
+     "distributed|parallel|Compiler|local mode|@remote|remote function|Heterogeneous",
+     "i",
+     "distributed"
+    ],
+    [
+     "Training|algorithm|Spot|checkpoint|warm pool|TensorBoard|sifting|Debugger|Reinforcement learning|Batch queues|Capacity",
+     "i",
+     "training"
+    ],
+    [
+     "Real-time|endpoint|inference",
+     "i",
+     "realtime"
+    ],
+    [
+     "Domain|IAM|KMS|encryption|PrivateLink|quota|Regions|Setting up|roles|isolation",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "sagemaker-more": {
+   "service": "sagemaker",
+   "rules": [
+    [
+     "Regions and endpoints",
+     "i",
+     "setup"
+    ],
+    [
+     "Data Wrangler(?! in Canvas)|SQL extension|Amazon EMR|Glue interactive",
+     "i",
+     "data-prep"
+    ],
+    [
+     "HyperPod.*EKS|Ray on|GPU partitioning|Karpenter",
+     "i",
+     "hyperpod-eks"
+    ],
+    [
+     "HyperPod|Checkpointless|Elastic training",
+     "i",
+     "hyperpod-slurm"
+    ],
+    [
+     "Ground Truth",
+     "i",
+     "ground-truth"
+    ],
+    [
+     "Augmented AI",
+     "i",
+     "a2i"
+    ],
+    [
+     "Feature Store",
+     "i",
+     "feature-store"
+    ],
+    [
+     "Autopilot|Canvas",
+     "i",
+     "automl"
+    ],
+    [
+     "Notebook instances",
+     "i",
+     "notebook-instances"
+    ],
+    [
+     "Studio|JupyterLab|Code Editor|spaces|lifecycle config",
+     "i",
+     "studio-spaces"
+    ],
+    [
+     "Processing|processor",
+     "i",
+     "processing"
+    ],
+    [
+     "model tuning",
+     "i",
+     "tuning"
+    ],
+    [
+     "JumpStart",
+     "i",
+     "jumpstart"
+    ],
+    [
+     "customi[sz]ation|Reinforcement fine|GenAI Eval",
+     "i",
+     "customisation"
+    ],
+    [
+     "MLflow",
+     "i",
+     "mlflow"
+    ],
+    [
+     "Pipeline(?!s and multi)|step caching",
+     "i",
+     "pipelines"
+    ],
+    [
+     "Model Registry|staging|Collections",
+     "i",
+     "registry"
+    ],
+    [
+     "Inference components|scale to zero|to zero",
+     "i",
+     "inference-components"
+    ],
+    [
+     "Serverless Inference",
+     "i",
+     "serverless"
+    ],
+    [
+     "Asynchronous",
+     "i",
+     "async"
+    ],
+    [
+     "Batch transform",
+     "i",
+     "batch"
+    ],
+    [
+     "Multi-model|multi-container",
+     "i",
+     "multi-model"
+    ],
+    [
+     "Blue\\/green|Rolling|Shadow",
+     "i",
+     "safe-deploy"
+    ],
+    [
+     "optimi[sz]ation|Recommender|recommendations|\\bNeo\\b",
+     "i",
+     "optimise"
+    ],
+    [
+     "Model Monitor",
+     "i",
+     "monitor"
+    ],
+    [
+     "Clarify",
+     "i",
+     "clarify"
+    ],
+    [
+     "Lineage|Model Cards|Dashboard|Role Manager",
+     "i",
+     "governance"
+    ],
+    [
+     "Projects|Partner",
+     "i",
+     "projects"
+    ],
+    [
+     "distributed|parallel|Compiler|local mode|@remote|remote function|Heterogeneous",
+     "i",
+     "distributed"
+    ],
+    [
+     "Training|algorithm|Spot|checkpoint|warm pool|TensorBoard|sifting|Debugger|Reinforcement learning|Batch queues|Capacity",
+     "i",
+     "training"
+    ],
+    [
+     "Real-time|endpoint|inference",
+     "i",
+     "realtime"
+    ],
+    [
+     "Domain|IAM|KMS|encryption|PrivateLink|quota|Regions|Setting up|roles|isolation",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "sagemaker-ops": {
+   "service": "sagemaker",
+   "rules": [
+    [
+     "Regions and endpoints",
+     "i",
+     "setup"
+    ],
+    [
+     "Data Wrangler(?! in Canvas)|SQL extension|Amazon EMR|Glue interactive",
+     "i",
+     "data-prep"
+    ],
+    [
+     "HyperPod.*EKS|Ray on|GPU partitioning|Karpenter",
+     "i",
+     "hyperpod-eks"
+    ],
+    [
+     "HyperPod|Checkpointless|Elastic training",
+     "i",
+     "hyperpod-slurm"
+    ],
+    [
+     "Ground Truth",
+     "i",
+     "ground-truth"
+    ],
+    [
+     "Augmented AI",
+     "i",
+     "a2i"
+    ],
+    [
+     "Feature Store",
+     "i",
+     "feature-store"
+    ],
+    [
+     "Autopilot|Canvas",
+     "i",
+     "automl"
+    ],
+    [
+     "Notebook instances",
+     "i",
+     "notebook-instances"
+    ],
+    [
+     "Studio|JupyterLab|Code Editor|spaces|lifecycle config",
+     "i",
+     "studio-spaces"
+    ],
+    [
+     "Processing|processor",
+     "i",
+     "processing"
+    ],
+    [
+     "model tuning",
+     "i",
+     "tuning"
+    ],
+    [
+     "JumpStart",
+     "i",
+     "jumpstart"
+    ],
+    [
+     "customi[sz]ation|Reinforcement fine|GenAI Eval",
+     "i",
+     "customisation"
+    ],
+    [
+     "MLflow",
+     "i",
+     "mlflow"
+    ],
+    [
+     "Pipeline(?!s and multi)|step caching",
+     "i",
+     "pipelines"
+    ],
+    [
+     "Model Registry|staging|Collections",
+     "i",
+     "registry"
+    ],
+    [
+     "Inference components|scale to zero|to zero",
+     "i",
+     "inference-components"
+    ],
+    [
+     "Serverless Inference",
+     "i",
+     "serverless"
+    ],
+    [
+     "Asynchronous",
+     "i",
+     "async"
+    ],
+    [
+     "Batch transform",
+     "i",
+     "batch"
+    ],
+    [
+     "Multi-model|multi-container",
+     "i",
+     "multi-model"
+    ],
+    [
+     "Blue\\/green|Rolling|Shadow",
+     "i",
+     "safe-deploy"
+    ],
+    [
+     "optimi[sz]ation|Recommender|recommendations|\\bNeo\\b",
+     "i",
+     "optimise"
+    ],
+    [
+     "Model Monitor",
+     "i",
+     "monitor"
+    ],
+    [
+     "Clarify",
+     "i",
+     "clarify"
+    ],
+    [
+     "Lineage|Model Cards|Dashboard|Role Manager",
+     "i",
+     "governance"
+    ],
+    [
+     "Projects|Partner",
+     "i",
+     "projects"
+    ],
+    [
+     "distributed|parallel|Compiler|local mode|@remote|remote function|Heterogeneous",
+     "i",
+     "distributed"
+    ],
+    [
+     "Training|algorithm|Spot|checkpoint|warm pool|TensorBoard|sifting|Debugger|Reinforcement learning|Batch queues|Capacity",
+     "i",
+     "training"
+    ],
+    [
+     "Real-time|endpoint|inference",
+     "i",
+     "realtime"
+    ],
+    [
+     "Domain|IAM|KMS|encryption|PrivateLink|quota|Regions|Setting up|roles|isolation",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "studio": {
+   "service": "studio",
+   "rules": [
+    [
+     "Identity Center|Trusted identity|domain types|^Unified Studio domains|Domains and",
+     "i",
+     "idc-domain"
+    ],
+    [
+     "Setting up",
+     "i",
+     "iam-domain"
+    ],
+    [
+     "blueprint|profiles",
+     "i",
+     "templates"
+    ],
+    [
+     "^Projects|members|Domain units",
+     "i",
+     "projects"
+    ],
+    [
+     "subscri",
+     "i",
+     "subscribe"
+    ],
+    [
+     "publish|catalog|Glossar|Data products",
+     "i",
+     "publish"
+    ],
+    [
+     "lineage|quality",
+     "i",
+     "lineage"
+    ],
+    [
+     "lakehouse|S3 Tables|connections|Federated|Zero-ETL",
+     "i",
+     "data"
+    ],
+    [
+     "Query|Notebook|Data Agent|Spark",
+     "i",
+     "analyse"
+    ],
+    [
+     "ETL|jobs|Workflows",
+     "i",
+     "etl"
+    ],
+    [
+     "JupyterLab|IDE|Git|CI\\/CD",
+     "i",
+     "code"
+    ],
+    [
+     "MLflow|Model training",
+     "i",
+     "ml"
+    ],
+    [
+     "Generative AI|playground|Guardrails",
+     "i",
+     "genai"
+    ],
+    [
+     "IAM|KMS|data protection|Network|Networking|cost|Audit|monitoring|usage|quota",
+     "i",
+     "operate"
+    ]
+   ]
+  },
+  "connect": {
+   "service": "connect",
+   "rules": [
+    [
+     "AI agent|self-service|MCP|AI prompt|guardrail|agent-to-agent|Orchestrat|Business context|Session data|assist|Agentic",
+     "i",
+     "ai-agents"
+    ],
+    [
+     "Knowledge|AI in Connect",
+     "i",
+     "knowledge"
+    ],
+    [
+     "Routing|Queues|Proficiency|workspace|Forecast|Transfers",
+     "i",
+     "routing"
+    ],
+    [
+     "Flows|Lambda|channel|Voice, chat|bots|campaign|Agentic CX",
+     "i",
+     "flows"
+    ],
+    [
+     "Testing|analytics|Metrics|dashboard|logs|traces|evaluations",
+     "i",
+     "test"
+    ],
+    [
+     "Instance|personas|numbers|sign-in|encryption",
+     "i",
+     "instance"
+    ]
+   ]
+  },
+  "quick": {
+   "service": "quick",
+   "rules": [
+    [
+     "agents, skills",
+     "i",
+     "agents"
+    ],
+    [
+     "Flow",
+     "i",
+     "flows"
+    ],
+    [
+     "Automate",
+     "i",
+     "automate"
+    ],
+    [
+     "Research",
+     "i",
+     "research"
+    ],
+    [
+     "Sight|dashboard",
+     "i",
+     "quicksight"
+    ],
+    [
+     "Industr",
+     "i",
+     "industries"
+    ],
+    [
+     "Space|agent|chat",
+     "i",
+     "agents"
+    ],
+    [
+     "Set up|govern|secur|pric|permission|user",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "kiro": {
+   "service": "kiro",
+   "rules": [
+    [
+     "CLI",
+     "",
+     "cli"
+    ],
+    [
+     "IDE",
+     "",
+     "ide"
+    ],
+    [
+     "MCP",
+     "",
+     "mcp"
+    ],
+    [
+     "agent",
+     "i",
+     "agents"
+    ]
+   ]
+  },
+  "kiro-cli": {
+   "service": "kiro",
+   "fallback": "cli",
+   "rules": [
+    [
+     "custom agent",
+     "i",
+     "agents"
+    ],
+    [
+     "MCP",
+     "",
+     "mcp"
+    ]
+   ]
+  },
+  "kiro-crew": {
+   "service": "kiro",
+   "fallback": "crew",
+   "rules": []
+  },
+  "kiro-sap": {
+   "service": "kiro",
+   "fallback": "sap",
+   "rules": []
+  },
+  "aidlc": {
+   "service": "aidlc",
+   "rules": [
+    [
+     "install|set ?up|getting started",
+     "i",
+     "setup"
+    ],
+    [
+     "scope|stage|phase|agent|workflow|sensor|rule|gate|run",
+     "i",
+     "workflow"
+    ],
+    [
+     "upgrad|remov|maint|customi",
+     "i",
+     "maintain"
+    ]
+   ]
+  },
+  "transform": {
+   "service": "transform",
+   "rules": [
+    [
+     "mainframe",
+     "i",
+     "mainframe"
+    ],
+    [
+     "\\.NET|Windows",
+     "i",
+     "dotnet"
+    ],
+    [
+     "server|VMware|migration",
+     "i",
+     "migration"
+    ],
+    [
+     "continuous",
+     "i",
+     "continuous"
+    ],
+    [
+     "custom",
+     "i",
+     "custom"
+    ],
+    [
+     "set up|access|connector|workspace",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "s3": {
+   "service": "s3",
+   "rules": [
+    [
+     "Vector",
+     "i",
+     "vectors"
+    ],
+    [
+     "Table",
+     "i",
+     "tables"
+    ],
+    [
+     "Metadata",
+     "i",
+     "metadata"
+    ],
+    [
+     "bucket|object|storage",
+     "i",
+     "bucket"
+    ]
+   ]
+  },
+  "glue": {
+   "service": "glue",
+   "rules": [
+    [
+     "crawler",
+     "i",
+     "crawlers"
+    ],
+    [
+     "quality",
+     "i",
+     "quality"
+    ],
+    [
+     "zero-ETL",
+     "i",
+     "zeroetl"
+    ],
+    [
+     "job|ETL",
+     "i",
+     "jobs"
+    ],
+    [
+     "Catalog",
+     "i",
+     "catalog"
+    ]
+   ]
+  },
+  "lake": {
+   "service": "lake",
+   "rules": [
+    [
+     "tag",
+     "i",
+     "tags"
+    ],
+    [
+     "filter",
+     "i",
+     "filters"
+    ],
+    [
+     "shar|cross-account",
+     "i",
+     "sharing"
+    ],
+    [
+     "permission",
+     "i",
+     "permissions"
+    ],
+    [
+     "set ?up|admin",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "search": {
+   "service": "search",
+   "rules": [
+    [
+     "vector|semantic",
+     "i",
+     "vector"
+    ],
+    [
+     "Ingestion",
+     "i",
+     "ingestion"
+    ],
+    [
+     "Serverless",
+     "i",
+     "serverless"
+    ],
+    [
+     "domain",
+     "i",
+     "domain"
+    ]
+   ]
+  },
+  "context": {
+   "service": "context",
+   "rules": [
+    [
+     "connect",
+     "i",
+     "connections"
+    ],
+    [
+     "graph|Agent Context",
+     "i",
+     "agent-context"
+    ],
+    [
+     "retriev|MCP|search",
+     "i",
+     "retrieval"
+    ],
+    [
+     "curat",
+     "i",
+     "curation"
+    ],
+    [
+     "trac",
+     "i",
+     "tracing"
+    ]
+   ]
+  },
+  "athena": {
+   "service": "athena",
+   "rules": [
+    [
+     "federat",
+     "i",
+     "federated"
+    ],
+    [
+     "Spark",
+     "i",
+     "spark"
+    ],
+    [
+     "capacity",
+     "i",
+     "capacity"
+    ],
+    [
+     "quer|workgroup",
+     "i",
+     "queries"
+    ]
+   ]
+  },
+  "duckdb": {
+   "service": "duckdb",
+   "rules": [
+    [
+     "Redshift",
+     "i",
+     "redshift-extension"
+    ],
+    [
+     "Aurora",
+     "i",
+     "aurora"
+    ],
+    [
+     "MWAA|Airflow",
+     "i",
+     "mwaa"
+    ],
+    [
+     "extension",
+     "i",
+     "athena-extension"
+    ],
+    [
+     "Athena",
+     "i",
+     "athena-duckdb"
+    ]
+   ]
+  },
+  "textract": {
+   "service": "textract",
+   "rules": [
+    [
+     "adapter|custom quer",
+     "i",
+     "adapters"
+    ],
+    [
+     "invoice|receipt|expense",
+     "i",
+     "expense"
+    ],
+    [
+     "identity|ID ",
+     "i",
+     "identity"
+    ],
+    [
+     "lending",
+     "i",
+     "lending"
+    ],
+    [
+     "form|table|quer|analy",
+     "i",
+     "analyse"
+    ],
+    [
+     "Insights",
+     "",
+     "insights"
+    ],
+    [
+     "text|OCR",
+     "i",
+     "text"
+    ],
+    [
+     "secur|IAM|quota",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "comprehend": {
+   "service": "comprehend",
+   "rules": [
+    [
+     "PII|personal",
+     "i",
+     "pii"
+    ],
+    [
+     "toxic",
+     "i",
+     "toxicity"
+    ],
+    [
+     "classif",
+     "i",
+     "classifier"
+    ],
+    [
+     "entity recogni|custom entit",
+     "i",
+     "recognizer"
+    ],
+    [
+     "endpoint",
+     "i",
+     "endpoints"
+    ],
+    [
+     "flywheel",
+     "i",
+     "flywheel"
+    ],
+    [
+     "topic|event",
+     "i",
+     "closed"
+    ],
+    [
+     "entit|sentiment|key phrase|language|syntax|insight",
+     "i",
+     "insights"
+    ],
+    [
+     "secur|IAM|quota",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "transcribe": {
+   "service": "transcribe",
+   "rules": [
+    [
+     "HealthScribe",
+     "i",
+     "healthscribe"
+    ],
+    [
+     "Medical",
+     "i",
+     "medical"
+    ],
+    [
+     "Call Analytics",
+     "i",
+     "callanalytics"
+    ],
+    [
+     "language model",
+     "i",
+     "models"
+    ],
+    [
+     "vocabular|filter",
+     "i",
+     "vocabulary"
+    ],
+    [
+     "stream",
+     "i",
+     "streaming"
+    ],
+    [
+     "instant|synchron",
+     "i",
+     "instant"
+    ],
+    [
+     "batch|job",
+     "i",
+     "batch"
+    ],
+    [
+     "secur|IAM|quota",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "polly": {
+   "service": "polly",
+   "rules": [
+    [
+     "SSML|speech mark",
+     "i",
+     "ssml"
+    ],
+    [
+     "lexicon",
+     "i",
+     "lexicons"
+    ],
+    [
+     "clon|brand",
+     "i",
+     "cloning"
+    ],
+    [
+     "stream",
+     "i",
+     "stream"
+    ],
+    [
+     "long|async|S3",
+     "i",
+     "long"
+    ],
+    [
+     "voice|engine",
+     "i",
+     "voices"
+    ],
+    [
+     "synth|speech",
+     "i",
+     "speech"
+    ],
+    [
+     "secur|IAM|quota",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "translate": {
+   "service": "translate",
+   "rules": [
+    [
+     "terminolog",
+     "i",
+     "terminology"
+    ],
+    [
+     "parallel|custom translation",
+     "i",
+     "parallel"
+    ],
+    [
+     "batch",
+     "i",
+     "batch"
+    ],
+    [
+     "real-time|document",
+     "i",
+     "realtime"
+    ],
+    [
+     "formality|profanity|brevity|setting",
+     "i",
+     "settings"
+    ],
+    [
+     "secur|IAM|quota",
+     "i",
+     "setup"
+    ]
+   ]
+  },
+  "lex": {
+   "service": "lex",
+   "rules": [
+    [
+     "version|alias",
+     "i",
+     "release"
+    ],
+    [
+     "channel|contact cent|Connect",
+     "i",
+     "channels"
+    ],
+    [
+     "test|analytic",
+     "i",
+     "quality"
+    ],
+    [
+     "log|privacy",
+     "i",
+     "logs"
+    ],
+    [
+     "generative|LLM|Bedrock|assisted",
+     "i",
+     "generative"
+    ],
+    [
+     "transcript|designer",
+     "i",
+     "designer"
+    ],
+    [
+     "resilien",
+     "i",
+     "resiliency"
+    ],
+    [
+     "fulfil|runtime|session|Lambda",
+     "i",
+     "runtime"
+    ],
+    [
+     "bot|intent|slot",
+     "i",
+     "bot"
+    ]
+   ]
+  },
+  "rekognition": {
+   "service": "rekognition",
+   "rules": [
+    [
+     "liveness",
+     "i",
+     "liveness"
+    ],
+    [
+     "collection",
+     "i",
+     "collections"
+    ],
+    [
+     "Custom Moderation",
+     "i",
+     "custommod"
+    ],
+    [
+     "Custom Labels",
+     "i",
+     "customlabels"
+    ],
+    [
+     "moderat",
+     "i",
+     "moderation"
+    ],
+    [
+     "video",
+     "i",
+     "video"
+    ],
+    [
+     "stream|bulk",
+     "i",
+     "closed"
+    ],
+    [
+     "face|celebrit",
+     "i",
+     "faces"
+    ],
+    [
+     "image|label|text",
+     "i",
+     "image"
+    ],
+    [
+     "secur|IAM|quota",
+     "i",
+     "setup"
+    ]
+   ]
+  }
+ }
+}

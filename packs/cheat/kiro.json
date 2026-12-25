@@ -1,0 +1,2177 @@
+{
+ "checked": "2026-12-23",
+ "ide": [
+  {
+   "title": "Chat and permission modes",
+   "source": "https://kiro.dev/docs/ide/chat/",
+   "items": [
+    {
+     "name": "Open chat",
+     "summary": "Cmd+L on Mac, Ctrl+L on Windows and Linux. Enter sends."
+    },
+    {
+     "name": "Supervised",
+     "summary": "Pauses after each turn that edits files, so you accept or reject each change."
+    },
+    {
+     "name": "Accept file changes",
+     "summary": "Edits files without asking; asks before running commands unless a permission rule allows them. Formerly Autopilot."
+    },
+    {
+     "name": "Approve for me",
+     "summary": "Approves routine actions, blocks risky ones and asks when unsure. Not available in every chat."
+    }
+   ]
+  },
+  {
+   "title": "Context: type # in chat",
+   "source": "https://kiro.dev/docs/ide/chat/",
+   "items": [
+    {
+     "name": "#codebase",
+     "summary": "Lets Kiro find relevant files across the project"
+    },
+    {
+     "name": "#file / #folder",
+     "summary": "A specific file, or a folder and its contents"
+    },
+    {
+     "name": "#current",
+     "summary": "The file open in the editor"
+    },
+    {
+     "name": "#code",
+     "summary": "A code snippet"
+    },
+    {
+     "name": "#repository",
+     "summary": "A map of the repository structure"
+    },
+    {
+     "name": "#git diff",
+     "summary": "Current Git changes"
+    },
+    {
+     "name": "#terminal",
+     "summary": "Recent terminal output and command history"
+    },
+    {
+     "name": "#problems",
+     "summary": "Problems in the current file"
+    },
+    {
+     "name": "#url / #docs",
+     "summary": "Web documentation from a URL, or documentation files"
+    },
+    {
+     "name": "#spec",
+     "summary": "All files in a spec"
+    },
+    {
+     "name": "#steering",
+     "summary": "A steering file"
+    },
+    {
+     "name": "#mcp",
+     "summary": "Tools, prompts and resources from MCP servers"
+    }
+   ]
+  },
+  {
+   "title": "Steering",
+   "source": "https://kiro.dev/docs/steering/",
+   "items": [
+    {
+     "name": "Create it",
+     "summary": "Kiro panel, Steering, + or Generate Steering Docs. Choose workspace or global scope."
+    },
+    {
+     "name": "Where it lives",
+     "summary": ".kiro/steering/ in the project, or ~/.kiro/steering/ for all projects. If they conflict, the workspace wins."
+    },
+    {
+     "name": "Default files",
+     "summary": "product.md, tech.md and structure.md, included in every interaction."
+    },
+    {
+     "name": "inclusion: always",
+     "summary": "The default.",
+     "code": [
+      "---",
+      "inclusion: always",
+      "---"
+     ]
+    },
+    {
+     "name": "inclusion: fileMatch",
+     "summary": "Loads when matching files are in use.",
+     "code": [
+      "---",
+      "inclusion: fileMatch",
+      "fileMatchPattern: \"components/**/*.tsx\"",
+      "---"
+     ]
+    },
+    {
+     "name": "inclusion: manual",
+     "summary": "Loaded with #file-name in chat.",
+     "code": [
+      "---",
+      "inclusion: manual",
+      "---"
+     ]
+    },
+    {
+     "name": "inclusion: auto",
+     "summary": "Loads when the request matches the description.",
+     "code": [
+      "---",
+      "inclusion: auto",
+      "name: api-design",
+      "description: REST API design patterns and conventions. Use when creating or modifying API endpoints.",
+      "---"
+     ]
+    },
+    {
+     "name": "AGENTS.md",
+     "summary": "Always included. Put it in the workspace root or ~/.kiro/steering/."
+    }
+   ]
+  },
+  {
+   "title": "Specs",
+   "source": "https://kiro.dev/docs/specs/",
+   "items": [
+    {
+     "name": "Start a spec",
+     "summary": "+ under Specs in the Kiro panel, or choose Spec in chat. Then choose Feature or Bug."
+    },
+    {
+     "name": "Feature spec",
+     "summary": "Requirements-First or Design-First: requirements.md, design.md, tasks.md."
+    },
+    {
+     "name": "Bugfix spec",
+     "summary": "Bug analysis, design, tasks: bugfix.md, design.md, tasks.md."
+    },
+    {
+     "name": "Quick Spec",
+     "summary": "All three documents in one pass, without approval gates."
+    },
+    {
+     "name": "Review a document",
+     "summary": "Use the Review button to comment on passages."
+    },
+    {
+     "name": "Run tasks",
+     "summary": "One at a time or all at once. When running all, independent tasks run together in waves."
+    }
+   ]
+  },
+  {
+   "title": "Hooks",
+   "source": "https://kiro.dev/docs/hooks/",
+   "items": [
+    {
+     "name": "Create one",
+     "summary": "Kiro panel, Agent Hooks, +, Ask Kiro to create a hook. Or write the JSON in .kiro/hooks/.",
+     "code": [
+      "{",
+      "  \"version\": \"v1\",",
+      "  \"hooks\": [",
+      "    {",
+      "      \"name\": \"lint-on-save\",",
+      "      \"trigger\": \"PostFileSave\",",
+      "      \"matcher\": \"\\\\.ts$\",",
+      "      \"action\": { \"type\": \"command\", \"command\": \"npm run lint\" }",
+      "    }",
+      "  ]",
+      "}"
+     ]
+    },
+    {
+     "name": "Actions",
+     "summary": "command runs a shell command; agent adds a prompt to the conversation."
+    },
+    {
+     "name": "SessionStart, Stop",
+     "summary": "A session begins; the agent finishes."
+    },
+    {
+     "name": "UserPromptSubmit",
+     "summary": "You send a message. Can block."
+    },
+    {
+     "name": "PreToolUse, PostToolUse",
+     "summary": "Before and after a tool runs. PreToolUse can block."
+    },
+    {
+     "name": "PreTaskExec, PostTaskExec",
+     "summary": "Before and after a spec task. PreTaskExec can block."
+    },
+    {
+     "name": "PostFileCreate, PostFileSave, PostFileDelete",
+     "summary": "The agent creates, saves or deletes a file."
+    },
+    {
+     "name": "Blocking",
+     "summary": "A command that exits with code 2 blocks the event."
+    }
+   ]
+  },
+  {
+   "title": "MCP servers",
+   "source": "https://kiro.dev/docs/mcp/",
+   "items": [
+    {
+     "name": "Open the config",
+     "summary": "Command Palette: Kiro: Open workspace MCP config (JSON), or Open user MCP config (JSON)."
+    },
+    {
+     "name": "Add a server",
+     "summary": "Add it under mcpServers and save. Servers reconnect automatically; check the MCP servers tab.",
+     "code": [
+      "{",
+      "  \"mcpServers\": {",
+      "    \"fetch\": {",
+      "      \"command\": \"uvx\",",
+      "      \"args\": [\"mcp-server-fetch\"],",
+      "      \"disabled\": false",
+      "    }",
+      "  }",
+      "}"
+     ]
+    }
+   ]
+  }
+ ],
+ "cli": [
+  {
+   "title": "Setup and sign-in",
+   "commands": [
+    {
+     "name": "kiro-cli",
+     "summary": "Global flags; with no subcommand it starts chat.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# start with a named agent, more logging",
+      "kiro-cli -vv --agent my-agent",
+      "# V3 harness for this run",
+      "kiro-cli --v3"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "-v, --agent",
+       "text": "--verbose raises log detail and can repeat. --agent picks a custom agent."
+      },
+      {
+       "line": 3,
+       "title": "--v3",
+       "text": "--v2 selects V2 instead. Also --help (-h), --version (-V) and --help-all."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli login",
+     "summary": "Signs you in to the Kiro CLI service.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# pick a method when prompted",
+      "kiro-cli login",
+      "# remote or SSH machine",
+      "kiro-cli login --use-device-flow"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "login",
+       "text": "Starts sign-in. Other options: --license, --social, --identity-provider, --region, --verbose."
+      },
+      {
+       "line": 3,
+       "title": "--use-device-flow",
+       "text": "Forces the device flow, which suits a remote or SSH session."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli logout",
+     "summary": "Signs out and clears stored credentials.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# keeps agents, settings and MCP config",
+      "kiro-cli logout"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "logout",
+       "text": "Clears tokens, session credentials and profile information, across your user account."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli whoami",
+     "summary": "Shows the current user and authentication status.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# plain output",
+      "kiro-cli whoami",
+      "# for scripts",
+      "kiro-cli whoami --format json"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "whoami",
+       "text": "Displays who is signed in."
+      },
+      {
+       "line": 3,
+       "title": "--format",
+       "text": "Output as plain, json or json-pretty. Short form: -f."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli update",
+     "summary": "Updates Kiro CLI to the latest version.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# check without installing",
+      "kiro-cli update --check",
+      "# install even if not newer",
+      "kiro-cli update --force"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--check",
+       "text": "Only looks for an update; nothing is installed."
+      },
+      {
+       "line": 3,
+       "title": "--force",
+       "text": "Installs the advertised version even if yours is equal or newer, so it can downgrade."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli version",
+     "summary": "Shows the version and changelog.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "kiro-cli version",
+      "# notes for every release",
+      "kiro-cli version --changelog=all"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "version",
+       "text": "Prints version information."
+      },
+      {
+       "line": 2,
+       "title": "--changelog",
+       "text": "Alone: current release. =all: every release. =x.x.x: one release."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chat and agents",
+   "commands": [
+    {
+     "name": "kiro-cli chat",
+     "summary": "Starts an interactive chat or runs a one-off prompt.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# resume this folder's last conversation",
+      "kiro-cli chat --resume",
+      "# headless, V3, all tools trusted",
+      "kiro-cli chat --v3 --no-interactive \\",
+      "  --trust-all-tools \"Run the tests\""
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--resume",
+       "text": "Continues the previous conversation from this directory. Short form: -r. Also: --resume-picker, --resume-id, --list-sessions, --delete-session, --list-models, --format."
+      },
+      {
+       "line": 3,
+       "title": "--v3 --no-interactive",
+       "text": "Uses the V3 harness, and prints the response without opening the interactive interface. Also: --v2, --agent-engine, --agent, --mode, --model, --effort, --cloud, --repo, --wrap."
+      },
+      {
+       "line": 4,
+       "title": "--trust-all-tools",
+       "text": "Lets the model use any tool without asking. Use with care. Narrower: --trust-tools. Also --trust-workspace, --workspace-trust, --sandbox, --require-mcp-startup."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli agent list",
+     "summary": "Lists the available agents.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# see which agents exist",
+      "kiro-cli agent list"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "agent list",
+       "text": "Shows agent configurations you can use."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli agent create",
+     "summary": "Creates an agent configuration.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# name is positional",
+      "kiro-cli agent create my-agent"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "create",
+       "text": "Makes a new agent config called my-agent."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli agent edit",
+     "summary": "Edits an agent configuration.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# a named agent",
+      "kiro-cli agent edit my-agent",
+      "# no name: the current agent",
+      "kiro-cli agent edit"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "edit <name>",
+       "text": "Opens that agent's configuration."
+      },
+      {
+       "line": 3,
+       "title": "edit",
+       "text": "With no name, edits the current agent."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli agent validate",
+     "summary": "Checks an agent configuration file.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# validate before sharing",
+      "kiro-cli agent validate \\",
+      "  --path ./my-agent.json"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--path",
+       "text": "The configuration file to validate."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli agent migrate",
+     "summary": "Migrates profiles to agents.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# can overwrite existing agents",
+      "kiro-cli agent migrate"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "migrate",
+       "text": "Potentially destructive to existing agents. Back them up first."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli agent set-default",
+     "summary": "Sets the default agent for new sessions.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# used when a session starts",
+      "kiro-cli agent set-default my-agent"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "set-default",
+       "text": "Makes my-agent the one new sessions start with."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli acp",
+     "summary": "Runs Kiro CLI as an Agent Client Protocol server over stdin and stdout.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# usually launched by an editor",
+      "kiro-cli acp",
+      "# V3, client supplies tokens",
+      "kiro-cli acp --agent-engine v3 \\",
+      "  --auth-method client"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "acp",
+       "text": "A hidden subcommand: it does not appear in --help. Also: --login, --workspace-trust; V2 only: --agent, --model, --effort, --trust-all-tools (-a), --trust-tools."
+      },
+      {
+       "line": 3,
+       "title": "--agent-engine",
+       "text": "Harness for the server: v3, v2 or v1. Overrides the acp.agentEngine setting."
+      },
+      {
+       "line": 4,
+       "title": "--auth-method",
+       "text": "Who answers access-token requests: cli (default) or client. V3 only."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli crew",
+     "summary": "Launches Kiro Crew or passes arguments to it.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# forwarded to Crew",
+      "kiro-cli crew gateway",
+      "# install without a prompt",
+      "kiro-cli crew --yes gateway"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "crew",
+       "text": "Arguments after crew go to Crew unchanged. On Windows, install Crew first."
+      },
+      {
+       "line": 3,
+       "title": "--yes",
+       "text": "Installs Crew without asking, on macOS and Linux. Short form: -y."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Integrations and MCP",
+   "commands": [
+    {
+     "name": "kiro-cli integrations install",
+     "summary": "Installs a system integration.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# the command router",
+      "kiro-cli integrations install \\",
+      "  kiro-command-router"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "install",
+       "text": "Acts on the named integration. macOS and Linux only; put options before the name. --silent (-s) suppresses messages."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli integrations uninstall",
+     "summary": "Removes a system integration.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# the command router",
+      "kiro-cli integrations uninstall --silent \\",
+      "  kiro-command-router"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "uninstall",
+       "text": "Acts on the named integration. macOS and Linux only; put options before the name."
+      },
+      {
+       "line": 1,
+       "title": "--silent",
+       "text": "Suppresses messages. Short form: -s."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli integrations reinstall",
+     "summary": "Reinstalls a system integration.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# the command router",
+      "kiro-cli integrations reinstall \\",
+      "  kiro-command-router"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "reinstall",
+       "text": "Acts on the named integration. macOS and Linux only; put options before the name. --silent (-s) suppresses messages."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli integrations status",
+     "summary": "Checks a system integration.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# the command router",
+      "kiro-cli integrations status \\",
+      "  kiro-command-router"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "status",
+       "text": "Acts on the named integration. macOS and Linux only; put options before the name. --format (-f) sets the output format."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli mcp add",
+     "summary": "Adds or replaces an MCP server.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# local (stdio) server, this workspace",
+      "kiro-cli mcp add --name my-server \\",
+      "  --command \"node server.js\" \\",
+      "  --scope workspace"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--name",
+       "text": "The name the server is stored under."
+      },
+      {
+       "line": 2,
+       "title": "--command",
+       "text": "Starts a stdio server. For HTTP use --url instead; never both."
+      },
+      {
+       "line": 3,
+       "title": "--scope",
+       "text": "workspace or global. Also: --args, --env, --agent, --timeout, --disabled, --force, --oauth-mode, --oauth-client-id, --oauth-issuer."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli mcp remove",
+     "summary": "Removes an MCP server.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# name is required",
+      "kiro-cli mcp remove --name my-server \\",
+      "  --scope workspace"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--name",
+       "text": "Which server to remove."
+      },
+      {
+       "line": 2,
+       "title": "--scope",
+       "text": "Which configuration to remove it from."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli mcp list",
+     "summary": "Lists configured MCP servers.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "kiro-cli mcp list",
+      "# one scope only",
+      "kiro-cli mcp list global"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "list",
+       "text": "Shows configured servers."
+      },
+      {
+       "line": 2,
+       "title": "global",
+       "text": "Optional scope: workspace or global."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli mcp import",
+     "summary": "Imports MCP servers from a file.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# import into the workspace",
+      "kiro-cli mcp import --file config.json \\",
+      "  workspace"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--file",
+       "text": "The file to import from. Required."
+      },
+      {
+       "line": 2,
+       "title": "workspace",
+       "text": "The scope to import into. --force is also accepted."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli mcp status",
+     "summary": "Checks one MCP server.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# name is required",
+      "kiro-cli mcp status --name my-server"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--name",
+       "text": "The server to check."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli mcp idp",
+     "summary": "Manages organisation sign-in for HTTP MCP servers.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# both values are required",
+      "kiro-cli mcp idp setup \\",
+      "  --issuer https://idp.example.com \\",
+      "  --client-id <client-id>",
+      "kiro-cli mcp idp show"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "idp setup",
+       "text": "Stores the sign-in settings. idp remove deletes them. Optional: --name, --authorization-endpoint, --token-endpoint, --force."
+      },
+      {
+       "line": 2,
+       "title": "--issuer",
+       "text": "Your identity provider's issuer URL."
+      },
+      {
+       "line": 3,
+       "title": "--client-id",
+       "text": "The OAuth client ID."
+      },
+      {
+       "line": 4,
+       "title": "idp show",
+       "text": "Prints the stored block."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Settings and support",
+   "commands": [
+    {
+     "name": "kiro-cli settings",
+     "summary": "Reads, sets or deletes a setting.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# read, then set",
+      "kiro-cli settings telemetry.enabled",
+      "kiro-cli settings telemetry.enabled true",
+      "# remove a saved value",
+      "kiro-cli settings --delete chat.defaultModel"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "settings <key>",
+       "text": "Prints the value of one key."
+      },
+      {
+       "line": 2,
+       "title": "<key> <value>",
+       "text": "Saves a new value."
+      },
+      {
+       "line": 4,
+       "title": "--delete",
+       "text": "Removes the saved value. Short form: -d."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli settings list",
+     "summary": "Lists settings.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "kiro-cli settings list",
+      "# every setting, described",
+      "kiro-cli settings list --all"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "list",
+       "text": "Shows the settings you have configured. --format (-f): plain, json or json-pretty."
+      },
+      {
+       "line": 2,
+       "title": "--all",
+       "text": "Includes all settings with descriptions."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli settings open",
+     "summary": "Opens the settings file.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "# uses your default editor",
+      "kiro-cli settings open"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "open",
+       "text": "Opens the settings file for hand editing."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli diagnostic",
+     "summary": "Produces a system report for troubleshooting.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "kiro-cli diagnostic",
+      "kiro-cli diagnostic --format json-pretty"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "diagnostic",
+       "text": "Plain (TOML) by default. Your username is masked in paths."
+      },
+      {
+       "line": 1,
+       "title": "--format",
+       "text": "plain, json or json-pretty. Short form: -f. --force is accepted but has no effect."
+      }
+     ]
+    },
+    {
+     "name": "kiro-cli issue",
+     "summary": "Creates a GitHub issue for feedback or a bug.",
+     "source": "https://kiro.dev/docs/reference/cli-commands/",
+     "code": [
+      "kiro-cli issue \"Resume fails after restart\""
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "issue",
+       "text": "The text is an optional description. The form includes the diagnostic report. --force (-f) forces creation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sessions",
+   "commands": [
+    {
+     "name": "/help",
+     "summary": "Asks the Help Agent about Kiro CLI.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# ask a question directly",
+      "/help how do I save a session?",
+      "# classic help for one command",
+      "/help --legacy /context"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/help <question>",
+       "text": "With no question it switches to the Help Agent."
+      },
+      {
+       "line": 3,
+       "title": "--legacy",
+       "text": "Shows the classic help text."
+      }
+     ]
+    },
+    {
+     "name": "/quit",
+     "summary": "Exits the chat session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# aliases: /exit and /q",
+      "/quit"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/quit",
+       "text": "Ends the session."
+      }
+     ]
+    },
+    {
+     "name": "/clear",
+     "summary": "Erases history and resets context in the same session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# cannot keep the old conversation",
+      "/clear"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/clear",
+       "text": "Use /chat new instead to keep the current conversation."
+      }
+     ]
+    },
+    {
+     "name": "/recap",
+     "summary": "Summarises the conversation so far.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# V3, CLI 3.6 or later",
+      "/recap"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/recap",
+       "text": "Short summary. Automatic recaps are a feature under /settings."
+      }
+     ]
+    },
+    {
+     "name": "/chat",
+     "summary": "Starts, resumes, saves and loads sessions.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/chat new",
+      "/chat resume",
+      "# overwrite an existing file",
+      "/chat save ./session.zip --force",
+      "/chat load ./session.zip"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "new",
+       "text": "Fresh conversation; you can add a starting prompt."
+      },
+      {
+       "line": 1,
+       "title": "resume",
+       "text": "Opens a picker of saved sessions."
+      },
+      {
+       "line": 3,
+       "title": "save --force",
+       "text": "Writes the session to a path (V3: zip). -f or --force overwrites."
+      },
+      {
+       "line": 4,
+       "title": "load",
+       "text": "Loads a saved session. save-via-script and load-via-script use your own storage."
+      }
+     ]
+    },
+    {
+     "name": "/save",
+     "summary": "Shortcut for saving a session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# the documented full form",
+      "/chat save ./session.zip"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/save",
+       "text": "/save is listed as a shortcut; the examples use /chat save."
+      }
+     ]
+    },
+    {
+     "name": "/load",
+     "summary": "Shortcut for loading a session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# the documented full form",
+      "/chat load ./session.zip"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/load",
+       "text": "/load is listed as a shortcut; the examples use /chat load."
+      }
+     ]
+    },
+    {
+     "name": "/sessions",
+     "summary": "Opens the session dashboard (V3).",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/sessions",
+      "# preview, then delete empty sessions",
+      "/sessions clean",
+      "/sessions clean --yes",
+      "/sessions rename billing-fix"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/sessions",
+       "text": "Browse, search, resume and tidy sessions."
+      },
+      {
+       "line": 2,
+       "title": "clean",
+       "text": "Previews removing empty local sessions."
+      },
+      {
+       "line": 3,
+       "title": "--yes",
+       "text": "Deletes them permanently."
+      },
+      {
+       "line": 4,
+       "title": "rename",
+       "text": "Renames the current session."
+      }
+     ]
+    },
+    {
+     "name": "/session-id",
+     "summary": "Prints the current session ID.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# use with chat --resume-id",
+      "/session-id"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/session-id",
+       "text": "Gives the ID needed to resume this session later."
+      }
+     ]
+    },
+    {
+     "name": "/rewind",
+     "summary": "Forks a new session from an earlier turn.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# pick a turn",
+      "/rewind",
+      "# or jump to turn 3",
+      "/rewind 3"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/rewind",
+       "text": "Opens a turn picker. The original session is kept."
+      },
+      {
+       "line": 3,
+       "title": "<n>",
+       "text": "Turn index to fork from."
+      }
+     ]
+    },
+    {
+     "name": "/fullscreen",
+     "summary": "Toggles inline and fullscreen display.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# interactive sessions only",
+      "/fullscreen"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/fullscreen",
+       "text": "Switches between the two layouts."
+      }
+     ]
+    },
+    {
+     "name": "/tangent",
+     "summary": "Branches into a side conversation (V3).",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# branch, or return to parent",
+      "/tangent",
+      "# send findings to the root",
+      "/tangent merge root"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/tangent",
+       "text": "Run again to go back. The earlier experimental mode toggles one checkpoint."
+      },
+      {
+       "line": 3,
+       "title": "merge <dest>",
+       "text": "Sends a short findings summary; default is the parent."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Models, agents and planning",
+   "commands": [
+    {
+     "name": "/model",
+     "summary": "Chooses the model for the session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/model",
+      "# keep it for future sessions",
+      "/model set-current-as-default",
+      "/model fallback clear"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/model",
+       "text": "Opens a picker. edit chooses which models it lists."
+      },
+      {
+       "line": 2,
+       "title": "set-current-as-default",
+       "text": "Saves the model to cli.json."
+      },
+      {
+       "line": 3,
+       "title": "fallback clear",
+       "text": "Clears the fallback model; fallback alone shows or picks one."
+      }
+     ]
+    },
+    {
+     "name": "/effort",
+     "summary": "Sets the reasoning effort.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# this session only",
+      "/effort high",
+      "/effort set-current-as-default"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "<level>",
+       "text": "low, medium, high, xhigh or max, depending on the model."
+      },
+      {
+       "line": 2,
+       "title": "set-current-as-default",
+       "text": "Saves the level for the current model."
+      }
+     ]
+    },
+    {
+     "name": "/agent",
+     "summary": "Lists, creates, edits and switches agents.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/agent list",
+      "# write it yourself in an editor",
+      "/agent create reviewer --manual",
+      "/agent swap reviewer"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "list",
+       "text": "Also: schema, set-default, edit [name] or edit --path."
+      },
+      {
+       "line": 2,
+       "title": "create --manual",
+       "text": "Editor-based instead of AI-assisted. generate is an alias of create. create and edit need a local V3 session."
+      },
+      {
+       "line": 3,
+       "title": "swap",
+       "text": "Switches agent during the session."
+      }
+     ]
+    },
+    {
+     "name": "/upgrade-agent",
+     "summary": "Upgrades older agent configurations.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/upgrade-agent",
+      "/upgrade-agent diagnostics"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/upgrade-agent",
+       "text": "Scans and offers a selection. Originals are kept as .json.bak."
+      },
+      {
+       "line": 1,
+       "title": "diagnostics",
+       "text": "Reviews upgraded agents and conversion warnings."
+      }
+     ]
+    },
+    {
+     "name": "/plan",
+     "summary": "Switches to the Plan agent.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# optional prompt",
+      "/plan add CSV export"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/plan",
+       "text": "Builds an implementation plan. Shift+Tab goes back."
+      }
+     ]
+    },
+    {
+     "name": "/guide",
+     "summary": "Switches to the Guide agent for documentation help.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# terminal UI only",
+      "/guide"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/guide",
+       "text": "The classic interface uses /help instead."
+      }
+     ]
+    },
+    {
+     "name": "/spec",
+     "summary": "Works with specs.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/spec",
+      "/spec new user-login",
+      "/spec view user-login tasks",
+      "/spec run user-login"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/spec",
+       "text": "Lists specs and enters spec mode. analyze_requirements checks for gaps. Not in cloud."
+      },
+      {
+       "line": 1,
+       "title": "new",
+       "text": "Creates a spec."
+      },
+      {
+       "line": 2,
+       "title": "view",
+       "text": "Shows requirements, design or tasks."
+      },
+      {
+       "line": 3,
+       "title": "run",
+       "text": "Runs the spec."
+      }
+     ]
+    },
+    {
+     "name": "/spawn",
+     "summary": "Starts a separate session that runs a task in parallel.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# Ctrl+G opens the monitor",
+      "/spawn --name docs Update the API docs"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "--name",
+       "text": "Label shown in the crew monitor. A task is required."
+      }
+     ]
+    },
+    {
+     "name": "/goal",
+     "summary": "Loops until the completion criteria are met.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/goal All unit tests pass --max 10",
+      "# stop the loop; edits stay",
+      "/goal clear"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "--max",
+       "text": "Iteration cap; the default is 5."
+      },
+      {
+       "line": 2,
+       "title": "clear",
+       "text": "Cancels the loop. File changes remain."
+      }
+     ]
+    },
+    {
+     "name": "/workflow",
+     "summary": "Creates and controls workflows.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# enable in /settings features first",
+      "/workflow list",
+      "/workflow new Triage failing builds",
+      "/workflow status <id>",
+      "/workflow cancel <id>"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "list",
+       "text": "Also run, pause, resume and retry."
+      },
+      {
+       "line": 2,
+       "title": "new",
+       "text": "Creates a reusable recipe."
+      },
+      {
+       "line": 3,
+       "title": "status",
+       "text": "Shows one run."
+      },
+      {
+       "line": 4,
+       "title": "cancel",
+       "text": "Stops at once; file changes remain."
+      }
+     ]
+    },
+    {
+     "name": "/autonomous",
+     "summary": "Turns autonomous mode on or off (local V3).",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/autonomous on",
+      "/autonomous off"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "on",
+       "text": "Uses the Default agent and requires a working sandbox."
+      },
+      {
+       "line": 1,
+       "title": "off",
+       "text": "Ends the mode and leaves the sandbox on."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Context and input",
+   "commands": [
+    {
+     "name": "/context",
+     "summary": "Manages the files in the session context.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/context show",
+      "/context add src/**/*.js",
+      "/context remove src/**/*.js",
+      "/context clear"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "show",
+       "text": "Lists rules and matched files."
+      },
+      {
+       "line": 1,
+       "title": "add",
+       "text": "A file or glob. Changes do not persist across sessions."
+      },
+      {
+       "line": 2,
+       "title": "remove",
+       "text": "Removes that rule."
+      },
+      {
+       "line": 3,
+       "title": "clear",
+       "text": "Removes all rules."
+      }
+     ]
+    },
+    {
+     "name": "/knowledge",
+     "summary": "Manages a searchable knowledge base.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/knowledge add -n docs -p ./docs",
+      "/knowledge search \"retry policy\"",
+      "/knowledge update",
+      "/knowledge show"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "add -n -p",
+       "text": "--name and --path are required. Also --include, --exclude, --index-type."
+      },
+      {
+       "line": 1,
+       "title": "search",
+       "text": "Queries the indexed content. remove, clear and cancel also exist."
+      },
+      {
+       "line": 2,
+       "title": "update",
+       "text": "With no path, re-indexes everything."
+      },
+      {
+       "line": 3,
+       "title": "show",
+       "text": "Lists knowledge bases."
+      }
+     ]
+    },
+    {
+     "name": "/compact",
+     "summary": "Replaces history with a summary to free context.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# when the context is filling up",
+      "/compact"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/compact",
+       "text": "Summarises the conversation so far."
+      }
+     ]
+    },
+    {
+     "name": "/paste",
+     "summary": "Adds a clipboard image to the conversation.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# copy a screenshot first",
+      "/paste"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/paste",
+       "text": "Supports formats such as PNG and JPEG."
+      }
+     ]
+    },
+    {
+     "name": "/editor",
+     "summary": "Composes a long prompt in your editor.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# uses $EDITOR, vi by default",
+      "/editor"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/editor",
+       "text": "Saving and exiting sends the prompt."
+      }
+     ]
+    },
+    {
+     "name": "/reply",
+     "summary": "Replies to the last answer in your editor.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/reply"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/reply",
+       "text": "Opens the editor with the latest reply quoted."
+      }
+     ]
+    },
+    {
+     "name": "/copy",
+     "summary": "Copies responses to the clipboard.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/copy",
+      "# second newest reply",
+      "/copy 2",
+      "/copy last 3"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/copy",
+       "text": "Copies the latest full response."
+      },
+      {
+       "line": 2,
+       "title": "N",
+       "text": "The Nth newest; CLI 3.3 or later."
+      },
+      {
+       "line": 3,
+       "title": "last N",
+       "text": "The latest N messages, oldest first."
+      }
+     ]
+    },
+    {
+     "name": "/transcript",
+     "summary": "Shows or exports the conversation.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/transcript",
+      "/transcript --json",
+      "/transcript save chat.txt --plain"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/transcript",
+       "text": "Opens in $PAGER; press q to return."
+      },
+      {
+       "line": 1,
+       "title": "--json",
+       "text": "JSON view."
+      },
+      {
+       "line": 2,
+       "title": "save --plain",
+       "text": "Exports plain text. The flag, not the extension, sets the format."
+      }
+     ]
+    },
+    {
+     "name": "/prompts",
+     "summary": "Manages and runs saved prompts.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/prompts list",
+      "/prompts details code-review",
+      "/prompts get code-review"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "list",
+       "text": "Also create, edit and remove."
+      },
+      {
+       "line": 1,
+       "title": "details",
+       "text": "Describes one prompt."
+      },
+      {
+       "line": 2,
+       "title": "get",
+       "text": "Uses a prompt; an argument can follow."
+      }
+     ]
+    },
+    {
+     "name": "/diagram",
+     "summary": "Opens a Mermaid diagram too wide for the chat.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# CLI 3.2 or later; Esc returns",
+      "/diagram"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/diagram",
+       "text": "Tab steps to older diagrams. Ctrl+] also opens it."
+      }
+     ]
+    },
+    {
+     "name": "/todos",
+     "summary": "Manages a to-do list; examples use /todo.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/todo",
+      "/todo add \"Update the changelog\"",
+      "/todo complete 1"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/todo",
+       "text": "Shows the list."
+      },
+      {
+       "line": 1,
+       "title": "add",
+       "text": "Adds an item."
+      },
+      {
+       "line": 2,
+       "title": "complete",
+       "text": "Marks item 1 done."
+      }
+     ]
+    },
+    {
+     "name": "/<skill-name>",
+     "summary": "Runs a skill as a slash command.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# a skill called pr-review",
+      "/pr-review"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/<skill-name>",
+       "text": "Comes from .kiro/skills/ or ~/.kiro/skills/."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tools, safety and integrations",
+   "commands": [
+    {
+     "name": "/tools",
+     "summary": "Shows tools and changes their permission for the session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/tools",
+      "/tools trust <tool>",
+      "/tools untrust <tool>",
+      "/tools reset"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/tools",
+       "text": "Token estimates and permission status. schema shows input schemas."
+      },
+      {
+       "line": 1,
+       "title": "trust",
+       "text": "Trusts one tool. trust-all trusts every tool."
+      },
+      {
+       "line": 2,
+       "title": "untrust",
+       "text": "Withdraws that trust."
+      },
+      {
+       "line": 3,
+       "title": "reset",
+       "text": "Restores the default permissions."
+      }
+     ]
+    },
+    {
+     "name": "/permissions",
+     "summary": "Views and chooses permission policies.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/permissions policies",
+      "/permissions policies approve-for-me",
+      "/permissions policies ask-for-approval"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "policies",
+       "text": "Opens the Policies page (CLI 2.36 or later). Not in cloud sessions."
+      },
+      {
+       "line": 1,
+       "title": "approve-for-me",
+       "text": "Adds the preset; your deny, ask and allow rules still decide first."
+      },
+      {
+       "line": 2,
+       "title": "ask-for-approval",
+       "text": "Removes the preset."
+      }
+     ]
+    },
+    {
+     "name": "/sandbox",
+     "summary": "Configures the command sandbox (local V3).",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/sandbox",
+      "/sandbox project on",
+      "/sandbox network"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/sandbox",
+       "text": "Opens settings; on and off set the global value. setup is Windows only."
+      },
+      {
+       "line": 1,
+       "title": "project on",
+       "text": "Sets it for this project."
+      },
+      {
+       "line": 2,
+       "title": "network",
+       "text": "Chooses the network mode."
+      }
+     ]
+    },
+    {
+     "name": "/checkpoint",
+     "summary": "Tracks and restores file changes (experimental).",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# enable chat.enableCheckpoint first",
+      "/checkpoint list",
+      "/checkpoint diff <a> <b>",
+      "/checkpoint restore <n> --hard"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "list",
+       "text": "Also init, expand <n> and clean."
+      },
+      {
+       "line": 2,
+       "title": "diff",
+       "text": "Compares two checkpoints."
+      },
+      {
+       "line": 3,
+       "title": "restore --hard",
+       "text": "Also rewinds history; --hard deletes files made after the checkpoint."
+      }
+     ]
+    },
+    {
+     "name": "/hooks",
+     "summary": "Displays the context hooks in this session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/hooks"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/hooks",
+       "text": "No subcommands."
+      }
+     ]
+    },
+    {
+     "name": "/mcp",
+     "summary": "Shows MCP servers, tools and registry status.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/mcp"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/mcp",
+       "text": "Enter on a server with a pending sign-in starts OAuth."
+      }
+     ]
+    },
+    {
+     "name": "/mcp auth",
+     "summary": "Signs in to a remote MCP server again.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# for a server called my-server",
+      "/mcp auth my-server"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "auth",
+       "text": "Opens a browser OAuth flow without restarting the session."
+      }
+     ]
+    },
+    {
+     "name": "/mcp cancel-auth",
+     "summary": "Aborts a stuck MCP sign-in.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# for a server called my-server",
+      "/mcp cancel-auth my-server"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "cancel-auth",
+       "text": "Stops an OAuth flow that is waiting on the browser."
+      }
+     ]
+    },
+    {
+     "name": "/mcp logout",
+     "summary": "Removes cached MCP credentials.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# for a server called my-server",
+      "/mcp logout my-server"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "logout",
+       "text": "The next connection starts a fresh sign-in."
+      }
+     ]
+    },
+    {
+     "name": "/config",
+     "summary": "Shows what is configured for the V3 session.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/config",
+      "/config skills"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/config",
+       "text": "Agents, MCP servers, Powers, steering, skills and hooks."
+      },
+      {
+       "line": 1,
+       "title": "<category>",
+       "text": "Opens one category."
+      }
+     ]
+    },
+    {
+     "name": "/powers",
+     "summary": "Lists, installs and removes Powers.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/powers",
+      "/powers install <name|path>",
+      "/powers uninstall <name>"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/powers",
+       "text": "Lists installed Powers."
+      },
+      {
+       "line": 1,
+       "title": "install",
+       "text": "Local V3 sessions only."
+      },
+      {
+       "line": 2,
+       "title": "uninstall",
+       "text": "Removes a Power."
+      }
+     ]
+    },
+    {
+     "name": "/code",
+     "summary": "Manages LSP code intelligence.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/code init -f",
+      "/code overview --silent",
+      "/code status",
+      "/code logs -l DEBUG -n 100"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "init -f",
+       "text": "Starts LSP servers; -f forces a restart."
+      },
+      {
+       "line": 1,
+       "title": "--silent",
+       "text": "Cleaner summary output."
+      },
+      {
+       "line": 2,
+       "title": "status",
+       "text": "Workspace and server status."
+      },
+      {
+       "line": 3,
+       "title": "logs -l -n",
+       "text": "-l sets the minimum level, -n the count; -p exports to JSON."
+      }
+     ]
+    },
+    {
+     "name": "/review",
+     "summary": "Reviews your branch (preview, paid plan).",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# enable the preview first",
+      "/review",
+      "/review new main"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/review",
+       "text": "Compares with the base branch. Press S to send. CLI 3.8.1 or later."
+      },
+      {
+       "line": 2,
+       "title": "new <base>",
+       "text": "Starts a new review against main."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Display, settings and support",
+   "commands": [
+    {
+     "name": "/settings",
+     "summary": "Opens the settings menu.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/settings",
+      "/settings features",
+      "/settings terminal",
+      "/settings output-details"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/settings",
+       "text": "Also appearance, theme, keybindings and history."
+      },
+      {
+       "line": 1,
+       "title": "features",
+       "text": "Turns account features on."
+      },
+      {
+       "line": 2,
+       "title": "terminal",
+       "text": "Sets up multi-line input; makes a .bak backup."
+      },
+      {
+       "line": 3,
+       "title": "output-details",
+       "text": "How much detail to show (3.2.1 or later)."
+      }
+     ]
+    },
+    {
+     "name": "/theme",
+     "summary": "Changes the theme.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/theme dracula",
+      "# theme, then palette",
+      "/theme classic nord"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "<theme>",
+       "text": "Saved to chat.theme. With no argument, opens Appearance."
+      },
+      {
+       "line": 2,
+       "title": "<theme> <palette>",
+       "text": "Sets both at once."
+      }
+     ]
+    },
+    {
+     "name": "/title",
+     "summary": "Sets the terminal title.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/title release prep",
+      "/title --clear"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "<text>",
+       "text": "Shown as kiro: text, up to 60 characters; resets on exit."
+      },
+      {
+       "line": 1,
+       "title": "--clear",
+       "text": "Removes the custom title."
+      }
+     ]
+    },
+    {
+     "name": "/kmux",
+     "summary": "Enters or leaves kmux.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# V3 and the full terminal UI",
+      "/kmux"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/kmux",
+       "text": "Not available in Lite or non-interactive sessions."
+      }
+     ]
+    },
+    {
+     "name": "/usage",
+     "summary": "Shows billing and remaining credits.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/usage"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/usage",
+       "text": "From CLI 3.1 it also shows credits used this session."
+      }
+     ]
+    },
+    {
+     "name": "/experiment",
+     "summary": "Toggles experimental features.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/experiment"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/experiment",
+       "text": "Turns experimental CLI features on or off."
+      }
+     ]
+    },
+    {
+     "name": "/issue",
+     "summary": "Opens a flow to file an issue or feature request.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/issue"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/issue",
+       "text": "Takes no arguments."
+      }
+     ]
+    },
+    {
+     "name": "/logdump",
+     "summary": "Zips logs for troubleshooting.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "# review before sharing",
+      "/logdump",
+      "/logdump --mcp"
+     ],
+     "notes": [
+      {
+       "line": 1,
+       "title": "/logdump",
+       "text": "Writes a timestamped zip in the current folder."
+      },
+      {
+       "line": 2,
+       "title": "--mcp",
+       "text": "Also includes the MCP log."
+      }
+     ]
+    },
+    {
+     "name": "/changelog",
+     "summary": "Shows the latest release notes.",
+     "source": "https://kiro.dev/docs/reference/slash-commands/",
+     "code": [
+      "/changelog"
+     ],
+     "notes": [
+      {
+       "line": 0,
+       "title": "/changelog",
+       "text": "Takes no arguments."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cliChecked": "2026-12-23"
+}

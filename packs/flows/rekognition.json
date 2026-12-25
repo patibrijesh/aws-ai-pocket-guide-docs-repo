@@ -1,0 +1,923 @@
+{
+ "id": "rekognition",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and secure",
+   "sub": "Access, privacy, network and logs",
+   "intro": "What to put in place before sending pictures.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Know what is stored",
+       "why": "Some calls keep data, most do not",
+       "kind": "steps",
+       "do": [
+        "Check which operations you use are storage operations.",
+        "Plan deletion for anything stored, such as face vectors."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/how-it-works-storage-non-storage.html"
+      },
+      {
+       "title": "Add a VPC endpoint",
+       "why": "Call Rekognition privately",
+       "kind": "steps",
+       "do": [
+        "Create an interface VPC endpoint."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/vpc.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Record the API calls",
+       "why": "Who called what",
+       "kind": "steps",
+       "do": [
+        "Make sure a CloudTrail trail covers the Region."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/logging-using-cloudtrail.html"
+      },
+      {
+       "title": "Watch errors and throttling",
+       "why": "Metrics in CloudWatch",
+       "kind": "steps",
+       "do": [
+        "Set alarms on throttled and failed requests."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-monitoring.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "image",
+   "title": "Image analysis",
+   "sub": "Labels, text, safety gear",
+   "intro": "Says what is in a still picture.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Detect",
+   "groups": [
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Find objects and scenes",
+       "why": "Labels with confidence",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectLabels",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/labels.html"
+      },
+      {
+       "title": "Read text in a picture",
+       "why": "Signs and plates, not documents",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectText",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/text-detection.html"
+      },
+      {
+       "title": "Check safety equipment",
+       "why": "Face, hand and head covers",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectProtectiveEquipment",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/ppe-detection.html"
+      },
+      {
+       "title": "Recognise celebrities",
+       "why": "Well-known people only",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "RecognizeCelebrities",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/celebrities.html"
+      }
+     ]
+    },
+    {
+     "title": "Check",
+     "steps": [
+      {
+       "title": "Set confidence levels",
+       "why": "Match them to the risk",
+       "kind": "steps",
+       "do": [
+        "Set MinConfidence and review borderline results."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/labels.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "title": "Stored video analysis",
+   "sub": "Analyse videos held in S3",
+   "intro": "Runs as a job and returns results with timestamps.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Detection",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Make the notice channel",
+       "why": "The job reports through SNS",
+       "kind": "steps",
+       "do": [
+        "Create an SNS topic whose name starts with AmazonRekognition.",
+        "Create an SQS queue, subscribe it and let the topic send to it.",
+        "Create an IAM service role so Rekognition can publish.",
+        "Allow your caller to pass that role."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/api-video-roles.html"
+      },
+      {
+       "title": "Upload the video",
+       "why": "MOV or MPEG-4 in S3",
+       "kind": "steps",
+       "do": [
+        "Put the file in a bucket in the same Region."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/video-analyzing-with-sqs.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start label detection",
+       "why": "Returns a JobId",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartLabelDetection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/api-video.html"
+      },
+      {
+       "title": "Get the labels",
+       "why": "After the success notice",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "GetLabelDetection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/api-video.html"
+      },
+      {
+       "title": "Find shots and cues",
+       "why": "Black frames, credits, shots",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartSegmentDetection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/segments.html"
+      },
+      {
+       "title": "Get the segments",
+       "why": "Start and end times",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "GetSegmentDetection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/segments.html"
+      },
+      {
+       "title": "Find text in video",
+       "why": "Same start and get pattern",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartTextDetection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/api-video.html"
+      },
+      {
+       "title": "Get the text",
+       "why": "After the success notice",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "GetTextDetection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/api-video.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faces",
+   "title": "Face detection and matching",
+   "sub": "Find and compare faces",
+   "intro": "Locates faces and compares one with another.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Faces",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Check the use is fair",
+       "why": "Faces are biometric data",
+       "kind": "steps",
+       "do": [
+        "Get consent where the law requires it.",
+        "Keep a person in the loop for decisions that affect people."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/considerations-public-safety-use-cases.html"
+      },
+      {
+       "title": "Use good pictures",
+       "why": "Sharp, lit, facing the camera",
+       "kind": "steps",
+       "do": [
+        "Follow the input image guidance."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/recommendations-facial-input-images.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Detect faces",
+       "why": "Positions and attributes",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectFaces",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/faces.html"
+      },
+      {
+       "title": "Compare two faces",
+       "why": "Set a similarity threshold",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CompareFaces",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/faces.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collections",
+   "title": "Face collections",
+   "sub": "Search faces you have enrolled",
+   "intro": "Stores face vectors and finds matches among them.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Collection",
+   "groups": [
+    {
+     "title": "Enrol",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Create a collection",
+       "why": "The store comes first",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateCollection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Index faces",
+       "why": "Stores vectors, not pictures",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "IndexFaces",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Create a user",
+       "why": "One record per person",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateUser",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Link faces to the user",
+       "why": "Up to 100 improves accuracy",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "AssociateFaces",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      }
+     ]
+    },
+    {
+     "title": "Search",
+     "steps": [
+      {
+       "title": "Search users by picture",
+       "why": "Best accuracy",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "SearchUsersByImage",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Search faces by picture",
+       "why": "Match single face vectors",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "SearchFacesByImage",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Set the match threshold",
+       "why": "High for security uses",
+       "kind": "steps",
+       "do": [
+        "Choose the threshold for your risk, and test it."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/thresholds-collections.html"
+      }
+     ]
+    },
+    {
+     "title": "Remove",
+     "steps": [
+      {
+       "title": "Delete a user",
+       "why": "When a person leaves",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteUser",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Delete their faces",
+       "why": "Erase the stored vectors",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteFaces",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      },
+      {
+       "title": "Delete the collection",
+       "why": "Removes everything in it",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteCollection",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/collections.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liveness",
+   "title": "Face Liveness",
+   "sub": "Check a real person is present",
+   "intro": "Catches photos, videos and masks held to a camera.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Liveness",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Set up Amplify and sign-in",
+       "why": "The front end needs AWS access",
+       "kind": "steps",
+       "do": [
+        "Set up the AWS CLI and SDKs.",
+        "Configure Amplify Auth for your web or mobile app."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-prerequisites.html"
+      },
+      {
+       "title": "Allow both sides",
+       "why": "Back end and front end differ",
+       "kind": "steps",
+       "do": [
+        "Allow the back end CreateFaceLivenessSession and GetFaceLivenessSessionResults.",
+        "Allow the app users rekognition:StartFaceLivenessSession."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-programming-api.html"
+      },
+      {
+       "title": "Share the duties",
+       "why": "You secure the app and device",
+       "kind": "steps",
+       "do": [
+        "Read the shared responsibility guidance."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-shared-responsibility-model.html"
+      }
+     ]
+    },
+    {
+     "title": "Run a check",
+     "steps": [
+      {
+       "title": "Create a session",
+       "why": "From your back end",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateFaceLivenessSession",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-programming-api.html"
+      },
+      {
+       "title": "Show the detector",
+       "why": "Amplify streams the video selfie",
+       "kind": "steps",
+       "do": [
+        "Pass the SessionId to FaceLivenessDetector.",
+        "It calls StartFaceLivenessSession for you."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html"
+      },
+      {
+       "title": "Get the result",
+       "why": "Score and reference image",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "GetFaceLivenessSessionResults",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-programming-api.html"
+      },
+      {
+       "title": "Decide with other checks",
+       "why": "No score is certain",
+       "kind": "steps",
+       "do": [
+        "Set a threshold that fits the risk.",
+        "Offer a retry or another route when it fails."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moderation",
+   "title": "Content moderation",
+   "sub": "Flag unsafe images and video",
+   "intro": "Labels content that needs blocking or review.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Moderation",
+   "groups": [
+    {
+     "title": "Images",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Check an image",
+       "why": "Set MinConfidence",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectModerationLabels",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html"
+      }
+     ]
+    },
+    {
+     "title": "Video",
+     "steps": [
+      {
+       "title": "Make the notice channel",
+       "why": "Video runs as a job",
+       "kind": "steps",
+       "do": [
+        "Create the SNS topic, SQS queue and service role as for video analysis."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/api-video-roles.html"
+      },
+      {
+       "title": "Start moderation",
+       "why": "Video in S3",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartContentModeration",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html"
+      },
+      {
+       "title": "Get the results",
+       "why": "Labels with timestamps",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "GetContentModeration",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html"
+      }
+     ]
+    },
+    {
+     "title": "Review",
+     "steps": [
+      {
+       "title": "Send borderline items to people",
+       "why": "Scores are not certain",
+       "kind": "steps",
+       "do": [
+        "Block clear cases and queue the rest for review."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custommod",
+   "title": "Custom Moderation",
+   "sub": "Tune moderation to your content",
+   "intro": "Trains an adapter on your own images.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Project",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Collect and label images",
+       "why": "Examples of what you get wrong",
+       "kind": "steps",
+       "do": [
+        "Run plain moderation first and note the mistakes.",
+        "Label images for training and testing and upload them to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Create a project",
+       "why": "Set the content moderation feature",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateProject",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      },
+      {
+       "title": "Train an adapter version",
+       "why": "Give the labelled data",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateProjectVersion",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      },
+      {
+       "title": "Check the results",
+       "why": "Wait, then read the metrics",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DescribeProjectVersions",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and remove",
+     "steps": [
+      {
+       "title": "Call with the adapter",
+       "why": "Pass ProjectVersion",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectModerationLabels",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      },
+      {
+       "title": "Delete the version",
+       "why": "When replaced",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteProjectVersion",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      },
+      {
+       "title": "Delete the project",
+       "why": "After its versions",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteProject",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation-custom-moderation.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customlabels",
+   "title": "Custom Labels",
+   "sub": "Find your own objects in images",
+   "intro": "Trains a model on your products or parts.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "Project",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your role the rekognition actions it will call.",
+        "Allow it to read the S3 bucket holding your media."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Create a project",
+       "why": "Holds data and models",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateProject",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/managing-project.html"
+      },
+      {
+       "title": "Create a dataset",
+       "why": "Training images and labels",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateDataset",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/creating-datasets.html"
+      },
+      {
+       "title": "Label and split",
+       "why": "Keep images back for testing",
+       "kind": "steps",
+       "do": [
+        "Label the images in the console or with a manifest file.",
+        "Add a test dataset or split the training one."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/creating-datasets.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Train a model",
+       "why": "Creates a model version",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateProjectVersion",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/training-model.html"
+      },
+      {
+       "title": "Evaluate it",
+       "why": "Read precision, recall and F1",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DescribeProjectVersions",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/training-model.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the model",
+       "why": "Billed while running",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartProjectVersion",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/running-model.html"
+      },
+      {
+       "title": "Find your labels",
+       "why": "Call the running model",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DetectCustomLabels",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/running-model.html"
+      },
+      {
+       "title": "Stop the model",
+       "why": "Ends the running charge",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StopProjectVersion",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/rm-stop.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the model",
+       "why": "Stop it first",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteProjectVersion",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/mp-delete-project.html"
+      },
+      {
+       "title": "Delete the datasets",
+       "why": "Remove training data records",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteDataset",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteDataset.html"
+      },
+      {
+       "title": "Delete the project",
+       "why": "Last of all",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteProject",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/mp-delete-project.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "closed",
+   "title": "Streaming and bulk analysis",
+   "sub": "Closed to new customers",
+   "intro": "Live video events and batch checks of images.",
+   "apis": [
+    "rekognition"
+   ],
+   "match": "StreamProcessor",
+   "groups": [
+    {
+     "title": "Check access first",
+     "steps": [
+      {
+       "title": "Confirm you still have it",
+       "why": "Closed to new customers since April 2026",
+       "kind": "steps",
+       "do": [
+        "Accounts that used these in the last 12 months keep access.",
+        "Others should call the image APIs on video frames or S3 files."
+       ],
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html"
+      }
+     ]
+    },
+    {
+     "title": "Streaming video (existing users)",
+     "steps": [
+      {
+       "title": "Create a stream processor",
+       "why": "Links a Kinesis video stream",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "CreateStreamProcessor",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/streaming-video.html"
+      },
+      {
+       "title": "Start it",
+       "why": "Begins analysing",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartStreamProcessor",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/streaming-video.html"
+      },
+      {
+       "title": "Stop it",
+       "why": "Ends processing",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StopStreamProcessor",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/streaming-video.html"
+      },
+      {
+       "title": "Delete it",
+       "why": "Clean up",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "DeleteStreamProcessor",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/streaming-video.html"
+      }
+     ]
+    },
+    {
+     "title": "Bulk analysis (existing users)",
+     "steps": [
+      {
+       "title": "Start a bulk job",
+       "why": "A manifest of images in S3",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "StartMediaAnalysisJob",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/bulk-analysis.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Results land in S3",
+       "kind": "api",
+       "api": "rekognition",
+       "op": "GetMediaAnalysisJob",
+       "source": "https://docs.aws.amazon.com/rekognition/latest/dg/bulk-analysis.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

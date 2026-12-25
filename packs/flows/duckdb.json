@@ -1,0 +1,418 @@
+{
+ "id": "duckdb",
+ "parts": [
+  {
+   "id": "athena-duckdb",
+   "title": "Athena powered by DuckDB",
+   "sub": "Serverless DuckDB SQL (preview)",
+   "intro": "Athena can run your SQL on the DuckDB engine over the same Glue tables.",
+   "groups": [
+    {
+     "title": "Try one query",
+     "steps": [
+      {
+       "title": "Run a single query on DuckDB",
+       "why": "Test before moving a workgroup",
+       "kind": "steps",
+       "do": [
+        "Check the preview is offered in your Region.",
+        "Pick an engine version 3 workgroup that does not override client settings.",
+        "Write the query in DuckDB SQL; Athena does not translate it.",
+        "Choose Run on DuckDB.",
+        "The first time, you need iam:CreateServiceLinkedRole."
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-engine-override.html"
+      }
+     ]
+    },
+    {
+     "title": "Use a DuckDB workgroup",
+     "steps": [
+      {
+       "title": "Create a DuckDB workgroup",
+       "why": "Name the engine; automatic never picks it",
+       "kind": "cli",
+       "code": "aws athena create-work-group \\\n  --name my-duckdb-workgroup \\\n  --configuration \\\n  '{\"EngineVersion\":\n    {\"SelectedEngineVersion\": \"DuckDB\"}}'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "create-work-group",
+         "text": "The first DuckDB workgroup creates a service-linked role, so you need iam:CreateServiceLinkedRole."
+        },
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "It cannot be named duckdb, athena-duckdb or athenaduckdb."
+        },
+        {
+         "line": 4,
+         "title": "SelectedEngineVersion",
+         "text": "Case sensitive. Results go to managed query results unless you set a location."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-workgroups.html"
+      },
+      {
+       "title": "Run a query",
+       "why": "Name the new workgroup",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-getting-started-console.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the workgroup",
+       "why": "When the trial is over",
+       "kind": "api",
+       "api": "athena",
+       "op": "DeleteWorkGroup",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-create-update-delete.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "athena"
+   ]
+  },
+  {
+   "id": "athena-extension",
+   "title": "Athena extension for DuckDB",
+   "sub": "Attach Athena from local DuckDB (preview)",
+   "intro": "Query Athena tables from DuckDB on your own machine and join them to local files.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check version, workgroup and access",
+       "why": "The extension needs all three",
+       "kind": "steps",
+       "do": [
+        "Use DuckDB 2.0.1 on a supported platform.",
+        "Have a DuckDB engine workgroup in a supported Region.",
+        "Set up AWS credentials with query and data permissions.",
+        "Allow HTTPS to aws.amazon.com and downloads.aws.com."
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-download-and-install.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect",
+     "steps": [
+      {
+       "title": "Install the extension",
+       "why": "Once per DuckDB version",
+       "kind": "cli",
+       "code": "CREATE EXTENSION REPOSITORY aws.amazon.com;\nINSTALL athena FROM aws.amazon.com;",
+       "notes": [
+        {
+         "line": 0,
+         "title": "REPOSITORY",
+         "text": "Registers the AWS extension repository once on your machine."
+        },
+        {
+         "line": 1,
+         "title": "INSTALL",
+         "text": "Downloads the signed Athena extension."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-download-and-install.html"
+      },
+      {
+       "title": "Attach your workgroup",
+       "why": "Each new session",
+       "kind": "cli",
+       "code": "LOAD athena FROM aws.amazon.com;\nCREATE SECRET athena_creds\n  (TYPE aws, PROVIDER credential_chain,\n   REGION 'us-west-2', REFRESH 'auto');\nATTACH 'arn:aws:athena' AS ath\n  (TYPE athena, Region 'us-west-2',\n   WorkGroup 'my-duckdb-workgroup',\n   Secret 'athena_creds');",
+       "notes": [
+        {
+         "line": 1,
+         "title": "CREATE SECRET",
+         "text": "Uses your normal AWS credential chain and refreshes it."
+        },
+        {
+         "line": 4,
+         "title": "ATTACH",
+         "text": "Adds Athena as a catalogue called ath."
+        },
+        {
+         "line": 6,
+         "title": "WorkGroup",
+         "text": "Must be a DuckDB engine workgroup."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html"
+      },
+      {
+       "title": "Query an Athena table",
+       "why": "Runs on Athena, returns to DuckDB",
+       "kind": "cli",
+       "code": "SELECT *\nFROM ath.my_database.my_table\nLIMIT 10;",
+       "notes": [
+        {
+         "line": 1,
+         "title": "three part name",
+         "text": "Attached alias, database, then table."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redshift-extension",
+   "title": "Redshift extension for DuckDB",
+   "sub": "Send Redshift SQL from DuckDB",
+   "intro": "Hand large queries to Redshift and get the rows back into your local session.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check version and permissions",
+       "why": "Uses your IAM identity, no passwords",
+       "kind": "steps",
+       "do": [
+        "Use DuckDB 2.0.1 on a supported platform.",
+        "Have a Redshift cluster or Serverless workgroup you can reach.",
+        "Give your identity the IAM permissions to sign in and the database grants it needs."
+       ],
+       "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect and query",
+     "steps": [
+      {
+       "title": "Install the extension",
+       "why": "Once per DuckDB version",
+       "kind": "cli",
+       "code": "CREATE EXTENSION REPOSITORY aws.amazon.com;\nINSTALL redshift FROM aws.amazon.com;",
+       "notes": [
+        {
+         "line": 0,
+         "title": "REPOSITORY",
+         "text": "Skip if you already registered it."
+        },
+        {
+         "line": 1,
+         "title": "INSTALL",
+         "text": "Downloads the signed Redshift extension."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html"
+      },
+      {
+       "title": "Attach and run SQL",
+       "why": "The query runs on Redshift",
+       "kind": "cli",
+       "code": "LOAD redshift FROM aws.amazon.com;\nATTACH '' AS rs (TYPE redshift,\n  WORKGROUP 'my-workgroup',\n  ACCOUNT_ID '111122223333',\n  REGION 'us-east-1',\n  CREDENTIAL_PROVIDER aws_default_chain);\nSELECT * FROM redshift_query(\n  'rs', 'SELECT current_user');",
+       "notes": [
+        {
+         "line": 1,
+         "title": "ATTACH",
+         "text": "Creates a handle called rs."
+        },
+        {
+         "line": 5,
+         "title": "CREDENTIAL_PROVIDER",
+         "text": "Signs in with your default AWS credential chain."
+        },
+        {
+         "line": 6,
+         "title": "redshift_query",
+         "text": "Takes the handle and the Redshift SQL to run."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html"
+      },
+      {
+       "title": "Detach when finished",
+       "why": "Drops temporary tables and open transactions",
+       "kind": "cli",
+       "code": "DETACH rs;",
+       "notes": [
+        {
+         "line": 0,
+         "title": "DETACH",
+         "text": "Removes the attached handle from the session."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-attaching.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aurora",
+   "title": "Aurora PostgreSQL analytics",
+   "sub": "Query S3 data from inside Aurora",
+   "intro": "An embedded DuckDB engine lets Aurora read Parquet and Iceberg data in S3.",
+   "groups": [
+    {
+     "title": "Give the cluster access",
+     "steps": [
+      {
+       "title": "Create a read policy and role",
+       "why": "Trusted by rds.amazonaws.com",
+       "kind": "steps",
+       "do": [
+        "Check your engine version includes the analytics feature.",
+        "Create a policy that allows reading only the data you will query.",
+        "Add glue or s3tables read actions, and kms:Decrypt, if needed.",
+        "Create a role for RDS and attach the policy."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-prerequisites.html"
+      },
+      {
+       "title": "Attach the role to the cluster",
+       "why": "So queries can read the data",
+       "kind": "cli",
+       "code": "aws rds add-role-to-db-cluster \\\n  --db-cluster-identifier my-analytics-cluster \\\n  --feature-name AuroraAnalytics \\\n  --role-arn \\\n  arn:aws:iam::111122223333:role/AuroraAnalyticsRole",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--feature-name",
+         "text": "Ties the role to the analytics feature."
+        },
+        {
+         "line": 4,
+         "title": "role ARN",
+         "text": "The role you created."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-prerequisites.html"
+      },
+      {
+       "title": "Set up networking",
+       "why": "Only for private subnets",
+       "kind": "steps",
+       "do": [
+        "Create an S3 gateway endpoint for the cluster route tables.",
+        "For the Glue catalogue, add a Glue interface endpoint with private DNS."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-prerequisites.html"
+      }
+     ]
+    },
+    {
+     "title": "Turn it on",
+     "steps": [
+      {
+       "title": "Enable the parameter",
+       "why": "Needs a custom cluster parameter group",
+       "kind": "cli",
+       "code": "aws rds modify-db-cluster-parameter-group \\\n  --db-cluster-parameter-group-name my-analytics-params \\\n  --parameters \"ParameterName=aurora_analytics.enabled,\\\nParameterValue=true,ApplyMethod=immediate\"",
+       "notes": [
+        {
+         "line": 1,
+         "title": "group name",
+         "text": "The default group cannot be changed. Attaching a new group needs a reboot."
+        },
+        {
+         "line": 2,
+         "title": "aurora_analytics.enabled",
+         "text": "Takes effect without a reboot."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-prerequisites.html"
+      },
+      {
+       "title": "Create the extension",
+       "why": "In each database that needs it",
+       "kind": "cli",
+       "code": "CREATE EXTENSION aurora_analytics;",
+       "notes": [
+        {
+         "line": 0,
+         "title": "CREATE EXTENSION",
+         "text": "Needs rds_superuser, or delegated extension rights."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Query",
+     "steps": [
+      {
+       "title": "Make a foreign table and query it",
+       "why": "Columns are inferred from the files",
+       "kind": "cli",
+       "code": "CREATE FOREIGN TABLE ft_orders ()\nSERVER aurora_analytics_server\nOPTIONS (\n  location 's3://amzn-s3-demo-bucket/orders/',\n  format 'parquet',\n  region 'us-east-1'\n);\nSELECT COUNT(*) FROM ft_orders;",
+       "notes": [
+        {
+         "line": 0,
+         "title": "()",
+         "text": "An empty column list makes the extension infer names and types."
+        },
+        {
+         "line": 1,
+         "title": "SERVER",
+         "text": "Created for you by the extension."
+        },
+        {
+         "line": 3,
+         "title": "location",
+         "text": "The S3 path to read."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-getting-started.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mwaa",
+   "title": "DuckDB in Amazon MWAA",
+   "sub": "Run DuckDB inside Airflow tasks",
+   "intro": "Workflow tasks can run SQL on files with no separate database.",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Use Airflow 3.3.1 or later",
+       "why": "DuckDB is already included",
+       "kind": "steps",
+       "do": [
+        "Create or update an environment on Apache Airflow 3.3.1 or later.",
+        "On 2.11 to 3.2, add duckdb and its Airflow provider to requirements.txt.",
+        "Give the execution role access to the S3 data."
+       ],
+       "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Add a DuckDB task",
+       "why": "Uses the duckdb_default connection",
+       "kind": "steps",
+       "do": [
+        "In a DAG, use DuckDBExecuteQueryOperator with your SQL.",
+        "Read and write S3 files directly from the SQL.",
+        "Write to S3 to pass data between tasks; each task starts empty."
+       ],
+       "source": "https://docs.aws.amazon.com/mwaa/latest/userguide/samples-duckdb.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

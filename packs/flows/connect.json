@@ -1,0 +1,628 @@
+{
+ "id": "connect",
+ "parts": [
+  {
+   "id": "instance",
+   "title": "Set up the instance",
+   "sub": "Instance, storage and phone number",
+   "intro": "You create the instance, decide where data goes and get a number.",
+   "apis": [
+    "connect"
+   ],
+   "match": "Instance",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Decide how users sign in",
+       "why": "Cannot be changed later",
+       "kind": "steps",
+       "do": [
+        "Choose Connect users, an existing directory or SAML 2.0.",
+        "For SAML, set up your identity provider first.",
+        "Pick the Region for your contact centre."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-identity-management.html"
+      }
+     ]
+    },
+    {
+     "title": "Create it",
+     "steps": [
+      {
+       "title": "Create the instance",
+       "why": "Holds every contact centre resource",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateInstance",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      },
+      {
+       "title": "Set data storage",
+       "why": "Recordings, transcripts and reports",
+       "kind": "api",
+       "api": "connect",
+       "op": "AssociateInstanceStorageConfig",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Get a number",
+     "steps": [
+      {
+       "title": "Find an available number",
+       "why": "For voice contacts",
+       "kind": "api",
+       "api": "connect",
+       "op": "SearchAvailablePhoneNumbers",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ag-overview-numbers.html"
+      },
+      {
+       "title": "Claim it",
+       "why": "Or port your own meanwhile",
+       "kind": "api",
+       "api": "connect",
+       "op": "ClaimPhoneNumber",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ag-overview-numbers.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "routing",
+   "title": "Routing and agents",
+   "sub": "Hours, queues, profiles, users",
+   "intro": "You decide when you are open, where contacts wait and who handles them.",
+   "apis": [
+    "connect"
+   ],
+   "match": "Queue",
+   "groups": [
+    {
+     "title": "Where contacts wait",
+     "steps": [
+      {
+       "title": "Set hours of operation",
+       "why": "Queues need them",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateHoursOfOperation",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      },
+      {
+       "title": "Create a queue",
+       "why": "Where contacts wait for an agent",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateQueue",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      },
+      {
+       "title": "Create a routing profile",
+       "why": "Queues and channels an agent serves",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateRoutingProfile",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Who handles them",
+     "steps": [
+      {
+       "title": "Create a security profile",
+       "why": "What a person may do",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateSecurityProfile",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html"
+      },
+      {
+       "title": "Add users",
+       "why": "Each needs both kinds of profile",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateUser",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "title": "Flows and channels",
+   "sub": "What a customer experiences",
+   "intro": "You build a flow, publish a version, point a number at it and test it.",
+   "apis": [
+    "connect"
+   ],
+   "match": "ContactFlow",
+   "groups": [
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Create the flow",
+       "why": "Voice, chat and tasks can share one",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateContactFlow",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-contact-flows.html"
+      },
+      {
+       "title": "Turn on flow logging",
+       "why": "You need it to debug",
+       "kind": "steps",
+       "do": [
+        "Enable flow logs for the instance.",
+        "Add a Set logging behavior block to the flow.",
+        "Read the logs in CloudWatch."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/about-contact-flow-logs.html"
+      },
+      {
+       "title": "Let a flow call Lambda",
+       "why": "Add the function to the instance first",
+       "kind": "api",
+       "api": "connect",
+       "op": "AssociateLambdaFunction",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-lambda-functions.html"
+      },
+      {
+       "title": "Save the flow content",
+       "why": "Each change to the blocks",
+       "kind": "api",
+       "api": "connect",
+       "op": "UpdateContactFlowContent",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-contact-flows.html"
+      }
+     ]
+    },
+    {
+     "title": "Release",
+     "steps": [
+      {
+       "title": "Publish a version",
+       "why": "A fixed snapshot",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateContactFlowVersion",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/flows-versions-aliases.html"
+      },
+      {
+       "title": "Point an alias at it",
+       "why": "Switch versions without rewiring",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateContactFlowAlias",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/flows-versions-aliases.html"
+      },
+      {
+       "title": "Link the number to the flow",
+       "why": "Calls now reach it",
+       "kind": "api",
+       "api": "connect",
+       "op": "AssociatePhoneNumberContactFlow",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-contact-flows.html"
+      }
+     ]
+    },
+    {
+     "title": "Chat",
+     "steps": [
+      {
+       "title": "Allow your website",
+       "why": "Chat widget origins. This API is in preview",
+       "kind": "api",
+       "api": "connect",
+       "op": "AssociateApprovedOrigin",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      },
+      {
+       "title": "Start a chat",
+       "why": "From your own app",
+       "kind": "api",
+       "api": "connect",
+       "op": "StartChatContact",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge",
+   "title": "AI domain and knowledge",
+   "sub": "What AI agents can search",
+   "intro": "You create the AI domain, add knowledge and connect it to the instance.",
+   "apis": [
+    "qconnect",
+    "connect"
+   ],
+   "match": "KnowledgeBase",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check for an existing domain",
+       "why": "New instances often have one",
+       "kind": "steps",
+       "do": [
+        "Open the instance in the Connect console and choose AI Agents.",
+        "If AI Agents were enabled at creation, skip creating a domain.",
+        "An instance can have only one domain."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Create KMS keys if you need them",
+       "why": "Optional, set before the domain",
+       "kind": "steps",
+       "do": [
+        "Use one key for the domain and one for imported content.",
+        "Let connect.amazonaws.com decrypt and generate data keys for chat, task and email."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the domain",
+       "why": "The assistant",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAssistant",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Create a knowledge base",
+       "why": "Your content source",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Link it to the domain",
+       "why": "The agents search it",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAssistantAssociation",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Link the domain to the instance",
+       "why": "Flows can then use it",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateIntegrationAssociation",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai-agents",
+   "title": "Connect AI agents",
+   "sub": "Self service and agent assistance",
+   "intro": "You set permissions and tools, write the prompt, publish the agent and put it in a flow.",
+   "apis": [
+    "qconnect",
+    "connect"
+   ],
+   "match": "AI",
+   "groups": [
+    {
+     "title": "Permissions and tools",
+     "steps": [
+      {
+       "title": "Add third party tools",
+       "why": "Through AgentCore Gateway",
+       "kind": "steps",
+       "do": [
+        "Pick an integration identifier for the MCP server.",
+        "Create an AgentCore gateway with a 2025 MCP version and JWT sign-in.",
+        "Use your instance URL plus /.well-known/openid-configuration as Discovery URL.",
+        "Enter the identifier under Allowed audiences.",
+        "In Connect add an MCP server integration and select the gateway.",
+        "Keep each tool under the 30 second time limit."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/3p-apps-mcp-server.html"
+      },
+      {
+       "title": "Create the agent security profile",
+       "why": "It limits which tools it can use",
+       "kind": "steps",
+       "do": [
+        "Choose Users, then Security profiles.",
+        "Grant only the tools the agent needs.",
+        "For agent assistance, give human agents the same permissions and Connect assistant View."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-security-profile-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Prompt and safety",
+     "steps": [
+      {
+       "title": "Create a guardrail",
+       "why": "Blocks topics and harmful content",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAIGuardrail",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-guardrails.html"
+      },
+      {
+       "title": "Publish the guardrail",
+       "why": "Agents use a version",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAIGuardrailVersion",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-guardrails.html"
+      },
+      {
+       "title": "Write the prompt",
+       "why": "How it behaves and uses tools",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAIPrompt",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html"
+      },
+      {
+       "title": "Publish the prompt",
+       "why": "A saved draft cannot be attached",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAIPromptVersion",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-prompts.html"
+      }
+     ]
+    },
+    {
+     "title": "Agent",
+     "steps": [
+      {
+       "title": "Create the agent",
+       "why": "Orchestration type for self service",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAIAgent",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html"
+      },
+      {
+       "title": "Give it tools and its security profile",
+       "why": "It can only use the tools you grant",
+       "kind": "steps",
+       "do": [
+        "Open the agent in AI agent designer.",
+        "Add the MCP tools it needs and keep or edit Complete and Escalate.",
+        "Choose its profile under Security Profiles.",
+        "Attach your prompt, then save."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-self-service.html"
+      },
+      {
+       "title": "Publish a version",
+       "why": "So it can be made default",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "CreateAIAgentVersion",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html"
+      },
+      {
+       "title": "Make it the default",
+       "why": "For its use case",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "UpdateAssistantAIAgent",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html"
+      }
+     ]
+    },
+    {
+     "title": "Put it in front of customers",
+     "steps": [
+      {
+       "title": "Create the conversational bot",
+       "why": "Voice and chat reach the agent through it",
+       "kind": "steps",
+       "do": [
+        "Go to Routing, Flows, Conversational AI.",
+        "Create a bot with the Connect AI agent intent enabled."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-self-service.html"
+      },
+      {
+       "title": "Add it to a flow",
+       "why": "Route on what the agent decides",
+       "kind": "steps",
+       "do": [
+        "Add a Get customer input block that calls the bot.",
+        "Add Check contact attributes to route on Complete or Escalate.",
+        "For agent assistance, add a Connect assistant block instead.",
+        "Turn on chat streaming for chat contacts."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-self-service.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "Test and monitor",
+   "sub": "Prove it works, then watch it",
+   "intro": "You simulate contacts, then watch metrics and agent traces.",
+   "apis": [
+    "connect",
+    "qconnect"
+   ],
+   "match": "TestCase",
+   "groups": [
+    {
+     "title": "Test",
+     "steps": [
+      {
+       "title": "Create a test case",
+       "why": "Publish it, as only published tests can run",
+       "kind": "api",
+       "api": "connect",
+       "op": "CreateTestCase",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/testing-simulation.html"
+      },
+      {
+       "title": "Run it",
+       "why": "Before real customers do",
+       "kind": "api",
+       "api": "connect",
+       "op": "StartTestCaseExecution",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/testing-simulation.html"
+      },
+      {
+       "title": "Read the result",
+       "why": "See which steps failed",
+       "kind": "api",
+       "api": "connect",
+       "op": "GetTestCaseExecutionSummary",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/testing-simulation.html"
+      },
+      {
+       "title": "Turn on agent traces",
+       "why": "Without logs you cannot see what the agent did",
+       "kind": "steps",
+       "do": [
+        "In the console open the instance and choose Flows.",
+        "Enable Bot Analytics, Transcripts and AI Agent Traces.",
+        "Enable Automated Interaction Logs.",
+        "Make sure call recording or chat transcript storage is on."
+       ],
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-traces.html"
+      }
+     ]
+    },
+    {
+     "title": "Monitor",
+     "steps": [
+      {
+       "title": "Watch live queues",
+       "why": "Who is waiting now",
+       "kind": "api",
+       "api": "connect",
+       "op": "GetCurrentMetricData",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/connect-queues.html"
+      },
+      {
+       "title": "Review history",
+       "why": "Trends over time",
+       "kind": "api",
+       "api": "connect",
+       "op": "GetMetricDataV2",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-performance-dashboard.html"
+      },
+      {
+       "title": "Find a contact",
+       "why": "Investigate one conversation",
+       "kind": "api",
+       "api": "connect",
+       "op": "SearchContacts",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/contact-search.html"
+      },
+      {
+       "title": "Read agent traces",
+       "why": "What the AI agent did",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "ListSpans",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-traces.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cleanup",
+   "title": "Clean up",
+   "sub": "Remove what costs money",
+   "intro": "You release numbers and delete what you no longer use.",
+   "apis": [
+    "connect",
+    "qconnect"
+   ],
+   "match": "Delete",
+   "groups": [
+    {
+     "title": "Remove",
+     "steps": [
+      {
+       "title": "Delete unused AI agents",
+       "why": "Before removing the domain",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "DeleteAIAgent",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html"
+      },
+      {
+       "title": "Unlink the domain",
+       "why": "Detaches it from the instance",
+       "kind": "api",
+       "api": "connect",
+       "op": "DeleteIntegrationAssociation",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Delete the knowledge link",
+       "why": "The domain stops searching the content",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "DeleteAssistantAssociation",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Delete the knowledge base",
+       "why": "Removes the indexed content",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "DeleteKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Delete the domain",
+       "why": "Removes the assistant itself",
+       "kind": "api",
+       "api": "qconnect",
+       "op": "DeleteAssistant",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ai-agent-initial-setup.html"
+      },
+      {
+       "title": "Release phone numbers",
+       "why": "Stops the number charge",
+       "kind": "api",
+       "api": "connect",
+       "op": "ReleasePhoneNumber",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/ag-overview-numbers.html"
+      },
+      {
+       "title": "Delete the instance",
+       "why": "Removes the contact centre",
+       "kind": "api",
+       "api": "connect",
+       "op": "DeleteInstance",
+       "source": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

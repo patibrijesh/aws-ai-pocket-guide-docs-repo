@@ -1,0 +1,433 @@
+{
+ "id": "search",
+ "parts": [
+  {
+   "id": "serverless",
+   "title": "Serverless collections",
+   "sub": "Search without managing clusters",
+   "intro": "A collection holds indexes; policies decide its encryption, network and data access.",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Give identities IAM permissions",
+       "why": "aoss actions for setup and use",
+       "kind": "steps",
+       "do": [
+        "Allow the builder to create policies and collections.",
+        "Allow users of the data the aoss API and Dashboards actions.",
+        "IAM alone does not grant data access; a data access policy does that."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsg-serverless-cli.html"
+      },
+      {
+       "title": "Create a collection group",
+       "why": "NextGen needs one; sets capacity limits",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateCollectionGroup",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-create-cli.html"
+      },
+      {
+       "title": "Create an encryption policy",
+       "why": "Must match the name before you create",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateSecurityPolicy",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html"
+      },
+      {
+       "title": "Create a VPC endpoint",
+       "why": "Only for private access",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateVpcEndpoint",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html"
+      },
+      {
+       "title": "Create a network policy",
+       "why": "Public or VPC access to the collection",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateSecurityPolicy",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html"
+      }
+     ]
+    },
+    {
+     "title": "Create and open up",
+     "steps": [
+      {
+       "title": "Create the collection",
+       "why": "Search, time series or vector search",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateCollection",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-create-cli.html"
+      },
+      {
+       "title": "Create a data access policy",
+       "why": "Who can create, write and read indexes",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateAccessPolicy",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html"
+      },
+      {
+       "title": "Get the collection endpoint",
+       "why": "Wait for Active, then note the URL",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "BatchGetCollection",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsg-serverless-cli.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Create an index",
+       "why": "Define the fields and their types",
+       "kind": "steps",
+       "do": [
+        "Send PUT with the index name to the collection endpoint.",
+        "Sign the request with SigV4, or use Dev Tools in Dashboards.",
+        "Your data access policy must allow aoss:CreateIndex."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsg-serverless-cli.html"
+      },
+      {
+       "title": "Add and search documents",
+       "why": "Uses the OpenSearch API, signed requests",
+       "kind": "steps",
+       "do": [
+        "Send documents to the collection endpoint with requests signed for service aoss.",
+        "Search with the OpenSearch query DSL or in Dashboards."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsg-serverless-cli.html"
+      }
+     ]
+    },
+    {
+     "title": "Retention and clean up",
+     "steps": [
+      {
+       "title": "Set data retention",
+       "why": "Expire old time series data",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "CreateLifecyclePolicy",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html"
+      },
+      {
+       "title": "Delete the collection",
+       "why": "Removes its indexes and data",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "DeleteCollection",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-delete.html"
+      },
+      {
+       "title": "Delete the collection group",
+       "why": "Only an empty group can be deleted",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "DeleteCollectionGroup",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/API_DeleteCollectionGroup.html"
+      },
+      {
+       "title": "Delete the data access policy",
+       "why": "It stays after the collection goes",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "DeleteAccessPolicy",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html"
+      },
+      {
+       "title": "Delete the security policies",
+       "why": "Network and encryption policies remain",
+       "kind": "api",
+       "api": "opensearchserverless",
+       "op": "DeleteSecurityPolicy",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "opensearchserverless"
+   ]
+  },
+  {
+   "id": "domain",
+   "title": "Managed domains",
+   "sub": "A cluster you size and control",
+   "intro": "A domain is an OpenSearch cluster where you choose instances, storage and security.",
+   "groups": [
+    {
+     "title": "Plan",
+     "steps": [
+      {
+       "title": "Decide network and access first",
+       "why": "VPC or public is fixed at creation",
+       "kind": "steps",
+       "do": [
+        "Choose VPC or public access.",
+        "Choose fine-grained access control and who is the master user.",
+        "Decide instance types, counts, storage and Availability Zones."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the domain",
+       "why": "Set encryption, access policy and FGAC",
+       "kind": "api",
+       "api": "opensearch",
+       "op": "CreateDomain",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html"
+      },
+      {
+       "title": "Wait until it is ready",
+       "why": "Check processing state and endpoint",
+       "kind": "api",
+       "api": "opensearch",
+       "op": "DescribeDomain",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Create an index",
+       "why": "Define mappings before loading",
+       "kind": "steps",
+       "do": [
+        "Send PUT with the index name to the domain endpoint.",
+        "Include the settings and field mappings in the body.",
+        "Sign the request, or use your master user with fine-grained access."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsgupload-data.html"
+      },
+      {
+       "title": "Add and search documents",
+       "why": "Uses the OpenSearch API",
+       "kind": "steps",
+       "do": [
+        "Send documents to the domain endpoint with the _bulk or _doc APIs.",
+        "Search from your application or OpenSearch Dashboards."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsgupload-data.html"
+      }
+     ]
+    },
+    {
+     "title": "Run it",
+     "steps": [
+      {
+       "title": "Turn on logs",
+       "why": "Error, slow and audit logs",
+       "kind": "api",
+       "api": "opensearch",
+       "op": "UpdateDomainConfig",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html"
+      },
+      {
+       "title": "Check domain health",
+       "why": "Cluster and node status",
+       "kind": "api",
+       "api": "opensearch",
+       "op": "DescribeDomainHealth",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html"
+      },
+      {
+       "title": "Upgrade the version",
+       "why": "Run the eligibility check first",
+       "kind": "api",
+       "api": "opensearch",
+       "op": "UpgradeDomain",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/version-migration.html"
+      },
+      {
+       "title": "Delete the domain",
+       "why": "Data is removed; take snapshots first",
+       "kind": "api",
+       "api": "opensearch",
+       "op": "DeleteDomain",
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gsgdeleting.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "opensearch"
+   ]
+  },
+  {
+   "id": "ingestion",
+   "title": "OpenSearch Ingestion",
+   "sub": "Managed pipelines into OpenSearch",
+   "intro": "A pipeline reads from a source, processes records and writes to a domain or collection.",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Create the sink",
+       "why": "A domain or collection must exist",
+       "kind": "steps",
+       "do": [
+        "Create the domain (OpenSearch 1.0 or later) or the serverless collection first."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html"
+      },
+      {
+       "title": "Create the pipeline role",
+       "why": "The pipeline writes with this role",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role trusted by osis-pipelines.amazonaws.com.",
+        "Grant it access in the sink: domain access policy, or collection network and data access policies.",
+        "With fine-grained access control, map the role in OpenSearch.",
+        "Give yourself osis:CreatePipeline and iam:PassRole."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/pipeline-security-overview.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Create the pipeline",
+       "why": "Configuration is a Data Prepper YAML file",
+       "kind": "cli",
+       "code": "aws osis create-pipeline \\\n  --pipeline-name my-pipeline \\\n  --min-units 4 \\\n  --max-units 10 \\\n  --pipeline-configuration-body \\\n  \"file://pipeline-config.yaml\" \\\n  --pipeline-role-arn \\\n  arn:aws:iam::111122223333:role/pipeline-role",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--min-units",
+         "text": "Smallest and largest Ingestion OCUs it can use."
+        },
+        {
+         "line": 4,
+         "title": "configuration",
+         "text": "Source, processors and sink."
+        },
+        {
+         "line": 6,
+         "title": "--pipeline-role-arn",
+         "text": "The role you created."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html"
+      },
+      {
+       "title": "Check progress",
+       "why": "Wait for Active before sending data",
+       "kind": "cli",
+       "code": "aws osis get-pipeline-change-progress \\\n  --pipeline-name my-pipeline",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--pipeline-name",
+         "text": "Shows each creation stage."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the pipeline",
+       "why": "Stops ingestion and its charges",
+       "kind": "cli",
+       "code": "aws osis delete-pipeline \\\n  --pipeline-name my-pipeline",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--pipeline-name",
+         "text": "The pipeline to remove."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/osis/delete-pipeline.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vector",
+   "title": "Vector search",
+   "sub": "Find items by meaning",
+   "intro": "A vector index stores embeddings and returns the nearest matches.",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Create a vector search collection",
+       "why": "Follow Serverless collections first",
+       "kind": "steps",
+       "do": [
+        "Create a NextGen collection group.",
+        "Create the encryption, network and data access policies.",
+        "Create the collection in the group with type VECTORSEARCH."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html"
+      },
+      {
+       "title": "Create a vector index",
+       "why": "knn_vector field sized to your model",
+       "kind": "steps",
+       "do": [
+        "In Dev Tools, send PUT with the index name.",
+        "Set index.knn to true.",
+        "Map a knn_vector field with your model dimension and a space_type."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html"
+      }
+     ]
+    },
+    {
+     "title": "Load and search",
+     "steps": [
+      {
+       "title": "Make embeddings",
+       "why": "Turn text into vectors with a model",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "InvokeModel",
+       "source": "https://docs.aws.amazon.com/code-library/latest/ug/bedrock-runtime_example_bedrock-runtime_InvokeModelWithResponseStream_TitanTextEmbeddings_section.html"
+      },
+      {
+       "title": "Index and query",
+       "why": "Uses the OpenSearch k-NN API",
+       "kind": "steps",
+       "do": [
+        "Add documents with their vectors to the index.",
+        "Run a knn query with the embedded question, adding filters if needed."
+       ],
+       "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "opensearchserverless",
+    "bedrock-runtime"
+   ]
+  }
+ ]
+}

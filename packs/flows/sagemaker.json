@@ -1,0 +1,3280 @@
+{
+ "id": "sagemaker",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up",
+   "sub": "Roles, network, domain and users",
+   "intro": "The account groundwork that the rest of SageMaker AI sits on.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Domain",
+   "groups": [
+    {
+     "title": "Before the domain",
+     "steps": [
+      {
+       "title": "Create the execution role",
+       "why": "SageMaker assumes it to do work for you",
+       "kind": "steps",
+       "do": [
+        "In IAM, create a role that trusts sagemaker.amazonaws.com.",
+        "Attach AmazonSageMakerFullAccess, or a narrower policy of your own.",
+        "Give the people who pass this role the iam:PassRole permission."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html"
+      },
+      {
+       "title": "Choose the network and keys",
+       "why": "The domain needs a VPC and subnets",
+       "kind": "steps",
+       "do": [
+        "Pick the VPC and subnets the domain will use.",
+        "Decide between internet access and VPC only.",
+        "For VPC only, add the interface endpoints your work needs.",
+        "Create a KMS key first if you want your own key on storage."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-custom.html"
+      },
+      {
+       "title": "Choose how people sign in",
+       "why": "IAM or IAM Identity Center",
+       "kind": "steps",
+       "do": [
+        "Choose IAM or IAM Identity Center sign in for the domain.",
+        "For Identity Center, set it up and add users or groups first."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-custom.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the domain",
+       "why": "Holds users, apps and shared settings",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateDomain",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-custom.html"
+      },
+      {
+       "title": "Wait until it is in service",
+       "why": "Profiles need a ready domain",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeDomain",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-custom.html"
+      },
+      {
+       "title": "Add a user profile",
+       "why": "One per person, with its own role",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateUserProfile",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/onboard-custom.html"
+      },
+      {
+       "title": "Open Studio for a user",
+       "why": "A signed link; IAM sign-in domains only",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreatePresignedDomainUrl",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedDomainUrl.html"
+      }
+     ]
+    },
+    {
+     "title": "Secure and watch",
+     "steps": [
+      {
+       "title": "Keep traffic private",
+       "why": "Reach the APIs without the internet",
+       "kind": "steps",
+       "do": [
+        "Create interface VPC endpoints for the SageMaker API and runtime.",
+        "Restrict them with endpoint policies and security groups."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html"
+      },
+      {
+       "title": "Audit who did what",
+       "why": "CloudTrail records API calls",
+       "kind": "steps",
+       "do": [
+        "Make sure a CloudTrail trail is on in your account.",
+        "Search its events by the SageMaker event source."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html"
+      },
+      {
+       "title": "React to status changes",
+       "why": "EventBridge can act on job changes",
+       "kind": "steps",
+       "do": [
+        "Create an EventBridge rule for SageMaker AI state change events.",
+        "Send it to a target such as an SNS topic or a Lambda function."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete running apps",
+       "why": "Apps bill while they run",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-studio-delete-domain.html"
+      },
+      {
+       "title": "Delete spaces",
+       "why": "They must go before their owner",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteSpace",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-studio-delete-domain.html"
+      },
+      {
+       "title": "Delete user profiles",
+       "why": "The domain must be empty",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteUserProfile",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-studio-delete-domain.html"
+      },
+      {
+       "title": "Delete the domain",
+       "why": "Say whether to keep the file storage",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteDomain",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/gs-studio-delete-domain.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "studio-spaces",
+   "title": "Studio IDEs",
+   "sub": "JupyterLab and Code Editor spaces",
+   "intro": "Your own cloud IDE, on the instance size you choose.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Space",
+   "groups": [
+    {
+     "title": "Set up the environment (admin)",
+     "steps": [
+      {
+       "title": "Add a start-up script",
+       "why": "Installs tools each time an app starts",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateStudioLifecycleConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-lifecycle-configurations-create.html"
+      },
+      {
+       "title": "Register a custom image",
+       "why": "Only if the standard image lacks tools",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateImage",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-byoi.html"
+      },
+      {
+       "title": "Add the image version",
+       "why": "Points to the image you pushed to ECR",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateImageVersion",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-byoi.html"
+      },
+      {
+       "title": "Describe how to run it",
+       "why": "Kernel and container settings",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateAppImageConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-byoi.html"
+      },
+      {
+       "title": "Attach to the domain",
+       "why": "Scripts, images and idle shutdown",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateDomain",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-idle-shutdown.html"
+      }
+     ]
+    },
+    {
+     "title": "Work in a space",
+     "steps": [
+      {
+       "title": "Create a space",
+       "why": "Its own disk; private or shared",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateSpace",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-spaces.html"
+      },
+      {
+       "title": "Start the app",
+       "why": "This starts the instance and the bill",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-jl.html"
+      },
+      {
+       "title": "Open it and work",
+       "why": "In the browser or from your own IDE",
+       "kind": "steps",
+       "do": [
+        "In Studio, choose JupyterLab or Code Editor.",
+        "Open the space once its status is running.",
+        "To use a local IDE, turn on remote access for the space first."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/remote-access.html"
+      }
+     ]
+    },
+    {
+     "title": "Run unattended",
+     "steps": [
+      {
+       "title": "Schedule a notebook job",
+       "why": "Runs a notebook without you",
+       "kind": "steps",
+       "do": [
+        "Open the notebook in Studio JupyterLab.",
+        "Choose the option to create a notebook job.",
+        "Pick the instance, parameters and schedule.",
+        "Read the output notebook when the run ends."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-auto-run.html"
+      }
+     ]
+    },
+    {
+     "title": "Stop and clean up",
+     "steps": [
+      {
+       "title": "Stop the app",
+       "why": "Files stay on the space disk",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-jl.html"
+      },
+      {
+       "title": "Delete the space",
+       "why": "Removes its disk as well",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteSpace",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-spaces.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notebook-instances",
+   "title": "Notebook instances",
+   "sub": "A single managed Jupyter server",
+   "intro": "A managed machine running Jupyter, outside Studio.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Notebook",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Add a start-up script",
+       "why": "Optional; runs on create or start",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateNotebookInstanceLifecycleConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      },
+      {
+       "title": "Create the instance",
+       "why": "Instance type, role, network and key",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateNotebookInstance",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      },
+      {
+       "title": "Wait until in service",
+       "why": "It cannot be opened before then",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeNotebookInstance",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Open Jupyter",
+       "why": "A signed link to the notebook",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreatePresignedNotebookInstanceUrl",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      },
+      {
+       "title": "Stop when idle",
+       "why": "Stops the instance charges",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopNotebookInstance",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      },
+      {
+       "title": "Change its size",
+       "why": "Only while it is stopped",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateNotebookInstance",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      },
+      {
+       "title": "Start it again",
+       "why": "Your files are still there",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StartNotebookInstance",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the instance",
+       "why": "Stop it first",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteNotebookInstance",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-prep",
+   "title": "Data preparation",
+   "sub": "Data Wrangler, SQL, Spark and Glue",
+   "intro": "Explore and clean data before you train on it.",
+   "groups": [
+    {
+     "title": "Get at the data",
+     "steps": [
+      {
+       "title": "Put data where the role can read it",
+       "why": "Jobs read with the execution role",
+       "kind": "steps",
+       "do": [
+        "Keep raw data in S3 or a supported source.",
+        "Give the execution role read access, and KMS rights if encrypted."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html"
+      },
+      {
+       "title": "Query with SQL in a notebook",
+       "why": "Look before you transform",
+       "kind": "steps",
+       "do": [
+        "In Studio JupyterLab, open the SQL extension.",
+        "Pick or create a connection to your data source.",
+        "Run the query in a SQL cell."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-sql-extension.html"
+      }
+     ]
+    },
+    {
+     "title": "Prepare it",
+     "steps": [
+      {
+       "title": "Build a flow in Data Wrangler",
+       "why": "Clean and reshape with little code",
+       "kind": "steps",
+       "do": [
+        "Open SageMaker Canvas and start a data flow.",
+        "Import from S3, Athena, Redshift or another source.",
+        "Add transforms and run the analyses.",
+        "Check for target leakage before you train.",
+        "Export to S3, Feature Store, Pipelines or a script."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-data-prep.html"
+      },
+      {
+       "title": "Use Spark for large data",
+       "why": "From a notebook, on EMR or Glue",
+       "kind": "steps",
+       "do": [
+        "In Studio, connect the notebook to an EMR cluster or application.",
+        "Or start an AWS Glue interactive session.",
+        "Run your Spark code and write the result to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-emr-data-preparation.html"
+      },
+      {
+       "title": "Turn it into a job",
+       "why": "Repeatable runs on managed machines",
+       "kind": "steps",
+       "do": [
+        "Move the tested code into a script.",
+        "Run it as a processing job."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "processing",
+   "title": "Processing jobs",
+   "sub": "Run a script on managed machines",
+   "intro": "A job that prepares or checks data, then shuts itself down.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Processing",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Write the script and pick an image",
+       "why": "Built-in scikit-learn, Spark or your own",
+       "kind": "steps",
+       "do": [
+        "Choose a framework or Spark container, or push your own to ECR.",
+        "Have the script read and write the paths the job maps to S3.",
+        "Upload the input data and the script to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the job",
+       "why": "Inputs, outputs, image and machines",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateProcessingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      },
+      {
+       "title": "Check the status",
+       "why": "See why it failed, if it did",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeProcessingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      },
+      {
+       "title": "Read the logs",
+       "why": "Script output goes to CloudWatch",
+       "kind": "steps",
+       "do": [
+        "Open CloudWatch Logs.",
+        "Look in the /aws/sagemaker/ProcessingJobs log group."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
+      }
+     ]
+    },
+    {
+     "title": "Stop and clean up",
+     "steps": [
+      {
+       "title": "Stop a running job",
+       "why": "Ends the charges early",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopProcessingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      },
+      {
+       "title": "Delete the job record",
+       "why": "Output in S3 is yours to remove",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteProcessingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ground-truth",
+   "title": "Ground Truth labelling",
+   "sub": "Closed to new customers",
+   "intro": "People label your data to build a training set.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Labeling",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Upload data and a manifest",
+       "why": "The manifest lists what to label",
+       "kind": "steps",
+       "do": [
+        "Put the data objects in an S3 bucket.",
+        "Write an input manifest, or let the console generate it.",
+        "Give a role access to the bucket and SageMaker."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-create-labeling-job-console.html"
+      },
+      {
+       "title": "Set up the workforce",
+       "why": "Private workers or a vendor",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateWorkforce",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-create-labeling-job-console.html"
+      },
+      {
+       "title": "Create a work team",
+       "why": "The people who get the tasks",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateWorkteam",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-create-labeling-job-console.html"
+      }
+     ]
+    },
+    {
+     "title": "Label",
+     "steps": [
+      {
+       "title": "Start the labelling job",
+       "why": "Task type, template, team and output",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateLabelingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-create-labeling-job-console.html"
+      },
+      {
+       "title": "Workers label the data",
+       "why": "They sign in to the worker portal",
+       "kind": "steps",
+       "do": [
+        "Workers open the portal link from their invitation.",
+        "They complete the tasks assigned to the team."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-getting-started.html"
+      },
+      {
+       "title": "Follow progress",
+       "why": "Counts of labelled and failed items",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeLabelingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+     ]
+    },
+    {
+     "title": "Finish",
+     "steps": [
+      {
+       "title": "Stop the job",
+       "why": "If you need to end it early",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopLabelingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      },
+      {
+       "title": "Use the output manifest",
+       "why": "Point training at it in S3",
+       "kind": "steps",
+       "do": [
+        "Open the output location you gave the job.",
+        "Use the output manifest as your labelled dataset."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2i",
+   "title": "Augmented AI (A2I)",
+   "sub": "Closed to new customers",
+   "intro": "Send doubtful predictions to people for checking.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Flow",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Create a work team",
+       "why": "The reviewers",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateWorkteam",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-create-flow-definition.html"
+      },
+      {
+       "title": "Create the review screen",
+       "why": "A worker task template",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateHumanTaskUi",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-getting-started-core-components.html"
+      },
+      {
+       "title": "Create the review workflow",
+       "why": "Team, screen, output bucket and role",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateFlowDefinition",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-create-flow-definition.html"
+      }
+     ]
+    },
+    {
+     "title": "Review",
+     "steps": [
+      {
+       "title": "Start a human loop",
+       "why": "For your own models; built-ins do it",
+       "kind": "cli",
+       "code": "aws sagemaker-a2i-runtime start-human-loop \\\n  --human-loop-name my-loop \\\n  --flow-definition-arn <flow-arn> \\\n  --human-loop-input file://input.json",
+       "notes": [
+        {
+         "line": 0,
+         "title": "start-human-loop",
+         "text": "Sends one item for review."
+        },
+        {
+         "line": 2,
+         "title": "--flow-definition-arn",
+         "text": "The review workflow you created."
+        },
+        {
+         "line": 3,
+         "title": "--human-loop-input",
+         "text": "A JSON file whose InputContent holds the data to show."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html"
+      },
+      {
+       "title": "Collect the answers",
+       "why": "They are written to your S3 bucket",
+       "kind": "steps",
+       "do": [
+        "Workers complete the task in the worker portal.",
+        "Read the result from the workflow output location."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-getting-started-core-components.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the review workflow",
+       "why": "When reviews are finished",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteFlowDefinition",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-create-flow-definition.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feature-store",
+   "title": "Feature Store",
+   "sub": "Shared features for training and live use",
+   "intro": "One place to keep features so training and serving match.",
+   "apis": [
+    "sagemaker",
+    "sagemaker-featurestore-runtime"
+   ],
+   "match": "Feature",
+   "groups": [
+    {
+     "title": "Before you create",
+     "steps": [
+      {
+       "title": "Set the role and bucket",
+       "why": "The offline store writes to S3",
+       "kind": "steps",
+       "do": [
+        "Attach AmazonSageMakerFeatureStoreAccess to the execution role.",
+        "For an offline store, create an S3 bucket.",
+        "Add KMS permissions if you use your own key."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-feature-store.html"
+      },
+      {
+       "title": "Design the feature group",
+       "why": "Choose keys and stores up front",
+       "kind": "steps",
+       "do": [
+        "Choose the record identifier and event time features.",
+        "Choose online store, offline store or both.",
+        "Choose the throughput mode for the online store."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-concepts.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the feature group",
+       "why": "Names features, types and stores",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateFeatureGroup",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+       "title": "Wait until it is created",
+       "why": "Writes fail before then",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeFeatureGroup",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Write records",
+       "why": "Latest values go to the online store",
+       "kind": "api",
+       "api": "sagemaker-featurestore-runtime",
+       "op": "PutRecord",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-ingest-data.html"
+      },
+      {
+       "title": "Read one record",
+       "why": "Fast lookup for live predictions",
+       "kind": "api",
+       "api": "sagemaker-featurestore-runtime",
+       "op": "GetRecord",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+       "title": "Query history for training",
+       "why": "The offline store is queryable",
+       "kind": "steps",
+       "do": [
+        "Open Athena.",
+        "Query the Glue table that Feature Store created for the group.",
+        "Save the result as your training dataset."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-storage-configurations-offline-store.html"
+      }
+     ]
+    },
+    {
+     "title": "Govern and clean up",
+     "steps": [
+      {
+       "title": "Share across accounts",
+       "why": "Other teams reuse the same features",
+       "kind": "steps",
+       "do": [
+        "Share the feature group with AWS Resource Access Manager.",
+        "Accept the share in the other account."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-cross-account.html"
+      },
+      {
+       "title": "Delete a record",
+       "why": "Remove one item",
+       "kind": "api",
+       "api": "sagemaker-featurestore-runtime",
+       "op": "DeleteRecord",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+       "title": "Delete the feature group",
+       "why": "Check what remains in S3 and Glue",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteFeatureGroup",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "title": "Training jobs",
+   "sub": "Train a model on managed machines",
+   "intro": "You give code, data and machine size; SageMaker trains and stops.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "TrainingJob",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Put the data in S3",
+       "why": "The job reads it as input channels",
+       "kind": "steps",
+       "do": [
+        "Upload training and validation data to S3, EFS or FSx.",
+        "Choose File, Pipe or FastFile input mode."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-access-training-data.html"
+      },
+      {
+       "title": "Choose the code",
+       "why": "Built-in, framework or your container",
+       "kind": "steps",
+       "do": [
+        "Pick a built-in algorithm or a framework container.",
+        "Or build your own image and push it to ECR."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html"
+      },
+      {
+       "title": "Reserve capacity if needed",
+       "why": "A training plan secures scarce GPUs",
+       "kind": "steps",
+       "do": [
+        "Search for training plan offerings for your instance type and dates.",
+        "Create the plan, then name it in the training job."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the training job",
+       "why": "Image, data, machines, output, limits",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateTrainingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html"
+      },
+      {
+       "title": "Cut the cost with Spot",
+       "why": "Set on the job, with checkpoints",
+       "kind": "steps",
+       "do": [
+        "Turn on managed Spot training on the job.",
+        "Give a checkpoint S3 location so a stopped job can resume.",
+        "Set the maximum wait time."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html"
+      },
+      {
+       "title": "Keep machines warm",
+       "why": "Faster restarts while you iterate",
+       "kind": "steps",
+       "do": [
+        "Set a keep alive period in the job resource settings.",
+        "Start the next matching job within that time.",
+        "Remember that warm pool time is billed."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Check the status",
+       "why": "Also gives the model file location",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeTrainingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html"
+      },
+      {
+       "title": "Read logs and metrics",
+       "why": "Both go to CloudWatch",
+       "kind": "steps",
+       "do": [
+        "Open the /aws/sagemaker/TrainingJobs log group.",
+        "Watch instance use and your metrics in CloudWatch."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
+      }
+     ]
+    },
+    {
+     "title": "Stop",
+     "steps": [
+      {
+       "title": "Stop a job",
+       "why": "Ends the charges",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopTrainingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html"
+      },
+      {
+       "title": "Release a warm pool early",
+       "why": "Set the keep alive period to zero",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateTrainingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-warm-pools.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distributed",
+   "title": "Large and custom training",
+   "sub": "Many machines and local code",
+   "intro": "Ways to scale a training job or launch it from your own code.",
+   "groups": [
+    {
+     "title": "Start small",
+     "steps": [
+      {
+       "title": "Try it in local mode",
+       "why": "Find bugs before paying for a cluster",
+       "kind": "steps",
+       "do": [
+        "Turn on Docker access (EnableDockerAccess) for the domain.",
+        "Restart running apps, then install the Docker CLI in your space.",
+        "Run the job in local mode on your space."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-local-get-started.html"
+      },
+      {
+       "title": "Launch from a Python function",
+       "why": "No job script to rewrite",
+       "kind": "steps",
+       "do": [
+        "Add the @remote decorator to the function.",
+        "Set the instance type and dependencies.",
+        "Call the function; it runs as a training job."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-remote-decorator.html"
+      }
+     ]
+    },
+    {
+     "title": "Scale out",
+     "steps": [
+      {
+       "title": "Split the data",
+       "why": "Each GPU sees part of the data",
+       "kind": "steps",
+       "do": [
+        "Use the SageMaker data parallel library in your training script.",
+        "Turn it on in the job settings and use several instances."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-parallel.html"
+      },
+      {
+       "title": "Split the model",
+       "why": "For models too big for one GPU",
+       "kind": "steps",
+       "do": [
+        "Use the model parallelism library with PyTorch.",
+        "Run it on several GPU instances."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-parallel-v2.html"
+      },
+      {
+       "title": "Queue jobs for shared capacity",
+       "why": "AWS Batch orders jobs by priority",
+       "kind": "steps",
+       "do": [
+        "Set up a service environment and job queue in AWS Batch.",
+        "Submit SageMaker training jobs to the queue."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/training-job-queues.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuning",
+   "title": "Automatic model tuning",
+   "sub": "Search for the best settings",
+   "intro": "Runs many training jobs and keeps the best one.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "HyperParameter",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Get one training job working",
+       "why": "Tuning repeats it many times",
+       "kind": "steps",
+       "do": [
+        "Run a single training job first.",
+        "Make sure it logs the metric you want to improve."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html"
+      },
+      {
+       "title": "Choose ranges and strategy",
+       "why": "Fewer, sensible ranges work best",
+       "kind": "steps",
+       "do": [
+        "List the hyperparameters and their ranges.",
+        "Pick the objective metric and whether to raise or lower it.",
+        "Set how many jobs run in total and at once.",
+        "Decide whether to stop weak jobs early."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the tuning job",
+       "why": "Ranges, limits and training settings",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateHyperParameterTuningJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html"
+      },
+      {
+       "title": "Watch progress",
+       "why": "Shows the best job so far",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeHyperParameterTuningJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html"
+      },
+      {
+       "title": "Compare the jobs",
+       "why": "Every trial and its metric",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListTrainingJobsForHyperParameterTuningJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Finish",
+     "steps": [
+      {
+       "title": "Stop the tuning job",
+       "why": "Halts the jobs still running",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopHyperParameterTuningJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-how-it-works.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "automl",
+   "title": "Autopilot and Canvas",
+   "sub": "Build a model with little or no code",
+   "intro": "Give it a table or a set of files and it tries models for you.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "AutoML",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Put the dataset in S3",
+       "why": "Include the column to predict",
+       "kind": "steps",
+       "do": [
+        "Upload the training data to S3.",
+        "Make sure the execution role can read it and write output."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html"
+      }
+     ]
+    },
+    {
+     "title": "Without code",
+     "steps": [
+      {
+       "title": "Build in Canvas",
+       "why": "Import, build, check, predict",
+       "kind": "steps",
+       "do": [
+        "Open SageMaker Canvas from the domain.",
+        "Import the data and choose the target column.",
+        "Build the model and review its scores.",
+        "Generate predictions, or deploy the model.",
+        "Log out when done to stop session charges."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
+      }
+     ]
+    },
+    {
+     "title": "With the API",
+     "steps": [
+      {
+       "title": "Start an AutoML job",
+       "why": "Problem type, data and output",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateAutoMLJobV2",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html"
+      },
+      {
+       "title": "Watch it",
+       "why": "Shows progress and the best candidate",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeAutoMLJobV2",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html"
+      },
+      {
+       "title": "See the candidates",
+       "why": "Ranked by validation score",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListCandidatesForAutoMLJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html"
+      },
+      {
+       "title": "Stop the job",
+       "why": "Ends it early",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopAutoMLJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jumpstart",
+   "title": "JumpStart",
+   "sub": "Ready made models and private hubs",
+   "intro": "Pick a published model and fine tune or deploy it.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Hub",
+   "groups": [
+    {
+     "title": "Curate for your team (admin)",
+     "steps": [
+      {
+       "title": "Create a private hub",
+       "why": "Holds only the models you allow",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateHub",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs.html"
+      },
+      {
+       "title": "Add public models",
+       "why": "A reference to a JumpStart model",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateHubContentReference",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs.html"
+      },
+      {
+       "title": "Limit what users can see",
+       "why": "IAM decides which hub they use",
+       "kind": "steps",
+       "do": [
+        "Grant users access to the private hub in IAM.",
+        "Remove their access to the public models hub with an IAM policy."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs-admin-guide-remove-public-hub.html"
+      }
+     ]
+    },
+    {
+     "title": "Use a model",
+     "steps": [
+      {
+       "title": "Pick a model",
+       "why": "Check its licence and instance needs",
+       "kind": "steps",
+       "do": [
+        "In Studio, open JumpStart and choose a model.",
+        "Read the model card and licence terms."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      },
+      {
+       "title": "Fine tune or deploy",
+       "why": "Each starts a normal job or endpoint",
+       "kind": "steps",
+       "do": [
+        "Choose Train to fine tune with your S3 data.",
+        "Or choose Deploy and pick the instance type.",
+        "Accept the licence if the model asks."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the endpoint",
+       "why": "It bills until you delete it",
+       "kind": "steps",
+       "do": [
+        "Open the endpoint in Studio.",
+        "Delete it when you have finished."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      },
+      {
+       "title": "Remove a model from the hub",
+       "why": "Users no longer see it",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteHubContentReference",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs-admin-guide-delete.html"
+      },
+      {
+       "title": "Delete the hub",
+       "why": "Remove its contents first",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteHub",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs-admin-guide-delete.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customisation",
+   "title": "Model customisation",
+   "sub": "Serverless fine tuning of foundation models",
+   "intro": "Adapt a foundation model to your data without choosing servers.",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Set permissions",
+       "why": "Jobs need S3, registry and MLflow",
+       "kind": "steps",
+       "do": [
+        "Use a SageMaker AI domain and execution role with access to your data.",
+        "Check the model and technique are offered in your Region."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/customize-model.html"
+      },
+      {
+       "title": "Create a model package group",
+       "why": "Tracks every model the jobs make",
+       "kind": "steps",
+       "do": [
+        "In Studio, or with the API, create a model package group."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/customize-model.html"
+      },
+      {
+       "title": "Add a dataset and evaluator",
+       "why": "The assets the job learns from",
+       "kind": "steps",
+       "do": [
+        "Upload the training data to S3.",
+        "In Studio, open Assets and create a dataset.",
+        "For RLVR or RLAIF, also create a reward function or prompt."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-open-weight-job.html"
+      }
+     ]
+    },
+    {
+     "title": "Train and check",
+     "steps": [
+      {
+       "title": "Submit the customisation job",
+       "why": "SFT, DPO or reinforcement methods",
+       "kind": "steps",
+       "do": [
+        "Open Models in Studio and choose a base model.",
+        "Choose Customize model.",
+        "Pick the technique, data and hyperparameters, then submit."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-open-weight-job.html"
+      },
+      {
+       "title": "Evaluate the result",
+       "why": "Compare it with the base model",
+       "kind": "steps",
+       "do": [
+        "Open the custom model page.",
+        "Start an evaluation job with a separate dataset.",
+        "Read the scores before you deploy."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-open-weight-job.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy",
+     "steps": [
+      {
+       "title": "Deploy the model",
+       "why": "SageMaker endpoint or Bedrock",
+       "kind": "steps",
+       "do": [
+        "On the custom model page, choose Deploy.",
+        "Pick SageMaker AI inference or Bedrock Custom Model Import.",
+        "Test it, and delete the deployment when done."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-open-weight-job.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mlflow",
+   "title": "MLflow experiments",
+   "sub": "Track runs, models and traces",
+   "intro": "A managed MLflow that records what each experiment did.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Mlflow",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Set permissions",
+       "why": "Roles for the app and for its users",
+       "kind": "steps",
+       "do": [
+        "Give the app a role that can use the artifact S3 bucket.",
+        "Add model registry permissions if models register automatically.",
+        "Grant users sagemaker:CallMlflowAppApi for the app."
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/scaling-mlflow-for-enterprise-ai-whats-new-in-sagemaker-ai-with-mlflow/"
+      },
+      {
+       "title": "Create an MLflow App",
+       "why": "Stores runs and artifacts for you",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateMlflowApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-app-setup.html"
+      },
+      {
+       "title": "Wait until it is ready",
+       "why": "Note its ARN",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeMlflowApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-app-setup.html"
+      }
+     ]
+    },
+    {
+     "title": "Track",
+     "steps": [
+      {
+       "title": "Connect your code",
+       "why": "Use the app ARN as the tracking URI",
+       "kind": "cli",
+       "code": "pip install mlflow sagemaker-mlflow\npython\nimport mlflow\nmlflow.set_tracking_uri(\"<mlflow-app-arn>\")\nmlflow.set_experiment(\"my-experiment\")",
+       "notes": [
+        {
+         "line": 0,
+         "title": "sagemaker-mlflow",
+         "text": "The plugin that signs MLflow calls with your AWS identity."
+        },
+        {
+         "line": 3,
+         "title": "set_tracking_uri",
+         "text": "Points MLflow at your managed app."
+        },
+        {
+         "line": 4,
+         "title": "set_experiment",
+         "text": "Groups your runs under one name."
+        }
+       ],
+       "source": "https://aws.amazon.com/blogs/machine-learning/streamlining-generative-ai-development-with-mlflow-v3-10-on-amazon-sagemaker-ai/"
+      },
+      {
+       "title": "Open the MLflow screen",
+       "why": "A signed link to compare runs",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreatePresignedMlflowAppUrl",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html"
+      },
+      {
+       "title": "Register the best model",
+       "why": "It can appear in Model Registry",
+       "kind": "steps",
+       "do": [
+        "Turn on automatic model registration for the app.",
+        "Register the model from your MLflow run."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-track-experiments-model-registration.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the app",
+       "why": "When experiments are finished",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteMlflowApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-app-setup.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyperpod-slurm",
+   "title": "HyperPod with Slurm",
+   "sub": "Long lived training cluster",
+   "intro": "A standing GPU cluster, run with the Slurm scheduler.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Cluster",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Create the cluster role and network",
+       "why": "Nodes need them from the start",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role with AmazonSageMakerClusterInstanceRolePolicy.",
+        "Prepare a VPC and subnet, and FSx for Lustre if you need shared storage.",
+        "Set up AWS Systems Manager for node access.",
+        "Check your quota for cluster instances."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/smcluster-getting-started-slurm-cli.html"
+      },
+      {
+       "title": "Upload lifecycle scripts if needed",
+       "why": "Only to customise the nodes",
+       "kind": "steps",
+       "do": [
+        "Skip this if the built-in node setup is enough.",
+        "Otherwise upload the scripts to S3.",
+        "With the managed policy, the bucket name must start sagemaker-."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/smcluster-getting-started-slurm-cli.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the cluster",
+       "why": "Instance groups and Slurm node roles",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-slurm-cli-command.html"
+      },
+      {
+       "title": "Wait until in service",
+       "why": "Takes several minutes",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/smcluster-getting-started-slurm-cli.html"
+      },
+      {
+       "title": "List the nodes",
+       "why": "You need instance IDs to connect",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListClusterNodes",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/smcluster-getting-started-slurm-cli.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Connect to a node",
+       "why": "Through Systems Manager, no SSH keys",
+       "kind": "cli",
+       "code": "aws ssm start-session \\\n  --target sagemaker-cluster:<id>_<group>-<instance> \\\n  --region <region>\nsudo su - ubuntu",
+       "notes": [
+        {
+         "line": 0,
+         "title": "start-session",
+         "text": "Opens a shell on the node."
+        },
+        {
+         "line": 1,
+         "title": "--target",
+         "text": "Cluster ID, instance group name and instance ID."
+        },
+        {
+         "line": 3,
+         "title": "sudo su - ubuntu",
+         "text": "You connect as root; switch user before running jobs."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-run-jobs-slurm-access-nodes.html"
+      },
+      {
+       "title": "Check Slurm and run a test",
+       "why": "Confirm the partitions are healthy",
+       "kind": "cli",
+       "code": "sinfo\nsrun -p partition-1 --nodes=1 hostname",
+       "notes": [
+        {
+         "line": 0,
+         "title": "sinfo",
+         "text": "Lists Slurm nodes and partitions."
+        },
+        {
+         "line": 1,
+         "title": "srun",
+         "text": "Runs a small job on one node; use your own partition name."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/smcluster-getting-started-slurm-cli.html"
+      },
+      {
+       "title": "Run training jobs",
+       "why": "Recipes give a tested starting point",
+       "kind": "steps",
+       "do": [
+        "Submit your job with sbatch or srun.",
+        "Or start from a HyperPod recipe.",
+        "Save checkpoints so a job can resume after a fault."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-recipes.html"
+      }
+     ]
+    },
+    {
+     "title": "Operate and clean up",
+     "steps": [
+      {
+       "title": "Change the cluster size",
+       "why": "Edit instance counts",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-slurm-cli-command.html"
+      },
+      {
+       "title": "Update node software",
+       "why": "Plan it; jobs are affected",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateClusterSoftware",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-slurm-cli-command.html"
+      },
+      {
+       "title": "Delete the cluster",
+       "why": "Stops the instance charges",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-slurm-cli-command.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyperpod-eks",
+   "title": "HyperPod with EKS",
+   "sub": "Kubernetes cluster for training and serving",
+   "intro": "HyperPod nodes managed through Amazon EKS.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Cluster",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Create the EKS cluster",
+       "why": "HyperPod attaches to it",
+       "kind": "steps",
+       "do": [
+        "Create an Amazon EKS cluster, or choose an existing one.",
+        "Use private subnets for the HyperPod nodes.",
+        "Create the HyperPod IAM role for the instances."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-operate-cli-command-create-cluster.html"
+      },
+      {
+       "title": "Install the Helm chart",
+       "why": "Required first when you use the API",
+       "kind": "cli",
+       "code": "git clone https://github.com/aws/sagemaker-hyperpod-cli.git\ncd sagemaker-hyperpod-cli/helm_chart\nhelm dependencies update HyperPodHelmChart\nhelm install hyperpod-dependencies HyperPodHelmChart \\\n  --namespace kube-system",
+       "notes": [
+        {
+         "line": 2,
+         "title": "dependencies update",
+         "text": "Fetches the charts it depends on."
+        },
+        {
+         "line": 3,
+         "title": "helm install",
+         "text": "Adds device plugins, operators and health monitoring."
+        },
+        {
+         "line": 4,
+         "title": "--namespace",
+         "text": "Where the release is installed."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-install-packages-using-helm-chart.html"
+      },
+      {
+       "title": "Upload the lifecycle script",
+       "why": "Runs on each node as it joins",
+       "kind": "steps",
+       "do": [
+        "Download the sample on_create.sh script.",
+        "Upload it to an S3 bucket the cluster role can read."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-operate-cli-command-create-cluster.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the HyperPod cluster",
+       "why": "Names the EKS cluster and groups",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-operate-cli-command-create-cluster.html"
+      },
+      {
+       "title": "Wait until in service",
+       "why": "Check nodes before adding more",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks.html"
+      }
+     ]
+    },
+    {
+     "title": "Share the cluster fairly",
+     "steps": [
+      {
+       "title": "Add task governance",
+       "why": "Needs at least one node already",
+       "kind": "cli",
+       "code": "aws eks create-addon --region <region> \\\n  --cluster-name <eks-cluster> \\\n  --addon-name amazon-sagemaker-hyperpod-taskgovernance",
+       "notes": [
+        {
+         "line": 0,
+         "title": "create-addon",
+         "text": "Installs an EKS add-on."
+        },
+        {
+         "line": 2,
+         "title": "--addon-name",
+         "text": "HyperPod task governance."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-operate-console-ui-governance-setup-task-governance.html"
+      },
+      {
+       "title": "Set the cluster policy",
+       "why": "Priorities and idle compute sharing",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateClusterSchedulerConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-operate-console-ui-governance-policies.html"
+      },
+      {
+       "title": "Give each team a quota",
+       "why": "Guaranteed compute, with borrowing",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateComputeQuota",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-operate-console-ui-governance-policies.html"
+      }
+     ]
+    },
+    {
+     "title": "Run jobs",
+     "steps": [
+      {
+       "title": "Point the CLI at the cluster",
+       "why": "Later commands use this cluster",
+       "kind": "cli",
+       "code": "pip install sagemaker-hyperpod\nhyp list-cluster\nhyp set-cluster-context <eks-cluster-name>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "pip install",
+         "text": "Installs the HyperPod CLI and SDK."
+        },
+        {
+         "line": 2,
+         "title": "set-cluster-context",
+         "text": "Configures access to the cluster."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/getting-started-hyperpod-training-deploying-models.html"
+      },
+      {
+       "title": "Install the training operator",
+       "why": "PyTorch jobs from the CLI depend on it",
+       "kind": "steps",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-eks-operator-install.html",
+       "do": [
+        "Install cert-manager on the cluster.",
+        "Add the EKS Pod Identity Agent add-on.",
+        "On the cluster's Dashboard tab, install the HyperPod training operator."
+       ]
+      },
+      {
+       "title": "Submit a PyTorch job",
+       "why": "Runs your container on the nodes",
+       "kind": "cli",
+       "code": "hyp create hyp-pytorch-job \\\n  --job-name test-pytorch-job \\\n  --image <image-uri>",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--job-name",
+         "text": "A unique name for the job."
+        },
+        {
+         "line": 2,
+         "title": "--image",
+         "text": "The container with your training code."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-models-with-hyperpod.html"
+      },
+      {
+       "title": "Follow the job",
+       "why": "Status first, then the pod logs",
+       "kind": "cli",
+       "code": "hyp list hyp-pytorch-job\nhyp describe hyp-pytorch-job --job-name <job>\nhyp get-logs hyp-pytorch-job \\\n  --pod-name <pod> --job-name <job>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "list",
+         "text": "Shows your jobs."
+        },
+        {
+         "line": 1,
+         "title": "describe",
+         "text": "Status and events for one job."
+        },
+        {
+         "line": 2,
+         "title": "get-logs",
+         "text": "Output from one pod."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-models-with-hyperpod.html"
+      },
+      {
+       "title": "Deploy a model on the cluster",
+       "why": "Serve from the same compute",
+       "kind": "steps",
+       "do": [
+        "Install the inference operator if the cluster lacks it.",
+        "Deploy a JumpStart or custom model with the HyperPod CLI or SDK.",
+        "Invoke the endpoint to test it."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-model-deployment.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Check events",
+       "why": "Node replacements and failures",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListClusterEvents",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-resiliency.html"
+      },
+      {
+       "title": "Delete the cluster",
+       "why": "The EKS cluster is deleted separately",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteCluster",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pipelines",
+   "title": "Pipelines",
+   "sub": "Repeatable ML workflows",
+   "intro": "Chain data, training and release steps into one workflow.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Pipeline",
+   "groups": [
+    {
+     "title": "Define",
+     "steps": [
+      {
+       "title": "Set the pipeline role",
+       "why": "Steps run with its permissions",
+       "kind": "steps",
+       "do": [
+        "Use a role SageMaker can assume, with access to each step’s data.",
+        "Give the author iam:PassRole on that role."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html"
+      },
+      {
+       "title": "Write the steps",
+       "why": "In Python or the visual designer",
+       "kind": "steps",
+       "do": [
+        "Add steps such as processing, training, condition and register.",
+        "Pass outputs of one step into the next.",
+        "Add parameters for values that change between runs.",
+        "Turn on step caching to skip unchanged steps."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html"
+      },
+      {
+       "title": "Create the pipeline",
+       "why": "Saves the definition",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreatePipeline",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start a run",
+       "why": "Pass parameter values",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StartPipelineExecution",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      },
+      {
+       "title": "Watch the steps",
+       "why": "Status and failure reason per step",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListPipelineExecutionSteps",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      },
+      {
+       "title": "Retry a failed run",
+       "why": "Restarts after you fix the cause",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "RetryPipelineExecution",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      },
+      {
+       "title": "Schedule it",
+       "why": "Runs without you",
+       "kind": "steps",
+       "do": [
+        "Create a role that EventBridge Scheduler can assume.",
+        "Set a schedule trigger for the pipeline."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipeline-eventbridge.html"
+      }
+     ]
+    },
+    {
+     "title": "Change and clean up",
+     "steps": [
+      {
+       "title": "Update the definition",
+       "why": "New runs use the new steps",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdatePipeline",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      },
+      {
+       "title": "Delete the pipeline",
+       "why": "Outputs in S3 stay",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeletePipeline",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registry",
+   "title": "Model Registry",
+   "sub": "Version and approve models",
+   "intro": "A catalogue of model versions and whether each may be released.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "ModelPackage",
+   "groups": [
+    {
+     "title": "Register",
+     "steps": [
+      {
+       "title": "Create a model group",
+       "why": "One per business problem",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModelPackageGroup",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-model-group.html"
+      },
+      {
+       "title": "Register a version",
+       "why": "Model file, image and metrics",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModelPackage",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-version.html"
+      },
+      {
+       "title": "List the versions",
+       "why": "See status at a glance",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListModelPackages",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      }
+     ]
+    },
+    {
+     "title": "Approve and share",
+     "steps": [
+      {
+       "title": "Approve or reject",
+       "why": "Often the trigger for deployment",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateModelPackage",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html"
+      },
+      {
+       "title": "Share with another account",
+       "why": "A resource policy on the group",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "PutModelPackageGroupPolicy",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      },
+      {
+       "title": "Deploy the approved version",
+       "why": "Create a model from its ARN",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete versions",
+       "why": "The group must be empty first",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteModelPackage",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      },
+      {
+       "title": "Delete the group",
+       "why": "Removes the collection",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteModelPackageGroup",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-model-group.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "realtime",
+   "title": "Real-time endpoints",
+   "sub": "Always on, answers in milliseconds",
+   "intro": "A hosted model your application calls and waits on.",
+   "apis": [
+    "sagemaker",
+    "sagemaker-runtime"
+   ],
+   "match": "Endpoint",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Get the model and image ready",
+       "why": "The endpoint loads both",
+       "kind": "steps",
+       "do": [
+        "Put the model files in S3.",
+        "Pick an inference container, or push your own to ECR.",
+        "Check the execution role can read both."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy",
+     "steps": [
+      {
+       "title": "Create the model",
+       "why": "Image, model files and role",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Choose the machines",
+       "why": "Instance type, count and data capture",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Create the endpoint",
+       "why": "Starts the instances and the bill",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Wait until in service",
+       "why": "Failure reason appears here",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      }
+     ]
+    },
+    {
+     "title": "Call it",
+     "steps": [
+      {
+       "title": "Send a request",
+       "why": "Needs sagemaker:InvokeEndpoint",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-test-endpoints.html"
+      },
+      {
+       "title": "Stream the answer",
+       "why": "For long generated text",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpointWithResponseStream",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-test-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Scale and watch",
+     "steps": [
+      {
+       "title": "Register the variant for scaling",
+       "why": "Sets the lowest and highest count",
+       "kind": "cli",
+       "code": "aws application-autoscaling register-scalable-target \\\n  --service-namespace sagemaker \\\n  --scalable-dimension \\\n    sagemaker:variant:DesiredInstanceCount \\\n  --resource-id endpoint/<name>/variant/<variant> \\\n  --min-capacity 1 --max-capacity 8",
+       "notes": [
+        {
+         "line": 0,
+         "title": "register-scalable-target",
+         "text": "Tells Application Auto Scaling what it may scale."
+        },
+        {
+         "line": 4,
+         "title": "--resource-id",
+         "text": "Your endpoint and production variant."
+        },
+        {
+         "line": 5,
+         "title": "capacity",
+         "text": "The smallest and largest number of instances."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/autoscaling/application/userguide/services-that-can-integrate-sagemaker.html"
+      },
+      {
+       "title": "Apply a scaling policy",
+       "why": "Scales on requests per instance",
+       "kind": "cli",
+       "code": "aws application-autoscaling put-scaling-policy \\\n  --policy-name my-scaling-policy \\\n  --policy-type TargetTrackingScaling \\\n  --resource-id endpoint/<name>/variant/<variant> \\\n  --service-namespace sagemaker \\\n  --scalable-dimension \\\n    sagemaker:variant:DesiredInstanceCount \\\n  --target-tracking-scaling-policy-configuration \\\n    file://config.json",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--policy-type",
+         "text": "Keeps a metric near a target value."
+        },
+        {
+         "line": 8,
+         "title": "config.json",
+         "text": "Holds the target value and the metric."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling-add-code-apply.html"
+      },
+      {
+       "title": "Watch metrics and logs",
+       "why": "Latency, errors and instance use",
+       "kind": "steps",
+       "do": [
+        "Open CloudWatch metrics for the endpoint.",
+        "Set alarms on errors and latency.",
+        "Read the /aws/sagemaker/Endpoints log group."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html"
+      }
+     ]
+    },
+    {
+     "title": "Update and clean up",
+     "steps": [
+      {
+       "title": "Move to a new configuration",
+       "why": "No need to delete the endpoint",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      },
+      {
+       "title": "Remove scaling",
+       "why": "Delete the policy, then deregister",
+       "kind": "cli",
+       "code": "aws application-autoscaling delete-scaling-policy \\\n  --policy-name my-scaling-policy \\\n  --resource-id endpoint/<name>/variant/<variant> \\\n  --service-namespace sagemaker \\\n  --scalable-dimension \\\n    sagemaker:variant:DesiredInstanceCount",
+       "notes": [
+        {
+         "line": 0,
+         "title": "delete-scaling-policy",
+         "text": "Removes the rule that changes the instance count."
+        },
+        {
+         "line": 2,
+         "title": "--resource-id",
+         "text": "The endpoint variant it applied to."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling-delete.html"
+      },
+      {
+       "title": "Delete the endpoint",
+       "why": "Stops the charges",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html"
+      },
+      {
+       "title": "Delete the configuration",
+       "why": "Not removed with the endpoint",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html"
+      },
+      {
+       "title": "Delete the model",
+       "why": "The S3 files stay",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inference-components",
+   "title": "Inference components",
+   "sub": "Several models sharing one endpoint",
+   "intro": "Each model gets its own slice of compute and its own scaling.",
+   "apis": [
+    "sagemaker",
+    "sagemaker-runtime"
+   ],
+   "match": "InferenceComponent",
+   "groups": [
+    {
+     "title": "Create the shared endpoint",
+     "steps": [
+      {
+       "title": "Create a configuration",
+       "why": "Instances and role, but no model",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Create the endpoint",
+       "why": "The shared hosting space",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      }
+     ]
+    },
+    {
+     "title": "Add models",
+     "steps": [
+      {
+       "title": "Add an inference component",
+       "why": "Model, CPU, GPU, memory and copies",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateInferenceComponent",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Check it is in service",
+       "why": "Before you send traffic",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeInferenceComponent",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Call one model",
+       "why": "Name the component in the request",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-test-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Scale",
+     "steps": [
+      {
+       "title": "Change the number of copies",
+       "why": "Set it by hand",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateInferenceComponentRuntimeConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+      },
+      {
+       "title": "Auto scale, even to zero",
+       "why": "Pay less when idle",
+       "kind": "steps",
+       "do": [
+        "Turn on managed instance scaling in the endpoint configuration.",
+        "Register the component copy count with Application Auto Scaling.",
+        "To reach zero, set the minimums to zero.",
+        "Add a step scaling policy with an alarm to wake it from zero."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling-zero-instances.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete each component",
+       "why": "Before the endpoint",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteInferenceComponent",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html"
+      },
+      {
+       "title": "Delete the endpoint",
+       "why": "Stops the instance charges",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serverless",
+   "title": "Serverless Inference",
+   "sub": "No instances, pay per use",
+   "intro": "An endpoint that runs only when called, for uneven traffic.",
+   "apis": [
+    "sagemaker",
+    "sagemaker-runtime"
+   ],
+   "match": "Endpoint",
+   "groups": [
+    {
+     "title": "Deploy",
+     "steps": [
+      {
+       "title": "Create the model",
+       "why": "Image, model files and role",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-create-model.html"
+      },
+      {
+       "title": "Set memory and concurrency",
+       "why": "Use a ServerlessConfig, no instances",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      },
+      {
+       "title": "Create the endpoint",
+       "why": "Same call as a real-time one",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and tune",
+     "steps": [
+      {
+       "title": "Send a request",
+       "why": "First call after idle may be slow",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      },
+      {
+       "title": "Add provisioned concurrency",
+       "why": "Keeps capacity warm",
+       "kind": "steps",
+       "do": [
+        "Set provisioned concurrency in the endpoint configuration.",
+        "Optionally scale it with Application Auto Scaling."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-autoscale.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the endpoint",
+       "why": "Also delete its configuration",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      },
+      {
+       "title": "Delete the configuration",
+       "why": "Tidy up",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      },
+      {
+       "title": "Delete the model",
+       "why": "If nothing else uses it",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "async",
+   "title": "Asynchronous inference",
+   "sub": "Queued requests for large inputs",
+   "intro": "Requests wait in a queue and the answers land in S3.",
+   "apis": [
+    "sagemaker",
+    "sagemaker-runtime"
+   ],
+   "match": "Endpoint",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Create the output place",
+       "why": "Results and alerts need a home",
+       "kind": "steps",
+       "do": [
+        "Choose an S3 location for results.",
+        "Optionally create SNS topics for success and error.",
+        "Let the execution role write to both."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy",
+     "steps": [
+      {
+       "title": "Create the model",
+       "why": "Image, model files and role",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+       "title": "Create an async configuration",
+       "why": "Add AsyncInferenceConfig",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+       "title": "Create the endpoint",
+       "why": "Only accepts async calls",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and scale",
+     "steps": [
+      {
+       "title": "Upload the input to S3",
+       "why": "The request only points to it",
+       "kind": "steps",
+       "do": [
+        "Put the request payload in an S3 object."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+       "title": "Queue a request",
+       "why": "Returns the output location",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpointAsync",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+       "title": "Scale down to zero when idle",
+       "why": "Scale on the queue backlog",
+       "kind": "steps",
+       "do": [
+        "Register the variant with a minimum capacity of zero.",
+        "Add a scaling policy on the backlog metric.",
+        "Add a policy to scale up from zero."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference-autoscale.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the endpoint",
+       "why": "Then its configuration and model",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "batch",
+   "title": "Batch transform",
+   "sub": "Score a whole dataset at once",
+   "intro": "Runs a model over files in S3, then shuts down.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Transform",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Put the input files in S3",
+       "why": "Split them to suit the record size",
+       "kind": "steps",
+       "do": [
+        "Upload the files to score.",
+        "Choose an output location the role can write to."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      },
+      {
+       "title": "Create the model",
+       "why": "Image, model files and role",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the transform job",
+       "why": "Input, output and instances",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateTransformJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      },
+      {
+       "title": "Check the status",
+       "why": "Read the reason if it fails",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeTransformJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      },
+      {
+       "title": "Collect the results",
+       "why": "One output file per input",
+       "kind": "steps",
+       "do": [
+        "Open the output S3 location.",
+        "Each result file name ends in .out."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      }
+     ]
+    },
+    {
+     "title": "Stop and clean up",
+     "steps": [
+      {
+       "title": "Stop a running job",
+       "why": "Ends the charges",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopTransformJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      },
+      {
+       "title": "Delete the model",
+       "why": "If it is no longer needed",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-model",
+   "title": "Multi-model and multi-container",
+   "sub": "Many models or steps on one endpoint",
+   "intro": "Host many similar models, or chain containers, on shared machines.",
+   "apis": [
+    "sagemaker",
+    "sagemaker-runtime"
+   ],
+   "match": "Model",
+   "groups": [
+    {
+     "title": "Multi-model endpoint",
+     "steps": [
+      {
+       "title": "Put all models under one S3 prefix",
+       "why": "They are loaded on demand",
+       "kind": "steps",
+       "do": [
+        "Package each model as its own file.",
+        "Upload them all to the same S3 prefix."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
+      },
+      {
+       "title": "Create a multi-model model",
+       "why": "Set the container mode to MultiModel",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
+      },
+      {
+       "title": "Create the configuration",
+       "why": "Instance type and count",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
+      },
+      {
+       "title": "Create the endpoint",
+       "why": "One endpoint for all models",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
+      },
+      {
+       "title": "Call a chosen model",
+       "why": "Name the file in TargetModel",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Containers in a chain or side by side",
+     "steps": [
+      {
+       "title": "List the containers",
+       "why": "Several containers in one model",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-pipelines.html"
+      },
+      {
+       "title": "Choose how they are called",
+       "why": "Serial pipeline or direct invocation",
+       "kind": "steps",
+       "do": [
+        "For a pipeline, each container passes its output to the next.",
+        "For direct mode, name the container when you invoke.",
+        "Deploy with the same configuration and endpoint calls."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-container-endpoints.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe-deploy",
+   "title": "Safe releases",
+   "sub": "Blue/green, rolling and shadow tests",
+   "intro": "Change a live endpoint without putting users at risk.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "InferenceExperiment",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Create CloudWatch alarms",
+       "why": "They trigger automatic rollback",
+       "kind": "steps",
+       "do": [
+        "Create alarms on errors and latency for the endpoint."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      },
+      {
+       "title": "Create the new model",
+       "why": "The version you want to release",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModel",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      },
+      {
+       "title": "Create a new configuration",
+       "why": "Never edit the live one",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      }
+     ]
+    },
+    {
+     "title": "Test on live traffic first",
+     "steps": [
+      {
+       "title": "Run a shadow test",
+       "why": "Copies traffic; users see no change",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateInferenceExperiment",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html"
+      },
+      {
+       "title": "Read the results",
+       "why": "Compare latency and errors",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeInferenceExperiment",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html"
+      },
+      {
+       "title": "End the test",
+       "why": "Choose which variant to keep",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopInferenceExperiment",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html"
+      }
+     ]
+    },
+    {
+     "title": "Release",
+     "steps": [
+      {
+       "title": "Update with guardrails",
+       "why": "Set blue/green or rolling and alarms",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      },
+      {
+       "title": "Watch the release",
+       "why": "Status shows rollback if it happens",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      },
+      {
+       "title": "Shift traffic between variants",
+       "why": "For A/B tests on one endpoint",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateEndpointWeightsAndCapacities",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optimise",
+   "title": "Optimise inference",
+   "sub": "Right machine, faster model",
+   "intro": "Find a cheaper or faster way to serve a model.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Recommendation",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Register or create the model",
+       "why": "The jobs test a real model",
+       "kind": "steps",
+       "do": [
+        "Keep the weights in S3 or Model Registry.",
+        "Describe your typical token sizes and concurrency.",
+        "Choose whether cost, latency or throughput matters most."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
+      }
+     ]
+    },
+    {
+     "title": "Get recommendations",
+     "steps": [
+      {
+       "title": "Describe the workload",
+       "why": "The traffic to test against",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateAIWorkloadConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
+      },
+      {
+       "title": "Ask for recommendations",
+       "why": "Returns tested configurations",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateAIRecommendationJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
+      },
+      {
+       "title": "Load test with Inference Recommender",
+       "why": "For choosing instance types",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateInferenceRecommendationsJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html"
+      }
+     ]
+    },
+    {
+     "title": "Change the model",
+     "steps": [
+      {
+       "title": "Run an optimisation job",
+       "why": "Quantise, compile or speculative decode",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateOptimizationJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html"
+      },
+      {
+       "title": "Compile with Neo",
+       "why": "For a chosen target device or instance",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateCompilationJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/neo.html"
+      },
+      {
+       "title": "Deploy and compare",
+       "why": "Check accuracy as well as speed",
+       "kind": "steps",
+       "do": [
+        "Deploy the recommended or optimised model to a test endpoint.",
+        "Compare quality and latency before you switch.",
+        "Delete the test endpoint."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "title": "Model Monitor",
+   "sub": "Closed to new customers",
+   "intro": "Scheduled checks that compare live data with a baseline.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Monitoring",
+   "groups": [
+    {
+     "title": "Capture",
+     "steps": [
+      {
+       "title": "Turn on data capture",
+       "why": "Saves requests and responses to S3",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateEndpointConfig",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-capture.html"
+      },
+      {
+       "title": "Send some traffic",
+       "why": "No data means a failed check",
+       "kind": "api",
+       "api": "sagemaker-runtime",
+       "op": "InvokeEndpoint",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-capture.html"
+      }
+     ]
+    },
+    {
+     "title": "Baseline and schedule",
+     "steps": [
+      {
+       "title": "Create a baseline",
+       "why": "Rules come from the training data",
+       "kind": "steps",
+       "do": [
+        "Run a baseline job on the training dataset.",
+        "Review the suggested statistics and constraints."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+       "title": "Define the check",
+       "why": "Data quality example",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateDataQualityJobDefinition",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+       "title": "Schedule it",
+       "why": "Runs on the captured data",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateMonitoringSchedule",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      }
+     ]
+    },
+    {
+     "title": "Act",
+     "steps": [
+      {
+       "title": "Read the runs",
+       "why": "Violations are reported per run",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListMonitoringExecutions",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+       "title": "See alerts",
+       "why": "Which checks are failing",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "ListMonitoringAlerts",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Stop the schedule",
+       "why": "Before you delete it",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "StopMonitoringSchedule",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+       "title": "Delete the schedule",
+       "why": "Remove before the endpoint",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteMonitoringSchedule",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clarify",
+   "title": "Clarify bias and explainability",
+   "sub": "Closed to new customers",
+   "intro": "Measure bias and see which features drive a prediction.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Explainability",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Upload the data and set the analysis",
+       "why": "The job reads both from S3",
+       "kind": "steps",
+       "do": [
+        "Put the dataset in S3.",
+        "Write analysis_config.json, or let the Python SDK generate it.",
+        "Name the label, the sensitive attribute and the methods to run."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-processing-job-configure-analysis.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the Clarify job",
+       "why": "A processing job with the Clarify image",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateProcessingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-processing-job-run.html"
+      },
+      {
+       "title": "Wait for it to finish",
+       "why": "Check why if it fails",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DescribeProcessingJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-processing-job-run.html"
+      },
+      {
+       "title": "Read the report",
+       "why": "Written to the output location",
+       "kind": "steps",
+       "do": [
+        "Open the output S3 location.",
+        "Review the bias metrics and feature attributions."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-processing-job-run.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "governance",
+   "title": "Governance and lineage",
+   "sub": "Model cards, dashboard and lineage",
+   "intro": "Record what a model is for and where it came from.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "ModelCard",
+   "groups": [
+    {
+     "title": "Document",
+     "steps": [
+      {
+       "title": "Create a model card",
+       "why": "Purpose, risk rating and results",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModelCard",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+       "title": "Update and approve it",
+       "why": "Each change makes a new version",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "UpdateModelCard",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+       "title": "Export it to PDF",
+       "why": "To share with reviewers",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateModelCardExportJob",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      }
+     ]
+    },
+    {
+     "title": "Review",
+     "steps": [
+      {
+       "title": "Open the Model Dashboard",
+       "why": "All models and their state in one view",
+       "kind": "steps",
+       "do": [
+        "In the SageMaker AI console, open the Model Dashboard.",
+        "Find models without cards or monitoring."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-dashboard.html"
+      },
+      {
+       "title": "Trace lineage",
+       "why": "From data to deployed model",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "QueryLineage",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete a model card",
+       "why": "Removes all its versions",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteModelCard",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Projects and partner apps",
+   "sub": "MLOps templates and third party tools",
+   "intro": "Give teams a ready made setup and approved extra tools.",
+   "apis": [
+    "sagemaker"
+   ],
+   "match": "Project",
+   "groups": [
+    {
+     "title": "Projects",
+     "steps": [
+      {
+       "title": "Grant project permissions",
+       "why": "Templates create resources for you",
+       "kind": "steps",
+       "do": [
+        "Allow the users to create SageMaker projects.",
+        "Store custom CloudFormation templates in S3."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html"
+      },
+      {
+       "title": "Create a project",
+       "why": "Sets up code, pipelines and starters",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreateProject",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html"
+      },
+      {
+       "title": "Delete the project",
+       "why": "Check which resources remain",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeleteProject",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html"
+      }
+     ]
+    },
+    {
+     "title": "Partner AI Apps (admin)",
+     "steps": [
+      {
+       "title": "Subscribe in AWS Marketplace",
+       "why": "Needed before you create the app",
+       "kind": "steps",
+       "do": [
+        "Choose a supported partner app.",
+        "Buy the subscription and set up its execution role."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/partner-apps.html"
+      },
+      {
+       "title": "Create the partner app",
+       "why": "Pick the type and size tier",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreatePartnerApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/partner-apps.html"
+      },
+      {
+       "title": "Give a user a link",
+       "why": "Signed access to the app",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "CreatePartnerAppPresignedUrl",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/partner-apps.html"
+      },
+      {
+       "title": "Delete the app",
+       "why": "Cancel the subscription separately",
+       "kind": "api",
+       "api": "sagemaker",
+       "op": "DeletePartnerApp",
+       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/partner-apps.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

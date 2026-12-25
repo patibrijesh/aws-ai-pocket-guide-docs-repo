@@ -1,0 +1,19 @@
+name: Manifest
+on:
+  push:
+    branches: [main]
+    paths: ['*.json', 'packs/**', '!manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/manifest.py
+      - run: |
+          git config user.name "Pati Brijesh"
+          git config user.email "patibrijesh@gmail.com"
+          git add manifest.json
+          git diff --cached --quiet || { git commit -m "Update manifest" && git pull --rebase -q && git push; }

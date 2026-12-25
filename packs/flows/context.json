@@ -1,0 +1,307 @@
+{
+ "id": "context",
+ "parts": [
+  {
+   "id": "connections",
+   "title": "Connections",
+   "sub": "Link your sources to AWS Context",
+   "intro": "A connection points AWS Context at one data source and says how to read it.",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Turn on Glue auto-discovery",
+       "why": "Without it Glue sends no metadata",
+       "kind": "steps",
+       "do": [
+        "Pick a Region where AWS Context is available.",
+        "Turn on auto-discovery in AWS Glue for your account.",
+        "If it is off, the console offers to turn it on under Data scope when you create a connection."
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html"
+      },
+      {
+       "title": "Create the ingestion role",
+       "why": "Every connection needs one; Glue assumes it",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role in the same account that glue.amazonaws.com can assume.",
+        "Allow it context:IngestAgentContext and glue:SendMetadata on your Data Catalog.",
+        "Add kms:Decrypt if the catalogue is encrypted with your own key.",
+        "Give yourself iam:PassRole for the role."
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html"
+      },
+      {
+       "title": "Choose how data is read",
+       "why": "Cannot be added or removed later",
+       "kind": "steps",
+       "do": [
+        "Caller credentials: each caller reads only what their own IAM and Lake Formation permissions allow.",
+        "Data access role: every caller gets the permissions of one role.",
+        "For a data access role, create it first, trusted by context.amazonaws.com."
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect a source",
+     "steps": [
+      {
+       "title": "Create the connection",
+       "why": "An agent context needs an active one",
+       "kind": "cli",
+       "code": "aws context create-connection \\\n  --name sales-catalog \\\n  --data-source \"type=GLUE_DATA_CATALOG,\\\nlocation={arn=arn:aws:glue:us-east-1:111122223333:catalog}\" \\\n  --ingestion-config \\\n  roleArn=arn:aws:iam::111122223333:role/context-ingest",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "3 to 63 letters, digits or hyphens, starting with a letter."
+        },
+        {
+         "line": 2,
+         "title": "--data-source",
+         "text": "The kind of source and its ARN. A Bedrock knowledge base or a third party catalogue can be used instead."
+        },
+        {
+         "line": 5,
+         "title": "roleArn",
+         "text": "The ingestion role. Add --access-config only if you chose a data access role."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/create-connection.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agent-context",
+   "title": "Agent Context",
+   "sub": "The graph your agents search (up to 20 per account)",
+   "intro": "An Agent Context builds one graph of meaning and rules over your connections.",
+   "groups": [
+    {
+     "title": "Create it",
+     "steps": [
+      {
+       "title": "Create the Agent Context",
+       "why": "Needs at least one active connection",
+       "kind": "steps",
+       "do": [
+        "Open the AWS Context console and choose Agent context.",
+        "Choose Create agent context.",
+        "Enter a name and choose your active connection.",
+        "Glue connections use the built-in Data ontology.",
+        "Create it, then note the Agent Context ID."
+       ],
+       "source": "https://aws.amazon.com/blogs/big-data/announcing-amazon-redshift-metadata-discovery-help-ai-agents-find-and-query-your-data-with-aws-context/"
+      },
+      {
+       "title": "Wait until it is active",
+       "why": "Creation runs in the background",
+       "kind": "cli",
+       "code": "aws context get-agent-context \\\n  --agent-context-id ac-1234567890abcdef",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--agent-context-id",
+         "text": "The ID or ARN of your Agent Context."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/get-agent-context.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the Agent Context",
+       "why": "Do this before deleting its connections",
+       "kind": "cli",
+       "code": "aws context delete-agent-context \\\n  --agent-context-id ac-1234567890abcdef",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--agent-context-id",
+         "text": "Deletion runs in the background."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/delete-agent-context.html"
+      },
+      {
+       "title": "Delete the connection",
+       "why": "Fails while an agent context still uses it",
+       "kind": "cli",
+       "code": "aws context delete-connection \\\n  --connection-id conn-0123456789abcdef",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--connection-id",
+         "text": "The connection ID, which starts with conn-."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/delete-connection.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retrieval",
+   "title": "Retrieval and MCP",
+   "sub": "Let agents search and query the context",
+   "intro": "Agents reach an Agent Context through its MCP tools or the API.",
+   "groups": [
+    {
+     "title": "Allow the caller",
+     "steps": [
+      {
+       "title": "Grant retrieval permissions",
+       "why": "Each tool checks its own IAM action",
+       "kind": "steps",
+       "do": [
+        "Allow context:SearchAgentContext and context:TraverseAgentContext on the Agent Context.",
+        "Add context:AgenticRetrieve, context:AgenticRetrieveStream and context:ExecuteSql as needed.",
+        "For a knowledge base, also allow bedrock:Retrieve on it.",
+        "To block the MCP endpoint, deny context-mcp:InvokeMcp."
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/authentication-and-identity-for-mcp.html"
+      }
+     ]
+    },
+    {
+     "title": "Ask it",
+     "steps": [
+      {
+       "title": "Search from the command line",
+       "why": "Check it finds the right entities",
+       "kind": "cli",
+       "code": "aws context search-agent-context \\\n  --agent-context-id ac-1234567890abcdef \\\n  --search-type AUTO \\\n  --search-query \"customer orders\"",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--search-type",
+         "text": "KEYWORD, SEMANTIC, or AUTO for keyword matches first."
+        },
+        {
+         "line": 3,
+         "title": "--search-query",
+         "text": "Plain words describing what you want."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/search-agent-context.html"
+      },
+      {
+       "title": "Connect an agent over MCP",
+       "why": "A local proxy signs each request",
+       "kind": "cli",
+       "code": "claude mcp add agent-context --scope user \\\n  -e AWS_PROFILE=default -e AWS_REGION=us-east-1 \\\n  -- uvx mcp-proxy-for-aws-cli@latest \\\n  https://context-mcp.us-east-1.api.aws/mcp \\\n  --service context-mcp --region us-east-1 \\\n  --read-timeout 310 --tool-timeout 360",
+       "notes": [
+        {
+         "line": 0,
+         "title": "claude mcp add",
+         "text": "The documented example for Claude Code. Kiro and Cursor take the same server in an mcpServers file."
+        },
+        {
+         "line": 3,
+         "title": "endpoint",
+         "text": "The AWS hosted MCP server for your Region. There is nothing to deploy."
+        },
+        {
+         "line": 5,
+         "title": "timeouts",
+         "text": "Give the agentic tools their full time budget."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/connect-an-mcp-client.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curation",
+   "title": "Curation",
+   "sub": "Review what changes in the context",
+   "intro": "Changes to an Agent Context can be held for an expert to accept or reject.",
+   "groups": [
+    {
+     "title": "Review",
+     "steps": [
+      {
+       "title": "List proposals waiting",
+       "why": "Held changes are not live yet",
+       "kind": "cli",
+       "code": "aws context list-curation-proposals \\\n  --agent-context-id ac-1234567890abcdef \\\n  --status PENDING_REVIEW",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--status",
+         "text": "Required. One status per request."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/list-curation-proposals.html"
+      },
+      {
+       "title": "Accept a proposal",
+       "why": "Applies the change to the graph",
+       "kind": "cli",
+       "code": "aws context accept-curation-proposal \\\n  --curation-proposal-id PROPOSAL_ID \\\n  --agent-context-id ac-1234567890abcdef \\\n  --revision-id REVISION_ID",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--curation-proposal-id",
+         "text": "From the list call."
+        },
+        {
+         "line": 3,
+         "title": "--revision-id",
+         "text": "The revision you reviewed. It stops you accepting a stale view."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/context/accept-curation-proposal.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tracing",
+   "title": "Tracing",
+   "sub": "See each call as a span",
+   "intro": "Trace delivery sends AWS Context spans to CloudWatch and X-Ray.",
+   "groups": [
+    {
+     "title": "Turn it on",
+     "steps": [
+      {
+       "title": "Turn on Transaction Search",
+       "why": "Once per account and Region, before traces",
+       "kind": "steps",
+       "do": [
+        "In CloudWatch, enable Transaction Search.",
+        "Give whoever turns on tracing context:AllowVendedLogDeliveryForResource."
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/traces-enable.html"
+      },
+      {
+       "title": "Enable tracing",
+       "why": "Then call an operation to create spans",
+       "kind": "steps",
+       "do": [
+        "Open the AWS Context console and choose your Agent Context.",
+        "On the Integration tab, turn on Tracing.",
+        "View spans in the X-Ray trace map or in Transaction Search."
+       ],
+       "source": "https://docs.aws.amazon.com/context/latest/userguide/traces-enable.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

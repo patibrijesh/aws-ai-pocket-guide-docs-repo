@@ -1,0 +1,342 @@
+{
+ "id": "lake",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Setup and administrators",
+   "sub": "Turn on Lake Formation permissions",
+   "intro": "Choose who administers the lake and how permissions are enforced.",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Prepare an administrator identity",
+       "why": "Only admins can grant at first",
+       "kind": "steps",
+       "do": [
+        "Create or choose an IAM user or role, preferably not your AWS administrator.",
+        "Attach the AWSLakeFormationDataAdmin managed policy.",
+        "Allow it to create the Lake Formation service-linked role."
+       ],
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/initial-lf-config.html"
+      },
+      {
+       "title": "Make it data lake administrator",
+       "why": "An IAM administrator runs this, not the new admin",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "PutDataLakeSettings",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/initial-lf-config.html"
+      },
+      {
+       "title": "Choose the permission model",
+       "why": "New accounts start on IAM control only",
+       "kind": "steps",
+       "do": [
+        "Existing tables: follow the upgrade guide, or use hybrid access mode to move users gradually.",
+        "New setup: in Data Catalog settings, clear both Use only IAM access control boxes.",
+        "Revoke IAMAllowedPrincipals from database creators.",
+        "Check that automation that creates tables will still work first."
+       ],
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/initial-lf-config.html"
+      },
+      {
+       "title": "Check the settings",
+       "why": "Confirm admins and defaults",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GetDataLakeSettings",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/initial-lf-config.html"
+      }
+     ]
+    },
+    {
+     "title": "Register your data",
+     "steps": [
+      {
+       "title": "Register the S3 location",
+       "why": "Lets Lake Formation hand out access",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "RegisterResource",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/register-data-lake.html"
+      },
+      {
+       "title": "Create a database",
+       "why": "For the tables you will govern",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateDatabase",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/creating-database.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "lakeformation",
+    "glue"
+   ]
+  },
+  {
+   "id": "permissions",
+   "title": "Permissions",
+   "sub": "Grant access to databases and tables",
+   "intro": "Grants say which principal can do what on a catalogue resource or location.",
+   "groups": [
+    {
+     "title": "Before you grant",
+     "steps": [
+      {
+       "title": "Give users IAM permissions",
+       "why": "IAM allows the call; grants allow the data",
+       "kind": "steps",
+       "do": [
+        "Give each user the IAM permissions to use the query service, plus lakeformation:GetDataAccess.",
+        "Keep direct S3 access to the registered data away from them."
+       ],
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/initial-lf-config.html"
+      }
+     ]
+    },
+    {
+     "title": "Grant and check",
+     "steps": [
+      {
+       "title": "Grant data location access",
+       "why": "Needed to create tables at a path",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/granting-location-permissions.html"
+      },
+      {
+       "title": "Grant on databases and tables",
+       "why": "For example SELECT and DESCRIBE",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-permissions.html"
+      },
+      {
+       "title": "List who has what",
+       "why": "Review grants",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "ListPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/viewing-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Revoke a grant",
+       "why": "Remove access no longer needed",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "RevokePermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/revoking-permssions-console-all.html"
+      },
+      {
+       "title": "Deregister the location",
+       "why": "Stops Lake Formation managing it",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "DeregisterResource",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/unregister-location.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "lakeformation"
+   ],
+   "match": "Permissions"
+  },
+  {
+   "id": "tags",
+   "title": "LF-Tags",
+   "sub": "Grant by tag instead of by table",
+   "intro": "You tag resources once, then grant access to tag values.",
+   "groups": [
+    {
+     "title": "Tag",
+     "steps": [
+      {
+       "title": "Define the tag",
+       "why": "Tags must exist before you assign them",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "CreateLFTag",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/TBAC-creating-tags.html"
+      },
+      {
+       "title": "Allow people to assign it",
+       "why": "Grant Describe and Associate on the tag",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/TBAC-granting-tags.html"
+      },
+      {
+       "title": "Assign it to resources",
+       "why": "Databases, tables or columns",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "AddLFTagsToResource",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/TBAC-assigning-tags.html"
+      }
+     ]
+    },
+    {
+     "title": "Grant and clean up",
+     "steps": [
+      {
+       "title": "Grant using a tag expression",
+       "why": "Covers everything that matches",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-perms-TBAC.html"
+      },
+      {
+       "title": "Delete the tag",
+       "why": "When nothing should use it",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "DeleteLFTag",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/TBAC-deleting-tags.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "lakeformation"
+   ],
+   "match": "LFTag"
+  },
+  {
+   "id": "filters",
+   "title": "Data filters",
+   "sub": "Limit which rows and columns are seen",
+   "intro": "A data filter narrows a table grant to chosen columns and rows.",
+   "groups": [
+    {
+     "title": "Filter",
+     "steps": [
+      {
+       "title": "Create the filter",
+       "why": "Name the columns and row condition",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "CreateDataCellsFilter",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/creating-data-filters.html"
+      },
+      {
+       "title": "Grant SELECT on the filter",
+       "why": "The grant names the filter, not the table",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/granting-data-perms-for-filters.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the filter",
+       "why": "Removes the restriction definition",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "DeleteDataCellsFilter",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/managing-filters.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "lakeformation"
+   ],
+   "match": "DataCells"
+  },
+  {
+   "id": "sharing",
+   "title": "Cross-account sharing",
+   "sub": "Share tables with another account",
+   "intro": "The owning account grants; the receiving account accepts and links.",
+   "groups": [
+    {
+     "title": "Owner account",
+     "steps": [
+      {
+       "title": "Meet the sharing prerequisites",
+       "why": "Set these before the first grant",
+       "kind": "steps",
+       "do": [
+        "Check the cross-account version in Data Catalog settings.",
+        "Remove IAMAllowedPrincipals permissions from the resources you will share.",
+        "Encrypted catalogues and buckets need key access for the other account."
+       ],
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-prereqs.html"
+      },
+      {
+       "title": "Grant to the other account",
+       "why": "By named resource or by LF-Tag",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Receiving account",
+     "steps": [
+      {
+       "title": "Accept the resource share",
+       "why": "Only if not in the same organisation",
+       "kind": "steps",
+       "do": [
+        "Sign in as a data lake administrator.",
+        "In AWS RAM, accept the invitation."
+       ],
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/accepting-ram-invite.html"
+      },
+      {
+       "title": "Create a local database",
+       "why": "Holds the link; you need CREATE_TABLE on it",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateDatabase",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/create-resource-link-table.html"
+      },
+      {
+       "title": "Create a resource link",
+       "why": "Lets engines refer to the shared table",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateTable",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/create-resource-link-table.html"
+      },
+      {
+       "title": "Grant your users access",
+       "why": "On the link and the shared table",
+       "kind": "api",
+       "api": "lakeformation",
+       "op": "GrantPermissions",
+       "source": "https://docs.aws.amazon.com/lake-formation/latest/dg/regranting-shared-resources.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "lakeformation",
+    "glue"
+   ]
+  }
+ ]
+}

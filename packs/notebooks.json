@@ -1,0 +1,205 @@
+[
+ {
+  "id": "training",
+  "title": "Training job",
+  "topic": "s-training-jobs",
+  "steps": [
+   {
+    "title": "Start a training job",
+    "text": "A training job runs an algorithm on your data on compute that SageMaker AI manages. You give it the algorithm image, the input channels in Amazon S3, an output location, the instances and an IAM role. This one uses the built-in XGBoost algorithm.",
+    "code": "import boto3\n\nsm = boto3.client('sagemaker')\nresponse = sm.create_training_job(\n    TrainingJobName='churn-train-1',\n    AlgorithmSpecification={\n        'TrainingImage': '<xgboost-image-uri>',\n        'TrainingInputMode': 'File'},\n    RoleArn='arn:aws:iam::111122223333:role/SageMakerRole',\n    HyperParameters={\n        'objective': 'binary:logistic',\n        'num_round': '100'},\n    InputDataConfig=[\n        {'ChannelName': 'train', 'ContentType': 'csv',\n         'DataSource': {'S3DataSource': {\n             'S3DataType': 'S3Prefix',\n             'S3Uri': 's3://amzn-s3-demo-bucket/train/'}}},\n        {'ChannelName': 'validation', 'ContentType': 'csv',\n         'DataSource': {'S3DataSource': {\n             'S3DataType': 'S3Prefix',\n             'S3Uri': 's3://amzn-s3-demo-bucket/validation/'}}}],\n    OutputDataConfig={'S3OutputPath': 's3://amzn-s3-demo-bucket/output/'},\n    ResourceConfig={'InstanceType': 'ml.m5.xlarge',\n                    'InstanceCount': 1,\n                    'VolumeSizeInGB': 10},\n    StoppingCondition={'MaxRuntimeInSeconds': 3600})\nprint(response)",
+    "notice": "Hyperparameter values are passed as strings. The stopping condition caps how long the job can run. Put your Region's image URI in place of <xgboost-image-uri>.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/create_training_job.html"
+   },
+   {
+    "title": "Check the status",
+    "text": "Creating the job returns at once; training carries on in the background. Ask for the job to see where it is. The status moves from InProgress to Completed, Failed or Stopped, and a failed job gives a reason.",
+    "code": "job = sm.describe_training_job(TrainingJobName='churn-train-1')\nprint(job['TrainingJobStatus'])",
+    "notice": "If the status is Failed, read FailureReason first.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/describe_training_job.html"
+   },
+   {
+    "title": "Find the model file",
+    "text": "Run this once the status is Completed. SageMaker AI saves the model artifacts to the S3 output location you chose, and the job description holds the exact path, which you need to deploy or register the model.",
+    "code": "job = sm.describe_training_job(TrainingJobName='churn-train-1')\nprint(job['ModelArtifacts'])",
+    "notice": "Keep this path. The endpoint and Model Registry notebooks both use a model file.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/describe_training_job.html"
+   }
+  ]
+ },
+ {
+  "id": "tuning",
+  "title": "Hyperparameter tuning",
+  "topic": "s-tuning",
+  "steps": [
+   {
+    "title": "Set ranges and start tuning",
+    "text": "A tuning job runs many training jobs, each with different hyperparameter values from the ranges you set, and keeps the values that score best on your objective metric. Here it maximises validation AUC with Bayesian search.",
+    "code": "import boto3\n\nsm = boto3.client('sagemaker')\nresponse = sm.create_hyper_parameter_tuning_job(\n    HyperParameterTuningJobName='churn-tune-1',\n    HyperParameterTuningJobConfig={\n        'Strategy': 'Bayesian',\n        'HyperParameterTuningJobObjective': {\n            'Type': 'Maximize',\n            'MetricName': 'validation:auc'},\n        'ResourceLimits': {\n            'MaxNumberOfTrainingJobs': 20,\n            'MaxParallelTrainingJobs': 3},\n        'ParameterRanges': {\n            'ContinuousParameterRanges': [\n                {'Name': 'eta', 'MinValue': '0', 'MaxValue': '1'}],\n            'IntegerParameterRanges': [\n                {'Name': 'max_depth', 'MinValue': '1', 'MaxValue': '10'}]}},\n    TrainingJobDefinition={\n        'AlgorithmSpecification': {\n            'TrainingImage': '<xgboost-image-uri>',\n            'TrainingInputMode': 'File'},\n        'RoleArn': 'arn:aws:iam::111122223333:role/SageMakerRole',\n        'StaticHyperParameters': {\n            'objective': 'binary:logistic',\n            'eval_metric': 'auc',\n            'num_round': '100'},\n        'InputDataConfig': [\n            {'ChannelName': 'train', 'ContentType': 'csv',\n             'DataSource': {'S3DataSource': {\n                 'S3DataType': 'S3Prefix',\n                 'S3Uri': 's3://amzn-s3-demo-bucket/train/'}}},\n            {'ChannelName': 'validation', 'ContentType': 'csv',\n             'DataSource': {'S3DataSource': {\n                 'S3DataType': 'S3Prefix',\n                 'S3Uri': 's3://amzn-s3-demo-bucket/validation/'}}}],\n        'OutputDataConfig': {'S3OutputPath': 's3://amzn-s3-demo-bucket/tuning/'},\n        'ResourceConfig': {'InstanceType': 'ml.m5.xlarge',\n                           'InstanceCount': 1,\n                           'VolumeSizeInGB': 10},\n        'StoppingCondition': {'MaxRuntimeInSeconds': 3600}})\nprint(response)",
+    "notice": "Ranges are tuned; static hyperparameters stay the same in every training job. The two limits control how many jobs run in total and at once.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-ex-tuning-job.html"
+   },
+   {
+    "title": "Watch the progress",
+    "text": "Describe the tuning job to see its status and how many of its training jobs have finished, are still running or have failed.",
+    "code": "tuning = sm.describe_hyper_parameter_tuning_job(\n    HyperParameterTuningJobName='churn-tune-1')\nprint(tuning['HyperParameterTuningJobStatus'])\nprint(tuning['TrainingJobStatusCounters'])",
+    "notice": "Each training job the tuning job launches is billed as a training job.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/describe_hyper_parameter_tuning_job.html"
+   },
+   {
+    "title": "Pick the best model",
+    "text": "Run this once the tuning job is Completed. The same description names the best training job, with the hyperparameter values it used and its objective metric.",
+    "code": "tuning = sm.describe_hyper_parameter_tuning_job(\n    HyperParameterTuningJobName='churn-tune-1')\nprint(tuning['BestTrainingJob'])",
+    "notice": "Take the model file from the best training job, not from the tuning job.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-ex-tuning-job.html"
+   }
+  ]
+ },
+ {
+  "id": "featurestore",
+  "title": "Feature Store",
+  "topic": "s-feature-store",
+  "steps": [
+   {
+    "title": "Create a feature group",
+    "text": "A feature group holds the features and their definitions. Each record needs an identifier and an event time. This group has an online store, and you must include an online store, an offline store or both.",
+    "code": "import boto3\n\nsm = boto3.client('sagemaker')\nresponse = sm.create_feature_group(\n    FeatureGroupName='meters',\n    RecordIdentifierFeatureName='meter_id',\n    EventTimeFeatureName='event_time',\n    FeatureDefinitions=[\n        {'FeatureName': 'meter_id', 'FeatureType': 'String'},\n        {'FeatureName': 'event_time', 'FeatureType': 'String'},\n        {'FeatureName': 'daily_use', 'FeatureType': 'Fractional'}],\n    OnlineStoreConfig={'EnableOnlineStore': True})\nprint(response)",
+    "notice": "The feature types are String, Fractional and Integral.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/create_feature_group.html"
+   },
+   {
+    "title": "Wait until it is ready",
+    "text": "The group is created in the background. Check that its status is Created before you write to it.",
+    "code": "group = sm.describe_feature_group(FeatureGroupName='meters')\nprint(group['FeatureGroupStatus'])",
+    "notice": "The status is Creating, then Created or CreateFailed.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/describe_feature_group.html"
+   },
+   {
+    "title": "Write a record",
+    "text": "PutRecord adds one record. It is a synchronous call on the Feature Store runtime client, and every value is sent as a string, whatever the feature type.",
+    "code": "import boto3\n\nruntime = boto3.client('sagemaker-featurestore-runtime')\nruntime.put_record(\n    FeatureGroupName='meters',\n    Record=[\n        {'FeatureName': 'meter_id', 'ValueAsString': 'M-1001'},\n        {'FeatureName': 'event_time', 'ValueAsString': '2026-01-15T10:00:00Z'},\n        {'FeatureName': 'daily_use', 'ValueAsString': '12.5'}])",
+    "notice": "In the online store, a record with an older event time than the one already there does not replace it.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker-featurestore-runtime/client/put_record.html"
+   },
+   {
+    "title": "Read it back",
+    "text": "GetRecord returns the latest record for one identifier from the online store. This is the lookup a model makes when it serves predictions.",
+    "code": "response = runtime.get_record(\n    FeatureGroupName='meters',\n    RecordIdentifierValueAsString='M-1001')\nprint(response['Record'])",
+    "notice": "The online store is for real-time lookups; the offline store keeps history for training and batch use.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker-featurestore-runtime/client/get_record.html"
+   }
+  ]
+ },
+ {
+  "id": "endpoint",
+  "title": "Real-time endpoint",
+  "topic": "s-realtime",
+  "steps": [
+   {
+    "title": "Create the model",
+    "text": "A SageMaker AI model joins two things: the model file in Amazon S3 and the container image that serves it. The model file must be in the same Region as the model.",
+    "code": "import boto3\n\nsm = boto3.client('sagemaker')\nresponse = sm.create_model(\n    ModelName='churn-model',\n    ExecutionRoleArn='arn:aws:iam::111122223333:role/SageMakerRole',\n    PrimaryContainer={\n        'Image': '<xgboost-image-uri>',\n        'ModelDataUrl': 's3://amzn-s3-demo-bucket/output/churn-train-1/output/model.tar.gz'})\nprint(response)",
+    "notice": "Creating a model does not start any instances.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+   },
+   {
+    "title": "Choose the instances",
+    "text": "The endpoint configuration says which model to serve and on what: the instance type, how many, and how traffic is shared between variants.",
+    "code": "response = sm.create_endpoint_config(\n    EndpointConfigName='churn-config',\n    ProductionVariants=[{\n        'VariantName': 'AllTraffic',\n        'ModelName': 'churn-model',\n        'InstanceType': 'ml.m5.large',\n        'InitialInstanceCount': 1}])\nprint(response)",
+    "notice": "You can list more than one variant and give each a weight.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/create_endpoint_config.html"
+   },
+   {
+    "title": "Create the endpoint",
+    "text": "SageMaker AI now launches the instances and deploys the model as the configuration says. This takes a while: check the status again until it is InService before you send requests.",
+    "code": "sm.create_endpoint(\n    EndpointName='churn-endpoint',\n    EndpointConfigName='churn-config')\nendpoint = sm.describe_endpoint(EndpointName='churn-endpoint')\nprint(endpoint['EndpointStatus'])",
+    "notice": "The endpoint name must be unique in your account in that Region.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deploy-models.html"
+   },
+   {
+    "title": "Send a request",
+    "text": "Requests go through the SageMaker Runtime client, not the SageMaker client. You send the data and its content type, and the model answers in the response body.",
+    "code": "import boto3\n\nruntime = boto3.client('sagemaker-runtime')\nresponse = runtime.invoke_endpoint(\n    EndpointName='churn-endpoint',\n    ContentType='text/csv',\n    Body='42,0,1,310.5')\nprint(response)",
+    "notice": "In real code, read the answer with response[\"Body\"].read().",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-test-endpoints.html"
+   },
+   {
+    "title": "Delete the endpoint",
+    "text": "Delete endpoints to stop incurring charges. Deleting one does not delete its configuration or the model; those have their own delete calls.",
+    "code": "sm.delete_endpoint(EndpointName='churn-endpoint')\nsm.delete_endpoint_config(EndpointConfigName='churn-config')\nsm.delete_model(ModelName='churn-model')",
+    "notice": "Do not delete a configuration while a live endpoint is using it.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-delete-resources.html"
+   }
+  ]
+ },
+ {
+  "id": "pipelines",
+  "title": "Pipelines",
+  "topic": "s-pipelines",
+  "steps": [
+   {
+    "title": "Define the pipeline",
+    "text": "A pipeline is described by a JSON definition that lists its steps. This one has a single training step. The SageMaker Python SDK can generate the JSON for you; here it is written out so you can see its shape.",
+    "code": "import boto3\n\nsm = boto3.client('sagemaker')\nresponse = sm.create_pipeline(\n    PipelineName='churn-pipeline',\n    RoleArn='arn:aws:iam::111122223333:role/SageMakerRole',\n    PipelineDefinition=\"\"\"{\n  \"Version\": \"2020-12-01\",\n  \"Steps\": [{\n    \"Name\": \"TrainModel\",\n    \"Type\": \"Training\",\n    \"Arguments\": {\n      \"RoleArn\": \"arn:aws:iam::111122223333:role/SageMakerRole\",\n      \"AlgorithmSpecification\": {\n        \"TrainingImage\": \"<xgboost-image-uri>\",\n        \"TrainingInputMode\": \"File\"},\n      \"HyperParameters\": {\n        \"objective\": \"binary:logistic\",\n        \"num_round\": \"100\"},\n      \"InputDataConfig\": [{\n        \"ChannelName\": \"train\", \"ContentType\": \"csv\",\n        \"DataSource\": {\"S3DataSource\": {\n          \"S3DataType\": \"S3Prefix\",\n          \"S3Uri\": \"s3://amzn-s3-demo-bucket/train/\"}}}],\n      \"OutputDataConfig\": {\"S3OutputPath\": \"s3://amzn-s3-demo-bucket/pipeline/\"},\n      \"ResourceConfig\": {\"InstanceType\": \"ml.m5.xlarge\",\n        \"InstanceCount\": 1, \"VolumeSizeInGB\": 10},\n      \"StoppingCondition\": {\"MaxRuntimeInSeconds\": 3600}\n    }\n  }]\n}\"\"\")\nprint(response)",
+    "notice": "The arguments of a training step look like the training job request. Put your Region's image URI in place of <xgboost-image-uri>.",
+    "source": "https://aws.amazon.com/blogs/machine-learning/deploy-amazon-sagemaker-pipelines-using-aws-controllers-for-kubernetes/"
+   },
+   {
+    "title": "Start a run",
+    "text": "Creating a pipeline does not run it. Each run is a pipeline execution, and starting one returns its ARN.",
+    "code": "run = sm.start_pipeline_execution(PipelineName='churn-pipeline')\nprint(run['PipelineExecutionArn'])",
+    "notice": "You can start the same pipeline many times; each run is tracked on its own.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/start_pipeline_execution.html"
+   },
+   {
+    "title": "Check the run",
+    "text": "Describe the execution by its ARN to see the overall status.",
+    "code": "status = sm.describe_pipeline_execution(\n    PipelineExecutionArn=run['PipelineExecutionArn'])\nprint(status['PipelineExecutionStatus'])",
+    "notice": "A run is Executing until it ends as Succeeded, CompletedWithFailures, Failed or Stopped.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/describe_pipeline_execution.html"
+   },
+   {
+    "title": "Look at each step",
+    "text": "List the steps of a run to see the status of each one, when it started and ended, and why it failed if it did.",
+    "code": "steps = sm.list_pipeline_execution_steps(\n    PipelineExecutionArn=run['PipelineExecutionArn'])\nprint(steps['PipelineExecutionSteps'])",
+    "notice": "Start debugging here: the failed step carries its own failure reason.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/list_pipeline_execution_steps.html"
+   }
+  ]
+ },
+ {
+  "id": "registry",
+  "title": "Model Registry",
+  "topic": "s-registry",
+  "steps": [
+   {
+    "title": "Create a model group",
+    "text": "A model group holds the versions of one model, for example every model you train to solve one problem.",
+    "code": "import boto3\n\nsm = boto3.client('sagemaker')\nresponse = sm.create_model_package_group(\n    ModelPackageGroupName='churn-models',\n    ModelPackageGroupDescription='Churn prediction models')\nprint(response)",
+    "notice": "You create the group once and keep adding versions to it.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-model-group.html"
+   },
+   {
+    "title": "Register a version",
+    "text": "Registering a model package adds a version to the group. It names the inference image and the model file, and can wait for approval.",
+    "code": "response = sm.create_model_package(\n    ModelPackageGroupName='churn-models',\n    ModelApprovalStatus='PendingManualApproval',\n    InferenceSpecification={\n        'Containers': [{\n            'Image': '<xgboost-image-uri>',\n            'ModelDataUrl': 's3://amzn-s3-demo-bucket/output/churn-train-1/output/model.tar.gz'}],\n        'SupportedContentTypes': ['text/csv'],\n        'SupportedResponseMIMETypes': ['text/csv']})\nprint(response)",
+    "notice": "PendingManualApproval means nobody has approved this version yet.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-version.html"
+   },
+   {
+    "title": "List the versions",
+    "text": "List the packages in the group to see each version and its approval status.",
+    "code": "versions = sm.list_model_packages(\n    ModelPackageGroupName='churn-models',\n    SortBy='CreationTime',\n    SortOrder='Descending')\nprint(versions['ModelPackageSummaryList'])",
+    "notice": "Newest first, so the first one listed is the latest version. Its ARN is what the next call needs.",
+    "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/sagemaker/client/list_model_packages.html"
+   },
+   {
+    "title": "Approve it",
+    "text": "After you have checked how the model performs, set its status to Approved, or Rejected if it does not meet your needs. Approval can start a CI/CD deployment, for example in the SageMaker AI project templates.",
+    "code": "sm.update_model_package(\n    ModelPackageArn=versions['ModelPackageSummaryList'][0]['ModelPackageArn'],\n    ModelApprovalStatus='Approved')",
+    "notice": "A pipeline condition step can also set the status from an evaluation result.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html"
+   }
+  ]
+ }
+]

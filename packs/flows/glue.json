@@ -1,0 +1,468 @@
+{
+ "id": "glue",
+ "parts": [
+  {
+   "id": "catalog",
+   "title": "Data Catalog",
+   "sub": "Where table definitions live",
+   "intro": "The catalogue records databases and tables that query engines read.",
+   "groups": [
+    {
+     "title": "Protect it",
+     "steps": [
+      {
+       "title": "Encrypt catalogue metadata",
+       "why": "Do it early so entries are encrypted",
+       "kind": "api",
+       "api": "glue",
+       "op": "PutDataCatalogEncryptionSettings",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/encryption-at-rest.html"
+      }
+     ]
+    },
+    {
+     "title": "Define data",
+     "steps": [
+      {
+       "title": "Create a database",
+       "why": "A container for tables",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateDatabase",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/define-database.html"
+      },
+      {
+       "title": "Create a table by hand",
+       "why": "Or let a crawler do it",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateTable",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/tables-described.html"
+      },
+      {
+       "title": "Add partitions",
+       "why": "So queries can skip data",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreatePartition",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/tables-described.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete a table",
+       "why": "Removes the definition, not your files",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteTable",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-tables.html"
+      },
+      {
+       "title": "Delete the database",
+       "why": "Also removes what is inside it",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteDatabase",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-databases.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "glue"
+   ]
+  },
+  {
+   "id": "crawlers",
+   "title": "Crawlers",
+   "sub": "Build tables by scanning your data",
+   "intro": "A crawler reads a data store and writes the tables it finds.",
+   "groups": [
+    {
+     "title": "Before you run it",
+     "steps": [
+      {
+       "title": "Create an IAM role for Glue",
+       "why": "Crawlers and jobs act with this role",
+       "kind": "steps",
+       "do": [
+        "In IAM, create a role trusted by the AWS Glue service.",
+        "Attach the AWSGlueServiceRole managed policy.",
+        "Add a policy for the S3 sources, targets and temporary folders it needs.",
+        "Start its name with AWSGlueServiceRole so console users can pass it.",
+        "Make sure whoever uses it has iam:PassRole for it."
+       ],
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/create-an-iam-role.html"
+      },
+      {
+       "title": "Create a target database",
+       "why": "The crawler writes its tables here",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateDatabase",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/define-database.html"
+      }
+     ]
+    },
+    {
+     "title": "Crawl",
+     "steps": [
+      {
+       "title": "Create the crawler",
+       "why": "Name the role, data path and database",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateCrawler",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/define-crawler.html"
+      },
+      {
+       "title": "Start the crawler",
+       "why": "On demand, or give it a schedule",
+       "kind": "api",
+       "api": "glue",
+       "op": "StartCrawler",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/create-crawler-schedule.html"
+      },
+      {
+       "title": "Check the run",
+       "why": "See state and last crawl result",
+       "kind": "api",
+       "api": "glue",
+       "op": "GetCrawler",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/console-crawlers-details.html"
+      },
+      {
+       "title": "Look at the tables",
+       "why": "Check the schema it inferred",
+       "kind": "api",
+       "api": "glue",
+       "op": "GetTables",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the crawler",
+       "why": "Its tables stay in the catalogue",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteCrawler",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-crawling.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "glue"
+   ],
+   "match": "Crawler"
+  },
+  {
+   "id": "jobs",
+   "title": "ETL jobs",
+   "sub": "Run Spark or Python to move and shape data",
+   "intro": "A job reads data, transforms it and writes the result.",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Create an IAM role for Glue",
+       "why": "Crawlers and jobs act with this role",
+       "kind": "steps",
+       "do": [
+        "In IAM, create a role trusted by the AWS Glue service.",
+        "Attach the AWSGlueServiceRole managed policy.",
+        "Add a policy for the S3 sources, targets and temporary folders it needs.",
+        "Start its name with AWSGlueServiceRole so console users can pass it.",
+        "Make sure whoever uses it has iam:PassRole for it."
+       ],
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/create-an-iam-role.html"
+      },
+      {
+       "title": "Create a security configuration",
+       "why": "Encrypts logs, bookmarks and S3 output",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateSecurityConfiguration",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/console-security-configurations.html"
+      },
+      {
+       "title": "Create a connection",
+       "why": "For databases or a private network",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateConnection",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/console-connections.html"
+      },
+      {
+       "title": "Test the connection",
+       "why": "Find network faults before the job does",
+       "kind": "api",
+       "api": "glue",
+       "op": "TestConnection",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/console-test-connections.html"
+      }
+     ]
+    },
+    {
+     "title": "Build and run",
+     "steps": [
+      {
+       "title": "Create the job",
+       "why": "Script, role, Glue version and workers",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateJob",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/add-job.html"
+      },
+      {
+       "title": "Start a run",
+       "why": "Pass arguments for this run",
+       "kind": "api",
+       "api": "glue",
+       "op": "StartJobRun",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-runs.html"
+      },
+      {
+       "title": "Check the run",
+       "why": "State, duration and error message",
+       "kind": "api",
+       "api": "glue",
+       "op": "GetJobRun",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-runs.html"
+      },
+      {
+       "title": "Schedule it with a trigger",
+       "why": "On a schedule or after another job",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateTrigger",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/trigger-job.html"
+      },
+      {
+       "title": "Start the trigger",
+       "why": "A new scheduled trigger is not active yet",
+       "kind": "api",
+       "api": "glue",
+       "op": "StartTrigger",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-trigger.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the trigger",
+       "why": "Stop scheduled runs first",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteTrigger",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-trigger.html"
+      },
+      {
+       "title": "Delete the job",
+       "why": "The script in S3 stays",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteJob",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "glue"
+   ],
+   "match": "Job"
+  },
+  {
+   "id": "quality",
+   "title": "Data Quality",
+   "sub": "Rules that test your tables",
+   "intro": "Data Quality checks a catalogue table against rules you set.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Prepare a table and role",
+       "why": "Recommendations and runs need both",
+       "kind": "steps",
+       "do": [
+        "Have a table in the Data Catalog with a variety of real data.",
+        "Create an IAM role Glue can assume, with access to the table data and CloudWatch."
+       ],
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Write and run rules",
+     "steps": [
+      {
+       "title": "Get recommended rules",
+       "why": "A starting set from your data",
+       "kind": "api",
+       "api": "glue",
+       "op": "StartDataQualityRuleRecommendationRun",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html"
+      },
+      {
+       "title": "Save a ruleset",
+       "why": "Keep and edit the rules you want",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateDataQualityRuleset",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html"
+      },
+      {
+       "title": "Run the ruleset",
+       "why": "Test the table against the rules",
+       "kind": "api",
+       "api": "glue",
+       "op": "StartDataQualityRulesetEvaluationRun",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html"
+      },
+      {
+       "title": "Wait for the run",
+       "why": "It returns the ID of the result",
+       "kind": "api",
+       "api": "glue",
+       "op": "GetDataQualityRulesetEvaluationRun",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-data-quality-api.html"
+      },
+      {
+       "title": "Read the score",
+       "why": "See which rules passed or failed",
+       "kind": "api",
+       "api": "glue",
+       "op": "GetDataQualityResult",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the ruleset",
+       "why": "When you no longer check it",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteDataQualityRuleset",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-data-quality-api.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "glue"
+   ],
+   "match": "DataQuality"
+  },
+  {
+   "id": "zeroetl",
+   "title": "Zero-ETL integrations",
+   "sub": "Replicate a source without writing jobs",
+   "intro": "An integration keeps a copy of a source up to date in your lakehouse or warehouse.",
+   "groups": [
+    {
+     "title": "Prepare the source",
+     "steps": [
+      {
+       "title": "Set up source access",
+       "why": "Each source type has its own needs",
+       "kind": "steps",
+       "do": [
+        "For DynamoDB, turn on point in time recovery and add the resource policy the docs give.",
+        "For a SaaS source, create a Glue connection and a source IAM role.",
+        "Link that role to the connection with CreateIntegrationResourceProperty."
+       ],
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-sources.html"
+      }
+     ]
+    },
+    {
+     "title": "Prepare the target",
+     "steps": [
+      {
+       "title": "Create the target database",
+       "why": "Needs an S3 location",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateDatabase",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-target.html"
+      },
+      {
+       "title": "Allow inbound integrations",
+       "why": "Catalogue resource policy for the source",
+       "kind": "api",
+       "api": "glue",
+       "op": "PutResourcePolicy",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-target.html"
+      },
+      {
+       "title": "Create the target role",
+       "why": "Glue writes the data with it",
+       "kind": "steps",
+       "do": [
+        "Create a role trusted by glue.amazonaws.com.",
+        "Allow it to write the target S3 location, manage tables in the database, and send logs and metrics."
+       ],
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-target.html"
+      },
+      {
+       "title": "Attach the role to the target",
+       "why": "Also sets a KMS key or connection",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateIntegrationResourceProperty",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-target.html"
+      }
+     ]
+    },
+    {
+     "title": "Create and clean up",
+     "steps": [
+      {
+       "title": "Create the integration",
+       "why": "The target cannot be changed later",
+       "kind": "api",
+       "api": "glue",
+       "op": "CreateIntegration",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-creating-managing.html"
+      },
+      {
+       "title": "Check its status",
+       "why": "Confirm it is replicating",
+       "kind": "api",
+       "api": "glue",
+       "op": "DescribeIntegrations",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-creating-managing.html"
+      },
+      {
+       "title": "Delete the integration",
+       "why": "Stops replication",
+       "kind": "api",
+       "api": "glue",
+       "op": "DeleteIntegration",
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-creating-managing.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "glue"
+   ],
+   "match": "Integration"
+  }
+ ]
+}

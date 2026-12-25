@@ -336,6 +336,12 @@
       [
        "In AWS GovCloud (US), you enable models on the Model access page of the console in us-gov-west-1. Third-party models must also be enabled in the linked commercial account."
       ]
+     ],
+     [
+      "Models you cannot control with Marketplace permissions",
+      [
+       "Models from these providers are not sold through AWS Marketplace, so aws-marketplace actions cannot be scoped to them: Amazon, DeepSeek, Google, Meta, MiniMax, Mistral AI, Moonshot AI, NVIDIA, Qwen, xAI and Z.AI. The same applies to the OpenAI open-weight models (gpt-oss-120b, gpt-oss-20b, gpt-oss-safeguard-120b and gpt-oss-safeguard-20b) and Writer Palmyra Vision 7B. To block one, deny the Bedrock actions with its model ID as the Resource. The list is not every model without a product ID, so check the model card."
+      ]
      ]
     ],
     "recap": [
@@ -347,7 +353,8 @@
      "Default model access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
      "Automatic subscription": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
      "Provider requirements": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
-     "AWS GovCloud (US)": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+     "AWS GovCloud (US)": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
+     "Models you cannot control with Marketplace permissions": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
@@ -665,6 +672,12 @@
        "On bedrock-runtime, each model has fixed quotas for requests per minute (RPM) and tokens per minute (TPM), and you can request increases. bedrock-mantle schedules and queues work: most requests are served immediately, but some may wait briefly for throughput to become free.",
        "The price per token for a model is the same on both endpoints, so choose by capability, not cost."
       ]
+     ],
+     [
+      "Which API to choose",
+      [
+       "Migrating from OpenAI API-compatible endpoint: use the Responses API or Chat Completions on bedrock-runtime. For a Consistent interface across all models that support messages, use the Converse API. For Direct model access with full control over request and response format, including images and embeddings, use the Invoke API. If you are New to Amazon Bedrock, AWS recommends bedrock-runtime with the Messages API, Chat Completions or the Responses API."
+      ]
      ]
     ],
     "recap": [
@@ -676,7 +689,8 @@
      "Endpoints and APIs": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html",
      "When to choose each endpoint": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html",
      "Permissions and usage tracking": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html",
-     "Quotas and pricing": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html"
+     "Quotas and pricing": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html",
+     "Which API to choose": "https://docs.aws.amazon.com/bedrock/latest/userguide/apis.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html",
@@ -2448,7 +2462,7 @@
      [
       "Burndown rate",
       [
-       "The burndown rate is the number of quota tokens that each token consumes. For output, it varies by Anthropic Claude model and is listed on the model card. On bedrock-runtime, OpenAI GPT-5.6 Sol, Terra and Luna use 10x for output. Other models count 1:1 unless the model card says otherwise.",
+       "The burndown rate is the number of quota tokens that each token consumes. For output, it varies by Anthropic Claude model. On bedrock-runtime, OpenAI GPT-5.6 Sol, Terra and Luna use 10x for output. Other models count 1:1 unless the model card says otherwise.",
        "Burndown affects quota only; you are billed for actual token use. It applies to models on bedrock-runtime. Models available only on bedrock-mantle have separate input and output quotas and no burndown."
       ]
      ],
@@ -2456,6 +2470,12 @@
       "Setting max_tokens",
       [
        "Because max_tokens is deducted when a request starts, a high value reduces how many requests can run at once. If you reach TPM limits sooner than expected, lower max_tokens towards the real size of your responses."
+      ]
+     ],
+     [
+      "Token metrics in CloudWatch",
+      [
+       "Four Amazon Bedrock runtime metrics in CloudWatch report the tokens of a request. InputTokenCount is the input tokens processed, excluding cached tokens. OutputTokenCount is the tokens the model generated. CacheReadInputTokenCount is input tokens retrieved from a cache, and CacheWriteInputTokenCount is input tokens written to it; both are 0 if you don't use prompt caching. To work out your total input token consumption against your quota, add InputTokenCount and CacheWriteInputTokenCount."
       ]
      ]
     ],
@@ -2468,7 +2488,8 @@
      "Token quotas": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html",
      "How a request is counted": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html",
      "Burndown rate": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html",
-     "Setting max_tokens": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html"
+     "Setting max_tokens": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html",
+     "Token metrics in CloudWatch": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html"
@@ -3877,7 +3898,7 @@
      "id": "mu2",
      "text": "You request it by setting latency to optimized in the runtime API.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/latency-optimized-inference.html",
-     "evidence": "\u201cLatency\u201d parameter to \u201coptimized\u201d"
+     "evidence": "“Latency” parameter to “optimized”"
     },
     {
      "id": "mu3",
@@ -3985,7 +4006,7 @@
       "Models and Regions",
       [
        "It covers Amazon Nova Pro, Anthropic Claude 3.5 Haiku and Meta Llama 3.1 405B and 70B Instruct, through cross-Region inference. Claude 3.5 Haiku and the Llama models are listed for US East (Ohio) and US West (Oregon). Nova Pro is listed for US East (N. Virginia), US East (Ohio) and US West (Oregon).",
-       "Support varies by model and inference profile; the table of inference profiles lists Llama 3.1 405B in US East (Ohio) only, and Nova Pro only in US East (N. Virginia) and US East (Ohio)."
+       "Support varies by model and inference profile: for example, Llama 3.1 405B is available in US East (Ohio) only, and Nova Pro only in US East (N. Virginia) and US East (Ohio)."
       ]
      ],
      [
@@ -4145,7 +4166,7 @@
      [
       "Supported models",
       [
-       "The supported models table lists Amazon Nova Lite and Nova Pro, and Meta Llama 3.1 8B, 3.1 70B and 3.3 70B Instruct. The Regions differ by model and by whether you use a single-Region model or a cross-Region inference profile."
+       "Supported models include Amazon Nova Lite and Nova Pro, and Meta Llama 3.1 8B, 3.1 70B and 3.3 70B Instruct. The Regions differ by model and by whether you use a single-Region model or a cross-Region inference profile."
       ]
      ],
      [
@@ -4383,13 +4404,13 @@
      "id": "erg6",
      "text": "Knowledge Bases, intelligent prompt routing, token counting and watermarking are listed as not supported for it on bedrock-runtime.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-     "evidence": "Knowledge Bases \u2014 No * Intelligent prompt routing \u2014 No"
+     "evidence": "Knowledge Bases — No * Intelligent prompt routing — No"
     },
     {
      "id": "erg7",
      "text": "On bedrock-runtime, Guardrails, structured outputs, prompt caching, batch inference and client-side tool use are listed as supported.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-     "evidence": "Structured outputs \u2014 Yes"
+     "evidence": "Structured outputs — Yes"
     },
     {
      "id": "erg8",
@@ -5291,6 +5312,12 @@
        "If your account is opted into zero data retention, PSP applies to the supported models. If it is not, PSP applies to all your OpenAI models, so enrol a project instead if you want to limit it to some workloads.",
        "Eligibility for PSP follows the same criteria as zero data retention for OpenAI models."
       ]
+     ],
+     [
+      "Visibility, deletion and cost by bucket type",
+      [
+       "With a customer managed bucket, Visibility in your account comes from AWS CloudTrail, which records Bedrock's use of your key, and of your bucket if you turn on data events. Deletion after 30 days is done by your bucket's lifecycle rule, and you pay standard S3 and KMS charges. With the AWS managed bucket, AWS controls access, you have no such visibility, Bedrock deletes the content and there is no storage charge."
+      ]
      ]
     ],
     "recap": [
@@ -5302,7 +5329,8 @@
      "Private Safety Processing": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
      "Who can see retained content": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
      "Storage options": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
-     "Preview limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html"
+     "Preview limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
+     "Visibility, deletion and cost by bucket type": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html"
@@ -5384,7 +5412,7 @@
    "questions": [
     {
      "id": "m-daybreak-pspsetup-q1",
-     "question": "After a short test of a correctly configured Private Safety Processing setup, the team\u2019s S3 bucket is empty. What is the likely reason?",
+     "question": "After a short test of a correctly configured Private Safety Processing setup, the team’s S3 bucket is empty. What is the likely reason?",
      "options": [
       "The content was written to the AWS managed bucket",
       "Not every request is written to the bucket",
@@ -5421,7 +5449,7 @@
       "One pair for each model"
      ],
      "answer": 0,
-     "hint": "Consider where a configuration\u2019s resources must be.",
+     "hint": "Consider where a configuration’s resources must be.",
      "claims": [
       "pss2"
      ],
@@ -5456,7 +5484,7 @@
       "Pitfalls",
       [
        "If you disable the key or schedule its deletion, the content it protects cannot be decrypted. An active status only shows that access worked when you saved the configuration.",
-       "An empty bucket after a short test is not necessarily a fault, because not every request is written. The setup steps state that objects appear only for flagged requests, although a table on the same page also includes sampled requests.",
+       "An empty bucket after a short test is not necessarily a fault, because not every request is written. Objects appear for flagged requests, and may also appear for sampled requests.",
        "To leave the preview, first delete your storage configurations or set them to Amazon-managed storage in each Region, then ask your account team to remove you. Omitting the deletion causes later calls to any OpenAI model requiring retention for review to fail once you are removed."
       ]
      ]

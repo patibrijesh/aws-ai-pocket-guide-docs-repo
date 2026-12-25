@@ -1,0 +1,2562 @@
+{
+ "id": "bedrock",
+ "parts": [
+  {
+   "id": "models",
+   "title": "Models and inference",
+   "sub": "Get access, pick a model, call it",
+   "intro": "Call a foundation model and control who can call it, where it runs and what it costs.",
+   "apis": [
+    "bedrock-runtime",
+    "bedrock"
+   ],
+   "match": "Invoke",
+   "groups": [
+    {
+     "title": "Before your first call",
+     "steps": [
+      {
+       "title": "Give permission to subscribe",
+       "why": "Third party models subscribe on first use",
+       "kind": "steps",
+       "do": [
+        "Give the role that makes the first call aws-marketplace:Subscribe, Unsubscribe and ViewSubscriptions.",
+        "Allow bedrock:InvokeModel on the models you will use.",
+        "Check the account has a valid payment method for AWS Marketplace."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+      },
+      {
+       "title": "Send Anthropic use case details",
+       "why": "Only for models earlier than Claude Opus 4.7",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "PutUseCaseForModelAccess",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+      },
+      {
+       "title": "Find a model",
+       "why": "See what your Region offers",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "ListFoundationModels",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-get-info.html"
+      },
+      {
+       "title": "Check you can use it",
+       "why": "Shows whether access is in place",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetFoundationModelAvailability",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+      },
+      {
+       "title": "Pick a cross-Region profile",
+       "why": "Routes calls across Regions for more capacity",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "ListInferenceProfiles",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html"
+      },
+      {
+       "title": "Allow the profile and its models",
+       "why": "IAM needs both, in every Region it routes to",
+       "kind": "steps",
+       "do": [
+        "Allow bedrock:InvokeModel on the inference profile ARN.",
+        "Allow it on the foundation model in each Region the profile can reach.",
+        "Check that service control policies do not block any of those Regions."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html"
+      },
+      {
+       "title": "Choose how to sign in",
+       "why": "IAM roles, or a short term Bedrock API key",
+       "kind": "steps",
+       "do": [
+        "For production, use IAM roles or short term credentials.",
+        "For a quick try, open API keys in the Bedrock console and generate a short term key.",
+        "Set it as AWS_BEARER_TOKEN_BEDROCK in your terminal."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+      }
+     ]
+    },
+    {
+     "title": "Turn on records",
+     "steps": [
+      {
+       "title": "Prepare a log destination",
+       "why": "It must exist before logging is on",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket or CloudWatch log group in the same account and Region.",
+        "Add the bucket policy, or a role for CloudWatch Logs."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      },
+      {
+       "title": "Turn on invocation logging",
+       "why": "Off by default; set it before real traffic",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "PutModelInvocationLoggingConfiguration",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      }
+     ]
+    },
+    {
+     "title": "Call the model",
+     "steps": [
+      {
+       "title": "Count the input tokens",
+       "why": "Check size before you pay for a call",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "CountTokens",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html"
+      },
+      {
+       "title": "Send a message",
+       "why": "One request shape across models",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "Converse",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+      },
+      {
+       "title": "Stream the reply",
+       "why": "Show words as they arrive",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "ConverseStream",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+      },
+      {
+       "title": "Use the model native format",
+       "why": "When Converse does not cover what you need",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "InvokeModel",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html"
+      },
+      {
+       "title": "Start a long running job",
+       "why": "For models that answer later, to S3",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "StartAsyncInvoke",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_StartAsyncInvoke.html"
+      },
+      {
+       "title": "Talk both ways at once",
+       "why": "Speech and other live conversations",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "InvokeModelWithBidirectionalStream",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-api-compatibility.html"
+      }
+     ]
+    },
+    {
+     "title": "Tune cost and speed",
+     "steps": [
+      {
+       "title": "Cache the repeated part of a prompt",
+       "why": "Cheaper and faster for long fixed context",
+       "kind": "steps",
+       "do": [
+        "Check your model supports prompt caching and its minimum token count.",
+        "Put the fixed text first and the changing text last.",
+        "Add a cache checkpoint after the fixed part.",
+        "Read the cache token counts in the response to confirm hits."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      },
+      {
+       "title": "Pick a service tier",
+       "why": "Flex is cheaper, Priority is faster",
+       "kind": "steps",
+       "do": [
+        "Check the model card for the tiers the model supports.",
+        "Set service_tier to flex, default or priority on the request.",
+        "For Reserved capacity, ask your AWS account team."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+      },
+      {
+       "title": "Route prompts between models",
+       "why": "Sends each prompt to a suitable model",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreatePromptRouter",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      },
+      {
+       "title": "Track cost with your own profile",
+       "why": "Tags usage for one application",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateInferenceProfile",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-create.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the profile",
+       "why": "When the application is retired",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteInferenceProfile",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html"
+      },
+      {
+       "title": "Delete the prompt router",
+       "why": "Remove routers you no longer call",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeletePromptRouter",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "Tools and structured answers",
+   "sub": "Tool use, fixed JSON, web search",
+   "intro": "Let a model call your functions, return fixed JSON or search the web.",
+   "groups": [
+    {
+     "title": "Use your own tools",
+     "steps": [
+      {
+       "title": "Describe the tools and send them",
+       "why": "The model picks one and gives its inputs",
+       "kind": "steps",
+       "do": [
+        "Write each tool name, description and input schema.",
+        "Send them with the messages, for example in toolConfig on Converse.",
+        "When the model asks for a tool, run it in your own code.",
+        "Send the result back so the model can finish its answer."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html"
+      },
+      {
+       "title": "Let Bedrock run the tool",
+       "why": "Responses API, on supported models only",
+       "kind": "steps",
+       "do": [
+        "Check your model supports server side tools on the Responses API.",
+        "Use a built in tool, or write a Lambda function as a custom tool.",
+        "Give the caller the permissions the tool needs.",
+        "Add the tool to your request and read the final answer."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-server-side.html"
+      }
+     ]
+    },
+    {
+     "title": "Shape the answer",
+     "steps": [
+      {
+       "title": "Ask for structured output",
+       "why": "JSON that always matches your schema",
+       "kind": "steps",
+       "do": [
+        "Check your model and API support structured outputs.",
+        "Write a JSON schema for the answer.",
+        "Pass the schema in the request.",
+        "Check the stop reason before you parse the reply."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html"
+      }
+     ]
+    },
+    {
+     "title": "Built in tools",
+     "steps": [
+      {
+       "title": "Add web search",
+       "why": "Current facts with citations",
+       "kind": "steps",
+       "do": [
+        "Give the role the web search permissions; external web access is a separate one.",
+        "Add the Web Search tool to a request on a supported model.",
+        "Set external_web_access to false to keep retrieval inside AWS.",
+        "Show the citations that come back with the answer."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.html"
+      },
+      {
+       "title": "Let the model use a computer",
+       "why": "Claude only; older tool versions are beta",
+       "kind": "steps",
+       "do": [
+        "Check the tool version your model supports, and any beta value.",
+        "Run an isolated machine or container with limited access.",
+        "Send the computer tool with your request.",
+        "Carry out each action in your code and return a screenshot.",
+        "Ask a person to confirm actions that matter."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/computer-use.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "batch",
+   "title": "Batch inference",
+   "sub": "Many prompts, run later from S3",
+   "intro": "Put many prompts in S3 and collect the answers when the job ends.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "ModelInvocationJob",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Write the input file",
+       "why": "JSON Lines, InvokeModel or Converse format",
+       "kind": "steps",
+       "do": [
+        "Put one record on each line with a record ID and the model input.",
+        "Tool calling needs the InvokeModel format.",
+        "Upload the file to an input bucket and create an output bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html"
+      },
+      {
+       "title": "Set up permissions",
+       "why": "A service role lets Bedrock read and write S3",
+       "kind": "steps",
+       "do": [
+        "Allow your identity to create and manage batch jobs.",
+        "Create a service role that trusts bedrock.amazonaws.com.",
+        "Give it access to the input and output buckets.",
+        "To keep traffic in your VPC, add the VPC settings and permissions."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-iam-sr.html"
+      }
+     ]
+    },
+    {
+     "title": "Run it",
+     "steps": [
+      {
+       "title": "Create the job",
+       "why": "Name the model, role and S3 locations",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateModelInvocationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-create.html"
+      },
+      {
+       "title": "Watch the job",
+       "why": "Or use EventBridge instead of polling",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetModelInvocationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      },
+      {
+       "title": "Read the results",
+       "why": "Output lands in your S3 bucket",
+       "kind": "steps",
+       "do": [
+        "Open the output location you gave the job.",
+        "Match each answer to its record ID.",
+        "Check for error records and resend those."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      }
+     ]
+    },
+    {
+     "title": "Stop",
+     "steps": [
+      {
+       "title": "Stop a job",
+       "why": "Cancel work you no longer need",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "StopModelInvocationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "throughput",
+   "title": "Provisioned Throughput",
+   "sub": "Buy fixed capacity for a model",
+   "intro": "Pay by the hour for dedicated model capacity.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "ProvisionedModelThroughput",
+   "groups": [
+    {
+     "title": "Before you buy",
+     "steps": [
+      {
+       "title": "Size it",
+       "why": "Billing runs until you delete it",
+       "kind": "steps",
+       "do": [
+        "Check the model and Region support Provisioned Throughput.",
+        "Decide how many model units you need; ask your account manager.",
+        "Pick no commitment, one month or six months.",
+        "A committed purchase cannot be deleted until the term ends."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      }
+     ]
+    },
+    {
+     "title": "Buy and use",
+     "steps": [
+      {
+       "title": "Purchase the throughput",
+       "why": "Creates the provisioned model",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateProvisionedModelThroughput",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      },
+      {
+       "title": "Wait until it is ready",
+       "why": "Check the status before calling",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetProvisionedModelThroughput",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      },
+      {
+       "title": "Call the provisioned model",
+       "why": "Use its ARN as the model ID",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "Converse",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html"
+      },
+      {
+       "title": "Change it",
+       "why": "Rename it or point it at another allowed model",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "UpdateProvisionedModelThroughput",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete it",
+       "why": "Stops the hourly charge",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteProvisionedModelThroughput",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prompts",
+   "title": "Prompt management",
+   "sub": "Store, test and version prompts",
+   "intro": "Keep reusable prompts in Bedrock and call a fixed version from your code.",
+   "apis": [
+    "bedrock-agent"
+   ],
+   "match": "Prompt",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Allow prompt actions",
+       "why": "Creating, testing and calling need permission",
+       "kind": "steps",
+       "do": [
+        "Attach the Prompt management actions to your role.",
+        "Include bedrock:InvokeModel to test prompts.",
+        "Include bedrock:RenderPrompt to call a stored prompt."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-prereq.html"
+      }
+     ]
+    },
+    {
+     "title": "Write and improve",
+     "steps": [
+      {
+       "title": "Create the prompt",
+       "why": "Use {{variable}} for the changing parts",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreatePrompt",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html"
+      },
+      {
+       "title": "Test and compare variants",
+       "why": "Pick the best one before you ship",
+       "kind": "steps",
+       "do": [
+        "Open the prompt in the prompt builder.",
+        "Fill in test values for the variables and run it.",
+        "Add variants and compare their outputs."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      },
+      {
+       "title": "Optimise a short prompt",
+       "why": "A quick rewrite for one model",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "OptimizePrompt",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html"
+      },
+      {
+       "title": "Optimise against your own tests",
+       "why": "Uses evaluation data and several models",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateAdvancedPromptOptimizationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompt-optimization-how.html"
+      },
+      {
+       "title": "Save your changes",
+       "why": "Updates the working draft",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "UpdatePrompt",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html"
+      }
+     ]
+    },
+    {
+     "title": "Ship it",
+     "steps": [
+      {
+       "title": "Create a version",
+       "why": "A fixed snapshot for production",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreatePromptVersion",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html"
+      },
+      {
+       "title": "Call it from your code",
+       "why": "Pass the prompt version ARN as the model ID",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "Converse",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      },
+      {
+       "title": "Delete old prompts",
+       "why": "Remove prompts nothing calls",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeletePrompt",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kb-managed",
+   "title": "Managed Knowledge Base",
+   "sub": "Bedrock runs storage and retrieval",
+   "intro": "Point Bedrock at your documents and let it handle indexing and search.",
+   "apis": [
+    "bedrock-agent",
+    "bedrock-agent-runtime"
+   ],
+   "match": "KnowledgeBase",
+   "groups": [
+    {
+     "title": "Set up access",
+     "steps": [
+      {
+       "title": "Create the service role",
+       "why": "Lets Bedrock read your sources",
+       "kind": "steps",
+       "do": [
+        "Create a role that trusts bedrock.amazonaws.com.",
+        "Allow access to your data source and any models you choose.",
+        "Or let the console create the role for you.",
+        "Choose your own KMS key now if you need one."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Build it",
+     "steps": [
+      {
+       "title": "Create the knowledge base",
+       "why": "Embedding type cannot be changed later",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html"
+      },
+      {
+       "title": "Decide on document permissions",
+       "why": "ACL awareness is set on the data source",
+       "kind": "steps",
+       "do": [
+        "Decide now if results must follow each user's document access.",
+        "If so, turn on ACL awareness when you create the data source.",
+        "For S3, give every document an ACL or it is not ingested."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-ds-s3-acl.html"
+      },
+      {
+       "title": "Connect a data source",
+       "why": "S3, SharePoint, Confluence, web and more",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateDataSource",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html"
+      },
+      {
+       "title": "Turn on ingestion logs",
+       "why": "Shows what happened to each file",
+       "kind": "steps",
+       "do": [
+        "Add a log delivery to the knowledge base.",
+        "Send it to CloudWatch Logs, S3 or Firehose."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html"
+      },
+      {
+       "title": "Sync the data",
+       "why": "Ingests the documents",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "StartIngestionJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      },
+      {
+       "title": "Check the sync",
+       "why": "Confirm it finished and what failed",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "GetIngestionJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      }
+     ]
+    },
+    {
+     "title": "Query it",
+     "steps": [
+      {
+       "title": "Retrieve passages",
+       "why": "Use managedSearchConfiguration",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "Retrieve",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html"
+      },
+      {
+       "title": "Let it plan several searches",
+       "why": "For questions that need more than one",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "AgenticRetrieveStream",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
+      }
+     ]
+    },
+    {
+     "title": "Control access",
+     "steps": [
+      {
+       "title": "Filter by document permissions",
+       "why": "A filter only; your app must verify users",
+       "kind": "steps",
+       "do": [
+        "Authenticate the user in your application.",
+        "Pass the verified user context when you retrieve.",
+        "Without it, ACL protected sources return nothing."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-acl.html"
+      },
+      {
+       "title": "Check who can see a document",
+       "why": "Useful when results look wrong",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "CheckIngestedDocumentAcl",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the data source",
+       "why": "Removes its content from the index",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteDataSource",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-ds-delete.html"
+      },
+      {
+       "title": "Delete the knowledge base",
+       "why": "Stops charges for it",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kb",
+   "title": "Knowledge Bases (your own store)",
+   "sub": "You choose the vector store and models",
+   "intro": "Build retrieval augmented generation over a vector store that you control.",
+   "apis": [
+    "bedrock-agent",
+    "bedrock-agent-runtime"
+   ],
+   "match": "KnowledgeBase",
+   "groups": [
+    {
+     "title": "Set up first",
+     "steps": [
+      {
+       "title": "Put your data in a supported source",
+       "why": "The sync reads from here",
+       "kind": "steps",
+       "do": [
+        "Choose the source, for example an S3 bucket.",
+        "Add metadata files if you want to filter results.",
+        "Check you can use the embedding and answer models in your Region."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-prereq.html"
+      },
+      {
+       "title": "Prepare the vector store",
+       "why": "Skip if the console quick creates one",
+       "kind": "steps",
+       "do": [
+        "Pick a supported store such as OpenSearch Serverless, Aurora or S3 Vectors.",
+        "Create the index with fields for vectors, text and metadata.",
+        "Match the vector dimensions to your embedding model."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+      },
+      {
+       "title": "Create the service role",
+       "why": "Bedrock uses it to read, embed and store",
+       "kind": "steps",
+       "do": [
+        "Trust bedrock.amazonaws.com.",
+        "Allow the models, data source and vector store, and no more.",
+        "Treat rights to manage data sources as privileged."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Build it",
+     "steps": [
+      {
+       "title": "Create the knowledge base",
+       "why": "Names the embedding model and store",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-create.html"
+      },
+      {
+       "title": "Turn on ingestion logs",
+       "why": "See why a file failed",
+       "kind": "steps",
+       "do": [
+        "Allow bedrock:AllowVendedLogDeliveryForResource.",
+        "Edit the knowledge base and add a log delivery.",
+        "Choose CloudWatch Logs, S3 or Firehose."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html"
+      },
+      {
+       "title": "Connect the data source",
+       "why": "Parsing and chunking are chosen here",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateDataSource",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-customize-ingestion.html"
+      },
+      {
+       "title": "Sync",
+       "why": "Turns files into vectors; repeat after changes",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "StartIngestionJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      },
+      {
+       "title": "Check the sync",
+       "why": "Confirm the documents went in",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "GetIngestionJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      },
+      {
+       "title": "Add documents without a full sync",
+       "why": "Direct ingestion for quick changes",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "IngestKnowledgeBaseDocuments",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html"
+      }
+     ]
+    },
+    {
+     "title": "Query it",
+     "steps": [
+      {
+       "title": "Test what comes back",
+       "why": "Check retrieval before adding answers",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "Retrieve",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html"
+      },
+      {
+       "title": "Rerank the results",
+       "why": "Puts the most relevant passages first",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "Rerank",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html"
+      },
+      {
+       "title": "Retrieve and answer",
+       "why": "One call, with citations",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "RetrieveAndGenerate",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      },
+      {
+       "title": "Turn questions into SQL",
+       "why": "For structured data knowledge bases",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "GenerateQuery",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Detach it from agents",
+       "why": "Do this before deleting",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DisassociateAgentKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html"
+      },
+      {
+       "title": "Delete the knowledge base",
+       "why": "The vector store is not deleted",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html"
+      },
+      {
+       "title": "Delete the vector store",
+       "why": "Otherwise it keeps costing money",
+       "kind": "steps",
+       "do": [
+        "Open the console of the vector store service.",
+        "Delete the index, collection or cluster you made for this."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guardrails",
+   "title": "Guardrails",
+   "sub": "Filter input and output",
+   "intro": "Block harmful content, hide personal data and check answers are grounded.",
+   "apis": [
+    "bedrock",
+    "bedrock-runtime"
+   ],
+   "match": "Guardrail",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Allow guardrail actions",
+       "why": "One set to manage, another to apply",
+       "kind": "steps",
+       "do": [
+        "Allow create, version, update and delete for people who manage guardrails.",
+        "Allow bedrock:ApplyGuardrail for applications that use them."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Build and test",
+     "steps": [
+      {
+       "title": "Create the guardrail",
+       "why": "Filters, topics, words, PII, grounding",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html"
+      },
+      {
+       "title": "Test the working draft",
+       "why": "Send good and bad text before you ship",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "ApplyGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html"
+      },
+      {
+       "title": "Adjust and test again",
+       "why": "Edits change the DRAFT only",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "UpdateGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-edit.html"
+      },
+      {
+       "title": "Create a version",
+       "why": "A fixed copy for production",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateGuardrailVersion",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Attach it to model calls",
+       "why": "Pass the guardrail ID and version",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "Converse",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html"
+      },
+      {
+       "title": "Check text on its own",
+       "why": "Works without calling a model",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "ApplyGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+      },
+      {
+       "title": "Run checks without a guardrail",
+       "why": "Scores only; your code decides",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "InvokeGuardrailChecks",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-invoke-guardrail-checks.html"
+      }
+     ]
+    },
+    {
+     "title": "Enforce across the account",
+     "steps": [
+      {
+       "title": "Enforce it for every call",
+       "why": "Per Region; no Automated Reasoning policy",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "PutEnforcedGuardrailConfiguration",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html"
+      },
+      {
+       "title": "Share it with your organisation",
+       "why": "Needed before an organisation policy",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "PutResourcePolicy",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html"
+      },
+      {
+       "title": "Enforce it for the organisation",
+       "why": "Set from the management account",
+       "kind": "steps",
+       "do": [
+        "Create and version the guardrail in the management account, in each Region.",
+        "Share it, and allow member roles bedrock:ApplyGuardrail on it.",
+        "Enable Amazon Bedrock policies in AWS Organizations.",
+        "Create a policy naming the guardrail ARN and version, and attach it.",
+        "Check the effective policy and test from a member account."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Watch what it blocks",
+       "why": "Find wrong blocks and misses",
+       "kind": "steps",
+       "do": [
+        "Open the guardrail metrics in CloudWatch.",
+        "Read the guardrail assessment in responses or invocation logs.",
+        "Turn what you find into new test prompts."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      },
+      {
+       "title": "Delete it",
+       "why": "Detach it first; all versions go",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-delete.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "automated-reasoning",
+   "title": "Automated Reasoning checks",
+   "sub": "Check answers against written rules",
+   "intro": "Turn a policy document into logic rules and test model answers against them.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "AutomatedReasoning",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Write a clear source document",
+       "why": "Vague text makes weak rules",
+       "kind": "steps",
+       "do": [
+        "State each rule as a condition and an outcome.",
+        "Remove content that holds no rules.",
+        "Keep within 5 MB and 50,000 characters; split larger ones."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-automated-reasoning-policy.html"
+      }
+     ]
+    },
+    {
+     "title": "Build the policy",
+     "steps": [
+      {
+       "title": "Create the policy",
+       "why": "An empty resource for your rules",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateAutomatedReasoningPolicy",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Extract the rules",
+       "why": "Builds rules and variables from the document",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "StartAutomatedReasoningPolicyBuildWorkflow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Review what was built",
+       "why": "Check rules and the fidelity report",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetAutomatedReasoningPolicyBuildWorkflowResultAssets",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-automated-reasoning-policy.html"
+      }
+     ]
+    },
+    {
+     "title": "Test and fix",
+     "steps": [
+      {
+       "title": "Get a generated scenario",
+       "why": "Tests whether the rules are right",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetAutomatedReasoningPolicyNextScenario",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/test-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Add a question and answer test",
+       "why": "Tests how text becomes logic",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateAutomatedReasoningPolicyTestCase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/test-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Run the tests",
+       "why": "Run again after every change",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "StartAutomatedReasoningPolicyTestWorkflow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/test-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Read a result",
+       "why": "Shows why a test failed",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetAutomatedReasoningPolicyTestResult",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/test-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Correct the rules",
+       "why": "Add annotations, then rebuild and retest",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "UpdateAutomatedReasoningPolicyAnnotations",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy",
+     "steps": [
+      {
+       "title": "Save a version",
+       "why": "Guardrails need a numbered version",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateAutomatedReasoningPolicyVersion",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Add it to a guardrail",
+       "why": "Needs a cross-Region guardrail profile",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-automated-reasoning-policy.html"
+      },
+      {
+       "title": "Check an answer",
+       "why": "It reports findings; your app acts on them",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "ApplyGuardrail",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
+      },
+      {
+       "title": "Export the definition",
+       "why": "Keep it in version control",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "ExportAutomatedReasoningPolicyVersion",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-automated-reasoning-policy.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the policy",
+       "why": "Unlink guardrails first; versions and tests block it",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteAutomatedReasoningPolicy",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteAutomatedReasoningPolicy.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "title": "Agents Classic",
+   "sub": "Existing customers only",
+   "intro": "The older managed agents; new work should use Amazon Bedrock AgentCore.",
+   "apis": [
+    "bedrock-agent",
+    "bedrock-agent-runtime"
+   ],
+   "match": "Agent",
+   "groups": [
+    {
+     "title": "Set up first",
+     "steps": [
+      {
+       "title": "Check you can use it",
+       "why": "Closed to new customers from 30 July 2026",
+       "kind": "steps",
+       "do": [
+        "If you are new, build with AgentCore instead.",
+        "If you already use Agents Classic, continue below."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      },
+      {
+       "title": "Create the role and Lambda access",
+       "why": "The agent needs rights before it runs",
+       "kind": "steps",
+       "do": [
+        "Create a service role that trusts bedrock.amazonaws.com.",
+        "Allow the model, any knowledge base, guardrail and schema files.",
+        "Add a resource policy on each action Lambda so the agent can call it."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Create the agent",
+       "why": "Model, role and instructions",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateAgent",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-create.html"
+      },
+      {
+       "title": "Add an action group",
+       "why": "What the agent is able to do",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateAgentActionGroup",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html"
+      },
+      {
+       "title": "Attach a knowledge base",
+       "why": "Lets it look things up",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "AssociateAgentKnowledgeBase",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-kb-add.html"
+      },
+      {
+       "title": "Add a guardrail or memory",
+       "why": "Set on the agent configuration",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "UpdateAgent",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-guardrail.html"
+      },
+      {
+       "title": "Add collaborator agents",
+       "why": "Only for a supervisor agent",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "AssociateAgentCollaborator",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html"
+      },
+      {
+       "title": "Prepare the draft",
+       "why": "Do this after changes, before testing",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "PrepareAgent",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html"
+      }
+     ]
+    },
+    {
+     "title": "Test and deploy",
+     "steps": [
+      {
+       "title": "Test the draft",
+       "why": "Turn on trace to see each step",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "InvokeAgent",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html"
+      },
+      {
+       "title": "Create an alias",
+       "why": "This is how you deploy a version",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateAgentAlias",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-deploy.html"
+      },
+      {
+       "title": "Call it from your app",
+       "why": "Use the agent ID and alias ID",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "InvokeAgent",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-deploy.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the alias",
+       "why": "Stop callers first",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteAgentAlias",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-deploy.html"
+      },
+      {
+       "title": "Delete the agent",
+       "why": "Also remove the role and Lambda rights",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteAgent",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-deploy.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "title": "Flows",
+   "sub": "Join steps into a workflow",
+   "intro": "Connect prompts, knowledge bases and code into one workflow.",
+   "apis": [
+    "bedrock-agent",
+    "bedrock-agent-runtime"
+   ],
+   "match": "Flow",
+   "groups": [
+    {
+     "title": "Set up first",
+     "steps": [
+      {
+       "title": "Create what the nodes will use",
+       "why": "A node can only point to what exists",
+       "kind": "steps",
+       "do": [
+        "Create any stored prompts, knowledge bases, agents or Lex bots.",
+        "Write any Lambda functions and create any S3 buckets."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-prereq.html"
+      },
+      {
+       "title": "Set up the two roles",
+       "why": "One for you, one for the flow to act as",
+       "kind": "steps",
+       "do": [
+        "Allow your user role the flow actions.",
+        "Create a service role for the flow, or let the console create it."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-prereq.html"
+      }
+     ]
+    },
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Check the definition",
+       "why": "Catches errors before you save",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "ValidateFlowDefinition",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html"
+      },
+      {
+       "title": "Create the flow",
+       "why": "Nodes, connections and service role",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateFlow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html"
+      },
+      {
+       "title": "Prepare the draft",
+       "why": "Needed before you test by API",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "PrepareFlow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html"
+      },
+      {
+       "title": "Test with the test alias",
+       "why": "TSTALIASID points to the draft",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "InvokeFlow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy",
+     "steps": [
+      {
+       "title": "Create a version",
+       "why": "A snapshot that cannot change",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateFlowVersion",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html"
+      },
+      {
+       "title": "Create an alias",
+       "why": "Your app calls this, not the version",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "CreateFlowAlias",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html"
+      },
+      {
+       "title": "Run the flow",
+       "why": "Stops after one hour",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "InvokeFlow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html"
+      }
+     ]
+    },
+    {
+     "title": "Long runs (preview)",
+     "steps": [
+      {
+       "title": "Start an execution",
+       "why": "Runs for up to 24 hours",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "StartFlowExecution",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create-async.html"
+      },
+      {
+       "title": "Check its progress",
+       "why": "Poll for status and output",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "GetFlowExecution",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create-async.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the alias",
+       "why": "Stop callers first",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteFlowAlias",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html"
+      },
+      {
+       "title": "Delete the flow",
+       "why": "Delete versions you no longer need too",
+       "kind": "api",
+       "api": "bedrock-agent",
+       "op": "DeleteFlow",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sessions",
+   "title": "Session management",
+   "sub": "Save conversation state (preview)",
+   "intro": "Store checkpoints for agents you build with open source frameworks.",
+   "apis": [
+    "bedrock-agent-runtime"
+   ],
+   "match": "Session",
+   "groups": [
+    {
+     "title": "Store a conversation",
+     "steps": [
+      {
+       "title": "Create a session",
+       "why": "At the start of a conversation",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "CreateSession",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html"
+      },
+      {
+       "title": "Group one exchange",
+       "why": "A container for its steps",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "CreateInvocation",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html"
+      },
+      {
+       "title": "Save a step",
+       "why": "Text and images as a checkpoint",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "PutInvocationStep",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html"
+      }
+     ]
+    },
+    {
+     "title": "Resume and finish",
+     "steps": [
+      {
+       "title": "Read the steps back",
+       "why": "Carry on where the user stopped",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "ListInvocationSteps",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html"
+      },
+      {
+       "title": "End the session",
+       "why": "When the user ends the chat",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "EndSession",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html"
+      },
+      {
+       "title": "Delete the session",
+       "why": "Removes its data",
+       "kind": "api",
+       "api": "bedrock-agent-runtime",
+       "op": "DeleteSession",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "managed-openai",
+   "title": "Managed Agents for OpenAI",
+   "sub": "Bedrock runs the agent loop (preview)",
+   "intro": "Run long, stateful agents with OpenAI models, using tools in your own account.",
+   "groups": [
+    {
+     "title": "Set up first",
+     "steps": [
+      {
+       "title": "Check the prerequisites",
+       "why": "Models and tools must be in one Region",
+       "kind": "steps",
+       "do": [
+        "Get access to the OpenAI model in your Region.",
+        "Install AWS CLI version 2, curl with SigV4 support and jq.",
+        "Download the examples bundle.",
+        "If tools run commands, also get the Codex exec server."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html"
+      },
+      {
+       "title": "Create the session role",
+       "why": "The service acts as this role",
+       "kind": "steps",
+       "do": [
+        "Trust bedrock.amazonaws.com with your account and session ARN conditions.",
+        "Tag it ManagedAgentsExecutionRole=enabled.",
+        "Allow the model, and any AgentCore Runtime, Gateway or S3 it needs."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html"
+      },
+      {
+       "title": "Give your application rights",
+       "why": "The API takes IAM role credentials only",
+       "kind": "steps",
+       "do": [
+        "Allow the managed agent actions on your project and profiles.",
+        "Allow iam:PassRole on the session role."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html"
+      }
+     ]
+    },
+    {
+     "title": "Run an agent",
+     "steps": [
+      {
+       "title": "Choose where tools run",
+       "why": "Decides what you have to operate",
+       "kind": "steps",
+       "do": [
+        "Choose none for conversation and gateway tools only.",
+        "Choose AgentCore Runtime for a container per session.",
+        "Choose self hosted to run an exec server on your machine."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+      },
+      {
+       "title": "Create the agent and session",
+       "why": "The session keeps the conversation",
+       "kind": "steps",
+       "do": [
+        "Save an agent with POST /openai/v1/agents, or define it inline.",
+        "Create a session naming the agent and environment."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+      },
+      {
+       "title": "Send messages and watch",
+       "why": "Each message starts a turn",
+       "kind": "steps",
+       "do": [
+        "Open the event stream before you send work.",
+        "Send a message to the session.",
+        "Watch for failed turns; the preview does not store them.",
+        "Read the stored items for results, or cancel a turn."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-sessions.html"
+      }
+     ]
+    },
+    {
+     "title": "Secure and clean up",
+     "steps": [
+      {
+       "title": "Limit what it can reach",
+       "why": "It acts with the session role",
+       "kind": "steps",
+       "do": [
+        "Keep the session role to the least it needs.",
+        "Limit the tools and network of the exec server."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html"
+      },
+      {
+       "title": "Clean up",
+       "why": "Runtimes, images and logs keep costing",
+       "kind": "steps",
+       "do": [
+        "Delete sessions and stop self hosted exec servers.",
+        "Delete saved agents and copy files you want to keep.",
+        "Delete stacks, the session role and the caller policy.",
+        "Check for NAT gateways, images, log groups and buckets."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-cleanup.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "managed-claude",
+   "title": "Claude Managed Agents",
+   "sub": "Bedrock runs the agent loop (preview)",
+   "intro": "Run long, stateful agents with Claude while tools run in your account.",
+   "groups": [
+    {
+     "title": "Set up first",
+     "steps": [
+      {
+       "title": "Create the session role",
+       "why": "The service acts as this role",
+       "kind": "steps",
+       "do": [
+        "Create ClaudeManagedAgentsSessionRole as the setup page shows.",
+        "Tag it ManagedAgentsExecutionRole=enabled.",
+        "It lets the service call the model and start and stop your tool runner."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html"
+      },
+      {
+       "title": "Set up the tool runner",
+       "why": "bash and file tools run here",
+       "kind": "steps",
+       "do": [
+        "Create the tool runner role.",
+        "Create the ECR repository and push the tool runner image.",
+        "Create the AgentCore Runtime from that image.",
+        "Or set up a self hosted runner with a connect only role."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html"
+      },
+      {
+       "title": "Give your application rights",
+       "why": "So it can call the API and pass the role",
+       "kind": "steps",
+       "do": [
+        "Create the caller policy and attach it to your application role.",
+        "Include iam:PassRole for the session role."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html"
+      }
+     ]
+    },
+    {
+     "title": "Run an agent",
+     "steps": [
+      {
+       "title": "Create the agent",
+       "why": "Model, prompt, tools and role",
+       "kind": "steps",
+       "do": [
+        "Call the agents API under /anthropic/v1/, signed with SigV4.",
+        "Each update makes a new version."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html"
+      },
+      {
+       "title": "Start a session and send events",
+       "why": "The agent works and reports each step",
+       "kind": "steps",
+       "do": [
+        "Create a session naming the agent and environment.",
+        "Send a user.message event.",
+        "Stream or list the events until the session is idle.",
+        "Send user.interrupt to stop a turn."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Monitor it",
+       "why": "See what agents did and where they failed",
+       "kind": "steps",
+       "do": [
+        "Turn on CloudWatch Transaction Search in the Region.",
+        "Turn on traces for the Bedrock project.",
+        "View sessions under GenAI Observability in CloudWatch.",
+        "Use CloudTrail to see who called what."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-observability.html"
+      },
+      {
+       "title": "Clean up",
+       "why": "Delete sessions before what they use",
+       "kind": "steps",
+       "do": [
+        "Copy any files you want to keep.",
+        "Delete sessions first, then memory stores you no longer need.",
+        "Archive agents; they cannot be deleted.",
+        "Then delete the runtime, image, log groups and roles."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-cleanup.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "title": "Bedrock Gateway",
+   "sub": "One governed front door (preview)",
+   "intro": "Control who calls which models, and cap spend, through one endpoint.",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Get preview access and permissions",
+       "why": "Needed per account and Region",
+       "kind": "steps",
+       "do": [
+        "Request preview access for the account that will own the gateway.",
+        "Give the manager role the gateway actions.",
+        "Give callers bedrock:InvokeModel on the gateway, profile and model.",
+        "Decide how callers sign in: IAM or tokens from your identity provider."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Create it",
+     "steps": [
+      {
+       "title": "Create the gateway",
+       "why": "It serves nothing until a policy is active",
+       "kind": "cli",
+       "code": "CP=\"https://bedrock.${AWS_REGION}.amazonaws.com\"\nSIGN=(--aws-sigv4 \"aws:amz:${AWS_REGION}:bedrock\" \\\n  --user \"${AWS_ACCESS_KEY_ID}:${AWS_SECRET_ACCESS_KEY}\" \\\n  -H \"x-amz-security-token: ${AWS_SESSION_TOKEN}\")\ncurl -sS \"${SIGN[@]}\" -X POST \"$CP/gateways\" \\\n  -H 'content-type: application/json' \\\n  -d '{\"name\": \"getting-started\"}'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "CP",
+         "text": "The Bedrock control plane address for your Region."
+        },
+        {
+         "line": 1,
+         "title": "SIGN",
+         "text": "Curl options that sign each request with SigV4, using your role credentials."
+        },
+        {
+         "line": 6,
+         "title": "name",
+         "text": "1 to 30 letters and digits, with single hyphens. Save the gatewayId in the reply as GW."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      },
+      {
+       "title": "Write the policy",
+       "why": "Sign in, models, limits and routing",
+       "kind": "steps",
+       "do": [
+        "Write a JSON document with one authoriser.",
+        "List the model providers and the names callers may send.",
+        "Add spend or rate limits and any routing rules."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html"
+      },
+      {
+       "title": "Check the policy",
+       "why": "A dry run stores nothing",
+       "kind": "cli",
+       "code": "jq -n --rawfile doc policy.json \\\n  '{policyDocument: $doc, dryRun: true}' > dry-run.json\ncurl -sS \"${SIGN[@]}\" -X POST \\\n  \"$CP/gateways/$GW/policy-versions\" \\\n  -H 'content-type: application/json' \\\n  --data-binary @dry-run.json",
+       "notes": [
+        {
+         "line": 1,
+         "title": "dryRun",
+         "text": "Runs the checks only. Read the errors array, because the status code is 202 either way."
+        },
+        {
+         "line": 3,
+         "title": "$GW",
+         "text": "The gateway ID returned when you created it."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      },
+      {
+       "title": "Create a policy version",
+       "why": "A numbered copy that cannot change",
+       "kind": "cli",
+       "code": "jq -n --rawfile doc policy.json \\\n  '{policyDocument: $doc}' > create.json\ncurl -sS \"${SIGN[@]}\" -X POST \\\n  \"$CP/gateways/$GW/policy-versions\" \\\n  -H 'content-type: application/json' \\\n  --data-binary @create.json",
+       "notes": [
+        {
+         "line": 1,
+         "title": "policyDocument",
+         "text": "The policy sent as a JSON string. Wait for the version to be READY."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      },
+      {
+       "title": "Wait until the version is ready",
+       "why": "Only a READY version can be activated",
+       "kind": "cli",
+       "code": "curl -sS \"${SIGN[@]}\" \\\n  \"$CP/gateways/$GW/policy-versions/1\"",
+       "notes": [
+        {
+         "line": 1,
+         "title": "policy-versions/1",
+         "text": "Repeat until status is READY. If it is FAILED, read statusReason and delete the version."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      },
+      {
+       "title": "Activate the version",
+       "why": "Also how you roll back",
+       "kind": "cli",
+       "code": "curl -sS \"${SIGN[@]}\" -X PATCH \"$CP/gateways/$GW\" \\\n  -H 'content-type: application/json' \\\n  -d '{\"activePolicyVersion\": \"1\"}'",
+       "notes": [
+        {
+         "line": 2,
+         "title": "activePolicyVersion",
+         "text": "The version the gateway enforces. Allow about a minute."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and govern it",
+     "steps": [
+      {
+       "title": "Point your application at it",
+       "why": "Only calls on this path are governed",
+       "kind": "steps",
+       "do": [
+        "Use the Messages, Responses or Chat Completions API.",
+        "Set the base URL to the runtime endpoint with /gateway/<id>.",
+        "Name an inference profile or an alias from the policy."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-requests.html"
+      },
+      {
+       "title": "Stop callers going around it",
+       "why": "A direct model call skips the limits",
+       "kind": "steps",
+       "do": [
+        "Attach the deny policy from the gateway IAM page to caller roles.",
+        "Test that a direct model call is refused."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam-gateway.html"
+      },
+      {
+       "title": "Watch spend and requests",
+       "why": "Know who used what",
+       "kind": "steps",
+       "do": [
+        "Turn on gateway request logging to S3 or an OpenTelemetry endpoint.",
+        "Read the x-amzn-gateway response headers for balances."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-manage-usage.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the gateway",
+       "why": "Also deletes its policy versions",
+       "kind": "cli",
+       "code": "curl -sS \"${SIGN[@]}\" -X DELETE \"$CP/gateways/$GW\"",
+       "notes": [
+        {
+         "line": 0,
+         "title": "DELETE",
+         "text": "Requests that name the gateway fail afterwards."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-getting-started.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evaluation",
+   "title": "Evaluation",
+   "sub": "Measure models and retrieval",
+   "intro": "Score a model or knowledge base against your own prompts.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "EvaluationJob",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Prepare the prompt dataset",
+       "why": "Your own cases beat generic ones",
+       "kind": "steps",
+       "do": [
+        "Write prompts, with reference answers where the metric needs them.",
+        "Save them in the required JSON Lines format in S3.",
+        "Create an S3 location for results."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-prompt-datasets.html"
+      },
+      {
+       "title": "Create the role and bucket access",
+       "why": "Bedrock reads data and calls models as it",
+       "kind": "steps",
+       "do": [
+        "Create a service role that trusts bedrock.amazonaws.com.",
+        "Allow the buckets and the models in the job.",
+        "Set CORS on the bucket where the docs require it for your job type."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-security-service-roles.html"
+      }
+     ]
+    },
+    {
+     "title": "Run a job",
+     "steps": [
+      {
+       "title": "Evaluate a model",
+       "why": "Automatic metrics or a judge model",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateEvaluationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-jobs-management-create.html"
+      },
+      {
+       "title": "Evaluate a knowledge base",
+       "why": "Retrieval alone, or retrieval and answers",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateEvaluationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-create.html"
+      },
+      {
+       "title": "Ask people to rate answers",
+       "why": "For judgement a metric misses",
+       "kind": "steps",
+       "do": [
+        "Set up a work team.",
+        "Create a human evaluation job and choose metrics and instructions.",
+        "Invite the workers to complete their tasks."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-jobs-management-create-human.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Wait until it completes",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetEvaluationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+       "title": "Read the report",
+       "why": "Compare scores and read the reasons",
+       "kind": "steps",
+       "do": [
+        "Open Evaluations in the Bedrock console and pick the job.",
+        "Read the scores, then open the output in S3 for detail."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Stop a running job",
+       "why": "Stops further work",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "StopEvaluationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+       "title": "Delete old jobs",
+       "why": "Results in S3 stay until you remove them",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "BatchDeleteEvaluationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customisation",
+   "title": "Model customisation",
+   "sub": "Fine tune or distil a model",
+   "intro": "Train a model on your examples, then deploy it.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "CustomModel",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Choose the method",
+       "why": "Each needs different data",
+       "kind": "steps",
+       "do": [
+        "Fine tuning needs labelled examples.",
+        "Reinforcement fine tuning needs prompts and a reward function.",
+        "Distillation needs a teacher, a student and prompts.",
+        "Check the model and Region support your choice."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      },
+      {
+       "title": "Create the service role",
+       "why": "Lets Bedrock read data and write output",
+       "kind": "steps",
+       "do": [
+        "Create a role that trusts bedrock.amazonaws.com.",
+        "Allow the training, validation and output S3 locations.",
+        "Add KMS key or VPC permissions if you use them."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-job-access-security.html"
+      },
+      {
+       "title": "Upload the data",
+       "why": "Quality here sets the result",
+       "kind": "steps",
+       "do": [
+        "Format training data as the model requires.",
+        "Add validation data if the model supports it.",
+        "Upload the files to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-submit.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Submit the job",
+       "why": "Takes hours; you pay per token trained",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateModelCustomizationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-submit.html"
+      },
+      {
+       "title": "Watch the job",
+       "why": "Check status and failures",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetModelCustomizationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-monitor.html"
+      },
+      {
+       "title": "Stop a job",
+       "why": "A stopped job cannot be resumed",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "StopModelCustomizationJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-stop.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy and use",
+     "steps": [
+      {
+       "title": "Deploy for on-demand use",
+       "why": "Selected models and Regions only",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateCustomModelDeployment",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html"
+      },
+      {
+       "title": "Or buy Provisioned Throughput",
+       "why": "For models without on-demand use",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateProvisionedModelThroughput",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      },
+      {
+       "title": "Call your model",
+       "why": "Use the deployment ARN as the model ID",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "Converse",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html"
+      },
+      {
+       "title": "Copy it to another Region",
+       "why": "Copy shared or local models",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateModelCopyJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the deployment",
+       "why": "Do this before deleting the model",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteCustomModelDeployment",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html"
+      },
+      {
+       "title": "Delete the model",
+       "why": "Stops the monthly storage charge",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteCustomModel",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-delete.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "import",
+   "title": "Custom Model Import",
+   "sub": "Bring your own open weights",
+   "intro": "Import a model you trained elsewhere and call it on demand.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "Import",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Check and upload the model",
+       "why": "Only some architectures and Regions work",
+       "kind": "steps",
+       "do": [
+        "Check the architecture, size and Region are supported.",
+        "Put the files in Hugging Face format.",
+        "Upload them to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-import-prereq.html"
+      },
+      {
+       "title": "Create the service role",
+       "why": "Lets Bedrock read your model files",
+       "kind": "steps",
+       "do": [
+        "Create a role with access to the bucket, or let the console make one.",
+        "Grant cross account bucket or key access if needed."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-import-prereq.html"
+      }
+     ]
+    },
+    {
+     "title": "Import and call",
+     "steps": [
+      {
+       "title": "Start the import",
+       "why": "Creates the model in Bedrock",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateModelImportJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model-job.html"
+      },
+      {
+       "title": "Watch the import",
+       "why": "Wait until it completes",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetModelImportJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model-job.html"
+      },
+      {
+       "title": "Call the model",
+       "why": "Use the imported model ARN",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "InvokeModel",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the imported model",
+       "why": "Remove it when you stop using it",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteImportedModel",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marketplace",
+   "title": "Marketplace models",
+   "sub": "Models on SageMaker AI endpoints",
+   "intro": "Subscribe to extra models and run them on your own endpoint.",
+   "apis": [
+    "bedrock"
+   ],
+   "match": "Marketplace",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Give permissions",
+       "why": "Marketplace, Bedrock and SageMaker are used",
+       "kind": "steps",
+       "do": [
+        "Follow Set up Amazon Bedrock Marketplace for the role you use.",
+        "Check the model licence terms."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/amazon-bedrock-marketplace.html"
+      },
+      {
+       "title": "Find and subscribe",
+       "why": "Some models need a subscription first",
+       "kind": "steps",
+       "do": [
+        "Open Model catalog in the Bedrock console.",
+        "Choose the model and subscribe if asked."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/amazon-bedrock-marketplace.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy and call",
+     "steps": [
+      {
+       "title": "Deploy an endpoint",
+       "why": "You choose instances; they are billed",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "CreateMarketplaceModelEndpoint",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-deploy-a-model.html"
+      },
+      {
+       "title": "Wait until it is in service",
+       "why": "Deployment takes several minutes",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetMarketplaceModelEndpoint",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-deploy-a-model.html"
+      },
+      {
+       "title": "Call it",
+       "why": "Use the endpoint ARN as the model ID",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "Converse",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-call-the-endpoint.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the endpoint",
+       "why": "Stops the instance charges",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "DeleteMarketplaceModelEndpoint",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/amazon-bedrock-marketplace.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Security and data",
+   "sub": "Access, network and retention",
+   "intro": "Decide who can use Bedrock, how traffic reaches it and what is kept.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Grant least privilege",
+       "why": "Name the actions, models and resources",
+       "kind": "steps",
+       "do": [
+        "Start from the identity policy examples, not full access.",
+        "Limit models and inference profiles by ARN.",
+        "Use service control policies for organisation limits."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html"
+      },
+      {
+       "title": "Limit API keys",
+       "why": "Long term keys are for exploring only",
+       "kind": "steps",
+       "do": [
+        "Use IAM conditions to block or time limit keys.",
+        "Know how to deactivate and delete a leaked key."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+      },
+      {
+       "title": "Separate workloads with projects",
+       "why": "Access and cost per workload (preview)",
+       "kind": "steps",
+       "do": [
+        "Create a project for each application or team.",
+        "Allow each role to use only its project.",
+        "Name the project on inference requests."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/projects.html"
+      }
+     ]
+    },
+    {
+     "title": "Network and encryption",
+     "steps": [
+      {
+       "title": "Keep traffic private",
+       "why": "No internet route needed",
+       "kind": "steps",
+       "do": [
+        "Create interface endpoints for the Bedrock APIs you call.",
+        "Add an endpoint policy.",
+        "Turn on private DNS."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      },
+      {
+       "title": "Choose encryption keys",
+       "why": "Use your own key where you must",
+       "kind": "steps",
+       "do": [
+        "Check which of your resources take a customer managed key.",
+        "Allow Bedrock and your roles to use the key.",
+        "Set the key when you create the resource."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html"
+      }
+     ]
+    },
+    {
+     "title": "Data handling",
+     "steps": [
+      {
+       "title": "Set the data retention mode",
+       "why": "Check what your models require",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "PutAccountDataRetention",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+      },
+      {
+       "title": "Read the abuse detection terms",
+       "why": "Affects regulated workloads",
+       "kind": "steps",
+       "do": [
+        "Read what is checked and kept for your models.",
+        "Record the decision for your data protection review."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and cost",
+   "sub": "See usage, errors and spend",
+   "intro": "Watch calls, keep an audit trail and see who is spending.",
+   "groups": [
+    {
+     "title": "Logs",
+     "steps": [
+      {
+       "title": "Prepare a log destination",
+       "why": "It must exist before logging is on",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket or CloudWatch log group in the same account and Region.",
+        "Add the bucket policy, or a role for CloudWatch Logs.",
+        "Add KMS permissions if the destination is encrypted."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      },
+      {
+       "title": "Turn on invocation logging",
+       "why": "Records prompts, replies and metadata",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "PutModelInvocationLoggingConfiguration",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      },
+      {
+       "title": "Check the setting",
+       "why": "Confirm it in each Region",
+       "kind": "api",
+       "api": "bedrock",
+       "op": "GetModelInvocationLoggingConfiguration",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      }
+     ]
+    },
+    {
+     "title": "Metrics and audit",
+     "steps": [
+      {
+       "title": "Watch the runtime metrics",
+       "why": "Calls, errors, throttles and latency",
+       "kind": "steps",
+       "do": [
+        "Open the AWS/Bedrock metrics in CloudWatch.",
+        "Set alarms on throttles, errors and latency.",
+        "Include token counts to watch quota use."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
+      },
+      {
+       "title": "Review API activity",
+       "why": "Who called what, and when",
+       "kind": "steps",
+       "do": [
+        "Search CloudTrail event history for Bedrock events.",
+        "Create a trail or event data store to keep them."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      }
+     ]
+    },
+    {
+     "title": "Quotas and spend",
+     "steps": [
+      {
+       "title": "Check your token quotas",
+       "why": "Throttling comes from these",
+       "kind": "steps",
+       "do": [
+        "Open Service Quotas and find your model.",
+        "Set max_tokens to what you really need.",
+        "Ask for an increase before launch if needed."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-runtime.html"
+      },
+      {
+       "title": "Attribute spend",
+       "why": "Know which team or app spent it",
+       "kind": "steps",
+       "do": [
+        "Choose projects, inference profiles or IAM principal tracking.",
+        "Add tags and turn them on as cost allocation tags.",
+        "Read the results in Cost Explorer or the usage reports."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "id": "translate",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and secure",
+   "sub": "Access, network, keys and logs",
+   "intro": "What to put in place before translating.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Translate actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the translate actions it will call.",
+        "Add comprehend:DetectDominantLanguage if you let it detect the source."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Add a VPC endpoint",
+       "why": "Call Translate privately",
+       "kind": "steps",
+       "do": [
+        "Create an interface VPC endpoint for Translate."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/vpc-interface-endpoints.html"
+      },
+      {
+       "title": "Choose encryption keys",
+       "why": "Covers terminology and parallel data",
+       "kind": "steps",
+       "do": [
+        "Create a KMS key if you need your own.",
+        "Name it when you import terminology or parallel data."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/security_iam_id-based-policy-examples.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Watch usage and errors",
+       "why": "Metrics in CloudWatch",
+       "kind": "steps",
+       "do": [
+        "View Translate metrics and set alarms on errors and throttling."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/translate-cloudwatch.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "realtime",
+   "title": "Real-time translation",
+   "sub": "Text or one document at once",
+   "intro": "Returns the translation in the same call.",
+   "apis": [
+    "translate"
+   ],
+   "match": "Translate",
+   "groups": [
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Translate actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the translate actions it will call.",
+        "Add comprehend:DetectDominantLanguage if you let it detect the source."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Check the languages",
+       "why": "Get the codes you can use",
+       "kind": "api",
+       "api": "translate",
+       "op": "ListLanguages",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/how-it-works.html"
+      },
+      {
+       "title": "Translate text",
+       "why": "Source can be auto",
+       "kind": "api",
+       "api": "translate",
+       "op": "TranslateText",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/sync.html"
+      },
+      {
+       "title": "Translate a document",
+       "why": "Plain text, HTML or Word file",
+       "kind": "api",
+       "api": "translate",
+       "op": "TranslateDocument",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/sync.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "batch",
+   "title": "Batch translation",
+   "sub": "Translate folders of files in S3",
+   "intro": "Translates many documents as one job.",
+   "apis": [
+    "translate"
+   ],
+   "match": "TextTranslationJob",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Prepare buckets and files",
+       "why": "One input folder, one output folder",
+       "kind": "steps",
+       "do": [
+        "Upload the documents to an input folder in S3.",
+        "Create an output location."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/async.html"
+      },
+      {
+       "title": "Create the service role",
+       "why": "Translate reads and writes S3",
+       "kind": "steps",
+       "do": [
+        "Allow s3:GetObject and ListBucket on input, and PutObject on output.",
+        "Trust translate.amazonaws.com, with source account conditions.",
+        "Allow your caller to pass the role."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/async-prereqs.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the job",
+       "why": "Give languages, data and role",
+       "kind": "api",
+       "api": "translate",
+       "op": "StartTextTranslationJob",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/async.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Output appears when complete",
+       "kind": "api",
+       "api": "translate",
+       "op": "DescribeTextTranslationJob",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/async.html"
+      },
+      {
+       "title": "Stop a job",
+       "why": "If something is wrong",
+       "kind": "api",
+       "api": "translate",
+       "op": "StopTextTranslationJob",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/async.html"
+      },
+      {
+       "title": "React when it ends",
+       "why": "No polling needed",
+       "kind": "steps",
+       "do": [
+        "Create an EventBridge rule for translation job state changes."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/monitoring-with-eventbridge.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terminology",
+   "title": "Custom terminology",
+   "sub": "Keep names and terms right",
+   "intro": "A glossary that fixes how chosen terms translate.",
+   "apis": [
+    "translate"
+   ],
+   "match": "Terminolog",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Translate actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the translate actions it will call.",
+        "Add comprehend:DetectDominantLanguage if you let it detect the source."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Write the glossary",
+       "why": "Source term and target term pairs",
+       "kind": "steps",
+       "do": [
+        "Make a CSV, TSV or TMX file.",
+        "Keep it to names and terms that must not vary."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+      },
+      {
+       "title": "Import it",
+       "why": "Stored in one Region",
+       "kind": "api",
+       "api": "translate",
+       "op": "ImportTerminology",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+      },
+      {
+       "title": "Check it",
+       "why": "Read its details",
+       "kind": "api",
+       "api": "translate",
+       "op": "GetTerminology",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Name it when translating",
+       "why": "Pass TerminologyNames",
+       "kind": "api",
+       "api": "translate",
+       "op": "TranslateText",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the terminology",
+       "why": "When out of date",
+       "kind": "api",
+       "api": "translate",
+       "op": "DeleteTerminology",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parallel",
+   "title": "Parallel data",
+   "sub": "Match your style in batch jobs",
+   "intro": "Examples that steer tone and word choice.",
+   "apis": [
+    "translate"
+   ],
+   "match": "ParallelData",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Translate actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the translate actions it will call.",
+        "Add comprehend:DetectDominantLanguage if you let it detect the source."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Prepare example pairs",
+       "why": "Sentences with your wanted translation",
+       "kind": "steps",
+       "do": [
+        "Use US East (N. Virginia), US West (Oregon) or Europe (Ireland).",
+        "Build a CSV, TSV or TMX file and upload it to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-parallel-data.html"
+      },
+      {
+       "title": "Create parallel data",
+       "why": "Imports your examples",
+       "kind": "api",
+       "api": "translate",
+       "op": "CreateParallelData",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-parallel-data.html"
+      },
+      {
+       "title": "Wait until active",
+       "why": "Check status and errors",
+       "kind": "api",
+       "api": "translate",
+       "op": "GetParallelData",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-parallel-data.html"
+      },
+      {
+       "title": "Create the batch job role",
+       "why": "Translate reads and writes S3",
+       "kind": "steps",
+       "do": [
+        "Allow s3:GetObject and ListBucket on input, and PutObject on output.",
+        "Trust translate.amazonaws.com, with source account conditions.",
+        "Allow your caller to pass the role."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/async-prereqs.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Name it on a batch job",
+       "why": "Costs more than a plain job",
+       "kind": "api",
+       "api": "translate",
+       "op": "StartTextTranslationJob",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-parallel-data.html"
+      }
+     ]
+    },
+    {
+     "title": "Maintain",
+     "steps": [
+      {
+       "title": "Update the examples",
+       "why": "Easier than retraining",
+       "kind": "api",
+       "api": "translate",
+       "op": "UpdateParallelData",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-parallel-data.html"
+      },
+      {
+       "title": "Delete it",
+       "why": "When not needed",
+       "kind": "api",
+       "api": "translate",
+       "op": "DeleteParallelData",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-parallel-data.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "title": "Output settings",
+   "sub": "Formality, profanity and brevity",
+   "intro": "Switches that change the style of the output.",
+   "apis": [
+    "translate"
+   ],
+   "match": "TranslateText",
+   "groups": [
+    {
+     "title": "Settings",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the Translate actions you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the translate actions it will call.",
+        "Add comprehend:DetectDominantLanguage if you let it detect the source."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Set formality",
+       "why": "Formal or informal address",
+       "kind": "steps",
+       "do": [
+        "Set Settings.Formality and check your target language supports it."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-formality.html"
+      },
+      {
+       "title": "Mask profanity",
+       "why": "Hides rude words in the output",
+       "kind": "steps",
+       "do": [
+        "Set Settings.Profanity to MASK."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-profanity.html"
+      },
+      {
+       "title": "Ask for brevity",
+       "why": "Real-time text only, for some languages",
+       "kind": "steps",
+       "do": [
+        "Set Settings.Brevity to ON for a supported language pair."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-brevity.html"
+      },
+      {
+       "title": "Keep words untranslated",
+       "why": "Mark text to leave alone",
+       "kind": "steps",
+       "do": [
+        "In HTML input, mark the element with translate=\"no\"."
+       ],
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-tags.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Translate with settings",
+       "why": "Pass Settings on the call",
+       "kind": "api",
+       "api": "translate",
+       "op": "TranslateText",
+       "source": "https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-formality.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

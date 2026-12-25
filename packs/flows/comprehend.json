@@ -1,0 +1,879 @@
+{
+ "id": "comprehend",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and secure",
+   "sub": "Access, encryption, network and logs",
+   "intro": "What to put in place before sending text.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the comprehend actions it will call.",
+        "Scope custom model actions to your model and job ARNs where allowed."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Choose encryption keys",
+       "why": "Your own KMS key for jobs and models",
+       "kind": "steps",
+       "do": [
+        "Create a KMS key if policy requires your own.",
+        "Pass it for job output, job volumes and model encryption."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/kms-in-comprehend.html"
+      },
+      {
+       "title": "Add a VPC endpoint",
+       "why": "Call Comprehend privately",
+       "kind": "steps",
+       "do": [
+        "Create an interface VPC endpoint for Comprehend.",
+        "Attach an endpoint policy."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/vpc-interface-endpoints.html"
+      },
+      {
+       "title": "Run jobs inside a VPC",
+       "why": "Jobs reach data over your network",
+       "kind": "steps",
+       "do": [
+        "Pick subnets and security groups with access to S3.",
+        "Set VpcConfig when you start a job or train a model."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/usingVPC.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Record the API calls",
+       "why": "Who ran what",
+       "kind": "steps",
+       "do": [
+        "Make sure a CloudTrail trail covers the Region.",
+        "Check Comprehend events there."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/logging-using-cloudtrail.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "title": "Built-in insights",
+   "sub": "Sentiment, entities, phrases, language",
+   "intro": "Ready-made models that read text with no training.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Sentiment",
+   "groups": [
+    {
+     "title": "One document",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the comprehend actions it will call.",
+        "Scope custom model actions to your model and job ARNs where allowed."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Find the language",
+       "why": "Other calls need a language code",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectDominantLanguage",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+       "title": "Find entities",
+       "why": "People, places, dates and more",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectEntities",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+       "title": "Find key phrases",
+       "why": "The main points of the text",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectKeyPhrases",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+       "title": "Score sentiment",
+       "why": "Positive, negative, neutral, mixed",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectSentiment",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html"
+      },
+      {
+       "title": "Sentiment per entity",
+       "why": "What people liked or disliked",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectTargetedSentiment",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+       "title": "Tag parts of speech",
+       "why": "Nouns, verbs and so on",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectSyntax",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      }
+     ]
+    },
+    {
+     "title": "A small batch",
+     "steps": [
+      {
+       "title": "Send several at once",
+       "why": "Fewer calls for short documents",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "BatchDetectSentiment",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/concepts-processing-modes.html"
+      }
+     ]
+    },
+    {
+     "title": "A large set",
+     "steps": [
+      {
+       "title": "Create the data access role",
+       "why": "Lets Comprehend read and write S3",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket for input and output.",
+        "Create an IAM role that Comprehend can assume, with access to those buckets.",
+        "Allow your caller to pass the role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/tutorial-reviews-create-role.html"
+      },
+      {
+       "title": "Start a job",
+       "why": "Reads many documents from S3",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartSentimentDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/concepts-processing-modes.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Output lands in S3 when done",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeSentimentDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/concepts-processing-modes.html"
+      },
+      {
+       "title": "Stop a job",
+       "why": "If the input was wrong",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StopSentimentDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/concepts-processing-modes.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pii",
+   "title": "Personal data (PII)",
+   "sub": "Find and redact personal details",
+   "intro": "Spots names, addresses, card numbers and the like.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Pii",
+   "groups": [
+    {
+     "title": "Short text",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the comprehend actions it will call.",
+        "Scope custom model actions to your model and job ARNs where allowed."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Check whether PII is there",
+       "why": "Returns the types only",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "ContainsPiiEntities",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ContainsPiiEntities.html"
+      },
+      {
+       "title": "Locate each value",
+       "why": "Offsets let you mask them",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectPiiEntities",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      }
+     ]
+    },
+    {
+     "title": "Files in S3",
+     "steps": [
+      {
+       "title": "Create the data access role",
+       "why": "Lets Comprehend read and write S3",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket for input and output.",
+        "Create an IAM role that Comprehend can assume, with access to those buckets.",
+        "Allow your caller to pass the role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/tutorial-reviews-create-role.html"
+      },
+      {
+       "title": "Start a PII job",
+       "why": "Can write a redacted copy",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartPiiEntitiesDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Read the output from S3",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribePiiEntitiesDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Guard the originals",
+       "why": "Redaction does not change the source",
+       "kind": "steps",
+       "do": [
+        "Restrict access to the input bucket.",
+        "Spot check the redacted output, since detection can miss values."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toxicity",
+   "title": "Toxicity detection",
+   "sub": "Flag abusive or harmful text",
+   "intro": "Scores text for hate, harassment and similar harm.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Toxic",
+   "groups": [
+    {
+     "title": "Check text",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the comprehend actions it will call.",
+        "Scope custom model actions to your model and job ARNs where allowed."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Score the text",
+       "why": "Returns a score for each category",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectToxicContent",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/trust-safety.html"
+      },
+      {
+       "title": "Decide what to do",
+       "why": "Pick thresholds and a review route",
+       "kind": "steps",
+       "do": [
+        "Set a score at which you block, and a lower one for review.",
+        "Send borderline text to a person."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/trust-safety.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "classifier",
+   "title": "Custom classification",
+   "sub": "Sort documents into your own labels",
+   "intro": "Train a model that files documents your way.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Classifi",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Label your examples",
+       "why": "The model learns your classes",
+       "kind": "steps",
+       "do": [
+        "Choose multi-class or multi-label.",
+        "Put labelled training data, and test data if you have it, in S3."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html"
+      },
+      {
+       "title": "Create the data access role",
+       "why": "Lets Comprehend read and write S3",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket for input and output.",
+        "Create an IAM role that Comprehend can assume, with access to those buckets.",
+        "Allow your caller to pass the role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/tutorial-reviews-create-role.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Train the classifier",
+       "why": "Training starts at once",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateDocumentClassifier",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html"
+      },
+      {
+       "title": "Read the metrics",
+       "why": "Wait for TRAINED, then check scores",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeDocumentClassifier",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html"
+      }
+     ]
+    },
+    {
+     "title": "Use in bulk",
+     "steps": [
+      {
+       "title": "Classify many documents",
+       "why": "Asynchronous, no endpoint needed",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartDocumentClassificationJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/running-classifiers.html"
+      }
+     ]
+    },
+    {
+     "title": "Use in real time",
+     "steps": [
+      {
+       "title": "Create an endpoint",
+       "why": "Billed while it runs",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Classify one document",
+       "why": "Send the endpoint ARN",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "ClassifyDocument",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the endpoint",
+       "why": "Stops the hourly charge",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Delete the model",
+       "why": "After its endpoints are gone",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DeleteDocumentClassifier",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recognizer",
+   "title": "Custom entities",
+   "sub": "Find your own terms in text",
+   "intro": "Train a model to spot names only your business uses.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Recognizer",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Gather annotations or lists",
+       "why": "Show the model what to find",
+       "kind": "steps",
+       "do": [
+        "Collect training documents.",
+        "Add annotations or an entity list and upload them to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/training-recognizers.html"
+      },
+      {
+       "title": "Create the data access role",
+       "why": "Lets Comprehend read and write S3",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket for input and output.",
+        "Create an IAM role that Comprehend can assume, with access to those buckets.",
+        "Allow your caller to pass the role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/tutorial-reviews-create-role.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Train the recogniser",
+       "why": "Training starts at once",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateEntityRecognizer",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/training-recognizers.html"
+      },
+      {
+       "title": "Read the metrics",
+       "why": "Check precision and recall",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeEntityRecognizer",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/training-recognizers.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Run over many documents",
+       "why": "Asynchronous job from S3",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartEntitiesDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/detecting-cer.html"
+      },
+      {
+       "title": "Create an endpoint",
+       "why": "Only for real-time calls",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Detect with your model",
+       "why": "Send the endpoint ARN",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DetectEntities",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the endpoint",
+       "why": "Stops the hourly charge",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Delete the recogniser",
+       "why": "When it is no longer used",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DeleteEntityRecognizer",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/detecting-cer.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endpoints",
+   "title": "Endpoints",
+   "sub": "Capacity for real-time custom models",
+   "intro": "Hosts a custom model so you can call it at once.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Endpoint",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Train a model first",
+       "why": "An endpoint hosts a trained model",
+       "kind": "steps",
+       "do": [
+        "Train a classifier or recogniser and wait for TRAINED."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Create the endpoint",
+       "why": "Set the inference units",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Wait for it",
+       "why": "Call it once it is in service",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Scale",
+     "steps": [
+      {
+       "title": "Register for auto scaling",
+       "why": "CLI only; set the limits",
+       "kind": "cli",
+       "code": "aws application-autoscaling register-scalable-target \\\n  --service-namespace comprehend \\\n  --resource-id <endpoint ARN> \\\n  --scalable-dimension \\\n  comprehend:document-classifier-endpoint:DesiredInferenceUnits \\\n  --min-capacity 1 \\\n  --max-capacity 2",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--resource-id",
+         "text": "The ARN of your endpoint."
+        },
+        {
+         "line": 4,
+         "title": "Scalable dimension",
+         "text": "For a recogniser use entity-recognizer-endpoint in place of document-classifier-endpoint."
+        },
+        {
+         "line": 6,
+         "title": "--max-capacity",
+         "text": "The most inference units scaling may reach."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/targettracking.html"
+      },
+      {
+       "title": "Add a scaling policy",
+       "why": "Keep use close to a target",
+       "kind": "steps",
+       "do": [
+        "Save the target, such as 70 per cent utilisation, in a JSON file.",
+        "Run aws application-autoscaling put-scaling-policy with that file."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/targettracking.html"
+      },
+      {
+       "title": "Or scale on a timetable",
+       "why": "For traffic that peaks at known times",
+       "kind": "steps",
+       "do": [
+        "Register the endpoint as a scalable target, as above.",
+        "Run aws application-autoscaling put-scheduled-action with a schedule and the new limits."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/ScheduledScaling.html"
+      }
+     ]
+    },
+    {
+     "title": "Change and remove",
+     "steps": [
+      {
+       "title": "Change units or model",
+       "why": "Point to a newer model in place",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "UpdateEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      },
+      {
+       "title": "Look for idle endpoints",
+       "why": "They cost money while unused",
+       "kind": "steps",
+       "do": [
+        "Check the Comprehend endpoint checks in Trusted Advisor."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints-trusted-advisor.html"
+      },
+      {
+       "title": "Delete the endpoint",
+       "why": "Stops the charge",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DeleteEndpoint",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/using-endpoints.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flywheel",
+   "title": "Flywheels and model copies",
+   "sub": "Retrain and share custom models",
+   "intro": "Manages new versions of a custom model over time.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Flywheel",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Create the data access role",
+       "why": "Lets Comprehend read and write S3",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket for input and output.",
+        "Create an IAM role that Comprehend can assume, with access to those buckets.",
+        "Allow your caller to pass the role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/tutorial-reviews-create-role.html"
+      },
+      {
+       "title": "Create the flywheel",
+       "why": "Makes a data lake in your account",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateFlywheel",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"
+      }
+     ]
+    },
+    {
+     "title": "Improve",
+     "steps": [
+      {
+       "title": "Add new labelled data",
+       "why": "As training or test data",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "CreateDataset",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"
+      },
+      {
+       "title": "Run an iteration",
+       "why": "Trains and evaluates a new version",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartFlywheelIteration",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"
+      },
+      {
+       "title": "Compare the versions",
+       "why": "Read old and new metrics",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeFlywheelIteration",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"
+      },
+      {
+       "title": "Promote the better one",
+       "why": "Set it as the active version",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "UpdateFlywheel",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"
+      }
+     ]
+    },
+    {
+     "title": "Copy to another account",
+     "steps": [
+      {
+       "title": "Allow the other account",
+       "why": "Resource policy on the source model",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "PutResourcePolicy",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/custom-copy.html"
+      },
+      {
+       "title": "Import the model",
+       "why": "Run in the target account",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "ImportModel",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/custom-copy.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the flywheel",
+       "why": "When retraining is over",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DeleteFlywheel",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "closed",
+   "title": "Topics and events",
+   "sub": "Closed to new customers",
+   "intro": "Topic modelling, event detection and prompt safety.",
+   "apis": [
+    "comprehend"
+   ],
+   "match": "Topics",
+   "groups": [
+    {
+     "title": "Check access first",
+     "steps": [
+      {
+       "title": "Confirm you still have it",
+       "why": "New customers cannot use these",
+       "kind": "steps",
+       "do": [
+        "Accounts that used these features in the last 12 months keep access.",
+        "New projects should use Amazon Bedrock for topics and events.",
+        "Use Amazon Bedrock Guardrails for prompt safety."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html"
+      }
+     ]
+    },
+    {
+     "title": "Existing users",
+     "steps": [
+      {
+       "title": "Create the data access role",
+       "why": "Lets Comprehend read and write S3",
+       "kind": "steps",
+       "do": [
+        "Create an S3 bucket for input and output.",
+        "Create an IAM role that Comprehend can assume, with access to those buckets.",
+        "Allow your caller to pass the role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/comprehend/latest/dg/tutorial-reviews-create-role.html"
+      },
+      {
+       "title": "Start topic modelling",
+       "why": "Groups documents by theme",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartTopicsDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartTopicsDetectionJob.html"
+      },
+      {
+       "title": "Check the topic job",
+       "why": "Output lands in S3",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeTopicsDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartTopicsDetectionJob.html"
+      },
+      {
+       "title": "Start event detection",
+       "why": "Finds financial events in text",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "StartEventsDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartEventsDetectionJob.html"
+      },
+      {
+       "title": "Check the event job",
+       "why": "Output lands in S3",
+       "kind": "api",
+       "api": "comprehend",
+       "op": "DescribeEventsDetectionJob",
+       "source": "https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DescribeEventsDetectionJob.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

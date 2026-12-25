@@ -1,0 +1,637 @@
+{
+ "id": "textract",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and secure",
+   "sub": "Access, network, encryption and logs",
+   "intro": "What you put in place once, before documents arrive.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Set up the CLI and SDK",
+       "why": "Every call is signed with IAM",
+       "kind": "steps",
+       "do": [
+        "Create or choose an IAM identity for the application.",
+        "Install and configure the AWS CLI or an SDK."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the Textract actions it will call.",
+        "If documents come from Amazon S3, allow it to read that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Add a VPC endpoint",
+       "why": "Calls stay off the public internet",
+       "kind": "steps",
+       "do": [
+        "Create an interface VPC endpoint for com.amazonaws.<region>.textract.",
+        "Turn on private DNS so your code needs no change.",
+        "Attach an endpoint policy that allows only the actions you use."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/vpc-interface-endpoints.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Record the API calls",
+       "why": "See who called what and when",
+       "kind": "steps",
+       "do": [
+        "Make sure a CloudTrail trail covers the account and Region you use.",
+        "Look for Textract events in CloudTrail."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/logging-using-cloudtrail.html"
+      },
+      {
+       "title": "Watch metrics and errors",
+       "why": "Spot throttling early",
+       "kind": "steps",
+       "do": [
+        "Open CloudWatch and view the Textract metrics.",
+        "Create alarms for throttled requests and server errors.",
+        "Ask for a quota increase in Service Quotas if throttling persists."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-monitoring.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "title": "Read text",
+   "sub": "Lines and words from scans",
+   "intro": "Gets the printed and handwritten text out of a page.",
+   "apis": [
+    "textract"
+   ],
+   "match": "TextDetection",
+   "groups": [
+    {
+     "title": "One page",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the Textract actions it will call.",
+        "If documents come from Amazon S3, allow it to read that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Detect text now",
+       "why": "Single page, answer in the same call",
+       "kind": "api",
+       "api": "textract",
+       "op": "DetectDocumentText",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Many pages",
+     "steps": [
+      {
+       "title": "Make the notice channel",
+       "why": "Textract tells you when the job ends",
+       "kind": "steps",
+       "do": [
+        "Create an SNS topic whose name starts with AmazonTextract, in the same Region.",
+        "Create an SQS queue, subscribe it to the topic and let the topic send to it.",
+        "Create an IAM service role that lets Textract publish to the topic.",
+        "Allow your caller to pass that role to Textract (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async-roles.html"
+      },
+      {
+       "title": "Start the job",
+       "why": "Reads a PDF or TIFF from S3",
+       "kind": "api",
+       "api": "textract",
+       "op": "StartDocumentTextDetection",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      },
+      {
+       "title": "Get the results",
+       "why": "Call after the notice says it finished",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetDocumentTextDetection",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analyse",
+   "title": "Forms and tables",
+   "sub": "Key-value pairs, tables, queries",
+   "intro": "Finds the structure of a document, not just its words.",
+   "apis": [
+    "textract"
+   ],
+   "match": "DocumentAnalysis",
+   "groups": [
+    {
+     "title": "One page",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the Textract actions it will call.",
+        "If documents come from Amazon S3, allow it to read that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Analyse the page",
+       "why": "Pick FORMS, TABLES, QUERIES, LAYOUT",
+       "kind": "api",
+       "api": "textract",
+       "op": "AnalyzeDocument",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-analyzing.html"
+      }
+     ]
+    },
+    {
+     "title": "Many pages",
+     "steps": [
+      {
+       "title": "Make the notice channel",
+       "why": "Needed for the SNS job notice",
+       "kind": "steps",
+       "do": [
+        "Create an SNS topic whose name starts with AmazonTextract, and an SQS queue subscribed to it.",
+        "Create an IAM service role that lets Textract publish to the topic.",
+        "If you send results to your own S3 bucket, grant S3 and KMS access too."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async-roles.html"
+      },
+      {
+       "title": "Start the analysis",
+       "why": "Set OutputConfig to keep results",
+       "kind": "api",
+       "api": "textract",
+       "op": "StartDocumentAnalysis",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      },
+      {
+       "title": "Get the analysis",
+       "why": "Default storage lasts 7 days",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetDocumentAnalysis",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      }
+     ]
+    },
+    {
+     "title": "Check",
+     "steps": [
+      {
+       "title": "Set confidence thresholds",
+       "why": "Send weak answers to a person",
+       "kind": "steps",
+       "do": [
+        "Read the confidence score on each result.",
+        "Choose a minimum score to match the risk of a mistake.",
+        "Review or reject anything below it."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-best-practices.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adapters",
+   "title": "Custom queries",
+   "sub": "Train query answers on your forms",
+   "intro": "An adapter teaches the Queries feature your own documents.",
+   "apis": [
+    "textract"
+   ],
+   "match": "Adapter",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Gather sample documents",
+       "why": "At least 5 to train and 5 to test",
+       "kind": "steps",
+       "do": [
+        "Try plain Queries first and note which answers are wrong.",
+        "Collect sample pages for a training set and a test set.",
+        "Upload them to an S3 bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Create the adapter",
+       "why": "Holds the versions you train",
+       "kind": "api",
+       "api": "textract",
+       "op": "CreateAdapter",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      },
+      {
+       "title": "Annotate the samples",
+       "why": "Show the right answer to each query",
+       "kind": "steps",
+       "do": [
+        "Open Custom Queries in the Textract console and choose your adapter.",
+        "Create the dataset, then add your queries.",
+        "Label each document, checking any automatic labels."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      },
+      {
+       "title": "Train a version",
+       "why": "Starts training on the dataset",
+       "kind": "api",
+       "api": "textract",
+       "op": "CreateAdapterVersion",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      },
+      {
+       "title": "Check the scores",
+       "why": "F1, precision and recall",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetAdapterVersion",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Analyse with the adapter",
+       "why": "Pass AdaptersConfig with the version",
+       "kind": "api",
+       "api": "textract",
+       "op": "AnalyzeDocument",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete old versions",
+       "why": "Keep only the ones you use",
+       "kind": "api",
+       "api": "textract",
+       "op": "DeleteAdapterVersion",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      },
+      {
+       "title": "Delete the adapter",
+       "why": "When you no longer need it",
+       "kind": "api",
+       "api": "textract",
+       "op": "DeleteAdapter",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/textract-adapters-tutorial.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expense",
+   "title": "Invoices and receipts",
+   "sub": "Expense fields and line items",
+   "intro": "Reads vendors, totals and line items from bills.",
+   "apis": [
+    "textract"
+   ],
+   "match": "Expense",
+   "groups": [
+    {
+     "title": "One page",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the Textract actions it will call.",
+        "If documents come from Amazon S3, allow it to read that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Analyse an invoice",
+       "why": "Fields come with standard types",
+       "kind": "api",
+       "api": "textract",
+       "op": "AnalyzeExpense",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Many pages",
+     "steps": [
+      {
+       "title": "Make the notice channel",
+       "why": "Needed for the SNS job notice",
+       "kind": "steps",
+       "do": [
+        "Create an SNS topic whose name starts with AmazonTextract, and an SQS queue subscribed to it.",
+        "Create an IAM service role that lets Textract publish to the topic."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async-roles.html"
+      },
+      {
+       "title": "Start the job",
+       "why": "For multipage files in S3",
+       "kind": "api",
+       "api": "textract",
+       "op": "StartExpenseAnalysis",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/async-analyzing-with-sqs.html"
+      },
+      {
+       "title": "Get the results",
+       "why": "After the completion notice",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetExpenseAnalysis",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/async-analyzing-with-sqs.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "identity",
+   "title": "Identity documents",
+   "sub": "US passports and driving licences",
+   "intro": "Reads ID documents into standard field names.",
+   "apis": [
+    "textract"
+   ],
+   "match": "AnalyzeID",
+   "groups": [
+    {
+     "title": "Read an ID",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the Textract actions it will call.",
+        "If documents come from Amazon S3, allow it to read that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Analyse the ID",
+       "why": "US documents; names are standardised",
+       "kind": "api",
+       "api": "textract",
+       "op": "AnalyzeID",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-identity.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect the result",
+     "steps": [
+      {
+       "title": "Guard the personal data",
+       "why": "The output holds identity details",
+       "kind": "steps",
+       "do": [
+        "Store results only if you need them, in an encrypted bucket.",
+        "Limit who can read them and set a lifecycle rule to delete them."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/data-protection.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lending",
+   "title": "Lending packages",
+   "sub": "Sort and read loan document pages",
+   "intro": "Classifies each page of a loan pack and extracts it.",
+   "apis": [
+    "textract"
+   ],
+   "match": "Lending",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Only the operations you use",
+       "kind": "steps",
+       "do": [
+        "Give your application role the Textract actions it will call.",
+        "If documents come from Amazon S3, allow it to read that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Make the notice channel",
+       "why": "Lending analysis runs as a job",
+       "kind": "steps",
+       "do": [
+        "Put the loan file in S3.",
+        "Create an SNS topic whose name starts with AmazonTextract, and a queue for it.",
+        "Create the IAM service role that lets Textract publish to the topic."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async-roles.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start lending analysis",
+       "why": "Pages are sorted, then extracted",
+       "kind": "api",
+       "api": "textract",
+       "op": "StartLendingAnalysis",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      },
+      {
+       "title": "Get the summary",
+       "why": "Which documents were found",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetLendingAnalysisSummary",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      },
+      {
+       "title": "Get page results",
+       "why": "The fields page by page",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetLendingAnalysis",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/api-async.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "title": "Textract Insights",
+   "sub": "Your own fields, with generative AI",
+   "intro": "Extracts the fields you define from mixed documents.",
+   "apis": [
+    "textract"
+   ],
+   "match": "Blueprint",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Pick a Region and buckets",
+       "why": "us-east-1 or us-west-2 only",
+       "kind": "steps",
+       "do": [
+        "Choose US East (N. Virginia) or US West (Oregon).",
+        "Create input and output buckets in that Region.",
+        "Processing may run in another Region in the same geography."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      },
+      {
+       "title": "Allow the caller",
+       "why": "Textract and S3 actions",
+       "kind": "steps",
+       "do": [
+        "Allow the project, blueprint and document insights actions you use.",
+        "Allow s3:GetObject on the input and s3:PutObject on the output.",
+        "With your own KMS key, also allow DescribeKey, GenerateDataKey and Decrypt."
+       ],
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      }
+     ]
+    },
+    {
+     "title": "Say what to extract",
+     "steps": [
+      {
+       "title": "Create a blueprint",
+       "why": "A JSON schema of the fields you want",
+       "kind": "api",
+       "api": "textract",
+       "op": "CreateBlueprint",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-creating-blueprints.html"
+      },
+      {
+       "title": "Publish a blueprint version",
+       "why": "So a project can pin to it",
+       "kind": "api",
+       "api": "textract",
+       "op": "CreateBlueprintVersion",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      },
+      {
+       "title": "Create a project",
+       "why": "Groups the blueprints and settings",
+       "kind": "api",
+       "api": "textract",
+       "op": "CreateProject",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start a job",
+       "why": "Splits, matches and extracts",
+       "kind": "api",
+       "api": "textract",
+       "op": "StartDocumentInsights",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      },
+      {
+       "title": "Get the job",
+       "why": "Check status, then read the output",
+       "kind": "api",
+       "api": "textract",
+       "op": "GetDocumentInsights",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the project",
+       "why": "Removes the settings you set up",
+       "kind": "api",
+       "api": "textract",
+       "op": "DeleteProject",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-prerequisites.html"
+      },
+      {
+       "title": "Delete the blueprint",
+       "why": "When no project needs it",
+       "kind": "api",
+       "api": "textract",
+       "op": "DeleteBlueprint",
+       "source": "https://docs.aws.amazon.com/textract/latest/dg/insights-creating-blueprints.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

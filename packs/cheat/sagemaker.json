@@ -1,0 +1,1187 @@
+{
+ "checked": "2026-12-23",
+ "sheets": [
+  {
+   "id": "sm-studio",
+   "over": "Amazon SageMaker AI cheat sheet",
+   "title": "Studio and spaces",
+   "intro": "The web-based environment for ML work, organised into domains, users and spaces.",
+   "chapters": [
+    "s-domain",
+    "s-studio",
+    "s-spaces",
+    "s-idle",
+    "s-lcc",
+    "s-jupyterlab",
+    "s-codeeditor",
+    "s-remote"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "How it is organised",
+     "items": [
+      {
+       "term": "Domain",
+       "text": "Holds users, an EFS volume and security, application and VPC settings. An account can have several.",
+       "src": [
+        "domain-1",
+        "domain-3"
+       ]
+      },
+      {
+       "term": "User profile",
+       "text": "One user within a domain.",
+       "src": [
+        "domain-4"
+       ]
+      },
+      {
+       "term": "Space",
+       "text": "Storage and compute for an app: private to one user, or shared with the whole domain.",
+       "src": [
+        "spaces-1",
+        "spaces-3",
+        "spaces-4"
+       ]
+      },
+      {
+       "term": "IDEs",
+       "text": "JupyterLab, Code Editor (based on Code-OSS) and RStudio.",
+       "src": [
+        "studio-2",
+        "codeeditor-1"
+       ]
+      },
+      {
+       "term": "Remote IDE",
+       "text": "Connect VS Code, Kiro or Cursor on your machine to a space.",
+       "src": [
+        "remote-1",
+        "remote-2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Automation and cost",
+     "items": [
+      {
+       "term": "Idle shutdown",
+       "text": "Stops idle JupyterLab and Code Editor apps. The user profile setting wins over the domain.",
+       "src": [
+        "idle-1",
+        "idle-2",
+        "idle-3"
+       ]
+      },
+      {
+       "term": "Lifecycle scripts",
+       "text": "Built-in (administrator, always runs) then default (user can change).",
+       "src": [
+        "lcc-3",
+        "lcc-4",
+        "lcc-5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Studio Classic is for existing workloads only: you cannot create new applications",
+       "src": [
+        "studio-9"
+       ]
+      },
+      {
+       "text": "Idle shutdown needs SageMaker Distribution image 2.0 or newer",
+       "src": [
+        "idle-4"
+       ]
+      },
+      {
+       "text": "Remote access needs at least 8 GB memory, so ml.t3.medium is not supported",
+       "src": [
+        "remote-7"
+       ]
+      },
+      {
+       "text": "Stop a Code Editor space before changing its instance type",
+       "src": [
+        "codeeditor-7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sm-training",
+   "over": "Amazon SageMaker AI cheat sheet",
+   "title": "Training",
+   "intro": "Managed training jobs: SageMaker AI sets up and runs the infrastructure.",
+   "chapters": [
+    "s-training-jobs",
+    "s-data-input",
+    "s-spot",
+    "s-checkpoints",
+    "s-warm-pools",
+    "s-distributed",
+    "s-training-plans",
+    "s-tuning"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Input modes",
+     "items": [
+      {
+       "term": "File (default)",
+       "text": "Downloads the whole dataset before training.",
+       "src": [
+        "data-input-2"
+       ]
+      },
+      {
+       "term": "Fast file",
+       "text": "Streams S3 objects on demand; S3 prefixes only.",
+       "src": [
+        "data-input-4",
+        "data-input-5"
+       ]
+      },
+      {
+       "term": "FSx for Lustre / EFS",
+       "text": "File systems as the source; the job must use a VPC.",
+       "src": [
+        "data-input-1",
+        "data-input-7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Cost and speed",
+     "items": [
+      {
+       "term": "Managed Spot",
+       "text": "Up to 90% cheaper than on-demand; it waits rather than falling back to on-demand.",
+       "src": [
+        "spot-1",
+        "spot-4"
+       ]
+      },
+      {
+       "term": "Checkpoints",
+       "text": "The local folder (default /opt/ml/checkpoints) syncs to S3, so a job can resume.",
+       "src": [
+        "checkpoints-1",
+        "checkpoints-2",
+        "spot-6"
+       ]
+      },
+      {
+       "term": "Warm pools",
+       "text": "Keep infrastructure after a job so a matching one starts faster. Billable.",
+       "src": [
+        "warm-pools-1",
+        "warm-pools-3"
+       ]
+      },
+      {
+       "term": "Training plans",
+       "text": "Reserve GPU or Trainium capacity up to 8 weeks ahead.",
+       "src": [
+        "training-plans-1",
+        "training-plans-3"
+       ]
+      },
+      {
+       "term": "Data parallelism",
+       "text": "Splits the data across GPUs, each with a copy of the model.",
+       "src": [
+        "distributed-3"
+       ]
+      },
+      {
+       "term": "Tuning",
+       "text": "Many jobs over hyperparameter ranges: grid, random, Bayesian or Hyperband.",
+       "src": [
+        "tuning-1",
+        "tuning-2",
+        "tuning-3",
+        "tuning-4",
+        "tuning-9"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "28 days",
+       "label": "longest a warm pool serves matching jobs",
+       "src": [
+        "warm-pools-5"
+       ]
+      },
+      {
+       "value": "3,600 s",
+       "label": "maximum Spot wait for built-in and marketplace algorithms that do not checkpoint",
+       "src": [
+        "spot-7"
+       ]
+      },
+      {
+       "value": "56 days",
+       "label": "furthest ahead to reserve a plan",
+       "src": [
+        "training-plans-3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Warm pools cannot be used with Spot or heterogeneous clusters",
+       "src": [
+        "warm-pools-7"
+       ]
+      },
+      {
+       "text": "Deleting a checkpoint in the container deletes it in S3 too",
+       "src": [
+        "checkpoints-5"
+       ]
+      },
+      {
+       "text": "Training plan purchases cannot be cancelled",
+       "src": [
+        "training-plans-9"
+       ]
+      },
+      {
+       "text": "With Hyperband internal early stopping, set TrainingJobEarlyStoppingType to Off",
+       "src": [
+        "tuning-11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sm-hyperpod",
+   "over": "Amazon SageMaker AI cheat sheet",
+   "title": "HyperPod",
+   "intro": "Resilient, persistent clusters for large model development.",
+   "chapters": [
+    "s-hyperpod",
+    "s-hyperpod-slurm",
+    "s-hyperpod-eks",
+    "s-task-governance",
+    "s-recipes",
+    "s-checkpointless",
+    "s-elastic"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Orchestrator",
+       "text": "Slurm or Amazon EKS.",
+       "src": [
+        "hyperpod-3"
+       ]
+      },
+      {
+       "term": "Resilience",
+       "text": "Detects and replaces faulty accelerator hardware automatically.",
+       "src": [
+        "hyperpod-2"
+       ]
+      },
+      {
+       "term": "Task governance (EKS)",
+       "text": "Shares compute across teams with priorities, quotas, lending and borrowing.",
+       "src": [
+        "task-governance-1",
+        "task-governance-2"
+       ]
+      },
+      {
+       "term": "Recipes",
+       "text": "Preconfigured training stacks for public models such as Llama, Mistral and DeepSeek.",
+       "src": [
+        "recipes-1",
+        "recipes-2"
+       ]
+      },
+      {
+       "term": "Checkpointless training",
+       "text": "Faster fault recovery, for NeMo-supported models on EKS.",
+       "src": [
+        "checkpointless-1",
+        "checkpointless-2",
+        "checkpointless-3"
+       ]
+      },
+      {
+       "term": "Elastic training (EKS)",
+       "text": "Jobs scale up and down with available capacity and priority.",
+       "src": [
+        "elastic-1",
+        "elastic-4",
+        "elastic-5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "With node recovery set to None, faulty instances are labelled but not repaired",
+       "src": [
+        "hyperpod-slurm-4",
+        "hyperpod-slurm-5"
+       ]
+      },
+      {
+       "text": "Unless you forbid it, Slurm auto-resume can requeue a job on GRES nodes from the beginning",
+       "src": [
+        "hyperpod-slurm-8"
+       ]
+      },
+      {
+       "text": "Work on borrowed capacity can be preempted",
+       "src": [
+        "task-governance-5"
+       ]
+      },
+      {
+       "text": "Elastic training does not work with checkpointless training, managed tiered checkpointing or Spot",
+       "src": [
+        "elastic-7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sm-inference",
+   "over": "Amazon SageMaker AI cheat sheet",
+   "title": "Inference and deployment",
+   "intro": "Four ways to get predictions, plus safe ways to change what is serving.",
+   "chapters": [
+    "s-inference-options",
+    "s-realtime",
+    "s-inference-components",
+    "s-scale-zero",
+    "s-autoscaling",
+    "s-serverless",
+    "s-async",
+    "s-batch",
+    "s-mme",
+    "s-bluegreen",
+    "s-shadow"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Which option",
+     "items": [
+      {
+       "term": "Real-time",
+       "text": "Low latency or high throughput, on a persistent endpoint.",
+       "src": [
+        "inference-options-1"
+       ]
+      },
+      {
+       "term": "Serverless",
+       "text": "Intermittent traffic; on-demand has no idle charge (Provisioned Concurrency keeps capacity warm).",
+       "src": [
+        "inference-options-3",
+        "serverless-6"
+       ]
+      },
+      {
+       "term": "Asynchronous",
+       "text": "Queued requests for large payloads; can scale to zero.",
+       "src": [
+        "async-1",
+        "async-3"
+       ]
+      },
+      {
+       "term": "Batch transform",
+       "text": "Offline processing with no persistent endpoint.",
+       "src": [
+        "batch-1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Sharing and changing",
+     "items": [
+      {
+       "term": "Inference components",
+       "text": "Several models on one endpoint, each with its own resources and copies.",
+       "src": [
+        "inference-components-2",
+        "inference-components-3"
+       ]
+      },
+      {
+       "term": "Multi-model endpoint",
+       "text": "Many models on one fleet and container, loaded when invoked.",
+       "src": [
+        "mme-1",
+        "mme-2"
+       ]
+      },
+      {
+       "term": "Blue/green",
+       "text": "New fleet, traffic shifts all at once, canary or linear; alarms roll it back.",
+       "src": [
+        "bluegreen-2",
+        "bluegreen-3",
+        "bluegreen-4"
+       ]
+      },
+      {
+       "term": "Shadow test",
+       "text": "Copies requests to a new variant; callers only see production responses.",
+       "src": [
+        "shadow-2",
+        "shadow-3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "25 MB",
+       "label": "real-time payload",
+       "src": [
+        "inference-options-2"
+       ]
+      },
+      {
+       "value": "60 s / 8 min",
+       "label": "real-time response: regular / streaming",
+       "src": [
+        "realtime-7"
+       ]
+      },
+      {
+       "value": "4 MB / 60 s",
+       "label": "serverless payload / processing",
+       "src": [
+        "inference-options-4"
+       ]
+      },
+      {
+       "value": "1 GB / 1 h",
+       "label": "asynchronous payload / processing",
+       "src": [
+        "async-2"
+       ]
+      },
+      {
+       "value": "200",
+       "label": "serverless concurrency per endpoint",
+       "src": [
+        "serverless-3"
+       ]
+      },
+      {
+       "value": "100 MB",
+       "label": "largest batch transform payload",
+       "src": [
+        "batch-5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Serverless has no GPUs, VPC configuration, multi-model endpoints or data capture",
+       "src": [
+        "serverless-7"
+       ]
+      },
+      {
+       "text": "A real-time endpoint can scale to zero instances only with inference components; calls fail while it starts",
+       "src": [
+        "inference-components-7",
+        "scale-zero-5"
+       ]
+      },
+      {
+       "text": "Multi-stage blue/green bills both fleets for the whole update",
+       "src": [
+        "bluegreen-7"
+       ]
+      },
+      {
+       "text": "Shadow tests are not available for serverless, asynchronous or multi-model endpoints",
+       "src": [
+        "shadow-6",
+        "shadow-7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sm-featurestore",
+   "over": "Amazon SageMaker AI cheat sheet",
+   "title": "Feature Store",
+   "intro": "Create, store and share ML features.",
+   "chapters": [
+    "s-feature-store",
+    "s-fs-stores",
+    "sm-fs-ingest",
+    "sm-fs-ttl",
+    "sm-fs-sharing"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Feature group",
+       "text": "Like a table: features are columns and each row has an identifier.",
+       "src": [
+        "feature-store-2"
+       ]
+      },
+      {
+       "term": "Online store",
+       "text": "Latest record only, for real-time lookups.",
+       "src": [
+        "feature-store-4",
+        "fsingest3"
+       ]
+      },
+      {
+       "term": "Offline store",
+       "text": "All history, in your S3 bucket, for training and batch.",
+       "src": [
+        "feature-store-5",
+        "fsingest2"
+       ]
+      },
+      {
+       "term": "PutRecord",
+       "text": "The single ingestion API call, for streaming or batch.",
+       "src": [
+        "fsingest4"
+       ]
+      },
+      {
+       "term": "Online types",
+       "text": "Standard (default), Standard_V2 (partial updates) and InMemory.",
+       "src": [
+        "fs-stores-1",
+        "fs-stores-2"
+       ]
+      },
+      {
+       "term": "TTL",
+       "text": "Hard deletes online records after a set time; they are added to the offline store, where there is one.",
+       "src": [
+        "fsttl1",
+        "fsttl4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Moving from Standard to Standard_V2 cannot be reversed",
+       "src": [
+        "fs-stores-3"
+       ]
+      },
+      {
+       "text": "InMemory does not currently support an offline store",
+       "src": [
+        "fs-stores-5"
+       ]
+      },
+      {
+       "text": "TTL deletion typically takes a few days after expiry",
+       "src": [
+        "fsttl7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sm-mlops",
+   "over": "Amazon SageMaker AI cheat sheet",
+   "title": "Pipelines and MLOps",
+   "intro": "Automate, version, approve and track models.",
+   "chapters": [
+    "s-pipelines",
+    "s-step-caching",
+    "s-registry",
+    "s-staging",
+    "s-lineage",
+    "s-projects",
+    "s-model-monitor",
+    "s-clarify",
+    "s-model-cards",
+    "s-mlflow"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Pipelines",
+       "text": "Steps in a directed acyclic graph; a condition step can stop a weak model.",
+       "src": [
+        "pipelines-1",
+        "pipelines-4"
+       ]
+      },
+      {
+       "term": "Step caching",
+       "text": "Reuses earlier output when inputs match. Off by default.",
+       "src": [
+        "step-caching-1",
+        "step-caching-2"
+       ]
+      },
+      {
+       "term": "Model Registry",
+       "text": "Model groups hold versions with an approval status.",
+       "src": [
+        "registry-2",
+        "registry-4"
+       ]
+      },
+      {
+       "term": "Lineage",
+       "text": "What data and jobs produced a model.",
+       "src": [
+        "lineage-1",
+        "lineage-4"
+       ]
+      },
+      {
+       "term": "Model Cards",
+       "text": "Model details, risk rating and intended use, for governance.",
+       "src": [
+        "model-cards-1",
+        "model-cards-2"
+       ]
+      },
+      {
+       "term": "Managed MLflow",
+       "text": "Experiment tracking and tracing; MLflow Apps are preferred over tracking servers.",
+       "src": [
+        "mlflow-1",
+        "mlflow-2",
+        "mlflow-3"
+       ]
+      },
+      {
+       "term": "Projects",
+       "text": "Standard environments and CI/CD templates.",
+       "src": [
+        "projects-1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Model Monitor and Clarify are closed to new customers",
+       "src": [
+        "model-monitor-1",
+        "clarify-1"
+       ]
+      },
+      {
+       "text": "Step caching works within one pipeline only and never reuses failed runs",
+       "src": [
+        "step-caching-4",
+        "step-caching-6"
+       ]
+      },
+      {
+       "text": "Project templates using CodeCommit are not supported",
+       "src": [
+        "projects-5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us-domains",
+   "over": "SageMaker Unified Studio cheat sheet",
+   "title": "Domains and projects",
+   "intro": "One place for data, analytics and AI work, organised into domains and projects.",
+   "chapters": [
+    "u-what",
+    "u-domains",
+    "u-projects",
+    "u-profiles",
+    "u-tooling",
+    "u-members",
+    "u-units"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Domain",
+       "text": "Connects assets, users and projects. Identity Center-based or IAM-based.",
+       "src": [
+        "do1",
+        "do2"
+       ]
+      },
+      {
+       "term": "Project",
+       "text": "Where people collaborate on a use case.",
+       "src": [
+        "pr1"
+       ]
+      },
+      {
+       "term": "Blueprint",
+       "text": "Defines the tools and services a project can use.",
+       "src": [
+        "pp1"
+       ]
+      },
+      {
+       "term": "Project profile",
+       "text": "A collection of blueprints used to create projects.",
+       "src": [
+        "pp2"
+       ]
+      },
+      {
+       "term": "Tooling environment",
+       "text": "Deployed first in every project: S3 storage, execution role, default connections.",
+       "src": [
+        "to1",
+        "to2"
+       ]
+      },
+      {
+       "term": "Designation",
+       "text": "What a member can do in the project: Owner and Contributor are managed.",
+       "src": [
+        "me1",
+        "me2"
+       ]
+      },
+      {
+       "term": "Domain unit",
+       "text": "Groups assets and permissions by business unit.",
+       "src": [
+        "du1",
+        "du3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "1",
+       "label": "IAM-based domain per account (AWS pages differ on whether also per Region)",
+       "src": [
+        "do6"
+       ]
+      },
+      {
+       "value": "100 / 20",
+       "label": "user / group profiles per project",
+       "src": [
+        "me8"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "A project name cannot be changed",
+       "src": [
+        "pr4"
+       ]
+      },
+      {
+       "text": "In IAM-based domains without trusted identity propagation, all members of a project share the same data and compute access",
+       "src": [
+        "pr8"
+       ]
+      },
+      {
+       "text": "Designations control project actions, not data access (query editor data operations follow the project role)",
+       "src": [
+        "me5"
+       ]
+      },
+      {
+       "text": "A third-party Git connection gives every sign-in user of any domain in the account read and write to all its repositories",
+       "src": [
+        "pr9"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us-catalog",
+   "over": "SageMaker Unified Studio cheat sheet",
+   "title": "Catalog and sharing",
+   "intro": "Publish data so others can find it, and control who gets it.",
+   "chapters": [
+    "u-inventory",
+    "u-curate",
+    "u-subscribe",
+    "u-products",
+    "u-lineage",
+    "u-quality"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "From data to access",
+     "items": [
+      {
+       "term": "Inventory asset",
+       "text": "Visible only to the project that brought it in.",
+       "src": [
+        "iv1"
+       ]
+      },
+      {
+       "term": "Publish",
+       "text": "Makes it searchable by other domain users; publish again after changes.",
+       "src": [
+        "iv2",
+        "iv5"
+       ]
+      },
+      {
+       "term": "Subscribe",
+       "text": "Request access; an approver accepts or rejects.",
+       "src": [
+        "su1"
+       ]
+      },
+      {
+       "term": "Managed assets",
+       "text": "Lake Formation-managed Glue tables, Glue views, and Redshift tables and views: access is granted on approval.",
+       "src": [
+        "su3",
+        "su4"
+       ]
+      },
+      {
+       "term": "Unmanaged assets",
+       "text": "Approval raises an EventBridge event; you create the grant.",
+       "src": [
+        "su5"
+       ]
+      },
+      {
+       "term": "Data product",
+       "text": "Related assets packaged behind a single request.",
+       "src": [
+        "dp1",
+        "dp4"
+       ]
+      },
+      {
+       "term": "Lineage and quality",
+       "text": "OpenLineage-compatible lineage; quality rules written in DQDL.",
+       "src": [
+        "ln1",
+        "dq1",
+        "dq2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "AI-generated metadata you neither accept nor reject is not published",
+       "src": [
+        "cu10"
+       ]
+      },
+      {
+       "text": "Jobs run from the AWS Glue console do not publish lineage automatically",
+       "src": [
+        "ln6"
+       ]
+      },
+      {
+       "text": "A Quick dashboard in a data product must be shared separately",
+       "src": [
+        "dp6"
+       ]
+      },
+      {
+       "text": "Cross-Region subscriptions do not support opt-in Regions",
+       "src": [
+        "su9"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us-data",
+   "over": "SageMaker Unified Studio cheat sheet",
+   "title": "Lakehouse and data",
+   "intro": "One view over S3 data lakes, Redshift warehouses and other sources.",
+   "chapters": [
+    "u-lakehouse",
+    "u-s3tables",
+    "u-connections",
+    "u-federated",
+    "u-zeroetl",
+    "u-query"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Lakehouse",
+       "text": "Unifies S3 and Redshift, Iceberg compatible, on Glue Data Catalog and Lake Formation.",
+       "src": [
+        "lh1",
+        "lh2",
+        "lh7"
+       ]
+      },
+      {
+       "term": "Catalogs",
+       "text": "Federated mounts existing sources; managed is one you create.",
+       "src": [
+        "lh5"
+       ]
+      },
+      {
+       "term": "S3 Tables",
+       "text": "Table buckets with built-in Iceberg support.",
+       "src": [
+        "st1"
+       ]
+      },
+      {
+       "term": "Connections",
+       "text": "Per project, shared by its notebooks.",
+       "src": [
+        "cn1"
+       ]
+      },
+      {
+       "term": "Federated queries",
+       "text": "SQL over external sources without moving data.",
+       "src": [
+        "fq1",
+        "fq2"
+       ]
+      },
+      {
+       "term": "Zero-ETL",
+       "text": "Replicates operational and application data in near real time.",
+       "src": [
+        "ze1",
+        "ze2"
+       ]
+      },
+      {
+       "term": "Query editor",
+       "text": "SQL with Athena or Redshift.",
+       "src": [
+        "qe1",
+        "qe2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "In the studio, S3 tables can be created only with Athena or Spark",
+       "src": [
+        "st6"
+       ]
+      },
+      {
+       "text": "Use lowercase database, table and column names",
+       "src": [
+        "cn6"
+       ]
+      },
+      {
+       "text": "Members of a project share its role and source access: give other personas a separate project",
+       "src": [
+        "fq8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us-compute",
+   "over": "SageMaker Unified Studio cheat sheet",
+   "title": "Notebooks and jobs",
+   "intro": "Run SQL, Python and Spark interactively, on a schedule or as workflows.",
+   "chapters": [
+    "u-notebooks",
+    "u-sched",
+    "u-spark",
+    "u-agent",
+    "u-visualetl",
+    "u-jobs",
+    "u-workflows"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Notebooks",
+       "text": "SQL, Python and natural language in one place.",
+       "src": [
+        "nb1"
+       ]
+      },
+      {
+       "term": "Spark runtimes",
+       "text": "Athena for Apache Spark (default), Glue, EMR Serverless, EMR on EC2 and EMR on EKS (Identity Center domains only).",
+       "src": [
+        "nb3",
+        "sp2",
+        "sp10"
+       ]
+      },
+      {
+       "term": "Data Agent",
+       "text": "Helps write code and fix errors; does not generate code for tables you cannot access.",
+       "src": [
+        "ag1",
+        "ag4"
+       ]
+      },
+      {
+       "term": "Visual ETL",
+       "text": "Drag-and-drop data flows.",
+       "src": [
+        "ve1"
+       ]
+      },
+      {
+       "term": "Scheduled runs",
+       "text": "Use separate compute; 60 minute default timeout.",
+       "src": [
+        "sc1",
+        "sc4"
+       ]
+      },
+      {
+       "term": "Workflows",
+       "text": "Apache Airflow, serverless or provisioned; IAM domains only serverless.",
+       "src": [
+        "wf1",
+        "wf2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Athena for Apache Spark does not support VPC",
+       "src": [
+        "nb5"
+       ]
+      },
+      {
+       "text": "Switching Spark runtime restarts the session and loses state",
+       "src": [
+        "sp6"
+       ]
+      },
+      {
+       "text": "In notebooks, the Data Agent may send prompts, code context and catalog metadata to another Region",
+       "src": [
+        "ag8"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

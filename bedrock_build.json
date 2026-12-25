@@ -1481,7 +1481,7 @@
      [
       "Permissions, storage and quotas",
       [
-       "Target models are invoked with your own caller credentials, so your IAM identity needs permission to invoke each one. It also needs access to the Amazon S3 data, and the bucket must be in the same Region as the job. Cross-Region inference may be used for evaluation and rewriting: European Regions use EU profiles, while jobs in Mumbai, S\u00e3o Paulo, Seoul and Singapore may use global cross-Region inference.",
+       "Target models are invoked with your own caller credentials, so your IAM identity needs permission to invoke each one. It also needs access to the Amazon S3 data, and the bucket must be in the same Region as the job. Cross-Region inference may be used for evaluation and rewriting: European Regions use EU profiles, while jobs in Mumbai, São Paulo, Seoul and Singapore may use global cross-Region inference.",
        "The service is offered in a specific list of Regions. Quotas include 20 concurrent jobs per account per Region and an input file of up to 50 MB."
       ]
      ],
@@ -2156,7 +2156,7 @@
       "Sharing with another account",
       [
        "A model is initially available only in the account and Region where it was created. Sharing uses AWS Organizations and AWS Resource Access Manager, and both accounts must belong to the organisation. The recipient must copy a shared model to a Region before using it.",
-       "The table of shareable models lists only Titan Multimodal Embeddings G1 and Claude 3 Haiku, each from specific Regions."
+       "Only Titan Multimodal Embeddings G1 and Claude 3 Haiku can be shared, each from specific Regions."
       ]
      ],
      [
@@ -2346,6 +2346,12 @@
        "Amazon Bedrock sets the number of Custom Model Units that one copy of your model needs when you import it, and scales the number of copies with demand. Cost depends on the running copies, the units per copy and the rate per unit, billed in 5-minute windows from the first successful inference call.",
        "By default, an account can have 3 imported models, which is adjustable, and 1 import job running at a time, which is not. Import jobs can be encrypted with AWS KMS and protected with a VPC."
       ]
+     ],
+     [
+      "Customisation patterns and the full architecture list",
+      [
+       "Three patterns are supported: a Fine-tuned model (weights changed with your data, base configuration kept), Adaptation (to a new domain or language, often changing the vocabulary) and Pretrained from scratch (weights, vocabulary and configuration such as layers or context length can change). The supported architectures are Mistral, Mixtral, Flan, Llama 2, Llama3, Llama3.1, Llama3.2, Llama 3.3, Mllama, GPTBigCode, Qwen2, Qwen2.5, Qwen2-VL, Qwen2.5-VL, Qwen3 and GPT-OSS (20B and 120B). GPT-OSS is supported only in US East (N. Virginia). For Qwen3, only Qwen3ForCausalLM and Qwen3MoeForCausalLM are supported."
+      ]
      ]
     ],
     "recap": [
@@ -2356,7 +2362,8 @@
     "links": {
      "What Custom Model Import is for": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
      "Model requirements": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
-     "Invoking an imported model": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html"
+     "Invoking an imported model": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "Customisation patterns and the full architecture list": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
@@ -2707,7 +2714,7 @@
      "id": "bd3",
      "text": "Custom output uses a blueprint and is for documents, audio and images only.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-how-it-works.html",
-     "evidence": "Custom output** \u2013 For documents, audio,and images only"
+     "evidence": "Custom output** – For documents, audio,and images only"
     },
     {
      "id": "bd4",
@@ -2819,7 +2826,7 @@
       "Processing with the API",
       [
        "The usual workflow is to create a project, invoke the analysis and retrieve the results. InvokeDataAutomationAsync processes files from Amazon S3 and returns an invocationArn for tracking the job.",
-       "The synchronous InvokeDataAutomation operation returns results in the response. The documentation is inconsistent about documents here: the API usage page states that this operation supports only images, yet the limits page also lists requirements for synchronous documents."
+       "The synchronous InvokeDataAutomation operation returns results in the response. Test document input before you rely on it: this operation may accept only images."
       ]
      ],
      [
@@ -2996,6 +3003,12 @@
        "Blueprint instruction optimization, available for documents, refines field descriptions using example documents, 3 to 10 being recommended, and the values you expect from them. No model training is involved, but optimization runs incur inference costs.",
        "For audio and video, a Data Automation Library holds custom vocabulary, such as specialist terms, that you associate with a project. Libraries are available in US East (N. Virginia), US West (Oregon), Europe (Ireland, London and Frankfurt) and Asia Pacific (Mumbai and Sydney)."
       ]
+     ],
+     [
+      "What a blueprint field contains",
+      [
+       "A blueprint has explicit extractions, for information clearly stated in the document, and implicit ones, for values that must be transformed, such as removing dashes from a social security number. Each field has a Field name (no forward slashes), a Description of up to 300 characters, the Results, a Type (string, number, boolean, array of strings or array of numbers), a Confidence score (not returned for audio or image blueprints), the Extraction Types (explicit or inferred) and the Page Number. Audio and video blueprints return no page number. A table field can have up to 15 subfields, and groups organise several results in one place."
+      ]
      ]
     ],
     "recap": [
@@ -3006,7 +3019,8 @@
     "links": {
      "Projects": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html",
      "Blueprints": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html",
-     "Document splitting": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-document-splitting.html"
+     "Document splitting": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-document-splitting.html",
+     "What a blueprint field contains": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html",
@@ -3135,7 +3149,7 @@
      [
       "File limits",
       [
-       "Bedrock Data Automation accepts files only within set limits. Through the API, documents for asynchronous processing can be up to 500 MB. The limits page gives 50 MB and 10 pages for synchronous documents, although the API usage page says the synchronous operation processes only images.",
+       "Bedrock Data Automation accepts files only within set limits. Through the API, documents for asynchronous processing can be up to 500 MB. Synchronous processing is limited to 50 MB and 10 pages, and may accept only images.",
        "Images are limited to 5 MB, and video to 240 minutes and 10240 MB. Password-protected PDFs and vertical text are not supported. The listed input languages for documents are English, German, Spanish, French, Italian and Portuguese.",
        "A PDF page can measure at most 40 inches and 9000 points in height and width, and text must be at least 15 pixels high to be detected."
       ]
@@ -3383,7 +3397,7 @@
      "id": "se5",
      "text": "A session allows 1000 invocation steps, each up to 50 MB.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html",
-     "evidence": "across all invocations \u2013 1000"
+     "evidence": "across all invocations – 1000"
     },
     {
      "id": "se6",
@@ -3841,6 +3855,18 @@
       [
        "A limit caps spend or request rate, with a separate balance, called a bucket, for each distinct value of its grouping keys, such as each caller. An account can have 10 gateways in each Region, and this quota is not adjustable. A policy document can hold up to 256 KiB of text."
       ]
+     ],
+     [
+      "Gateway and version quotas",
+      [
+       "A Gateway name is 1 to 30 ASCII letters and digits with single hyphens between them, and need not be unique. A Gateway description is up to 200 characters and a Policy version description 1 to 200. Log destinations per gateway is 1. Each gateway retains up to 1,000 policy versions, including FAILED ones. None of these is adjustable; a dry run does not count towards the version quota."
+      ]
+     ],
+     [
+      "Policy document limits",
+      [
+       "Authorizers: 1, with 5 Identity labels per authorizer. Resource providers: 8. Rate cards named across a policy's models: 8. Target filtering nodes: 128. Limits: 100, with 100 Entries per limit and 8 group_by keys per limit. Caps across all limits: 100. Routing rules, all types together: 32, with 7 to entries in a failover or circuit_breaker rule and 2 Retries per retry entry. Key length, anywhere in the document: 400 characters. Findings returned per list (errors, warnings): 100. Matching work for one request: 16,384 units, an estimate of the cost of comparing a request with the policy; a policy over it is refused when the version is created or dry-run."
+      ]
      ]
     ],
     "recap": [
@@ -3848,7 +3874,10 @@
      "Only requests sent to the gateway path are governed",
      "If limits cannot be checked, the request is refused with 503"
     ],
-    "links": {},
+    "links": {
+     "Gateway and version quotas": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-quotas.html",
+     "Policy document limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-quotas.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-quotas.html"
@@ -4140,7 +4169,7 @@
      [
       "Options and pricing",
       [
-       "You can filter results by domain and pass the user's location. The listed languages are English, Spanish, French, German, Italian and Japanese. Charges are listed on the Amazon Bedrock pricing page."
+       "You can filter results by domain and pass the user's location. The listed languages are English, Spanish, French, German, Italian and Japanese. Amazon Bedrock pricing sets the charges."
       ]
      ]
     ],
@@ -4454,6 +4483,12 @@
       [
        "If the response reaches the token limit first, the JSON is incomplete, so allow enough output tokens. On Anthropic models, structured outputs cannot be combined with citations; such a request returns a 400 error."
       ]
+     ],
+     [
+      "What a schema can use",
+      [
+       "Supported JSON Schema Draft 2020-12 features are: All basic types (object, array, string, integer, number, boolean, null); enum of strings, numbers, booleans or nulls; const, anyOf and allOf (with limitations); internal $ref, $defs and definitions; String formats (date-time, time, date, duration, email, hostname, uri, ipv4, ipv6, uuid); pattern without lookaround or backreferences; and array minItems of 0 or 1 only. The default keyword is accepted but not enforced."
+      ]
      ]
     ],
     "recap": [
@@ -4461,7 +4496,9 @@
      "A new schema can take about 90 seconds, then is cached for 24 hours",
      "Set additionalProperties to false on every object"
     ],
-    "links": {},
+    "links": {
+     "What a schema can use": "https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html"
     ]
@@ -4755,6 +4792,12 @@
        "Claude Managed Agents can record each turn, model request and tool call as a trace. You turn traces on per Amazon Bedrock project. They go to AWS X-Ray, and you view them in CloudWatch. CloudWatch Transaction Search must be enabled once in each account and Region, and sessions that ran earlier have no traces.",
        "Traces are charged at CloudWatch pricing."
       ]
+     ],
+     [
+      "Claude Managed Agents: the caller's IAM actions",
+      [
+       "Every route has its own action, named bedrock:<Verb>Anthropic<Noun> (tagging uses the shared Bedrock actions), covering Agents, Sessions, Events, Threads, Memory stores, Memories, the Tool runner and Projects (where the Encryption configuration is put and read). bedrock:*Anthropic* grants them all, plus any current or future Bedrock action containing Anthropic, and verb wildcards such as bedrock:Get* or bedrock:Create* grant the matching ones, so use explicit actions to limit access. Grant CreateAnthropicSessionConnection to the tool runner's role only. A Self-hosted environment is named by its exact ARN when a session is created."
+      ]
      ]
     ],
     "recap": [
@@ -4762,7 +4805,9 @@
      "Sign with IAM role credentials; no per-user isolation in preview",
      "Claude agent traces are enabled per project and viewed in CloudWatch"
     ],
-    "links": {},
+    "links": {
+     "Claude Managed Agents: the caller's IAM actions": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-security.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html",
@@ -5668,6 +5713,12 @@
       [
        "BMA is available in Mumbai, N. Virginia, Ohio and Oregon. During the preview there is no additional charge for BMA itself; you pay for model inference and for the AWS resources that you use."
       ]
+     ],
+     [
+      "Where each part runs",
+      [
+       "The API and agent loop, model inference and Session history (items and events) stay in Amazon Bedrock; history is kept until you delete the session. Items are the durable record and events stream progress. Commands and files, Skills and STDIO MCP tools run in your execution environment, while Gateway MCP tools run through your AgentCore Gateway, called as the session role with bedrock-agentcore:InvokeGateway. Deleting a session does not delete files that the agent wrote to your S3 buckets, repositories or machines."
+      ]
      ]
     ],
     "recap": [
@@ -5675,7 +5726,9 @@
      "Tools run on AgentCore Runtime, your own machine or not at all",
      "Model-run commands can use whatever the exec server can reach"
     ],
-    "links": {},
+    "links": {
+     "Where each part runs": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html"
@@ -5835,6 +5888,12 @@
        "The tool runner executes each command without a sandbox around it, so the command can read its files, reach its network and use its credentials. On AgentCore Runtime this includes the role credentials and, in public network mode, any internet host.",
        "A project does not separate AgentCore Runtimes. If the caller and the session role are permitted to use a runtime in the same account and Region, a session can run on it whichever project the session belongs to."
       ]
+     ],
+     [
+      "More preview boundaries",
+      [
+       "Where tools run: an AgentCore Runtime in your account or a tool runner you start; there is no environments API. Skills are folders in the tool runner, and Anthropic's skills API is not available. Files and vaults: there is no files API and no vaults, so keep files in Amazon S3 and tool credentials in AWS Secrets Manager. Session resources are named only when the session is created. JWT and on-behalf-of identity is in private preview only. In Coordinator sessions, a session can go idle with requires_action for a tool call that was already allowed, then resume by itself. Idempotency: creates are not idempotent, so list agents or sessions before retrying."
+      ]
      ]
     ],
     "recap": [
@@ -5842,7 +5901,9 @@
      "No user isolation within a project",
      "Commands run unsandboxed, with the tool runner's credentials"
     ],
-    "links": {},
+    "links": {
+     "More preview boundaries": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html",

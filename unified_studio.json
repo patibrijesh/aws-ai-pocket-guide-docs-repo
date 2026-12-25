@@ -748,6 +748,12 @@
        "After registering and enabling the blueprint, you add it to a project profile and create projects from that profile. Set the profile status to enabled, because new profiles start disabled.",
        "Projects that use such a profile can be created only through the API, not in the SageMaker user interface."
       ]
+     ],
+     [
+      "Default connection names",
+      [
+       "Names in IAM-based domains, then Identity Center-based domains. Athena (Spark): serverless.spark in both. Athena (SQL): default.sql; project.athena. S3 default folder: default.s3_project; project.s3_default_folder. S3 root: default.s3; none. S3 shared folder: default.s3_shared in both. Glue (Spark): default.spark; project.spark.compatibility and project.spark.fineGrained. IAM: default.iam; project.iam. Data catalogue: default.catalog; project.default_lakehouse. Workflows: default.workflow_serverless in both."
+      ]
      ]
     ],
     "recap": [
@@ -757,7 +763,8 @@
     ],
     "links": {
      "Template requirements": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/tooling-custom-blueprints.html",
-     "Using a custom Tooling blueprint": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/tooling-custom-blueprints.html"
+     "Using a custom Tooling blueprint": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/tooling-custom-blueprints.html",
+     "Default connection names": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/tooling.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/tooling.html",
@@ -1237,7 +1244,7 @@
      "id": "iv1",
      "text": "You first bring data into a project as inventory assets, which only that project's members can discover.",
      "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-publishing.html",
-     "evidence": "discoverable only to that project\u2019s members"
+     "evidence": "discoverable only to that project’s members"
     },
     {
      "id": "iv2",
@@ -1365,6 +1372,12 @@
        "Administrators can create federated catalogues from supported data connections on the Data page of the Domain Management Portal. Tables in a new catalogue are added to the business catalogue automatically every 24 hours.",
        "In projects created without a project profile, builders can also publish Amazon S3 data and request access to it from any project in the same AWS account."
       ]
+     ],
+     [
+      "The redesigned catalogue pages",
+      [
+       "An October 2026 release redesigned the catalogue. The Assets page now has one Catalog scope filter in place of the Inventory and Published tabs: Owned by this project (the default, formerly Inventory), Published by this project (formerly Published), Subscribed and Entire catalog. You can browse everything published in the domain from Discover. Outgoing requests are under Discover > My subscriptions, and incoming requests are on the Subscriptions page in the Manage menu. Asset details are edited inline, and forms and glossary terms required by a metadata rule appear on the asset overview. Glossaries, metadata forms and custom asset types each have their own page."
+      ]
      ]
     ],
     "recap": [
@@ -1373,7 +1386,8 @@
      "Republish an asset after you change it"
     ],
     "links": {
-     "Ownership in IAM-based domains": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/catalog-manage.html"
+     "Ownership in IAM-based domains": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/catalog-manage.html",
+     "The redesigned catalogue pages": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-publishing.html",
@@ -2322,6 +2336,12 @@
        "AWS Glue jobs run from the AWS Glue console do not publish lineage unless you select the option to generate lineage events and pass the domain ID. Amazon EMR needs Spark configuration parameters, on supported versions: EMR Serverless 7.5 or later, EMR on EC2 7.11 or later and EMR on EKS 7.12 or later.",
        "Visual ETL on AWS Glue in fine-grained mode does not support automated lineage. To record other transformations, send events with the OpenLineage-compatible APIs."
       ]
+     ],
+     [
+      "Moving around the graph",
+      [
+       "You open the graph from an asset's details page. A dataset node shows 10 columns by default, with pagination and column search for more. A Display dataset nodes only option removes job nodes, but the graph cannot then be expanded upstream or downstream. Dataset nodes have Lineage info, Schema and History tabs, and job nodes have Job info and History tabs, where captured queries or expressions appear in the details pane. Opening a version from history adds a tab so that you can compare versions."
+      ]
      ]
     ],
     "recap": [
@@ -2332,7 +2352,8 @@
     "links": {
      "Automatic capture": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-support-matrix.html",
      "What is not automatic": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-support-matrix.html",
-     "Reading the graph": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-visualizing-data-lineage-idc-mode.html"
+     "Reading the graph": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-visualizing-data-lineage-idc-mode.html",
+     "Moving around the graph": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-visualizing-data-lineage-idc-mode.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-data-lineage.html",
@@ -2925,6 +2946,12 @@
        "You need suitable IAM permissions for the source, and external sources may also need network connectivity. Where a source requires credentials, your administrator creates them. A secret must be tagged with AmazonDataZoneProject and the project ID, or tagged for use by all projects.",
        "The lakehouse architecture currently supports lowercase database, table and column names. In the lakehouse architecture, the DynamoDB connection is in preview, and your administrator must add a resource policy on the table that allows the project role before its tables appear."
       ]
+     ],
+     [
+      "Other supported databases",
+      [
+       "Notebooks can also connect to Amazon DocumentDB, Aurora MySQL, Aurora PostgreSQL, Azure SQL, Microsoft SQL Server, MySQL and PostgreSQL."
+      ]
      ]
     ],
     "recap": [
@@ -2934,7 +2961,8 @@
     ],
     "links": {
      "Project data connections": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html",
-     "What gets created": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html"
+     "What gets created": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html",
+     "Other supported databases": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html",
@@ -3533,7 +3561,7 @@
       "Trusted identity propagation",
       [
        "Trusted identity propagation (TIP) passes each user's identity to the query engine, so data access can be controlled per user. Notebooks support it for Athena and Redshift SQL and for EMR Serverless Spark sessions. A release note adds that using it from notebooks requires enableTrustedIdentityPropagationPermissions to be True in the Tooling blueprint of the project profile.",
-       "Pages differ on other runtimes. The Notebooks page states that AWS Glue and EMR on EC2 do not support TIP from notebooks, while the TIP administration page lists both among the supported engines and the Spark Connect page lists simplified TIP for Glue. The Spark Connect page excludes TIP for EMR on EKS, but a later release note and the TIP administration page include it. Check the runtime you plan to use."
+       "Pages differ on other runtimes. Trusted identity propagation (TIP) from notebooks on AWS Glue and EMR on EC2 is uncertain: Glue may offer only simplified TIP, so test it before you rely on it. The Spark Connect page excludes TIP for EMR on EKS, but a later release note and the TIP administration page include it. Check the runtime you plan to use."
       ]
      ]
     ],
@@ -3850,14 +3878,14 @@
      [
       "Cluster runtimes",
       [
-       "EMR on EC2 uses an existing cluster on emr-spark-8.0.0 or above with Spark Connect enabled, plus an EMR access role. The page says only compatibility permission mode is supported, yet its limitations also mention simplified TIP for this runtime.",
+       "EMR on EC2 uses an existing cluster on emr-spark-8.0.0 or above with Spark Connect enabled, plus an EMR access role. Only compatibility permission mode is certain to work, so test simplified TIP with this runtime before relying on it.",
        "EMR on EKS uses an existing virtual cluster, on emr-7.14 or emr-spark-8.1, and is available only in IAM Identity Center domains. It also requires the IAM role trust policy length quota to be increased to 4,096."
       ]
      ],
      [
       "Differences between pages for EMR on EKS",
       [
-       "The Spark Connect page states that EMR on EKS supports neither fine-grained access control nor TIP. A release note states that TIP works with EMR on EKS, and another that Spark Connect sessions on EMR on EKS use the fine-grained or full-table access mode set on the connection. Verify the behaviour before relying on either control."
+       "EMR on EKS with Spark Connect supports neither fine-grained access control nor TIP. A release note states that TIP works with EMR on EKS, and another that Spark Connect sessions on EMR on EKS use the fine-grained or full-table access mode set on the connection. Verify the behaviour before relying on either control."
       ]
      ]
     ],
@@ -4022,7 +4050,7 @@
       "Cross-Region inference",
       [
        "The notebook agent uses cross-Region inference, so prompts, code context and AWS Glue Data Catalog metadata may be sent to another Region for processing. There is no extra charge.",
-       "Most domains stay within their geography. Domains in Mumbai, Seoul, Singapore, S\u00e3o Paulo and Canada (Central) use global cross-Region inference, which can route to any commercial Region. The European inference Regions listed are Frankfurt, Ireland, Paris and Stockholm. London is not among them, and it is not listed as using global inference either."
+       "Most domains stay within their geography. Domains in Mumbai, Seoul, Singapore, São Paulo and Canada (Central) use global cross-Region inference, which can route to any commercial Region. The European inference Regions listed are Frankfurt, Ireland, Paris and Stockholm. London is not among them, and it is not listed as using global inference either."
       ]
      ]
     ],
@@ -5736,7 +5764,7 @@
      "id": "gr4",
      "text": "The studio guardrail page describes denied topics and content filters.",
      "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/guardrails.html",
-     "evidence": "Denied topics \u2013 You can define a set of topics"
+     "evidence": "Denied topics – You can define a set of topics"
     },
     {
      "id": "gr5",
@@ -5989,6 +6017,12 @@
       [
        "Isolation does not remove every internet dependency. Loading studio web clients, and client operations that do not handle customer data, still need public internet access to listed endpoints. Sign-in through IAM Identity Center also requires it."
       ]
+     ],
+     [
+      "Required and optional endpoints",
+      [
+       "The required endpoints are for Amazon Athena, Amazon DataZone, Amazon EC2, Amazon Q Developer, Amazon Simple Storage Service, Amazon SageMaker AI, AWS Glue, AWS KMS, AWS Secrets Manager, AWS Security Token Service and AWS Systems Manager. Optional ones, for projects whose blueprints use them, are Amazon Bedrock, Amazon Athena Spark, AWS Glue Interactive Sessions, Amazon CloudWatch, Amazon EMR, Amazon EMR on Amazon EKS, Amazon RDS, Amazon Redshift, Portal Query Editors, AWS CodeCommit and AWS CodeConnections. The Amazon Q Developer codewhisperer endpoint exists only in us-east-1, and domains in other Regions use it."
+      ]
      ]
     ],
     "recap": [
@@ -5998,7 +6032,8 @@
     ],
     "links": {
      "VPC endpoints": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/network-isolation.html",
-     "Public internet access": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/network-isolation.html"
+     "Public internet access": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/network-isolation.html",
+     "Required and optional endpoints": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/network-isolation.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/network-isolation.html",

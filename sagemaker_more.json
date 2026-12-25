@@ -804,7 +804,7 @@
      "id": "smartsifting6",
      "text": "It does not work with model parallelism, including sharded data parallelism.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-smart-sifting-what-is-supported.html",
-     "evidence": "doesn\u2019t work with model parallelism techniques"
+     "evidence": "doesn’t work with model parallelism techniques"
     },
     {
      "id": "smartsifting7",
@@ -2307,7 +2307,7 @@
      "id": "hptieredckpt1",
      "text": "Managed tiered checkpointing keeps checkpoints in several storage tiers, including cluster CPU memory.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/managed-tier-checkpointing.html",
-     "evidence": "uses multiple storage tiers, including your cluster\u2019s CPU memory"
+     "evidence": "uses multiple storage tiers, including your cluster’s CPU memory"
     },
     {
      "id": "hptieredckpt2",
@@ -2573,6 +2573,12 @@
        "Cluster administrators have two options. They can configure MIG themselves with the Kubernetes command-line client, kubectl, or use the managed solution, which applies partition settings through custom labels.",
        "Flexible instance groups, meaning those defined with InstanceRequirements, cannot be partitioned with MIG. Define the group with one InstanceType instead."
       ]
+     ],
+     [
+      "MIG profiles by GPU",
+      [
+       "Instances per GPU are given in brackets. A100 (ml.p4d.24xlarge): 1g.5gb (7), 2g.10gb (3), 3g.20gb (2), 4g.20gb (1), 7g.40gb (1). H100 (ml.p5.48xlarge): 1g.10gb (7), 1g.20gb (4), 2g.20gb (3), 3g.40gb (2), 4g.40gb (1), 7g.80gb (1). H200 (ml.p5e.48xlarge and ml.p5en.48xlarge): 1g.18gb (7), 1g.35gb (4), 2g.35gb (3), 3g.71gb (2), 4g.71gb (1), 7g.141gb (1). The number after the dot in each profile name matches the memory in GB of each partition."
+      ]
      ]
     ],
     "recap": [
@@ -2583,7 +2589,8 @@
     "links": {
      "GPU partitioning": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-gpu-partitioning.html",
      "MIG profiles": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-gpu-partitioning.html",
-     "Configuration and limits": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-gpu-partitioning.html"
+     "Configuration and limits": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-gpu-partitioning.html",
+     "MIG profiles by GPU": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-gpu-partitioning.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-gpu-partitioning.html"
@@ -4224,7 +4231,7 @@
      [
       "Cost and availability",
       [
-       "With AWS Batch you pay only for the AWS resources used, such as Amazon EC2 instances. Training job prices are listed on the SageMaker AI pricing page.",
+       "With AWS Batch you pay only for the AWS resources used, such as Amazon EC2 instances. SageMaker AI pricing sets training job prices.",
        "The feature can be used in any Region where SageMaker AI training jobs are available."
       ]
      ],
@@ -4656,7 +4663,7 @@
       "Hierarchies",
       [
        "Collections can be nested inside one another to organise registered models in a tree structure.",
-       "The way Collections are represented internally places some limits on how large a hierarchy can be. These are listed in the Constraints topic of the Model Registry documentation.",
+       "The way Collections are represented internally places some limits on how large a hierarchy can be. Model Registry has a set of constraints to check.",
        "Nesting lets a broad category contain narrower ones."
       ]
      ],

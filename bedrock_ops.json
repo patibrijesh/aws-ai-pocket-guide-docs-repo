@@ -156,7 +156,7 @@
      [
       "Requesting a quota increase",
       [
-       "The Adjustable column of the quota table shows whether a runtime quota can be raised through Service Quotas. Increases are not granted automatically.",
+       "Service Quotas shows whether a runtime quota can be raised. Increases are not granted automatically.",
        "For any model, you can ask to raise cross-Region TPM, on-demand TPM and the daily token quota together. Start by requesting an increase to the cross-Region TPM quota; the support team then offers to raise the other two.",
        "Priority goes to customers whose traffic already consumes their current allocation, and other requests might be denied. No increases are granted for models scheduled for retirement, so check that a model is not Legacy or Deprecated before you ask."
       ]
@@ -610,7 +610,7 @@
      "id": "ca10",
      "text": "For OpenAI GPT-5.6 and later, cache writes are billed at 1.25 times the uncached input rate.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
-     "evidence": "billed at 1.25\u00d7 the uncached input token rate"
+     "evidence": "billed at 1.25× the uncached input token rate"
     },
     {
      "id": "ca11",
@@ -759,7 +759,7 @@
      "id": "ba7",
      "text": "With a customer managed key, the service role needs kms:Decrypt to read encrypted input and kms:GenerateDataKey to write encrypted output.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-iam-sr.html",
-     "evidence": "kms:GenerateDataKey \u2013 required when you choose a customer managed key"
+     "evidence": "kms:GenerateDataKey – required when you choose a customer managed key"
     },
     {
      "id": "ba8",
@@ -1197,6 +1197,12 @@
        "Delivery of invocation logs to CloudWatch Logs and Amazon S3, including large data delivery to S3, has separate success and failure metrics in the same namespace. They are emitted for each delivery attempt, so a rise in failures shows that log records are not reaching their destination.",
        "Applications that call bedrock-mantle have their own set of metrics."
       ]
+     ],
+     [
+      "Other runtime metrics",
+      [
+       "InvocationServerErrors counts invocations that end in an AWS server-side error, and these are also counted in Invocations. LegacyModelInvocations counts invocations of Legacy models. OutputImageCount counts images in the output and applies only to image generation models."
+      ]
      ]
     ],
     "recap": [
@@ -1204,7 +1210,9 @@
      "EstimatedTPMQuotaUsage does not show the up-front reservation",
      "Filtering by ModelId can undercount errors"
     ],
-    "links": {},
+    "links": {
+     "Other runtime metrics": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
     ]
@@ -1343,6 +1351,12 @@
       [
        "If a proxy that you run calls Amazon Bedrock with one shared IAM role, that role is recorded as the caller. For billing by user, have the proxy assume its role for each user or tenant with a distinct RoleSessionName or session tags, and cache the credentials for the session. For detail on each prompt, set the user in request metadata instead."
       ]
+     ],
+     [
+      "Attribution through Amazon Bedrock Gateway",
+      [
+       "For billed inference cost by caller through one gateway, see AWS's guidance on tracking gateway usage and costs; with IAM principal attribution, CUR 2.0 can filter by gateway ARN. With OAuth 2.0 identity claims, a verified token claim is mapped to a user or team label. This gives token usage and, when a dollar limit applies, the spend counted against it, for each request, in gateway request logs in Amazon S3 or an OpenTelemetry destination. It covers the Messages, Chat Completions and Responses APIs."
+      ]
      ]
     ],
     "recap": [
@@ -1352,7 +1366,8 @@
     ],
     "links": {
      "Self-managed proxies": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
-     "IAM principal attribution": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html"
+     "IAM principal attribution": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html",
+     "Attribution through Amazon Bedrock Gateway": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
@@ -2324,6 +2339,12 @@
       [
        "Guardrail metrics are in the AWS/Bedrock/Guardrails namespace. TextUnitCount shows text units consumed and InvocationsIntervened counts requests where a guardrail intervened. Invocations counts ApplyGuardrail requests. Throttled requests are reported in InvocationThrottles and count neither as invocations nor as errors. Dimensions let you break results down by guardrail and version, by input or output, and for some metrics by policy type."
       ]
+     ],
+     [
+      "Guardrail metrics and dimensions",
+      [
+       "In AWS/Bedrock/Guardrails the metrics also include InvocationLatency, InvocationClientErrors and InvocationServerErrors. For Automated Reasoning there are FindingCounts (by finding type), TotalFindings (findings per request), Invocations (AutomatedReasoning) and Latency. The Operation dimension has the value ApplyGuardrail, GuardrailContentSource is Input or Output, and GuardrailPolicyType is ContentPolicy, TopicPolicy, WordPolicy, SensitiveInformationPolicy or ContextualGroundingPolicy, for InvocationsIntervened and TextUnitCount only. You can also filter by GuardrailArn and GuardrailVersion. Automated Reasoning metrics are split by combinations of FindingType, PolicyArn, PolicyVersion, GuardrailArn and GuardrailVersion."
+      ]
      ]
     ],
     "recap": [
@@ -2333,7 +2354,8 @@
     ],
     "links": {
      "Pricing and consumption": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html",
-     "CloudWatch metrics": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html"
+     "CloudWatch metrics": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html",
+     "Guardrail metrics and dimensions": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html",
@@ -3197,7 +3219,7 @@
      "id": "dr8",
      "text": "The effective mode is the first value that is not inherit, checked at project, then account, then the model default.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
-     "evidence": "first non-inherit value of (project \u2192 account \u2192 model default)"
+     "evidence": "first non-inherit value of (project → account → model default)"
     },
     {
      "id": "dr9",
@@ -3519,7 +3541,7 @@
      "id": "lg5",
      "text": "Through the API, text, image and embedding delivery default to on for a new configuration, while video and audio are opt-in.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
-     "evidence": "videoDataDeliveryEnabled and audioDataDeliveryEnabled \u2014 disabled"
+     "evidence": "videoDataDeliveryEnabled and audioDataDeliveryEnabled — disabled"
     },
     {
      "id": "lg6",
@@ -3628,6 +3650,12 @@
        "If the S3 bucket uses SSE-KMS encryption, the KMS key policy must allow the Amazon Bedrock service principal to generate data keys, so that it can write encrypted objects.",
        "Amazon Bedrock publishes CloudWatch metrics in the AWS/Bedrock namespace for successful and failed delivery to CloudWatch Logs, to S3 and for large data. An alarm on the failure metrics tells you when log records are going missing."
       ]
+     ],
+     [
+      "Fields in a log record",
+      [
+       "Each record is a JSON object with schemaType (always ModelInvocationLog), schemaVersion, timestamp, accountId, region, requestId, operation (such as Converse or InvokeModel), modelId (model or inference profile ID), identity.arn and, only if the caller supplies it, requestMetadata. The input and output parts hold the content type, input.inputBodyJson and output.outputBodyJson, and the token counts input.inputTokenCount and output.outputTokenCount. requestMetadata is the only field the caller supplies; Amazon Bedrock fills in the rest."
+      ]
      ]
     ],
     "recap": [
@@ -3638,7 +3666,8 @@
     "links": {
      "Model invocation logging": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
      "Supported calls": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
-     "What a record holds": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+     "What a record holds": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+     "Fields in a log record": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
@@ -4094,6 +4123,18 @@
        "Standard tier for contextual grounding checks is available in fewer Regions than safeguard tiers in general. A request for it in any other Region fails with a validation error. Europe (London), for example, supports safeguard tiers but is not on the grounding list.",
        "Cross-Region inference uses a guardrail profile that defines where requests can be routed. The profiles available to you depend on the source Region where the guardrail resides. The UK profile, used from eu-west-2, routes only within eu-west-2."
       ]
+     ],
+     [
+      "Standard tier languages",
+      [
+       "Content filters, prompt attacks, denied topics and contextual grounding checks in Standard tier share 84 languages. Optimised and supported: Arabic, Chinese (Simplified), Dutch, English (all locales), Finnish, French, German, Hindi, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Spanish, Swedish and Vietnamese. Supported, meaning tested but not tuned: Afrikaans, Albanian, Armenian, Assamese, Azerbaijani, Basque, Belarusian, Bengali, Bosnian, Bulgarian, Bulgarian (Latin script), Burmese, Catalan, Cebuano, Chinese (Traditional), Croatian, Czech, Danish, Estonian, Filipino, Galician, Georgian, Greek, Gujarati, Haitian Creole, Hebrew, Hungarian, Icelandic, Indonesian, Irish, Javanese, Kannada, Kazakh, Khmer, Kurmanji, Kyrgyz, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Maltese, Marathi, Nepali, Pashto, Persian (Farsi), Punjabi, Romanian, Russian, Russian (Latin script), Serbian (Cyrillic), Serbian (Latin script), Sinhala, Slovak, Slovenian, Sundanese, Swahili, Tagalog, Tajik, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek (Latin script) and Welsh. Denied topics also support Amharic, Chinese (Pinyin), Greek (Latin script), Hausa, Hindi (Latin script), Igbo, Japanese (Romaji), Lao, Mongolian, Scottish Gaelic, Shona, Sindhi, Somali, Tigrinya, Xhosa and Zulu. Sensitive information filters list these, all optimised: Arabic, Chinese, Dutch, English, Finnish, French, German, Hindi, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Spanish, Swedish and Vietnamese."
+      ]
+     ],
+     [
+      "Another difference between the tiers",
+      [
+       "Prompt leakage detection is supported in Standard tier and not in Classic tier."
+      ]
      ]
     ],
     "recap": [
@@ -4104,7 +4145,9 @@
     "links": {
      "Safeguard tiers": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html",
      "Choosing and migrating": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html",
-     "Languages": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-supported-languages.html"
+     "Languages": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-supported-languages.html",
+     "Standard tier languages": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-supported-languages.html",
+     "Another difference between the tiers": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html",
@@ -5949,7 +5992,7 @@
       "Quotas",
       [
        "A managed knowledge base is one whose storage and retrieval infrastructure Amazon Bedrock runs for you. Its quotas set how far you can scale. By default, an account can hold 10,000 managed knowledge bases per Region, which is not adjustable. Raw data storage is 10 TB per knowledge base and can be raised.",
-       "Retrieve is limited to 600 requests per minute per knowledge base and 100 requests per second per account, both adjustable. AgenticRetrieveStream has an adjustable per-account requests-per-minute quota. The user guide gives a default of 300 and the AWS General Reference gives 60, so check Service Quotas for your value."
+       "Retrieve is limited to 600 requests per minute per knowledge base and 100 requests per second per account, both adjustable. AgenticRetrieveStream has an adjustable per-account requests-per-minute quota. The default may be 300 or 60, so check Service Quotas for your value."
       ]
      ],
      [
@@ -6590,7 +6633,7 @@
       "Application inference profiles",
       [
        "An application inference profile is a tagged resource used in place of a model ID. Each is tied to one model, so their number grows with models, teams and tag sets.",
-       "Use them with InvokeModel and Converse. Sources conflict on Chat Completions: the application inference profiles page says that it and the Responses API reject these profiles with a 400 error, while the cost attribution tables list Chat Completions as supported."
+       "Use them with InvokeModel and Converse. Test Chat Completions with an application inference profile before you rely on it: it may be rejected with a 400 error, as the Responses API is."
       ]
      ],
      [
@@ -6754,6 +6797,12 @@
        "Neither AWS nor Anthropic charges for EFS or EDC. With your own bucket you pay S3 and KMS charges, plus S3 data transfer if the bucket is outside the review Region.",
        "With EFS, disabling the KMS key or scheduling its deletion leads Bedrock to remove access to covered models after 24 hours."
       ]
+     ],
+     [
+      "What the EFS and EDC preview cannot do",
+      [
+       "Policy condition keys are not available in the preview, so you cannot yet use an SCP to require a retention mode or storage destination. There is no console, and an account can have up to 10,000 projects, a limit that changes at general availability."
+      ]
      ]
     ],
     "recap": [
@@ -6765,7 +6814,8 @@
      "Trusted access programmes": "https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html",
      "OpenAI zero data retention": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-zdr.html",
      "EFS and EDC for Anthropic models": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html",
-     "Charges and key loss": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html"
+     "Charges and key loss": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html",
+     "What the EFS and EDC preview cannot do": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-zdr.html",
@@ -7069,6 +7119,12 @@
       [
        "Continuum starts in Learn mode, where it proposes fixes and you approve them. Once you trust its precision, you can switch to Enforce mode so that it acts on its own within your guardrails. If automatic patch delivery is selected for the environment, patches arrive as GitHub pull requests, GitLab merge requests or uploads to your S3 bucket."
       ]
+     ],
+     [
+      "Every supported language and its extensions",
+      [
+       "The supported source types are C (.c, .h), C++ (.cc, .cpp, .cxx, .hh, .hpp, .hxx), C# (.cs), Go (.go), GraphQL (.graphql), Java (.java), JavaScript (.js, .jsx), Kotlin (.kt), PHP (.php), Python (.py), Ruby (.rb), Rust (.rs), Scala (.scala), Shell (.bash, .sh, .zsh), SQL (.sql), Svelte (.svelte), Swift (.swift), TypeScript (.ts, .tsx) and Vue (.vue). Extensions are case-sensitive, so app.PY does not count."
+      ]
      ]
     ],
     "recap": [
@@ -7079,7 +7135,8 @@
     "links": {
      "Integrations and environments": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-getting-started.html",
      "Scans": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-triggering-scan.html",
-     "Supported source files": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-supported-languages.html"
+     "Supported source files": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-supported-languages.html",
+     "Every supported language and its extensions": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-supported-languages.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/continuum/latest/userguide/cv-getting-started.html",
@@ -7394,6 +7451,12 @@
        "A threat model describes how your system is built and how it could be attacked. It needs source code; documents alone are not enough. Each threat receives a severity, a STRIDE classification (six standard threat categories, such as spoofing and tampering) and recommendations.",
        "The setting is Off by default. Once runs it at the first full run of the test, trying again if earlier attempts failed, and On every run repeats it at each full run. You can also start a threat model on its own. You cannot edit the threats it produces."
       ]
+     ],
+     [
+      "What a threat shows you",
+      [
+       "Each threat lists a title, severity, status and last update time. Critical and High threats need prompt attention, Medium should be addressed in a reasonable timeframe, and Low and Info can be handled in regular maintenance. The details include a statement of what the threat source can do, and the STRIDE categories: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege. You cannot create, edit or delete a threat model or individual threats; you can start and stop runs and review the results."
+      ]
      ]
     ],
     "recap": [
@@ -7404,7 +7467,8 @@
     "links": {
      "Penetration testing": "https://docs.aws.amazon.com/continuum/latest/userguide/penetration-testing.html",
      "Target domains": "https://docs.aws.amazon.com/continuum/latest/userguide/pt-target-domains.html",
-     "Threat modelling": "https://docs.aws.amazon.com/continuum/latest/userguide/pt-threat-modeling.html"
+     "Threat modelling": "https://docs.aws.amazon.com/continuum/latest/userguide/pt-threat-modeling.html",
+     "What a threat shows you": "https://docs.aws.amazon.com/continuum/latest/userguide/pt-threat-modeling.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/continuum/latest/userguide/penetration-testing.html",
@@ -8076,6 +8140,12 @@
       [
        "By default, each account can have 20 integrations and 50 environments in each Region."
       ]
+     ],
+     [
+      "More default quotas",
+      [
+       "Per account in each Region there can be 1 collector and 1,000 penetration tests, with 5 penetration test runs and 5 threat model runs in progress at once. An environment takes up to 10 repositories and 100 collectors, although an account may be limited to 1 collector. Software supply chain allows 1 customer managed policy, 5 rules per policy, 20 conditions per rule, 10 active exceptions per rule, exceptions lasting up to 365 days, 45 days of package decision retention and 50 tags per resource; these cannot be increased during the preview. CreatePackageDecision allows 600 requests per second, ListPackageDecisions 200, and GetPackageDecision, ListDecisionEvidence and GetVulnerability 10 each."
+      ]
      ]
     ],
     "recap": [
@@ -8087,7 +8157,8 @@
      "Cross-Region inference": "https://docs.aws.amazon.com/continuum/latest/userguide/data-protection.html",
      "Encryption at rest": "https://docs.aws.amazon.com/continuum/latest/userguide/encryption-at-rest.html",
      "Private network access": "https://docs.aws.amazon.com/continuum/latest/userguide/vpc-interface-endpoints.html",
-     "Quotas": "https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html"
+     "Quotas": "https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html",
+     "More default quotas": "https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/continuum/latest/userguide/data-protection.html",

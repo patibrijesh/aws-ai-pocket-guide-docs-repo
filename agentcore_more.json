@@ -146,6 +146,12 @@
        "By default, a session that stays idle for 15 minutes is terminated. You can change this with idleRuntimeSessionTimeout, up to 8 hours on microVMs and 14 days on Instances.",
        "HealthyBusy does not remove the maximum session duration, set by maxLifetime and 8 hours by default. MicroVMs are terminated at that point regardless of activity. On Instances, the agent stops after any in-flight invocation finishes, and maxLifetime can be raised to 14 days, within the maximum instance lifetime."
       ]
+     ],
+     [
+      "Idle instance timeout",
+      [
+       "On the Instances compute type an instance has its own timers. It is idle when all of its agents are idle, and AgentCore stops it after 15 minutes of inactivity by default. You can change this with idleInstanceTimeout, up to 14 days. The maximum instance lifetime is 8 hours by default, also adjustable to 14 days."
+      ]
      ]
     ],
     "recap": [
@@ -157,7 +163,8 @@
      "Asynchronous processing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html",
      "Ping status": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html",
      "Track background tasks": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html",
-     "Session time limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
+     "Session time limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
+     "Idle instance timeout": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html",
@@ -186,13 +193,13 @@
      "id": "hooks3",
      "text": "Hooks work only on microVM compute, not on Instances.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-lifecycle-hooks.html",
-     "evidence": "Lifecycle hooks aren\u2019t supported on Instances"
+     "evidence": "Lifecycle hooks aren’t supported on Instances"
     },
     {
      "id": "hooks4",
      "text": "Each hook call is made once and is not retried.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-lifecycle-hooks.html",
-     "evidence": "doesn\u2019t retry a hook call"
+     "evidence": "doesn’t retry a hook call"
     },
     {
      "id": "hooks5",
@@ -210,7 +217,7 @@
      "id": "hooks7",
      "text": "A hook port must be between 8000 and 12000, and defaults to the serving port of the agent.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-lifecycle-hooks.html",
-     "evidence": "The supported range is `8000`\u2013`12000`"
+     "evidence": "The supported range is `8000`–`12000`"
     },
     {
      "id": "hooks8",
@@ -606,6 +613,12 @@
        "In the Python SDK, context.request_headers holds only Authorization and headers with the custom prefix. Read other allowed headers, such as X-Custom-Signature, from context.request.headers.",
        "Rust differs: request_headers on the request context includes all the headers the server received, while headers holds only Authorization, the custom prefix and the workload access token. Forward only the latter set to other services."
       ]
+     ],
+     [
+      "The full restricted list",
+      [
+       "These cannot be propagated. Authentication & Authorization: Proxy-Authorization, WWW-Authenticate. Content Negotiation: Accept, Accept-Charset, Accept-Encoding, Accept-Language, Content-Type, Content-Length, Content-Encoding, Content-Language, Content-Location, Content-Range. Caching: Cache-Control, ETag, Expires, If-Match, If-Modified-Since, If-None-Match, If-Range, If-Unmodified-Since, Last-Modified, Pragma, Vary. Connection Management: Connection, Keep-Alive, Proxy-Connection, Upgrade. Request Context: Host, User-Agent, Referer, From. Range / Transfer: Range, Accept-Ranges, Transfer-Encoding, TE, Trailer. Server Information: Server, Date, Location, Retry-After. Cookies: Set-Cookie, Cookie. Security: Content-Security-Policy, Content-Security-Policy-Report-Only, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy, Cross-Origin-Embedder-Policy, Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy. CORS: Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers, Access-Control-Allow-Credentials, Access-Control-Expose-Headers, Access-Control-Max-Age, Access-Control-Request-Method, Access-Control-Request-Headers, Origin. Client Hints: Accept-CH, Accept-CH-Lifetime, DPR, Width, Viewport-Width, Downlink, ECT, RTT, Save-Data. Experimental / Proposed: Clear-Site-Data, Feature-Policy, Expect-CT, Public-Key-Pins, Public-Key-Pins-Report-Only. Proxy: Via, Forwarded, X-Forwarded-For, X-Forwarded-Host, X-Forwarded-Proto, X-Real-IP, X-Requested-With, X-CSRF-Token. IP Spoofing / URL Manipulation: True-Client-IP, X-Client-IP, X-Cluster-Client-IP, X-Originating-IP, X-Source-IP, X-Original-URL, X-Original-Host, X-Rewrite-URL. CDN / Proxy: CF-Ray, CF-Connecting-IP, X-Amz-Cf-Id, X-Cache, X-Served-By. HTTP/2 Pseudo Headers: :method, :path, :scheme, :authority, :status. Server Push: Link. WebSocket: Sec-WebSocket-Key, Sec-WebSocket-Accept, Sec-WebSocket-Version, Sec-WebSocket-Protocol, Sec-WebSocket-Extensions."
+      ]
      ]
     ],
     "recap": [
@@ -617,7 +630,8 @@
      "Custom request headers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html",
      "Which headers are blocked": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html",
      "Configure the allowlist": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html",
-     "Read headers in agent code": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html"
+     "Read headers in agent code": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html",
+     "The full restricted list": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-header-allowlist.html"
@@ -651,7 +665,7 @@
      "id": "zip4",
      "text": "Automatic language runtime updates cannot currently be turned off; use a container if that risk is unacceptable.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-code-deploy.html",
-     "evidence": "doesn\u2019t support changing this automated patching behavior"
+     "evidence": "doesn’t support changing this automated patching behavior"
     },
     {
      "id": "zip5",
@@ -847,7 +861,7 @@
      "id": "ws9",
      "text": "A 424 RuntimeClientError means your container returned an error, so look at the CloudWatch logs.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
-     "evidence": "Your agent\u2019s container returned a 4xx or 5xx error"
+     "evidence": "Your agent’s container returned a 4xx or 5xx error"
     },
     {
      "id": "ws10",
@@ -932,6 +946,12 @@
        "Before the upgrade, errors are HTTP responses. RetryableConflictException means the session is being set up or torn down, so retry with backoff. A 424 RuntimeClientError means your container returned an error, so check the CloudWatch logs.",
        "After the upgrade, errors arrive as WebSocket close codes. Code 1008 signals a policy limit, 1009 a message that is too big and 1011 a server error."
       ]
+     ],
+     [
+      "Connections and sizes per session",
+      [
+       "On platform version V2 a session allows 150 concurrent connections plus 50 per vCPU, counting concurrent requests, WebSocket connections and SSE streams; without a resource configuration, a 2 vCPU session supports up to 250. Synchronous requests time out after 15 minutes, request and response payloads are limited to 100 MB and streaming chunks to 10 MB. These three size and time limits are not adjustable."
+      ]
      ]
     ],
     "recap": [
@@ -943,7 +963,8 @@
      "WebSocket streaming": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "Sessions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "Frame and duration limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
-     "Errors": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html"
+     "Errors": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
+     "Connections and sizes per session": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
@@ -1150,7 +1171,7 @@
      "id": "exec7",
      "text": "A command does not block agent invocations on the same session.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-execute-command.html",
-     "evidence": "Command execution doesn\u2019t block agent invocations"
+     "evidence": "Command execution doesn’t block agent invocations"
     },
     {
      "id": "exec8",
@@ -1389,6 +1410,12 @@
        "The security boundary is the microVM. Inside it, shell commands have full access to the container files and any credentials or secrets you configured.",
        "CloudWatch Logs receives the request ID and connection details, but terminal input and output are not logged. CloudTrail records the API call, caller and time, not the request or response payload."
       ]
+     ],
+     [
+      "Close codes and what to do",
+      [
+       "1000 is a normal closure. After 1001 (server deploying or shutting down) or 1006 (no close frame received, such as a network failure), reconnect automatically with the stored shellId. 1011 is a server error: retry with backoff. Do not reconnect automatically after 1003 (sent after 5 consecutive text frames; switch to binary frames) or 4000 (another client connected with the same shellId). Code 1008 also covers the 1 hour connection limit and write buffer overflow."
+      ]
      ]
     ],
     "recap": [
@@ -1400,7 +1427,8 @@
      "Interactive shells": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html",
      "Reconnection": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html",
      "Limits and retries": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html",
-     "Security and audit": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html"
+     "Security and audit": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html",
+     "Close codes and what to do": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html"
@@ -1422,13 +1450,13 @@
      "id": "sessep2",
      "text": "Session endpoints work with microVM runtimes, not Instances, and their public HTTPS ingress does not support AWS PrivateLink.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
-     "evidence": "don\u2019t support AWS PrivateLink ingress"
+     "evidence": "don’t support AWS PrivateLink ingress"
     },
     {
      "id": "sessep3",
      "text": "allowedPorts takes 1 to 5 entries, each a port or range between 8000 and 12000.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
-     "evidence": "Include 1\u20135 entries"
+     "evidence": "Include 1–5 entries"
     },
     {
      "id": "sessep4",
@@ -1458,7 +1486,7 @@
      "id": "sessep8",
      "text": "Listing a port in allowedPorts does not start a server; bind your application to 0.0.0.0 on that port.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
-     "evidence": "doesn\u2019t start or configure a server"
+     "evidence": "doesn’t start or configure a server"
     },
     {
      "id": "sessep9",
@@ -1543,6 +1571,12 @@
        "A 403 can mean the port is not in allowedPorts. A 502 PortNotReachable means the application is not listening on the port or not bound to 0.0.0.0.",
        "CloudTrail can record requests as InvokeAgentRuntimeProxy data events. These are off by default and incur additional charges."
       ]
+     ],
+     [
+      "Other proxy error codes",
+      [
+       "Platform errors have an empty body and the X-Amzn-Bedrock-AgentCore-Runtime-Error header, which tells them apart from your application's responses. 400 is MalformedRequest or ProtocolError; 401 AuthenticationRequired; 404 SessionNotFound; 409 SessionConflict (retry with bounded backoff if the request is safe to retry); 424 RuntimeClientError (the application was not ready or did not respond in time); 429 Throttled; 500 InternalError; and 503 ServiceUnavailable."
+      ]
      ]
     ],
     "recap": [
@@ -1554,7 +1588,8 @@
      "Session endpoints": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
      "Allowed ports and the URL": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
      "Authentication": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
-     "Errors and logging": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html"
+     "Errors and logging": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html",
+     "Other proxy error codes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-session-endpoints.html"
@@ -1606,7 +1641,7 @@
      "id": "invoke6",
      "text": "For OAuth integration you cannot use the AWS SDK and must send an HTTPS request.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-invoke-agent.html",
-     "evidence": "you can\u2019t use the AWS SDK to call `InvokeAgentRuntime`"
+     "evidence": "you can’t use the AWS SDK to call `InvokeAgentRuntime`"
     },
     {
      "id": "invoke7",
@@ -1888,7 +1923,7 @@
      "id": "fuse4",
      "text": "Mounting needs root, and that root stays inside the microVM dedicated to one session.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-fuse-mounts.html",
-     "evidence": "stays confined to your agent\u2019s own microVM"
+     "evidence": "stays confined to your agent’s own microVM"
     },
     {
      "id": "fuse5",
@@ -1900,7 +1935,7 @@
      "id": "fuse6",
      "text": "The key aws:AgentCoreRuntimeSourceSid resolves to the runtimeSessionId of the invoking session.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-fuse-mounts.html",
-     "evidence": "Resolves automatically to the invoking session\u2019s `runtimeSessionId`"
+     "evidence": "Resolves automatically to the invoking session’s `runtimeSessionId`"
     },
     {
      "id": "fuse7",
@@ -2047,7 +2082,7 @@
      "id": "v26",
      "text": "Client sockets do not survive a restore.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-v2-optimize.html",
-     "evidence": "The socket that a client opens doesn\u2019t survive a restore"
+     "evidence": "The socket that a client opens doesn’t survive a restore"
     },
     {
      "id": "v27",
@@ -2194,13 +2229,13 @@
      "id": "kvm4",
      "text": "Only listed instance families such as m7i, c7i and r7i support it.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-nested-virtualization.html",
-     "evidence": "General purpose \u2013 `m7i`, `m8i`, and `m8id`"
+     "evidence": "General purpose – `m7i`, `m8i`, and `m8id`"
     },
     {
      "id": "kvm5",
      "text": "It cannot be changed on an existing capacity provider; create a new one.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-nested-virtualization.html",
-     "evidence": "You can\u2019t turn it on or off for an existing capacity provider"
+     "evidence": "You can’t turn it on or off for an existing capacity provider"
     },
     {
      "id": "kvm6",
@@ -2218,7 +2253,7 @@
      "id": "kvm8",
      "text": "In STANDARD mode containers can use /dev/kvm without extra privileges.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-nested-virtualization.html",
-     "evidence": "the agent doesn\u2019t need elevated privileges to use the device"
+     "evidence": "the agent doesn’t need elevated privileges to use the device"
     }
    ],
    "questions": [
@@ -2461,6 +2496,12 @@
       [
        "Each hook context is limited to 64 KiB, and truncated content is marked. Truncation does not trigger failureMode, so check the marker and decide in your function."
       ]
+     ],
+     [
+      "Fields in the hook context",
+      [
+       "before_invocation receives messageCount and messages. before_tool_call receives toolName, toolType (such as builtin, remote_mcp, agentcore_gateway or inline_function), toolInput and toolUseId. after_tool_call receives toolName, toolType, toolResult, toolUseId and, when a tool run by the harness raised an exception, error. after_invocation receives stopReason and usage, with inputTokens and outputTokens. toolUseId links a tool request to its result."
+      ]
      ]
     ],
     "recap": [
@@ -2472,7 +2513,8 @@
      "Harness hooks": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html",
      "Events": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html",
      "Targets and failures": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html",
-     "Large context": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html"
+     "Large context": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html",
+     "Fields in the hook context": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-lifecycle-hooks.html"
@@ -2677,7 +2719,7 @@
      "id": "hmem5",
      "text": "You cannot choose the extraction model on managed memory; attach your own memory for that.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html",
-     "evidence": "You can\u2019t set a model on managed memory"
+     "evidence": "You can’t set a model on managed memory"
     },
     {
      "id": "hmem6",
@@ -2840,7 +2882,7 @@
      "id": "henv5",
      "text": "The harness overrides the ENTRYPOINT and CMD of your image, so its startup command does not run.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-environment.html",
-     "evidence": "overrides your container\u2019s `ENTRYPOINT` and `CMD`"
+     "evidence": "overrides your container’s `ENTRYPOINT` and `CMD`"
     },
     {
      "id": "henv6",
@@ -2968,7 +3010,7 @@
      "id": "hshell2",
      "text": "Up to 10 shells can be active on one harness session, and detached shells do not count.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-command-shell.html",
-     "evidence": "Detached shells don\u2019t count toward this limit"
+     "evidence": "Detached shells don’t count toward this limit"
     },
     {
      "id": "hshell9",
@@ -2992,13 +3034,13 @@
      "id": "hshell5",
      "text": "The shell does not receive AgentCore platform or workload credentials, but can read data and secrets in the environment.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-command-shell.html",
-     "evidence": "doesn\u2019t inject AgentCore platform or workload credentials"
+     "evidence": "doesn’t inject AgentCore platform or workload credentials"
     },
     {
      "id": "hshell6",
      "text": "Connection metadata goes to CloudWatch Logs, and terminal input and output are not logged.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-command-shell.html",
-     "evidence": "The service doesn\u2019t log terminal input or output"
+     "evidence": "The service doesn’t log terminal input or output"
     },
     {
      "id": "hshell7",
@@ -3399,7 +3441,7 @@
      "id": "summary4",
      "text": "Each new set of events produces a new chunk, and earlier chunks are not rewritten.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/summary-strategy.html",
-     "evidence": "doesn\u2019t rewrite earlier chunks or merge topics across chunks"
+     "evidence": "doesn’t rewrite earlier chunks or merge topics across chunks"
     },
     {
      "id": "summary5",
@@ -3411,7 +3453,7 @@
      "id": "summary6",
      "text": "Full session summaries share the namespace of the chunks, so ListMemoryRecords and RetrieveMemoryRecords (semantic search) on that namespace can return both.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/summary-strategy.html",
-     "evidence": "in the same namespace as the session\u2019s summary chunks"
+     "evidence": "in the same namespace as the session’s summary chunks"
     },
     {
      "id": "summary7",
@@ -3423,7 +3465,7 @@
      "id": "summary8",
      "text": "Access to full session summaries cannot be controlled apart from the other records of a memory.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/summary-strategy.html",
-     "evidence": "You can\u2019t grant or deny access to full session summaries separately"
+     "evidence": "You can’t grant or deny access to full session summaries separately"
     },
     {
      "id": "summary9",
@@ -4106,6 +4148,12 @@
       [
        "AgentCore Memory publishes a FailedExtraction metric, counted whenever an extraction job fails and is written to failed job storage. It has dimensions for strategy ID, strategy type and the memory ARN. Watching this metric tells you when there are jobs to investigate, so that you do not have to check the list by hand."
       ]
+     ],
+     [
+      "Model-related reason codes",
+      [
+       "For built-in strategies with overrides the codes are CUSTOM_MODEL_BEDROCK_ACCESS_DENIED (role lacks permission), CUSTOM_MODEL_BEDROCK_THROTTLING (quota), CUSTOM_MODEL_BEDROCK_MODEL_TIMEOUT, CUSTOM_MODEL_BEDROCK_MODEL_NOT_READY, CUSTOM_MODEL_BEDROCK_RESOURCE_NOT_FOUND and CUSTOM_MODEL_BEDROCK_VALIDATION_EXCEPTION (for these last two, check the model ID), and CUSTOM_MODEL_BEDROCK_INTERNAL_ERROR, CUSTOM_MODEL_BEDROCK_MODEL_ERROR and CUSTOM_MODEL_BEDROCK_SERVICE_UNAVAILABLE (usually or possibly temporary, so try again later)."
+      ]
      ]
     ],
     "recap": [
@@ -4114,7 +4162,8 @@
      "Watch the FailedExtraction metric for new failures"
     ],
     "links": {
-     "Redriving a job": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-redrive.html"
+     "Redriving a job": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-redrive.html",
+     "Model-related reason codes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-redrive.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-redrive.html"
@@ -4288,7 +4337,7 @@
      "id": "memgw3",
      "text": "Memory data plane is SigV4 only without the gateway.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-connector.html",
-     "evidence": "Memory\u2019s data plane is SigV4-only"
+     "evidence": "Memory’s data plane is SigV4-only"
     },
     {
      "id": "memgw4",
@@ -4899,7 +4948,7 @@
      "id": "gwmcp4",
      "text": "For a DEFAULT listing mode target, call SynchronizeGatewayTargets after the server's tools, prompts or resources change; a target with a static tool schema cannot be synchronized.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html",
-     "evidence": "any time an MCP server\u2019s tool, prompt, resource definitions change"
+     "evidence": "any time an MCP server’s tool, prompt, resource definitions change"
     },
     {
      "id": "gwmcp5",
@@ -5007,6 +5056,12 @@
       [
        "For an MCP server on AgentCore Runtime using protocol version 2025-11-25 or earlier, enable gateway sessions, or allow Mcp-Session-Id as a request and response header. Either avoids initialising the server again on every request and lowers latency. Version 2026-07-28 is stateless and does not use the header."
       ]
+     ],
+     [
+      "On-behalf-of exchange and listing mode",
+      [
+       "With on-behalf-of token exchange, the listing mode depends on the authorisation server. Authorization servers with 2LO support (the CLIENT_CREDENTIALS grant) can use DEFAULT mode, where synchronisation uses a machine-to-machine token because no user token exists. Authorization servers without 2LO support need DYNAMIC mode, which discovers capabilities at invocation time using the inbound user token."
+      ]
      ]
     ],
     "recap": [
@@ -5015,7 +5070,8 @@
      "IAM outbound auth needs a service that can verify SigV4"
     ],
     "links": {
-     "Synchronisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html"
+     "Synchronisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html",
+     "On-behalf-of exchange and listing mode": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html"
@@ -5602,7 +5658,7 @@
      "id": "gwsfn1",
      "text": "The built-in connector exposes chosen Step Functions operations as MCP tools, with no Lambda function or MCP server to write.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-step-functions.html",
-     "evidence": "You don\u2019t write a Lambda function or an MCP server"
+     "evidence": "You don’t write a Lambda function or an MCP server"
     },
     {
      "id": "gwsfn2",
@@ -5614,19 +5670,19 @@
      "id": "gwsfn3",
      "text": "The state machine fixes the steps and their order, so the agent cannot skip them.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-step-functions.html",
-     "evidence": "so the agent can\u2019t skip or reorder them"
+     "evidence": "so the agent can’t skip or reorder them"
     },
     {
      "id": "gwsfn4",
      "text": "For pinned operations the agent cannot see or change the state machine, and each target takes one pin per operation.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-step-functions.html",
-     "evidence": "The agent doesn\u2019t see the pinned state machine and can\u2019t change it"
+     "evidence": "The agent doesn’t see the pinned state machine and can’t change it"
     },
     {
      "id": "gwsfn5",
      "text": "Operations that take an execution ARN or task token are not limited to the pinned state machine; IAM controls their reach.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-step-functions.html",
-     "evidence": "aren\u2019t limited to the pinned state machine"
+     "evidence": "aren’t limited to the pinned state machine"
     },
     {
      "id": "gwsfn6",
@@ -5644,7 +5700,7 @@
      "id": "gwsfn8",
      "text": "The wait for task token callback pattern works only with Standard workflows.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-step-functions.html",
-     "evidence": "Express workflows don\u2019t support the callback pattern"
+     "evidence": "Express workflows don’t support the callback pattern"
     }
    ],
    "questions": [
@@ -5914,7 +5970,7 @@
      "id": "gwtasks5",
      "text": "The gateway swaps in its own task ID, so the client never sees the target task ID.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html",
-     "evidence": "The client never sees the target\u2019s own task ID"
+     "evidence": "The client never sees the target’s own task ID"
     },
     {
      "id": "gwtasks6",
@@ -6222,7 +6278,7 @@
      "id": "gwsess4",
      "text": "The gateway reuses the target session ID, avoiding repeated initialization.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
-     "evidence": "stores the MCP server target\u2019s session ID and reuses it"
+     "evidence": "stores the MCP server target’s session ID and reuses it"
     },
     {
      "id": "gwsess5",
@@ -6851,7 +6907,7 @@
      "id": "gwintercept10",
      "text": "For HTTP and inference targets in STREAM mode the body cannot be filtered out; the 6 MB limit applies to each batch of events.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors-types.html",
-     "evidence": "In `STREAM` mode, you can\u2019t exclude the response body"
+     "evidence": "In `STREAM` mode, you can’t exclude the response body"
     },
     {
      "id": "gwintercept11",
@@ -6942,6 +6998,12 @@
        "Synchronous Lambda invocation allows 6 MB for request and response combined. For HTTP and inference targets in BUFFERED mode, the default, a payloadFilter can exclude the response body so that a large one does not cause an error. MCP targets do not have this filter.",
        "In STREAM mode, the body cannot be filtered out. The 6 MB limit applies to each batch of events instead, and each invocation times out after 30 seconds. STREAM mode applies only to Server-Sent Events and AWS event stream responses. Text can be split across events and batches, so redaction logic must check neighbouring text together."
       ]
+     ],
+     [
+      "What differs for HTTP targets",
+      [
+       "For an MCP target the path is always /mcp and the payload includes rawGatewayRequest. An HTTP target passes the actual path and no rawGatewayRequest. In both, httpMethod cannot be changed."
+      ]
      ]
     ],
     "recap": [
@@ -6951,7 +7013,8 @@
     ],
     "links": {
      "Output contract": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors-types.html",
-     "Headers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors-configuration.html"
+     "Headers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors-configuration.html",
+     "What differs for HTTP targets": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors-types.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-interceptors-types.html",
@@ -6980,7 +7043,7 @@
      "id": "obo3",
      "text": "The new token carries both the agent identity and the original caller identity.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-behalf-of-token-exchange.html",
-     "evidence": "carries both the agent\u2019s own identity and the original caller\u2019s identity"
+     "evidence": "carries both the agent’s own identity and the original caller’s identity"
     },
     {
      "id": "obo4",
@@ -7382,6 +7445,12 @@
       [
        "Some providers, such as GitHub Actions and GitLab, use one issuer for all their customers. A valid signature alone does not show that a token belongs to you. With these, also require a claim that identifies your organisation, such as a required custom claim on sub, so that only your tokens are accepted."
       ]
+     ],
+     [
+      "Writing a custom claim rule",
+      [
+       "Each required custom claim has an InboundTokenClaimName, an InboundTokenClaimValueType of STRING or STRING_ARRAY, and an AuthorizingClaimMatchValue made of a ClaimMatchValue and a ClaimMatchOperator. A STRING claim must use EQUALS. A STRING_ARRAY claim can use CONTAINS or CONTAINS_ANY."
+      ]
      ]
     ],
     "recap": [
@@ -7393,7 +7462,8 @@
      "Inbound JWT authorizer": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html",
      "Discovery URL": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html",
      "Validation rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html",
-     "Shared identity providers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html"
+     "Shared identity providers": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html",
+     "Writing a custom claim rule": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html"
@@ -7562,7 +7632,7 @@
      "id": "consent3",
      "text": "It uses an OAuth2 credential provider for the same identity provider that the gateway JWT authorizer trusts.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-consent-portal.html",
-     "evidence": "the same IdP that the gateway\u2019s inbound JWT authorizer trusts"
+     "evidence": "the same IdP that the gateway’s inbound JWT authorizer trusts"
     },
     {
      "id": "consent4",
@@ -7822,7 +7892,7 @@
      "id": "payintent4",
      "text": "The connector cannot be changed later.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-create-intent.html",
-     "evidence": "You can\u2019t change the connector later"
+     "evidence": "You can’t change the connector later"
     },
     {
      "id": "payintent5",
@@ -7840,13 +7910,13 @@
      "id": "payintent7",
      "text": "CreatePaymentIntent does not call the payment provider, so rejected credentials show up at InitiatePaymentIntent.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-create-intent.html",
-     "evidence": "doesn\u2019t call the payment service provider"
+     "evidence": "doesn’t call the payment service provider"
     },
     {
      "id": "payintent8",
      "text": "Of the three providers, only Stripe supports SETUP, not Amazon Pay or PayPal; Amazon Pay also requires a returnUrl.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-create-intent.html",
-     "evidence": "PayPal doesn\u2019t support `SETUP`"
+     "evidence": "PayPal doesn’t support `SETUP`"
     }
    ],
    "questions": [
@@ -7962,7 +8032,7 @@
      "id": "payapproval3",
      "text": "Approval fixes the terms but does not authenticate the buyer; if you need proof that a specific person approved, authenticate the buyer before showing the widget.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html",
-     "evidence": "It doesn\u2019t authenticate the buyer"
+     "evidence": "It doesn’t authenticate the buyer"
     },
     {
      "id": "payapproval10",
@@ -7992,19 +8062,19 @@
      "id": "payapproval7",
      "text": "There is no server callback; the backend calls GetPaymentIntent to confirm status.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html",
-     "evidence": "There\u2019s no server callback"
+     "evidence": "There’s no server callback"
     },
     {
      "id": "payapproval8",
      "text": "A new call with a new clientToken cancels an earlier unconfirmed attempt.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html",
-     "evidence": "cancels any earlier attempt that isn\u2019t confirmed"
+     "evidence": "cancels any earlier attempt that isn’t confirmed"
     },
     {
      "id": "payapproval9",
      "text": "CONFIRMED does not mean the payment succeeded.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html",
-     "evidence": "This doesn\u2019t mean that the payment succeeded"
+     "evidence": "This doesn’t mean that the payment succeeded"
     }
    ],
    "questions": [
@@ -8153,7 +8223,7 @@
      "id": "paycapture8",
      "text": "On CAPTURE_PENDING, do not retry with a new clientToken; check later.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-authorize-capture.html",
-     "evidence": "Don\u2019t retry with a new `clientToken`"
+     "evidence": "Don’t retry with a new `clientToken`"
     },
     {
      "id": "paycapture9",
@@ -8512,6 +8582,36 @@
        "The module format matters on nodejs. JavaScript is supported there as CommonJS (CJS) modules, while TypeScript is supported as ECMAScript (ESM) modules. Write imports and exports in the form that matches the language you are running.",
        "Naming a runtime is optional for each of these languages."
       ]
+     ],
+     [
+      "More data and plotting libraries",
+      [
+       "Also preinstalled for data analysis and visualisation: matplotlib-inline, matplotlib-venn, bokeh, statsmodels, sympy, numba, pyarrow, numexpr, mizani, contourpy, cycler, fonttools, kiwisolver, pyparsing, pytz, tzdata, patsy, threadpoolctl, joblib, mpmath, llvmlite."
+      ]
+     ],
+     [
+      "More machine learning libraries",
+      [
+       "Also preinstalled for machine learning and AI: scikit-image, spacy-legacy, spacy-loggers, textblob, confection, cymem, murmurhash, preshed, srsly, thinc, wasabi, weasel, langcodes, language_data, marisa-trie, absl-py."
+      ]
+     ],
+     [
+      "More mathematics libraries",
+      [
+       "Also preinstalled for mathematics and optimisation: galois, z3-solver, gapstatistics, oeis."
+      ]
+     ],
+     [
+      "More web and API libraries",
+      [
+       "Also preinstalled for web and API development: beautifulsoup4, Flask-Cors, Flask-Login, httpcore, starlette, uvicorn, gunicorn, Hypercorn, asgiref, Werkzeug, Jinja2, MarkupSafe, itsdangerous, blinker, tornado, sqlparse, greenlet, aiosignal, anyio, dnspython, email_validator, frozenlist, h11, hpack, httptools, hyperframe, idna, multidict, shellingham, sniffio, sse-starlette, urllib3, uvloop, watchfiles, wsproto, yarl."
+      ]
+     ],
+     [
+      "File and document libraries",
+      [
+       "Preinstalled for files and documents: openpyxl, xlrd, XlsxWriter, pyxlsb, et-xmlfile, PyPDF2, pdfplumber, pdf2image, pypdfium2, pdfminer.six, pdfrw, docx2txt, reportlab, fpdf, rarfile, xml-python, svglib, svgwrite, proglog, lazy_loader."
+      ]
      ]
     ],
     "recap": [
@@ -8520,7 +8620,12 @@
      "JavaScript and TypeScript run on nodejs or deno"
     ],
     "links": {
-     "Runtime selection": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-runtime-selection.html"
+     "Runtime selection": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-runtime-selection.html",
+     "More data and plotting libraries": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html",
+     "More machine learning libraries": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html",
+     "More mathematics libraries": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html",
+     "More web and API libraries": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html",
+     "File and document libraries": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html",
@@ -8561,7 +8666,7 @@
      "id": "osaction5",
      "text": "Mouse coordinates must be inside the viewport, which defaults to 1456 by 819 pixels.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-invoke.html",
-     "evidence": "1456\u00d7819"
+     "evidence": "1456×819"
     },
     {
      "id": "osaction6",
@@ -8652,7 +8757,7 @@
       "Supported actions",
       [
        "Each request carries exactly one action. Mouse actions click, move, drag and scroll. Keyboard actions type text, press a key a number of times or send a key combination of up to 5 keys. The response reports SUCCESS or FAILED, with an error description on failure.",
-       "Mouse coordinates must fall inside the viewport, which is 1456\u00d7819 pixels by default and can be set when the session starts.",
+       "Mouse coordinates must fall inside the viewport, which is 1456×819 pixels by default and can be set when the session starts.",
        "Mouse clicks can use the left, right or middle button, with a click count from 1 to 10. A scroll takes horizontal and vertical amounts between -1000 and 1000, and a negative vertical value scrolls down."
       ]
      ],
@@ -8698,7 +8803,7 @@
      "id": "polscope3",
      "text": "With AWS_IAM the principal is AgentCore::IamEntity, whose id holds the caller ARN.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-scope.html",
-     "evidence": "an `id` attribute containing the caller\u2019s IAM ARN"
+     "evidence": "an `id` attribute containing the caller’s IAM ARN"
     },
     {
      "id": "polscope4",
@@ -8872,7 +8977,7 @@
      "id": "polcond8",
      "text": "when guardrails and unless guardrails test the output of one or more guardrails.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html",
-     "evidence": "`when guardrails { \u2026 }`"
+     "evidence": "`when guardrails { … }`"
     }
    ],
    "questions": [
@@ -8976,7 +9081,7 @@
      "id": "polschema1",
      "text": "Policies must validate against a Cedar schema generated from the gateway tool manifest.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-schema-constraints.html",
-     "evidence": "automatically generated from the Gateway\u2019s MCP tool manifest"
+     "evidence": "automatically generated from the Gateway’s MCP tool manifest"
     },
     {
      "id": "polschema2",
@@ -9153,7 +9258,7 @@
      "id": "polstream11",
      "text": "On MCP streams, output policies evaluate the tool result or error when it arrives, not progress or logging notifications or server requests such as elicitation and sampling.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html",
-     "evidence": "Output policies don\u2019t apply to these messages"
+     "evidence": "Output policies don’t apply to these messages"
     },
     {
      "id": "polstream6",
@@ -9611,7 +9716,7 @@
      "id": "datagen7",
      "text": "You review and edit the Draft, then publish a version.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-generation.html",
-     "evidence": "edit or delete any you don\u2019t want, and publish a version"
+     "evidence": "edit or delete any you don’t want, and publish a version"
     },
     {
      "id": "datagen8",
@@ -9848,6 +9953,12 @@
       [
        "With the SDK runners, you choose the actor's Amazon Bedrock model with model_id in SimulationConfig, or the default model is used. Standard Amazon Bedrock model invocation charges apply to these calls."
       ]
+     ],
+     [
+      "Fields of a simulated scenario",
+      [
+       "Each scenario needs a scenario_id, a unique identifier, and at least one of input or actor_profile. scenario_description is optional metadata, max_turns and assertions are also optional, and expected_trajectory lists the expected tool names. A scenario with input or actor_profile and no turns field is loaded as a simulated scenario."
+      ]
      ]
     ],
     "recap": [
@@ -9856,7 +9967,8 @@
      "SDK actor calls incur standard Amazon Bedrock charges"
     ],
     "links": {
-     "Conversation loop": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html"
+     "Conversation loop": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html",
+     "Fields of a simulated scenario": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html",
@@ -10056,7 +10168,7 @@
      "id": "evresults6",
      "text": "A custom metrics namespace cannot begin with AWS/.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html",
-     "evidence": "can\u2019t begin with `AWS/`"
+     "evidence": "can’t begin with `AWS/`"
     },
     {
      "id": "evresults7",
@@ -10068,7 +10180,7 @@
      "id": "evresults8",
      "text": "Result events can carry an estimated cost; for custom LLM-judge evaluators the total is only the AgentCore charge, and Amazon Bedrock bills the judge model separately.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html",
-     "evidence": "It doesn\u2019t include the cost of the judge model that you choose"
+     "evidence": "It doesn’t include the cost of the judge model that you choose"
     }
    ],
    "questions": [
@@ -10147,6 +10259,12 @@
        "Events from online and batch evaluation can include an estimated cost in USD; the AWS bill shows what is charged. For built-in evaluators, the total covers the judge model's input and output tokens.",
        "For custom evaluators that use an LLM judge, the total is only the AgentCore charge, and Amazon Bedrock bills the judge model separately. Code-based evaluators and error results have no cost fields."
       ]
+     ],
+     [
+      "Cost attribute names",
+      [
+       "A result can carry aws.cost.total, aws.cost.inference.token.input, aws.cost.inference.token.output and aws.cost.currency, whose value is USD. A token cost field is omitted when its cost is zero, and a result has no cost fields if the cost cannot be estimated or it returns an error. A multi-dimension custom evaluator that uses an LLM judge writes the cost only on the event of its first dimension."
+      ]
      ]
     ],
     "recap": [
@@ -10155,7 +10273,8 @@
      "Cost fields are estimates; custom judge model cost is separate"
     ],
     "links": {
-     "Cost fields": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html"
+     "Cost fields": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html",
+     "Cost attribute names": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html"
@@ -10183,13 +10302,13 @@
      "id": "skillpkg3",
      "text": "The registry does not detect source changes; request a synchronization.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-packages.html",
-     "evidence": "It doesn\u2019t detect changes in the source"
+     "evidence": "It doesn’t detect changes in the source"
     },
     {
      "id": "skillpkg12",
      "text": "On an APPROVED record, a new upload or a sync that changes content creates a DRAFT revision; discovery serves the approved package until the new one is approved.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-packages.html",
-     "evidence": "keep returning a download URL for the approved revision\u2019s package"
+     "evidence": "keep returning a download URL for the approved revision’s package"
     },
     {
      "id": "skillpkg4",
@@ -10207,7 +10326,7 @@
      "id": "skillpkg11",
      "text": "Validation is not a malware scan, so check a skill like any external content before installing or running it.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-packages.html",
-     "evidence": "It doesn\u2019t scan packages for malware"
+     "evidence": "It doesn’t scan packages for malware"
     },
     {
      "id": "skillpkg6",
@@ -10231,7 +10350,7 @@
      "id": "skillpkg9",
      "text": "Content over 8 MiB cannot exceed a 100:1 compression ratio.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-package-format.html",
-     "evidence": "can\u2019t have a compression ratio higher than 100:1"
+     "evidence": "can’t have a compression ratio higher than 100:1"
     },
     {
      "id": "skillpkg10",
@@ -10318,6 +10437,12 @@
        "Validation checks format only and is not a malware scan. Check a skill like any external content before installing or running it.",
        "Packages and skill synchronisation are offered in the commercial Regions of AWS Agent Registry, not AWS GovCloud (US), and only in the agent-registry namespace."
       ]
+     ],
+     [
+      "ZIP archive rules",
+      [
+       "Size, entries, and depth have maximums (see the skill package limits). Entry types are limited to regular files and folders. Each entry is stored uncompressed or compressed with Deflate, and none can be encrypted. The archive must be a single ZIP, not split or spanned, with nothing after its end. An Archive comment is allowed if it contains no ZIP record signatures. Consistency is checked: local headers and the central directory must agree, and declared sizes and CRC-32 checksums must match the data."
+      ]
      ]
     ],
     "recap": [
@@ -10326,7 +10451,8 @@
      "Validation is not a malware scan; check skills before use"
     ],
     "links": {
-     "Package format": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-package-format.html"
+     "Package format": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-package-format.html",
+     "ZIP archive rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-package-format.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-skill-packages.html",
@@ -10373,7 +10499,7 @@
      "id": "regsync6",
      "text": "It also updates name, description and version when found at the source.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-sync-records.html",
-     "evidence": "updates the record\u2019s name, description, and version"
+     "evidence": "updates the record’s name, description, and version"
     },
     {
      "id": "regsync7",
@@ -10788,7 +10914,7 @@
      "id": "regmeta4",
      "text": "You cannot rename fields or change their type, or remove them, except a record type field that you move into the common attributes.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-custom-metadata-schema.html",
-     "evidence": "The only exception is a record type\u2019s field that you move"
+     "evidence": "The only exception is a record type’s field that you move"
     },
     {
      "id": "regmeta9",
@@ -10919,7 +11045,7 @@
    "claims": [
     {
      "id": "gl1",
-     "text": "AWS Greenlight for Agents is a preview that turns business rules into policies for what an agent\u2019s tools can do, which you review before turning them on.",
+     "text": "AWS Greenlight for Agents is a preview that turns business rules into policies for what an agent’s tools can do, which you review before turning them on.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html",
      "evidence": "It turns your business rules into those policies"
     },
@@ -10943,7 +11069,7 @@
     },
     {
      "id": "gl5",
-     "text": "The gateway\u2019s policy engine or the Strands Box enforces the policies, so the agent keeps working if the Greenlight service is unavailable.",
+     "text": "The gateway’s policy engine or the Strands Box enforces the policies, so the agent keeps working if the Greenlight service is unavailable.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html",
      "evidence": "your agent keeps working even if the AWS Greenlight service is unavailable"
     },
@@ -10955,9 +11081,9 @@
     },
     {
      "id": "gl7",
-     "text": "Simulation replays the agent\u2019s recorded tool calls and shows which ones each policy would have denied.",
+     "text": "Simulation replays the agent’s recorded tool calls and shows which ones each policy would have denied.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html",
-     "evidence": "Replays your agent\u2019s recorded tool calls against the policies"
+     "evidence": "Replays your agent’s recorded tool calls against the policies"
     },
     {
      "id": "gl8",
@@ -11078,7 +11204,7 @@
      "id": "gs1",
      "text": "Greenlight needs a Mac or Linux computer; Windows is not supported.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html",
-     "evidence": "A Mac or a Linux computer. Windows isn\u2019t supported"
+     "evidence": "A Mac or a Linux computer. Windows isn’t supported"
     },
     {
      "id": "gs2",
@@ -11262,13 +11388,13 @@
      "id": "gf6",
      "text": "Approving saves a numbered version but does not turn the policies on.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html",
-     "evidence": "Approving doesn\u2019t turn them on"
+     "evidence": "Approving doesn’t turn them on"
     },
     {
      "id": "gf7",
      "text": "On a gateway, log only mode records which calls a policy would deny without denying them, before you promote to enforce.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html",
-     "evidence": "records which calls a policy would deny, but it doesn\u2019t deny them"
+     "evidence": "records which calls a policy would deny, but it doesn’t deny them"
     },
     {
      "id": "gf8",
@@ -11280,7 +11406,7 @@
      "id": "gf9",
      "text": "The log only or enforce setting of a gateway policy engine applies to the whole engine; if the engine is in log only, nothing is denied.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html",
-     "evidence": "If the gateway\u2019s policy engine is itself in log only mode"
+     "evidence": "If the gateway’s policy engine is itself in log only mode"
     },
     {
      "id": "gf10",
@@ -11368,6 +11494,12 @@
        "A Strands Box has no log only mode. Policies go into a marked block of policy.dw and apply from the next run that loads the file; on AgentCore Runtime, that is after you redeploy the agent.",
        "Typing roll back undoes the last change to the policies and engine mode. It does not remove the dashboard, results bucket or network check queries."
       ]
+     ],
+     [
+      "Requirement statuses in the report",
+      [
+       "The Requirements tab gives each rule a status. In proposal means a policy in the set enforces it, and for an approved version it reads In v1, In v2 and so on. Not enforced means a check found a sequence of calls that the rule forbids but the policies allow. Not in proposal means only policies you left out enforce it. Not enforceable means no policy can. From a dropped source means it came from a source that Clarifications left out."
+      ]
      ]
     ],
     "recap": [
@@ -11377,7 +11509,8 @@
     ],
     "links": {
      "Approval": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html",
-     "Clarifications and decisions": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
+     "Clarifications and decisions": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html",
+     "Requirement statuses in the report": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html",
@@ -11400,13 +11533,13 @@
      "id": "gv2",
      "text": "Verified, assuming rests on a returned call having done what it should, which Greenlight cannot see.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
-     "evidence": "AWS Greenlight can\u2019t see what that call returned"
+     "evidence": "AWS Greenlight can’t see what that call returned"
     },
     {
      "id": "gv3",
      "text": "Holds only for these spellings covers only the exact strings or patterns a policy tests, and is not reported as verified.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
-     "evidence": "The same value written another way isn\u2019t covered"
+     "evidence": "The same value written another way isn’t covered"
     },
     {
      "id": "gv4",
@@ -11418,7 +11551,7 @@
      "id": "gv5",
      "text": "The analyzer does not know about other controls such as the gateway authorizer, IAM permissions or checks inside a tool.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
-     "evidence": "These include the gateway\u2019s authorizer, IAM permissions on the tool\u2019s resources"
+     "evidence": "These include the gateway’s authorizer, IAM permissions on the tool’s resources"
     },
     {
      "id": "gv6",
@@ -11533,6 +11666,12 @@
       [
        "The permissions and network checks apply to AgentCore gateways only. The permissions check reads only execution roles. The network check covers only TCP and UDP over IPv4 and does not read VPC endpoint policies."
       ]
+     ],
+     [
+      "Assumptions behind the answers",
+      [
+       "On AgentCore and Strands Box the analyser assumes that each tool call has up to three kinds of event (request, response and error), linked by a key: the request ID on a Box, and the request ID with the session ID on AgentCore. A response follows only an allowed request with the same key and carries the same input values, while an error can follow any request. It also assumes One outcome (a response or an error at most), Unique key for each request and Unique time, with no two events at the same nanosecond. AWS checked these at a point in time, and Greenlight does not detect a later platform change that breaks one."
+      ]
      ]
     ],
     "recap": [
@@ -11545,7 +11684,8 @@
      "What the analysis cannot see": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
      "Numbers and call history": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
      "Size limits": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
-     "Stack checks": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html"
+     "Stack checks": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html",
+     "Assumptions behind the answers": "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html"
@@ -11559,9 +11699,9 @@
    "claims": [
     {
      "id": "gd1",
-     "text": "Script output, including recorded tool calls, goes to your coding agent\u2019s model provider.",
+     "text": "Script output, including recorded tool calls, goes to your coding agent’s model provider.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/data-handling.html",
-     "evidence": "Your coding agent\u2019s AI model provider"
+     "evidence": "Your coding agent’s AI model provider"
     },
     {
      "id": "gd2",
@@ -11573,19 +11713,19 @@
      "id": "gd3",
      "text": "The placeholder is not a privacy filter; remove values that must not leave your computer before using the calls.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/data-handling.html",
-     "evidence": "It isn\u2019t a privacy filter"
+     "evidence": "It isn’t a privacy filter"
     },
     {
      "id": "gd4",
      "text": "The Greenlight service does not store the tool calls, policies or tool schema you send, though it keeps operational logs.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/data-handling.html",
-     "evidence": "service doesn\u2019t store the tool calls, policies, or tool schema"
+     "evidence": "service doesn’t store the tool calls, policies, or tool schema"
     },
     {
      "id": "gd5",
-     "text": "Recorded calls saved in the project\u2019s .greenlight folder are not masked.",
+     "text": "Recorded calls saved in the project’s .greenlight folder are not masked.",
      "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/data-handling.html",
-     "evidence": "saved in the project\u2019s .greenlight folder aren\u2019t masked"
+     "evidence": "saved in the project’s .greenlight folder aren’t masked"
     },
     {
      "id": "gd6",
@@ -11890,7 +12030,7 @@
     },
     {
      "id": "it3",
-     "text": "A template builds each workload\u2019s name from attested facts, and templates are the only way to name agents and workloads.",
+     "text": "A template builds each workload’s name from attested facts, and templates are the only way to name agents and workloads.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html",
      "evidence": "Templates are the only way to name agents and workloads"
     },
@@ -11920,7 +12060,7 @@
     },
     {
      "id": "it8",
-     "text": "A template must be in the caller\u2019s account or be an organization-level template.",
+     "text": "A template must be in the caller’s account or be an organization-level template.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html",
      "evidence": "The template must be in the caller's account, or be an organization-level template"
     },
@@ -12028,7 +12168,7 @@
   {
    "id": "am-iamagentsaccess",
    "title": "Agent identity: allow, deny and cut off",
-   "goal": "Write policies on an agent\u2019s identity and know what revocation can do.",
+   "goal": "Write policies on an agent’s identity and know what revocation can do.",
    "claims": [
     {
      "id": "ix1",
@@ -12186,7 +12326,7 @@
      "id": "ir1",
      "text": "You set workloadIdentityTemplateArn when calling CreateAgentRuntime; the existing execution role needs no change.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
-     "evidence": "You don\u2019t need to update your existing execution role"
+     "evidence": "You don’t need to update your existing execution role"
     },
     {
      "id": "ir2",
@@ -12210,7 +12350,7 @@
      "id": "ir5",
      "text": "During the preview the agent also holds execution role credentials without its identity, so deny the role when the identity does not match.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
-     "evidence": "your agent also has the execution role\u2019s credentials without its identity"
+     "evidence": "your agent also has the execution role’s credentials without its identity"
     },
     {
      "id": "ir6",
@@ -12228,13 +12368,13 @@
      "id": "ir8",
      "text": "CreateAgentRuntime does not check that the template exists; invocations fail if it does not.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
-     "evidence": "don\u2019t check that the template exists"
+     "evidence": "don’t check that the template exists"
     },
     {
      "id": "ir9",
      "text": "Runtimes with a template get no AgentCore Identity workload identity, but can still use AgentCore Identity with the latest AgentCore SDK.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
-     "evidence": "doesn\u2019t create an AgentCore Identity workload identity for a runtime"
+     "evidence": "doesn’t create an AgentCore Identity workload identity for a runtime"
     },
     {
      "id": "ir10",
@@ -12339,11 +12479,11 @@
   {
    "id": "am-iamagentsaudit",
    "title": "Agent identity: tracing what an agent did",
-   "goal": "Find an agent\u2019s actions in CloudTrail and debug failed issuance.",
+   "goal": "Find an agent’s actions in CloudTrail and debug failed issuance.",
    "claims": [
     {
      "id": "il1",
-     "text": "The AssumeRole event for a workload\u2019s session records its subject, issuer and template in userIdentity.onBehalfOf.",
+     "text": "The AssumeRole event for a workload’s session records its subject, issuer and template in userIdentity.onBehalfOf.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
      "evidence": "and template (workloadIdentityTemplateArn), in userIdentity.onBehalfOf"
     },
@@ -12375,13 +12515,13 @@
      "id": "il6",
      "text": "The Runtime guide says later calls to other services show only the execution role session, while the IAM guide says session calls carry the identity; if the field is missing, match the access key ID to the AssumeRole event.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
-     "evidence": "show the execution role\u2019s session, not the identity"
+     "evidence": "show the execution role’s session, not the identity"
     },
     {
      "id": "il7",
-     "text": "A signed identity context is valid for 60\u2013300 seconds after issuance.",
+     "text": "A signed identity context is valid for 60–300 seconds after issuance.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
-     "evidence": "A context is valid for 60\u2013300 seconds after issuance"
+     "evidence": "A context is valid for 60–300 seconds after issuance"
     },
     {
      "id": "il8",
@@ -12459,13 +12599,19 @@
       "Failed issuance",
       [
        "A failed IssueWorkloadIdentityContext event is recorded only in the account of the attesting service, not in yours. Your account also has no record of later failures, for example when the trust policy denies the role. Check the errors reported by the action that requested the identity, such as invoking an agent runtime.",
-       "A signed identity context is valid for 60\u2013300 seconds after issuance. In IssueWorkloadIdentityContext events, the attestation document is not redacted, so you can see what was checked; it holds no secrets."
+       "A signed identity context is valid for 60–300 seconds after issuance. In IssueWorkloadIdentityContext events, the attestation document is not redacted, so you can see what was checked; it holds no secrets."
       ]
      ],
      [
       "Monitoring",
       [
        "IAM publishes no CloudWatch metrics for this feature. To be alerted to configuration changes, use an Amazon EventBridge rule on the CloudTrail events. Create it in US East (N. Virginia), because IAM is a global service."
+      ]
+     ],
+     [
+      "Other events to look for",
+      [
+       "CloudTrail also records GetWebIdentityToken when a workload requests a JWT-SVID, and GetCertificate when it requests an X.509-SVID, showing the identifier, serial number, requested duration and NotAfter. AWS Private CA records its own IssueCertificate and GetCertificate events too. Setup changes are logged, including CreateWorkloadIdentityProvider, DeleteWorkloadIdentityProvider, EnableOrganizationLevelResources and DisableOrganizationLevelResources."
       ]
      ]
     ],
@@ -12477,7 +12623,8 @@
     "links": {
      "CloudTrail records": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
      "Failed issuance": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
-     "Monitoring": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html"
+     "Monitoring": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
+     "Other events to look for": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
@@ -12528,7 +12675,7 @@
     },
     {
      "id": "ib7",
-     "text": "A provider\u2019s type, OAuth token or API key, is fixed when you create it.",
+     "text": "A provider’s type, OAuth token or API key, is fixed when you create it.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html",
      "evidence": "its type is fixed when you create the provider"
     },
@@ -12540,7 +12687,7 @@
     },
     {
      "id": "ib9",
-     "text": "For user flows the workload\u2019s role session must carry the user\u2019s identity; the broker does not authenticate the user itself.",
+     "text": "For user flows the workload’s role session must carry the user’s identity; the broker does not authenticate the user itself.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html",
      "evidence": "It doesn't authenticate the end user itself"
     }
@@ -12669,19 +12816,19 @@
     },
     {
      "id": "ik4",
-     "text": "An aws:CalledVia condition lets the agent\u2019s role read the secret only through the broker, not directly.",
+     "text": "An aws:CalledVia condition lets the agent’s role read the secret only through the broker, not directly.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.html",
      "evidence": "condition means that your agent"
     },
     {
      "id": "ik5",
-     "text": "Cached tokens use an AWS owned key by default, or a customer managed KMS key in the pool\u2019s Region.",
+     "text": "Cached tokens use an AWS owned key by default, or a customer managed KMS key in the pool’s Region.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-security.html",
      "evidence": "the same Region as the credential provider pool"
     },
     {
      "id": "ik6",
-     "text": "The KMS key policy must allow the calling IAM role; allowing only the broker\u2019s service principal grants nothing.",
+     "text": "The KMS key policy must allow the calling IAM role; allowing only the broker’s service principal grants nothing.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-security.html",
      "evidence": "A key policy that allows only credentialbroker.amazonaws.com grants nothing"
     },
@@ -12848,7 +12995,7 @@
     },
     {
      "id": "ie8",
-     "text": "CloudTrail records each token request as a CreateOAuth2Token event with the agent\u2019s client ID.",
+     "text": "CloudTrail records each token request as a CreateOAuth2Token event with the agent’s client ID.",
      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enterprise-managed-authorization.html",
      "evidence": "records each token request as a CreateOAuth2Token event"
     }
@@ -12971,7 +13118,7 @@
     },
     {
      "id": "fv3",
-     "text": "An EKS Deployment is opted in with the label agent-registry.amazonaws.com/workload-type set to AGENT or MCP on the Deployment\u2019s own metadata.",
+     "text": "An EKS Deployment is opted in with the label agent-registry.amazonaws.com/workload-type set to AGENT or MCP on the Deployment’s own metadata.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html",
      "evidence": "To opt in a Deployment, add the label agent-registry.amazonaws.com/workload-type"
     },
@@ -12979,7 +13126,7 @@
      "id": "fv4",
      "text": "Labels on the pod template do not count, and the value is case-sensitive.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html",
-     "evidence": "Labels on the pod template don\u2019t count"
+     "evidence": "Labels on the pod template don’t count"
     },
     {
      "id": "fv5",
@@ -12997,7 +13144,7 @@
      "id": "fv7",
      "text": "Teams can add their own risk data to agent records and use it in approval workflows.",
      "source": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/",
-     "evidence": "add their organization\u2019s own risk data to each agent\u2019s record"
+     "evidence": "add their organization’s own risk data to each agent’s record"
     },
     {
      "id": "fv8",
@@ -13137,9 +13284,9 @@
     },
     {
      "id": "fq5",
-     "text": "Quarantine does not revoke the agent\u2019s execution role or credentials, or undo calls already made.",
+     "text": "Quarantine does not revoke the agent’s execution role or credentials, or undo calls already made.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html",
-     "evidence": "It doesn\u2019t revoke the agent\u2019s execution role or credentials"
+     "evidence": "It doesn’t revoke the agent’s execution role or credentials"
     },
     {
      "id": "fq6",
@@ -13151,7 +13298,7 @@
      "id": "fq7",
      "text": "While a record has a quarantine status you cannot approve or delete it.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html",
-     "evidence": "You can\u2019t approve the record. Unquarantine it first"
+     "evidence": "You can’t approve the record. Unquarantine it first"
     },
     {
      "id": "fq8",
@@ -13281,21 +13428,21 @@
     },
     {
      "id": "fc3",
-     "text": "Viewing the tab runs CloudWatch Logs Insights queries billed to the registry\u2019s account, and filter changes run new ones.",
+     "text": "Viewing the tab runs CloudWatch Logs Insights queries billed to the registry’s account, and filter changes run new ones.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability.html",
-     "evidence": "runs Amazon CloudWatch Logs Insights queries that are billed to the registry\u2019s account"
+     "evidence": "runs Amazon CloudWatch Logs Insights queries that are billed to the registry’s account"
     },
     {
      "id": "fc4",
      "text": "Cost is grouped as Inference, Runtime, Resources, Connections, Evaluations and Other.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-fleet.html",
-     "evidence": "groups the fleet\u2019s cost by what it was spent on"
+     "evidence": "groups the fleet’s cost by what it was spent on"
     },
     {
      "id": "fc5",
-     "text": "An agent\u2019s direct cost is its own work; when it calls another agent, that work counts to the called agent.",
+     "text": "An agent’s direct cost is its own work; when it calls another agent, that work counts to the called agent.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-fleet.html",
-     "evidence": "the called agent\u2019s work counts toward the called agent"
+     "evidence": "the called agent’s work counts toward the called agent"
     },
     {
      "id": "fc6",
@@ -13451,9 +13598,9 @@
     },
     {
      "id": "fs5",
-     "text": "The rule\u2019s source must be the entire organization, include the registry\u2019s Region and deliver to the registry account.",
+     "text": "The rule’s source must be the entire organization, include the registry’s Region and deliver to the registry account.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-setup.html",
-     "evidence": "The rule\u2019s source is your entire organization"
+     "evidence": "The rule’s source is your entire organization"
     },
     {
      "id": "fs6",
@@ -13469,9 +13616,9 @@
     },
     {
      "id": "fs8",
-     "text": "The tab reads spans only from the registry\u2019s Region.",
+     "text": "The tab reads spans only from the registry’s Region.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-setup.html",
-     "evidence": "The tab reads spans only from the registry\u2019s Region"
+     "evidence": "The tab reads spans only from the registry’s Region"
     }
    ],
    "questions": [
@@ -13614,7 +13761,7 @@
      "id": "fn7",
      "text": "Session details read at most 10,000 spans.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html",
-     "evidence": "A session\u2019s details read at most 10,000 of its spans"
+     "evidence": "A session’s details read at most 10,000 of its spans"
     },
     {
      "id": "fn8",
@@ -13699,6 +13846,12 @@
        "Session details read at most 10,000 spans and say when some cost is not shown. Details open only for IDs of up to 256 characters made of letters, numbers, periods, underscores, colons and hyphens.",
        "Runtime compute can appear some minutes after the other spans, which means the total for a recently finished session may at first be too low."
       ]
+     ],
+     [
+      "Reading the list columns",
+      [
+       "Total tokens counts the input and output tokens of every model call in a session, including calls that AgentCore does not price, such as calls to Amazon Nova models. The Overview counts priced calls only, so the two can differ. Account is that of the Starting agent, the agent that started the session, and Started (UTC) is when the first span was recorded. With an Agent filter, Total cost is replaced by Direct cost."
+      ]
      ]
     ],
     "recap": [
@@ -13710,7 +13863,8 @@
      "Sessions view": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html",
      "The sessions list": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html",
      "How sessions are joined": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html",
-     "Session limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html"
+     "Session limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html",
+     "Reading the list columns": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-sessions.html"
@@ -13738,7 +13892,7 @@
      "id": "fa2",
      "text": "EstimatedCostByAgent has AgentId and Currency dimensions and watches one agent.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-turn-on-cost-metrics.html",
-     "evidence": "Alarm on EstimatedCostByAgent to watch one agent\u2019s estimated cost"
+     "evidence": "Alarm on EstimatedCostByAgent to watch one agent’s estimated cost"
     },
     {
      "id": "fa3",
@@ -13768,7 +13922,7 @@
      "id": "fa7",
      "text": "Cost is recorded on spans, so you can drill from a session to a trace to the span that cost most.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-see-what-one-session-cost.html",
-     "evidence": "Cost is recorded on each span; a session\u2019s cost is the sum"
+     "evidence": "Cost is recorded on each span; a session’s cost is the sum"
     },
     {
      "id": "fa8",
@@ -14170,6 +14324,12 @@
        "The exit code carries the verdict. 0 means the run passed or had no rule, 1 means a check failed and 2 means it did not finish. 3 covers usage, setup or API errors, including no passing run for latest-passed, and 130 means the command was interrupted.",
        "For hosted runs, use experiments start --wait or experiments wait. Do not use experiments get as the gate, because it always exits 0."
       ]
+     ],
+     [
+      "Reason codes and managing runs",
+      [
+       "Every verdict carries a reason code: PASSED; for failed checks PASS_RATE_BELOW_MIN, NOT_SCORED_RATE_ABOVE_MAX, AVERAGE_BELOW_MIN, AVERAGE_ABOVE_MAX, BELOW_CONTROL, REGRESSED_CASES_ABOVE_MAX, FIXED_CASES_BELOW_MIN, UNPAIRED_CASE_RATE_ABOVE_MAX and SCORE_REGRESSED; and for runs that could not finish CONTROL_DID_NOT_FINISH, STOPPED, RUNNER_FAILED, RESULTS_WRITE_DENIED, RESULTS_WRITE_FAILED and INTERNAL_ERROR. experiments list shows experiments, experiments stop ends a run and keeps reported cases, and update, delete and delete-run change or remove them. update replaces the whole configuration, so pass every --trace-log-group you want to keep."
+      ]
      ]
     ],
     "recap": [
@@ -14180,7 +14340,8 @@
     "links": {
      "Ways to run an experiment": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
      "SDK requirements": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
-     "Gating a pipeline": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html"
+     "Gating a pipeline": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
+     "Reason codes and managing runs": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html"
@@ -14323,6 +14484,12 @@
       [
        "Look at regressed cases as well as the change in pass rate: a version can raise the rate while failing cases that used to pass. Each such case has a trace that shows the agent's actions. Keep a regressed case in the dataset after fixing it, so later versions are measured against it."
       ]
+     ],
+     [
+      "Run checks and their rule-file names",
+      [
+       "Run checks use these metrics. Pass rate ≥ <n>% is passRate, Not scored ≤ <n>% is notScoredRate, and Average <evaluator> ≥ <n> is evaluatorAverage (a maximum where lower is better); each can also take a vsControl bound. Against a control run only, Regressed cases ≤ <n> is regressedCases, Fixed cases ≥ <n> is fixedCases, Not in both runs ≤ <n>% is unpairedCaseRate, and No score regressions is regressedScores, which takes no bound."
+      ]
      ]
     ],
     "recap": [
@@ -14334,7 +14501,8 @@
      "Rules": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
      "Control runs": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
      "Allowing for noise": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
-     "Reading regressions": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html"
+     "Reading regressions": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html",
+     "Run checks and their rule-file names": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html"
@@ -14366,7 +14534,7 @@
     },
     {
      "id": "os4",
-     "text": "Each case record in your log group includes the agent\u2019s input and output for each turn.",
+     "text": "Each case record in your log group includes the agent’s input and output for each turn.",
      "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-security-for-experiments.html",
      "evidence": "Each case record includes your agent's input and output for each turn"
     },
@@ -14478,6 +14646,12 @@
        "Agent evaluations, including those run in experiments, are charged at AgentCore Evaluations rates. CloudWatch ingestion, storage and query charges apply to telemetry at standard rates, with log and trace queries billed above the included allowance.",
        "Request rates for experiment operations are adjustable quotas in each Region, for example 5 for CreateExperiment and StartExperimentRun, and 20 for PutExperimentRunResults."
       ]
+     ],
+     [
+      "A worked estimate for one agent",
+      [
+       "AWS's example, at US East (N. Virginia) prices, assumes a month with 1 TB of spans, 0.6 TB of application logs, one month of retention, 4,000 evaluated runs (a 2% sample) and 5 TB of query scan against an 8 TB free allowance. Spans are 1,000 GB × $0.35 = $350, logs 600 GB × $0.50 = $300, storage 1,600 GB × 0.15 × $0.03 = $7.20 and queries $0. The estimated monthly total is $657 plus evaluations, which are charged at AgentCore rates."
+      ]
      ]
     ],
     "recap": [
@@ -14488,7 +14662,8 @@
     "links": {
      "API permissions": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-security-for-experiments.html",
      "Execution role": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-security-for-experiments.html",
-     "Stored data": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-security-for-experiments.html"
+     "Stored data": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-security-for-experiments.html",
+     "A worked estimate for one agent": "https://aws.amazon.com/cloudwatch/omni/pricing/"
     },
     "sources": [
      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-security-for-experiments.html",
@@ -14516,7 +14691,7 @@
     },
     {
      "id": "et3",
-     "text": "All of a connector\u2019s listed tools are available to agents that use the connection.",
+     "text": "All of a connector’s listed tools are available to agents that use the connection.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html",
      "evidence": "All of the listed tools are available to agents that use the connection"
     },
@@ -14656,7 +14831,7 @@
    "claims": [
     {
      "id": "st1",
-     "text": "Strands Stash is a stateful workspace that mounts an agent\u2019s context sources as one directory of files.",
+     "text": "Strands Stash is a stateful workspace that mounts an agent’s context sources as one directory of files.",
      "source": "https://strandsagents.com/docs/user-guide/stash/overview/",
      "evidence": "Strands Stash is a stateful workspace for agents"
     },
@@ -14700,7 +14875,7 @@
      "id": "st8",
      "text": "Stash runs on single-tenant compute, and one shared instance for many users is not supported.",
      "source": "https://strandsagents.com/docs/user-guide/stash/overview/",
-     "evidence": "One shared instance for many users isn\u2019t supported"
+     "evidence": "One shared instance for many users isn’t supported"
     },
     {
      "id": "st9",
@@ -14849,13 +15024,13 @@
      "id": "su7",
      "text": "health: degraded names sources that did not start while the mount serves the others.",
      "source": "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/",
-     "evidence": "health: degraded names each source that didn\u2019t start"
+     "evidence": "health: degraded names each source that didn’t start"
     },
     {
      "id": "su8",
      "text": "Editing the config file does not change a mount until you run stash update.",
      "source": "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/",
-     "evidence": "a later edit of stash.toml doesn\u2019t change the mount"
+     "evidence": "a later edit of stash.toml doesn’t change the mount"
     },
     {
      "id": "su9",
@@ -14942,6 +15117,12 @@
        "Stash stores a copy of the configuration, so editing the file changes nothing until you run stash update. That command cannot change mount_point or cache_max_bytes.",
        "The daemon reads environment variables only from the command that starts it, so changing credentials held there means stopping and restarting it. A bearer token kept in a file is instead read for each request. Static and environment keys do not refresh, so for long-running daemons use SSO, an assumed role, credential_process or an instance role."
       ]
+     ],
+     [
+      "Kind values and what each supports",
+      [
+       "The kind value is one of agentcore-memory (hydration, search and write-back), gateway.bedrock-knowledge-bases, gateway.web-search and gateway.aws-context (each search and tools), mcp (tools only) or plugin (hydration, search and write-back)."
+      ]
      ]
     ],
     "recap": [
@@ -14951,7 +15132,8 @@
     ],
     "links": {
      "Sources and mounts": "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/",
-     "Creating a mount": "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/"
+     "Creating a mount": "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/",
+     "Kind values and what each supports": "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/"
     },
     "sources": [
      "https://strandsagents.com/docs/user-guide/stash/guides/connect-sources/",
@@ -15271,7 +15453,7 @@
    "claims": [
     {
      "id": "sx1",
-     "text": "Every agent that can read the mount sees what the mount\u2019s credentials can read.",
+     "text": "Every agent that can read the mount sees what the mount’s credentials can read.",
      "source": "https://strandsagents.com/docs/user-guide/stash/guides/security/",
      "evidence": "Each agent that can read the mount point sees what those"
     },
@@ -15279,13 +15461,13 @@
      "id": "sx2",
      "text": "Config keys such as namespaces and target narrow fetching but are not a security boundary; set it in IAM or the store.",
      "source": "https://strandsagents.com/docs/user-guide/stash/guides/security/",
-     "evidence": "keys aren\u2019t a security boundary"
+     "evidence": "keys aren’t a security boundary"
     },
     {
      "id": "sx3",
      "text": "Stash calls MCP or Gateway tools with whatever input the agent gives, without knowing whether they only read.",
      "source": "https://strandsagents.com/docs/user-guide/stash/guides/security/",
-     "evidence": "Stash doesn\u2019t know whether a tool only reads"
+     "evidence": "Stash doesn’t know whether a tool only reads"
     },
     {
      "id": "sx4",
@@ -15315,7 +15497,7 @@
      "id": "sx8",
      "text": "Stash does not get or refresh OAuth tokens for a remote MCP server.",
      "source": "https://strandsagents.com/docs/user-guide/stash/guides/security/",
-     "evidence": "Stash doesn\u2019t get or refresh OAuth tokens for a remote MCP server"
+     "evidence": "Stash doesn’t get or refresh OAuth tokens for a remote MCP server"
     },
     {
      "id": "sx9",

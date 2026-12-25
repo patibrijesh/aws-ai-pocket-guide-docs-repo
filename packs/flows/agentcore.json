@@ -1,0 +1,2863 @@
+{
+ "id": "agentcore",
+ "parts": [
+  {
+   "id": "runtime",
+   "title": "Runtime",
+   "sub": "Host your agent in isolated sessions",
+   "intro": "You bring the agent code, and Runtime runs each session in its own microVM.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "AgentRuntime",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Install the AgentCore CLI",
+       "why": "Needs Node.js 20.12, Python 3.10 and uv",
+       "kind": "cli",
+       "code": "npm install -g @aws/agentcore\nagentcore --version",
+       "notes": [
+        {
+         "line": 0,
+         "title": "npm install -g",
+         "text": "Installs the CLI that creates, deploys and runs agents."
+        },
+        {
+         "line": 1,
+         "title": "--version",
+         "text": "Confirms the install."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html"
+      },
+      {
+       "title": "Set permissions",
+       "why": "For you, and for the role the agent runs as",
+       "kind": "steps",
+       "do": [
+        "Give your identity permission to call AgentCore and to assume the CDK bootstrap roles.",
+        "The CLI creates the agent’s execution role when it deploys.",
+        "If you create the role yourself, trust bedrock-agentcore.amazonaws.com and allow logs, traces, metrics and your model.",
+        "Check your sign-in with aws sts get-caller-identity."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html"
+      },
+      {
+       "title": "Decide who can call the agent",
+       "why": "IAM by default, or tokens from your provider",
+       "kind": "steps",
+       "do": [
+        "Choose IAM signing or JSON Web Tokens from an identity provider.",
+        "For tokens, create the app client first and note the discovery URL and client ID.",
+        "You set this as the authoriser on the runtime."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Build locally",
+     "steps": [
+      {
+       "title": "Create the project",
+       "why": "A code agent with memory included",
+       "kind": "cli",
+       "code": "agentcore create \\\n  --name MyProject \\\n  --template agent-python-strands\ncd MyProject",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "The project name."
+        },
+        {
+         "line": 2,
+         "title": "--template",
+         "text": "A Python Strands agent packaged as a zip, so Docker is not needed."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html"
+      },
+      {
+       "title": "Test on your machine",
+       "why": "Fix faults before you pay for cloud runs",
+       "kind": "cli",
+       "code": "agentcore dev --mode browser",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--mode browser",
+         "text": "Runs the agent with hot reload and opens the Agent Inspector."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy and call",
+     "steps": [
+      {
+       "title": "Build and deploy",
+       "why": "Creates the runtime and its endpoint",
+       "kind": "cli",
+       "code": "agentcore build\nagentcore deploy\nagentcore status",
+       "notes": [
+        {
+         "line": 0,
+         "title": "build",
+         "text": "Packages the code and checks the project files."
+        },
+        {
+         "line": 1,
+         "title": "deploy",
+         "text": "Creates the AWS resources with CDK. It also turns on Transaction Search if your permissions allow."
+        },
+        {
+         "line": 2,
+         "title": "status",
+         "text": "Shows what was deployed."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html"
+      },
+      {
+       "title": "Call the agent",
+       "why": "Prove the deployed version works",
+       "kind": "cli",
+       "code": "agentcore invoke --runtime agent \\\n  --payload '{\"prompt\":\"Hello\"}'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--runtime",
+         "text": "Which runtime in the project to call."
+        },
+        {
+         "line": 1,
+         "title": "--payload",
+         "text": "The JSON your agent receives."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html"
+      },
+      {
+       "title": "Call it from your app",
+       "why": "One session ID per conversation",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeAgentRuntime",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-invoke-agent.html"
+      },
+      {
+       "title": "Stop a session early",
+       "why": "End it instead of waiting for idle time",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "StopRuntimeSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-stop-session.html"
+      }
+     ]
+    },
+    {
+     "title": "Release and control",
+     "steps": [
+      {
+       "title": "Ship a new version",
+       "why": "Each configuration change makes a version",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateAgentRuntime",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html"
+      },
+      {
+       "title": "Add a named endpoint",
+       "why": "Keep prod on a version you have tested",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateAgentRuntimeEndpoint",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html"
+      },
+      {
+       "title": "Limit who can reach it",
+       "why": "Policy on both the runtime and its endpoint",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "PutResourcePolicy",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-based-policies.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Read logs and traces",
+       "why": "See what a call did",
+       "kind": "cli",
+       "code": "agentcore logs runtime --since 30m --level error\nagentcore traces runtime list --since 30m",
+       "notes": [
+        {
+         "line": 0,
+         "title": "logs runtime",
+         "text": "Searches the runtime logs for a past window."
+        },
+        {
+         "line": 1,
+         "title": "traces runtime list",
+         "text": "Lists recent traces."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html"
+      },
+      {
+       "title": "Remove everything",
+       "why": "Stop charges when you have finished",
+       "kind": "cli",
+       "code": "agentcore remove all --yes\nagentcore deploy --yes",
+       "notes": [
+        {
+         "line": 0,
+         "title": "remove all",
+         "text": "Removes every resource from the project files."
+        },
+        {
+         "line": 1,
+         "title": "deploy",
+         "text": "Tears down the deployed stack."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instances",
+   "title": "Runtime Instances",
+   "sub": "Long sessions and GPUs on EC2 in your account",
+   "intro": "Runtime can run your agent on EC2 managed instances when a microVM is not enough.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "CapacityProvider",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Choose this compute type",
+       "why": "You cannot change it after creation",
+       "kind": "steps",
+       "do": [
+        "Use it for sessions over 8 hours (up to 14 days), GPUs, or agents that share files.",
+        "Otherwise keep the default microVMs.",
+        "Prepare the VPC, subnets and IAM roles that provision and access the instances."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Create it",
+     "steps": [
+      {
+       "title": "Create a capacity provider",
+       "why": "Sets instance types, network and storage",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateCapacityProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      },
+      {
+       "title": "Wait until it is READY",
+       "why": "Validation can fail after the call",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "GetCapacityProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      },
+      {
+       "title": "Create the runtime on it",
+       "why": "Name the capacity provider here",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateAgentRuntime",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Invoke with a session ID",
+       "why": "A new ID starts an instance",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeAgentRuntime",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete finished sessions",
+       "why": "Also deletes their storage",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "DeleteCapacityProviderSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      },
+      {
+       "title": "Remove linked runtimes",
+       "why": "The provider cannot be deleted before this",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteAgentRuntime",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      },
+      {
+       "title": "Delete the capacity provider",
+       "why": "Stops and deletes all its sessions",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteCapacityProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harness",
+   "title": "Harness",
+   "sub": "An agent from configuration, no loop to write",
+   "intro": "You declare the model, prompt and tools, and AgentCore runs the agent loop.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Harness",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Set up credentials and a role",
+       "why": "The harness acts as this role",
+       "kind": "steps",
+       "do": [
+        "Use AWS credentials in a Region that has the harness.",
+        "With the CLI, install it first; deploy creates the role.",
+        "With an SDK, create an execution role the harness can assume."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Turn on Transaction Search",
+       "why": "Without it no traces arrive",
+       "kind": "steps",
+       "do": [
+        "agentcore deploy turns it on for you.",
+        "With the API, turn it on in CloudWatch before you invoke."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html"
+      }
+     ]
+    },
+    {
+     "title": "Create and deploy",
+     "steps": [
+      {
+       "title": "Create the project",
+       "why": "Writes the harness configuration",
+       "kind": "cli",
+       "code": "agentcore create --name MyResearchAgent\ncd MyResearchAgent",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--name",
+         "text": "With only a name, the CLI makes a harness project."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Set model, prompt, tools, limits",
+       "why": "Fix them so defaults cannot drift",
+       "kind": "steps",
+       "do": [
+        "Open app/<harness-name>/harness.yaml.",
+        "Set the model and system prompt.",
+        "List the tools you allow, and keep existing ones when you edit the list.",
+        "Set caps: maxIterations, timeoutSeconds and maxTokens."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-migration-breaking-changes.html"
+      },
+      {
+       "title": "Deploy",
+       "why": "Creates the harness and managed memory",
+       "kind": "cli",
+       "code": "agentcore deploy\nagentcore status",
+       "notes": [
+        {
+         "line": 0,
+         "title": "deploy",
+         "text": "Creates the resources in your account."
+        },
+        {
+         "line": 1,
+         "title": "status",
+         "text": "Shows the deployed harness and its name."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Or create it with the API",
+       "why": "For your own automation",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateHarness",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Wait until it is READY",
+       "why": "Then note its ARN",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "GetHarness",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Invoke it",
+       "why": "Reuse the session ID to carry on",
+       "kind": "cli",
+       "code": "agentcore invoke --harness MyResearchAgent \\\n  --session-id \"$(uuidgen)\" \\\n  --prompt 'Summarise my notes.'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--harness",
+         "text": "The harness to call."
+        },
+        {
+         "line": 1,
+         "title": "--session-id",
+         "text": "At least 33 characters. The same ID continues the conversation."
+        },
+        {
+         "line": 2,
+         "title": "--prompt",
+         "text": "Leave it out to open a chat."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Call it from your app",
+       "why": "Streams events back",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeHarness",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Run a command in the session",
+       "why": "Set up files without the model",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeAgentRuntimeCommand",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Release, watch, clean up",
+     "steps": [
+      {
+       "title": "Change the configuration",
+       "why": "Each change can be released as a version",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateHarness",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Point an endpoint at a version",
+       "why": "Callers stay on a tested version",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateHarnessEndpoint",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Check traces and costs",
+       "why": "Model, tool and memory steps are traced",
+       "kind": "steps",
+       "do": [
+        "Open the AgentCore observability page in the console.",
+        "Read the metadata events in the stream for token use.",
+        "Use Cost Explorer for billed amounts."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html"
+      },
+      {
+       "title": "Delete the harness",
+       "why": "Stops further use",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteHarness",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html"
+      },
+      {
+       "title": "Or remove the CLI project",
+       "why": "For a harness that the CLI deployed",
+       "kind": "cli",
+       "code": "agentcore remove all --yes\nagentcore deploy --yes",
+       "notes": [
+        {
+         "line": 0,
+         "title": "remove all",
+         "text": "Removes every resource from the project files."
+        },
+        {
+         "line": 1,
+         "title": "deploy",
+         "text": "Tears down the deployed stack."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connections",
+   "title": "Harness connections",
+   "sub": "(preview) Reuse external tools across harnesses",
+   "intro": "An administrator connects an outside service once, and developers attach it to a harness.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check it fits",
+       "why": "Shared credential and public MCP only",
+       "kind": "steps",
+       "do": [
+        "You need permission to create connections and to create or update a harness.",
+        "Get an API key or personal access token with the smallest scope.",
+        "Every agent acts as the owner of that credential, not as each user."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Administrator",
+     "steps": [
+      {
+       "title": "Create the connection",
+       "why": "Developers never see the credential",
+       "kind": "steps",
+       "do": [
+        "In the AgentCore console choose Connections, then Create connection.",
+        "Choose a connector from the catalogue and name the connection.",
+        "Enter the key and review the supported tools.",
+        "Choose Default gateway so harnesses can pick it up.",
+        "Choose Create connection."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html"
+      },
+      {
+       "title": "Limit who can use it",
+       "why": "IAM controls view, attach, invoke and delete",
+       "kind": "steps",
+       "do": [
+        "Write IAM policies for who can view, update, attach, invoke and delete it."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Developer",
+     "steps": [
+      {
+       "title": "Attach it to a harness",
+       "why": "No endpoint or gateway to configure",
+       "kind": "steps",
+       "do": [
+        "Under Agents choose My agents.",
+        "Create a harness, or choose one and then Edit.",
+        "In Tools turn on Connections; all on the default gateway are included.",
+        "Save, then choose Test and send a prompt that uses a tool."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections-how-it-works.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box",
+   "title": "Strands Box",
+   "sub": "(preview) Block network calls you did not allow",
+   "intro": "Box runs your agent in a sandbox that denies every request its policy does not allow.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Install the tools",
+       "why": "Needs Runtime platform V2 and Apple silicon or ARM64",
+       "kind": "steps",
+       "do": [
+        "Install the AgentCore CLI and set up AWS credentials.",
+        "Install Strands Box and check it with box --version.",
+        "The installer turns on telemetry; run box telemetry off to opt out.",
+        "Install Docker, Podman or Finch for local tests.",
+        "Choose a Region that supports platform V2."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      }
+     ]
+    },
+    {
+     "title": "Create and test",
+     "steps": [
+      {
+       "title": "Create a Box project",
+       "why": "Writes the profile and policy files",
+       "kind": "cli",
+       "code": "agentcore create \\\n  --name MyBoxProject \\\n  --template agent-python-strands-box-container\ncd MyBoxProject",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--template",
+         "text": "A container runtime with a Box profile and a Box gateway."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      },
+      {
+       "title": "Add a tool that calls a site",
+       "why": "The template tool makes no web calls",
+       "kind": "cli",
+       "code": "@tool\ndef fetch_github() -> str:\n    \"\"\"Fetch one line from GitHub.\"\"\"\n    import urllib.request\n    url = \"https://api.github.com/zen\"\n    with urllib.request.urlopen(url, timeout=10) as r:\n        return r.read().decode()\n\ntools.append(fetch_github)",
+       "notes": [
+        {
+         "line": 0,
+         "title": "app/agent/main.py",
+         "text": "Add this after the line tools.append(add_numbers)."
+        },
+        {
+         "line": 4,
+         "title": "url",
+         "text": "A host that the Box profile does not allow yet."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      },
+      {
+       "title": "Run it locally",
+       "why": "Ask for the fetch tool and see it blocked",
+       "kind": "cli",
+       "code": "agentcore dev\n# in a second terminal\nagentcore invoke --local --runtime agent \\\n  --payload '{\"prompt\":\"Use fetch_github\"}'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "dev",
+         "text": "Builds the image and starts the agent inside Box."
+        },
+        {
+         "line": 2,
+         "title": "--local",
+         "text": "Calls the agent on your machine."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      },
+      {
+       "title": "Allow a host",
+       "why": "Everything else stays denied",
+       "kind": "cli",
+       "code": "[egress.github]\ndestinations = [\"api.github.com\"]",
+       "notes": [
+        {
+         "line": 0,
+         "title": "profile.toml",
+         "text": "Add this to .box/agent/local/profile.toml."
+        },
+        {
+         "line": 1,
+         "title": "destinations",
+         "text": "On build, each host becomes a target on the Box gateway."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      }
+     ]
+    },
+    {
+     "title": "Deploy and watch",
+     "steps": [
+      {
+       "title": "Deploy",
+       "why": "Builds the image in CodeBuild",
+       "kind": "cli",
+       "code": "agentcore build\nagentcore deploy\nagentcore status",
+       "notes": [
+        {
+         "line": 1,
+         "title": "deploy",
+         "text": "Creates the runtime, memory and Box gateway."
+        },
+        {
+         "line": 2,
+         "title": "status",
+         "text": "Lists the gateway and its targets."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      },
+      {
+       "title": "Call the deployed agent",
+       "why": "Check the allowed host works in the cloud",
+       "kind": "cli",
+       "code": "agentcore invoke --runtime agent \\\n  --payload '{\"prompt\":\"Use fetch_github\"}'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--runtime",
+         "text": "Which runtime in the project to call."
+        },
+        {
+         "line": 1,
+         "title": "--payload",
+         "text": "A prompt that makes the agent use the tool."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      },
+      {
+       "title": "See what was blocked",
+       "why": "Each record is one policy decision",
+       "kind": "cli",
+       "code": "agentcore logs runtime --since 15m --query '\"deny\"'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "--query",
+         "text": "Searches the runtime logs for denied requests."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Record what you will need later",
+       "why": "Stack outputs go when the stack is deleted",
+       "kind": "steps",
+       "do": [
+        "Note the stack name that agentcore deploy printed.",
+        "Use aws cloudformation describe-stacks to note its stack ID.",
+        "Note the Runtime ID and the CodeBuild project name."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      },
+      {
+       "title": "Remove the project",
+       "why": "Some log groups and VPCs are kept",
+       "kind": "cli",
+       "code": "agentcore remove all --yes\nagentcore deploy --yes",
+       "notes": [
+        {
+         "line": 0,
+         "title": "remove all",
+         "text": "Removes the resources from the project."
+        },
+        {
+         "line": 1,
+         "title": "deploy",
+         "text": "Deletes the stack. Afterwards, delete the log groups it kept, by their full names."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "title": "Memory",
+   "sub": "Keep context within and across sessions",
+   "intro": "Memory stores conversation events and can extract lasting facts from them.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Memory",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Plan actors, sessions and strategies",
+       "why": "They decide what you can retrieve",
+       "kind": "steps",
+       "do": [
+        "Choose what your actor ID and session ID will be.",
+        "Pick strategies: semantic facts, preferences, summaries or episodes.",
+        "With no strategy you only get short-term memory.",
+        "Decide whether you need your own KMS key."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html"
+      }
+     ]
+    },
+    {
+     "title": "Create it",
+     "steps": [
+      {
+       "title": "Start a project",
+       "why": "Skip this if you already have one",
+       "kind": "cli",
+       "code": "agentcore create \\\n  --name MemoryQuickstart \\\n  --template empty\ncd MemoryQuickstart",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--template empty",
+         "text": "A project with no agent code, ready for resources."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Add memory to the project",
+       "why": "Defaults to 30 days of events",
+       "kind": "cli",
+       "code": "agentcore add memory \\\n  --name CustomerSupport \\\n  --strategies SEMANTIC\nagentcore deploy",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--strategies",
+         "text": "What to extract into long-term memory."
+        },
+        {
+         "line": 3,
+         "title": "deploy",
+         "text": "Creates the memory, which takes a few minutes."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Or create it with the API",
+       "why": "Set expiry, key and strategies",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateMemory",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Wait until it is ACTIVE",
+       "why": "Writes fail before then",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "GetMemory",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Write and read",
+     "steps": [
+      {
+       "title": "Write conversation events",
+       "why": "Needs memory, actor and session IDs",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "CreateEvent",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Read recent turns",
+       "why": "Short-term context for the next reply",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "ListEvents",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Search long-term records",
+       "why": "Extraction runs after events arrive",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "RetrieveMemoryRecords",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Load existing knowledge",
+       "why": "Ingest directly into long-term memory",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "IngestData",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html"
+      }
+     ]
+    },
+    {
+     "title": "Keep it healthy",
+     "steps": [
+      {
+       "title": "Find failed extractions",
+       "why": "Check before you trust the records",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "ListMemoryExtractionJobs",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-redrive.html"
+      },
+      {
+       "title": "Redrive a failed job",
+       "why": "Runs the extraction again",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "StartMemoryExtractionJob",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-redrive.html"
+      },
+      {
+       "title": "Delete a wrong record",
+       "why": "Remove bad or personal data",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "DeleteMemoryRecord",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html"
+      },
+      {
+       "title": "Delete the memory",
+       "why": "Removes all events and records",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteMemory",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/best-practices.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "title": "Gateway",
+   "sub": "Turn APIs into agent tools",
+   "intro": "One endpoint where your agent finds and calls its tools.",
+   "apis": [
+    "bedrock-agentcore-control"
+   ],
+   "match": "Gateway",
+   "groups": [
+    {
+     "title": "Before you create it",
+     "steps": [
+      {
+       "title": "Set up caller sign-in",
+       "why": "An identity provider such as Cognito, or IAM",
+       "kind": "steps",
+       "do": [
+        "Choose how callers prove who they are: a JSON Web Token from an identity provider, or IAM credentials.",
+        "For a token, create an app client with your provider and note its discovery URL and client ID.",
+        "For IAM, give the calling identity permission for bedrock-agentcore:InvokeGateway.",
+        "You name your choice when you create the gateway."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-inbound-auth.html"
+      },
+      {
+       "title": "Create the gateway role",
+       "why": "The gateway uses it to reach your tools",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role that trusts bedrock-agentcore.amazonaws.com.",
+        "Allow only what your targets need, such as invoking a Lambda function.",
+        "After creating the gateway, restrict the trust policy to its ARN."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-prerequisites-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Create the gateway",
+     "steps": [
+      {
+       "title": "Create the gateway",
+       "why": "Name the sign-in type; turn on tool search here",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create.html"
+      },
+      {
+       "title": "Wait until it is READY",
+       "why": "Targets need a ready gateway",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "GetGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create-api.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect a tool",
+     "steps": [
+      {
+       "title": "Store its credential",
+       "why": "For OAuth targets; Lambda needs none",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateOauth2CredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html"
+      },
+      {
+       "title": "Add the target",
+       "why": "Point to the tool and how to sign in to it",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGatewayTarget",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-building-adding-targets.html"
+      },
+      {
+       "title": "Let the role use the credential",
+       "why": "The API does not change the role for you",
+       "kind": "steps",
+       "do": [
+        "If you added the target with the API or AWS CLI, update the gateway role.",
+        "Allow what that target type and credential need.",
+        "The console and CLI do this only for roles they created."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html"
+      },
+      {
+       "title": "Refresh after tools change",
+       "why": "For MCP server targets",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "SynchronizeGatewayTargets",
+       "source": "https://aws.amazon.com/blogs/machine-learning/transform-your-mcp-architecture-unite-mcp-servers-through-agentcore-gateway/"
+      }
+     ]
+    },
+    {
+     "title": "Control",
+     "steps": [
+      {
+       "title": "Create a policy engine",
+       "why": "Holds the allow and deny rules",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePolicyEngine",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-getting-started.html"
+      },
+      {
+       "title": "Let the role evaluate policies",
+       "why": "Needed if you made the role yourself",
+       "kind": "steps",
+       "do": [
+        "Add the policy engine permissions to the gateway role.",
+        "A role made by the AgentCore CLI already has them."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-permissions.html"
+      },
+      {
+       "title": "Write a policy",
+       "why": "Names your gateway, so it comes after it",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePolicy",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-getting-started.html"
+      },
+      {
+       "title": "Attach it, log first, then enforce",
+       "why": "Interceptors are added here too",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create-api.html"
+      },
+      {
+       "title": "Limit who can reach it",
+       "why": "A resource policy on the gateway",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "PutResourcePolicy",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-based-policies.html"
+      },
+      {
+       "title": "Add routing rules",
+       "why": "Send matching requests to a chosen target",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGatewayRule",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rules.html"
+      },
+      {
+       "title": "Cap request rates",
+       "why": "Limit callers, targets or tools",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGatewayRateLimit",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-rate-limits.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Connect your agent",
+       "why": "It lists the tools, then calls one",
+       "kind": "steps",
+       "do": [
+        "Get a token from your identity provider, or sign the request with IAM.",
+        "Point your agent’s MCP client at the gateway URL.",
+        "The agent sends tools/list to see the tools.",
+        "It sends tools/call to use one."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-auth-ex-starter.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete each target",
+       "why": "Do this before the gateway",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteGatewayTarget",
+       "source": "https://aws.amazon.com/blogs/machine-learning/add-secure-web-search-to-claude-desktop-with-amazon-bedrock-agentcore/"
+      },
+      {
+       "title": "Delete the gateway",
+       "why": "Stops charges for it",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteGateway",
+       "source": "https://aws.amazon.com/blogs/machine-learning/add-secure-web-search-to-claude-desktop-with-amazon-bedrock-agentcore/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "websearch",
+   "title": "Web Search",
+   "sub": "Current web results with sources",
+   "intro": "Search the web from your code or as a tool on a gateway.",
+   "apis": [
+    "bedrock-agentcore"
+   ],
+   "match": "WebSearch",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Choose API or gateway",
+       "why": "Code calls the API; MCP agents use a gateway",
+       "kind": "steps",
+       "do": [
+        "Check the API is in your Region.",
+        "Give the calling identity IAM permission to search.",
+        "For agents that discover tools, add the Web Search Tool connector as a gateway target instead.",
+        "You must show the source citations and links to your users."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html"
+      }
+     ]
+    },
+    {
+     "title": "Search",
+     "steps": [
+      {
+       "title": "Run a search",
+       "why": "Returns ranked extracts with links",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeWebSearch",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Log and watch use",
+       "why": "CloudTrail does not log searches by default",
+       "kind": "steps",
+       "do": [
+        "Create a trail or event data store.",
+        "Add an advanced event selector for AWS::BedrockAgentCore::WebSearch.",
+        "Data events cost extra.",
+        "Watch the request quota, 10 per second by default."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-cloudtrail.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "identity",
+   "title": "Identity",
+   "sub": "Let agents reach services without raw secrets",
+   "intro": "Identity stores credentials in a vault and gives your agent short-lived tokens.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "CredentialProvider",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Set up the authorisation server",
+       "why": "You need its client ID and secret",
+       "kind": "steps",
+       "do": [
+        "Use your identity provider or create a Cognito user pool.",
+        "Create an app client with a secret and the scopes you need.",
+        "Note the discovery URL and client ID."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      }
+     ]
+    },
+    {
+     "title": "Store the credential",
+     "steps": [
+      {
+       "title": "Add an OAuth provider",
+       "why": "Returns a callback URL",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateOauth2CredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      },
+      {
+       "title": "Or add an API key provider",
+       "why": "For services that use keys",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateApiKeyCredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-providers.html"
+      },
+      {
+       "title": "Register the callback URL",
+       "why": "Stops redirects to unknown places",
+       "kind": "steps",
+       "do": [
+        "Copy callbackUrl from the provider you created.",
+        "Add it to the allowed callback URLs on your authorisation server."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect the agent",
+     "steps": [
+      {
+       "title": "Ask for tokens in code",
+       "why": "The agent never holds the client secret",
+       "kind": "steps",
+       "do": [
+        "Use the AgentCore SDK decorator requires_access_token with your provider name.",
+        "For user consent, set the flow to USER_FEDERATION and give your own callback URL.",
+        "Build the callback page that completes session binding."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      },
+      {
+       "title": "Allow token and secret access",
+       "why": "Least privilege on the execution role",
+       "kind": "steps",
+       "do": [
+        "Allow bedrock-agentcore:GetResourceOauth2Token on the token vault and workload identity.",
+        "Allow secretsmanager:GetSecretValue on that provider’s secret only.",
+        "Deploy the agent with agentcore deploy."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      },
+      {
+       "title": "Register your return URL",
+       "why": "On the agent’s workload identity",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateWorkloadIdentity",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      }
+     ]
+    },
+    {
+     "title": "In production",
+     "steps": [
+      {
+       "title": "Use the user’s verified token",
+       "why": "A plain user ID is not checked",
+       "kind": "steps",
+       "do": [
+        "Use GetWorkloadAccessTokenForJWT, which checks issuer, signature and expiry.",
+        "Deny GetWorkloadAccessTokenForUserId where you have tokens."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/get-workload-access-token.html"
+      },
+      {
+       "title": "Encrypt the vault with your key",
+       "why": "Optional customer managed key",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "SetTokenVaultCMK",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/api-configuration-encryption.html"
+      },
+      {
+       "title": "Give the agent an AWS identity",
+       "why": "(preview) Allow or deny one agent, not a role",
+       "kind": "steps",
+       "do": [
+        "Choose or create a workload identity provider in IAM.",
+        "Create a workload identity template.",
+        "Get permission iam:PassWorkloadIdentityTemplate.",
+        "Set workloadIdentityTemplateArn when you create the runtime (platform V2 or Instances).",
+        "Use the latest AgentCore SDK in your agent code.",
+        "Trace the agent in CloudTrail under userIdentity.onBehalfOf."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the provider",
+       "why": "Removes the stored credential",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteOauth2CredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-getting-started-cognito.html"
+      },
+      {
+       "title": "Delete an API key provider",
+       "why": "If you stored a key",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteApiKeyCredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_DeleteApiKeyCredentialProvider.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "title": "Policy",
+   "sub": "Allow or deny each tool call at the gateway",
+   "intro": "Cedar policies are checked at the gateway, outside the agent’s own reasoning.",
+   "apis": [
+    "bedrock-agentcore-control"
+   ],
+   "match": "Polic",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Have a gateway with tools",
+       "why": "Policies name its tools and its ARN",
+       "kind": "steps",
+       "do": [
+        "Create the gateway and its targets first.",
+        "Note the gateway ARN and the tool action names.",
+        "Give a custom gateway role the policy permissions."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-permissions.html"
+      }
+     ]
+    },
+    {
+     "title": "Create the rules",
+     "steps": [
+      {
+       "title": "Create a policy engine",
+       "why": "Holds the policies",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePolicyEngine",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-getting-started.html"
+      },
+      {
+       "title": "Draft rules from plain words",
+       "why": "Review what it writes before use",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "StartPolicyGeneration",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+      },
+      {
+       "title": "Write a policy",
+       "why": "Default is deny, and forbid beats permit",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePolicy",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-getting-started.html"
+      },
+      {
+       "title": "Check it is active",
+       "why": "Validation can fail after the call",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "GetPolicy",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Turn it on",
+     "steps": [
+      {
+       "title": "Attach in LOG_ONLY mode",
+       "why": "Records decisions without blocking",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create-api.html"
+      },
+      {
+       "title": "Test and read the decisions",
+       "why": "Find wrong denials before they bite",
+       "kind": "steps",
+       "do": [
+        "Call the tools the way your agent will.",
+        "Read the policy decisions in CloudWatch.",
+        "Fix the policies until the results are right."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html"
+      },
+      {
+       "title": "Switch to ENFORCE",
+       "why": "Calls not permitted are now denied",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up, in this order",
+     "steps": [
+      {
+       "title": "Delete every policy",
+       "why": "An engine with policies cannot be deleted",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeletePolicy",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/manage-policies-engines.html"
+      },
+      {
+       "title": "Detach from the gateway",
+       "why": "An attached engine cannot be deleted",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/manage-policies-engines.html"
+      },
+      {
+       "title": "Delete the engine",
+       "why": "Removing a gateway does not do this",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeletePolicyEngine",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/manage-policies-engines.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greenlight",
+   "title": "AWS Greenlight",
+   "sub": "(preview) Draft and check agent policies for you",
+   "intro": "Greenlight works inside your coding agent to propose Dogwood policies and check them.",
+   "groups": [
+    {
+     "title": "Get your agent ready",
+     "steps": [
+      {
+       "title": "Check the prerequisites",
+       "why": "Mac or Linux only, in listed Regions",
+       "kind": "steps",
+       "do": [
+        "Have a coding agent such as Kiro CLI, Claude Code or Codex, and an AWS CLI profile.",
+        "For a gateway, attach a policy engine and send application logs to CloudWatch Logs.",
+        "Have the agent send x-amzn-bedrock-agentcore-policy-session-id on every gateway call.",
+        "Your coding agent sends what it reads to its model provider; check data handling before using real data."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      }
+     ]
+    },
+    {
+     "title": "Install",
+     "steps": [
+      {
+       "title": "Build the Dogwood CLI",
+       "why": "Greenlight checks policies with it",
+       "kind": "cli",
+       "code": "rustup toolchain install 1.97.1\ncargo +1.97.1 install --locked \\\n  --root ~/policy-builder-deps \\\n  dogwood-cli@1.1.0",
+       "notes": [
+        {
+         "line": 0,
+         "title": "rustup",
+         "text": "Install Rust with rustup first, then this toolchain."
+        },
+        {
+         "line": 2,
+         "title": "--root",
+         "text": "Where Greenlight looks for the tool."
+        },
+        {
+         "line": 3,
+         "title": "@1.1.0",
+         "text": "The supported version."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      },
+      {
+       "title": "Install Greenlight",
+       "why": "Review the plan before you press Return",
+       "kind": "cli",
+       "code": "curl -fsSL \\\n  https://downloads.aws.com/aws-greenlight/\\\nplugins/LTS/latest/install.sh | bash",
+       "notes": [
+        {
+         "line": 0,
+         "title": "install.sh",
+         "text": "Downloads Greenlight, checks its checksum and adds it to your coding agents."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      },
+      {
+       "title": "Keep approval prompts on",
+       "why": "So nothing is enforced without you",
+       "kind": "steps",
+       "do": [
+        "Do not run Kiro with all tools trusted, or Claude Code in bypassPermissions mode.",
+        "For Codex, add prompt rules for the approve and apply commands."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      }
+     ]
+    },
+    {
+     "title": "Give it permissions",
+     "steps": [
+      {
+       "title": "Find the gateway role",
+       "why": "Needed to print your IAM policies",
+       "kind": "cli",
+       "code": "aws bedrock-agentcore-control get-gateway \\\n  --gateway-identifier your-gateway-id \\\n  --query roleArn --output text",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--gateway-identifier",
+         "text": "Your gateway ID, from list-gateways."
+        },
+        {
+         "line": 2,
+         "title": "--query",
+         "text": "Returns only the role ARN."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      },
+      {
+       "title": "Print the two policies",
+       "why": "One to read, one to enforce",
+       "kind": "cli",
+       "code": "cd ~/aws-greenlight-for-agents/plugins/\\\ngreenlight-for-agents/skills/agent-policies\nsh scripts/run aws.permissions policy \\\n  --target-type agentcore \\\n  --account 111122223333 --region us-east-1 \\\n  --gateway-id your-gateway-id \\\n  --gateway-role your-gateway-role-arn \\\n  > ~/greenlight-policies.json",
+       "notes": [
+        {
+         "line": 3,
+         "title": "--target-type",
+         "text": "agentcore for a gateway, strands-box for a box."
+        },
+        {
+         "line": 6,
+         "title": "--gateway-role",
+         "text": "The role ARN from the step before."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      },
+      {
+       "title": "Attach them to your role",
+       "why": "Greenlight does not change IAM itself",
+       "kind": "cli",
+       "code": "jq .read ~/greenlight-policies.json \\\n  > ~/greenlight-read.json\njq .enforce ~/greenlight-policies.json \\\n  > ~/greenlight-enforce.json\naws iam put-role-policy --role-name your-role \\\n  --policy-name greenlight-read \\\n  --policy-document file://$HOME/greenlight-read.json\naws iam put-role-policy --role-name your-role \\\n  --policy-name greenlight-enforce \\\n  --policy-document file://$HOME/greenlight-enforce.json",
+       "notes": [
+        {
+         "line": 0,
+         "title": "jq",
+         "text": "Splits the file into the two policies."
+        },
+        {
+         "line": 4,
+         "title": "put-role-policy",
+         "text": "Adds the read policy."
+        },
+        {
+         "line": 7,
+         "title": "put-role-policy",
+         "text": "Adds the enforce policy. In production you can use a separate role."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/setting-up.html"
+      }
+     ]
+    },
+    {
+     "title": "Build the policies",
+     "steps": [
+      {
+       "title": "Start a session",
+       "why": "Type this in your coding agent",
+       "kind": "cli",
+       "code": "govern my agent",
+       "notes": [
+        {
+         "line": 0,
+         "title": "govern my agent",
+         "text": "Run it in a folder used for one agent. It saves work in .greenlight."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
+      },
+      {
+       "title": "Choose sources and settle questions",
+       "why": "It learns from calls and documents",
+       "kind": "steps",
+       "do": [
+        "Pick the AWS profile, then the gateway or box.",
+        "Choose past tool calls, documents or both, and a window up to 30 days.",
+        "Choose or create an S3 bucket for test results.",
+        "Resolve each conflict and assumption, then reply Approve all."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
+      },
+      {
+       "title": "Review and approve",
+       "why": "Approving does not turn anything on",
+       "kind": "steps",
+       "do": [
+        "For each denied scenario choose Deny it, Allow it, Not sure or Change the policy.",
+        "Read the report, above all rules marked Not enforceable.",
+        "Ask check: questions about the cases that matter.",
+        "Type approve and confirm."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Enforce",
+     "steps": [
+      {
+       "title": "Log only first",
+       "why": "See what would be denied",
+       "kind": "cli",
+       "code": "enforce it in log only\nwhat would it have denied?\npromote",
+       "notes": [
+        {
+         "line": 0,
+         "title": "log only",
+         "text": "Records denials without blocking."
+        },
+        {
+         "line": 1,
+         "title": "question",
+         "text": "Ask after the agent has done normal work."
+        },
+        {
+         "line": 2,
+         "title": "promote",
+         "text": "Choose Enforce when the results look right."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
+      },
+      {
+       "title": "Check the rest of the stack",
+       "why": "Policies do not cover calls that skip the gateway",
+       "kind": "steps",
+       "do": [
+        "Accept the permissions check on the runtime and gateway roles.",
+        "Accept the network check for routes around the gateway.",
+        "Type what did it deny? to review blocks, or roll back to undo the last change."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Remove its policies",
+       "why": "Calls may start being denied, so read warnings",
+       "kind": "steps",
+       "do": [
+        "Tell your coding agent: remove my policies from the gateway.",
+        "For a box, ask it to remove them from the box.",
+        "Read any warning before you agree."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/clean-up.html"
+      },
+      {
+       "title": "Delete what it left behind",
+       "why": "The dashboard and network queries remain",
+       "kind": "steps",
+       "do": [
+        "Delete the CloudWatch dashboard named PolicyBuilder- and your gateway ID.",
+        "If you ran the network check, delete its Network Access Scopes."
+       ],
+       "source": "https://docs.aws.amazon.com/greenlight/latest/userguide/clean-up.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "title": "Code Interpreter",
+   "sub": "Run agent code in a sandbox",
+   "intro": "Your agent runs code in an isolated session, not on your own servers.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "CodeInterpreter",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Pick a network mode and role",
+       "why": "Decides what the code can reach",
+       "kind": "steps",
+       "do": [
+        "Use the built-in aws.codeinterpreter.v1 for the most restrictive settings.",
+        "Make your own for Public or VPC access.",
+        "Give the execution role only the data the code needs.",
+        "Give callers permission to start, invoke and stop sessions."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html"
+      }
+     ]
+    },
+    {
+     "title": "Run code",
+     "steps": [
+      {
+       "title": "Create your own interpreter",
+       "why": "Skip this if the built-in one is enough",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateCodeInterpreter",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html"
+      },
+      {
+       "title": "Start a session",
+       "why": "State lasts for the session",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "StartCodeInterpreterSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
+      },
+      {
+       "title": "Run code or commands",
+       "why": "Read the output it returns",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeCodeInterpreter",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
+      },
+      {
+       "title": "Stop the session",
+       "why": "Stops the charges",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "StopCodeInterpreterSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Check for open sessions",
+       "why": "Stop any left running",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "ListCodeInterpreterSessions",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
+      },
+      {
+       "title": "Delete your interpreter",
+       "why": "When you no longer use it",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteCodeInterpreter",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-resource-management.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "browser",
+   "title": "Browser",
+   "sub": "A managed browser your agent can drive",
+   "intro": "Your agent works websites in an isolated cloud browser that you can watch.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Browser",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Set permissions",
+       "why": "For callers, and for recording",
+       "kind": "steps",
+       "do": [
+        "Allow callers to create, start, connect to and stop browsers.",
+        "For session recording, make an execution role that can write to your S3 bucket.",
+        "Trust bedrock-agentcore.amazonaws.com on that role."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      }
+     ]
+    },
+    {
+     "title": "Create and use",
+     "steps": [
+      {
+       "title": "Create a browser",
+       "why": "Set network, recording and role",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateBrowser",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      },
+      {
+       "title": "Start a session",
+       "why": "Times out after 15 minutes by default",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "StartBrowserSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      },
+      {
+       "title": "Drive it from your agent",
+       "why": "Automation works over a WebSocket",
+       "kind": "steps",
+       "do": [
+        "Connect Playwright or browser-use to the automation endpoint.",
+        "Open the live view to watch or to take over."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      },
+      {
+       "title": "Use OS level actions",
+       "why": "For prompts automation cannot reach",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "InvokeBrowser",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-invoke.html"
+      },
+      {
+       "title": "Pause the agent for a person",
+       "why": "Turn the automation stream off and on",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "UpdateBrowserStream",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      },
+      {
+       "title": "Stop the session",
+       "why": "Stops the charges",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "StopBrowserSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Check for open sessions",
+       "why": "Stop any left running",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "ListBrowserSessions",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      },
+      {
+       "title": "Delete your browser",
+       "why": "When you no longer use it",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteBrowser",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-resource-session-management.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "observability",
+   "title": "Observability",
+   "sub": "Traces, logs and metrics in CloudWatch",
+   "intro": "See each model call, tool call and memory step your agent makes.",
+   "groups": [
+    {
+     "title": "One time per account and Region",
+     "steps": [
+      {
+       "title": "Allow X-Ray to write spans",
+       "why": "Needed before Transaction Search",
+       "kind": "cli",
+       "code": "aws logs put-resource-policy \\\n  --policy-name MyResourcePolicy \\\n  --policy-document file://spans-policy.json",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--policy-document",
+         "text": "Lets xray.amazonaws.com call logs:PutLogEvents on aws/spans and /aws/application-signals/data."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html"
+      },
+      {
+       "title": "Turn on Transaction Search",
+       "why": "Without it you see no spans",
+       "kind": "cli",
+       "code": "aws xray update-trace-segment-destination \\\n  --destination CloudWatchLogs",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--destination",
+         "text": "Sends trace segments to CloudWatch Logs."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html"
+      }
+     ]
+    },
+    {
+     "title": "Instrument",
+     "steps": [
+      {
+       "title": "Add the ADOT SDK",
+       "why": "For agent spans and your own metrics",
+       "kind": "steps",
+       "do": [
+        "Add aws-opentelemetry-distro to your agent’s dependencies.",
+        "Run the agent with OpenTelemetry instrumentation as the docs show.",
+        "Agents outside Runtime also need the OpenTelemetry settings."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html"
+      },
+      {
+       "title": "Turn on logs and traces per resource",
+       "why": "Memory, gateway and tools need this",
+       "kind": "steps",
+       "do": [
+        "In the console open the resource.",
+        "Add a log delivery destination for its logs.",
+        "In Tracing choose Edit, Enable, then Save.",
+        "For memory spans, enable tracing when you create the memory."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html"
+      }
+     ]
+    },
+    {
+     "title": "Look",
+     "steps": [
+      {
+       "title": "Read logs and traces",
+       "why": "Debug a single run",
+       "kind": "cli",
+       "code": "agentcore logs runtime\nagentcore traces runtime list --since 30m\nagentcore traces runtime get <trace-id>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "logs",
+         "text": "Streams runtime logs."
+        },
+        {
+         "line": 1,
+         "title": "list",
+         "text": "Recent traces."
+        },
+        {
+         "line": 2,
+         "title": "get",
+         "text": "Downloads one trace."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html"
+      },
+      {
+       "title": "Use the dashboards",
+       "why": "Sessions, latency and errors",
+       "kind": "steps",
+       "do": [
+        "Open the AgentCore observability page in the console.",
+        "Set CloudWatch alarms on errors, latency and token use."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "title": "Agent cost visibility",
+   "sub": "(preview) Estimated cost per agent and session",
+   "intro": "AgentCore prices your traces so you can see which agents and sessions cost most.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check the agent shows cost",
+       "why": "It is worked out from traces",
+       "kind": "steps",
+       "do": [
+        "Turn on Transaction Search and send spans.",
+        "Open AgentCore, then Observability, and look for a cost figure.",
+        "If none shows, follow the setup path for your kind of agent."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-about-agent-cost-visibility.html"
+      }
+     ]
+    },
+    {
+     "title": "Alarm on it",
+     "steps": [
+      {
+       "title": "Turn on cost metrics",
+       "why": "Off by default; metrics are charged",
+       "kind": "steps",
+       "do": [
+        "In Observability, find Trends and distribution and choose Manage.",
+        "Under Agent metrics select the agents and choose Enable.",
+        "Only spans after this are counted."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-turn-on-cost-metrics.html"
+      },
+      {
+       "title": "Create an alarm",
+       "why": "Catch unusual spend",
+       "kind": "steps",
+       "do": [
+        "In CloudWatch use namespace AgentCore/CostGovernance.",
+        "Alarm on EstimatedCostByAgent or EstimatedCostTotal.",
+        "Figures are estimates; check the bill in Cost Explorer."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-turn-on-cost-metrics.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evaluations",
+   "title": "Evaluations",
+   "sub": "Score how well your agent does its job",
+   "intro": "Built-in or custom judges score your agent’s traces, on demand or on live traffic.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Evaluat",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Send traces and set permissions",
+       "why": "Scores are read from traces",
+       "kind": "steps",
+       "do": [
+        "Turn on Transaction Search and agent observability.",
+        "Give your identity the evaluation permissions and iam:PassRole.",
+        "For online evaluation, create a service role (the console or CLI can)."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-prerequisites.html"
+      },
+      {
+       "title": "Create a custom evaluator",
+       "why": "Only if built-in ones are not enough",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateEvaluator",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluators.html"
+      }
+     ]
+    },
+    {
+     "title": "Test before release",
+     "steps": [
+      {
+       "title": "Score a session",
+       "why": "Check one run straight away",
+       "kind": "cli",
+       "code": "agentcore eval ondemand evaluate \\\n  --agent \"$RUNTIME_ID\" \\\n  --session-ids \"$SESSION_ID\" \\\n  --evaluators Builtin.Helpfulness",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--agent",
+         "text": "The runtime ID."
+        },
+        {
+         "line": 2,
+         "title": "--session-ids",
+         "text": "The sessions to score."
+        },
+        {
+         "line": 3,
+         "title": "--evaluators",
+         "text": "Built-in or custom evaluators."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/getting-started-on-demand.html"
+      },
+      {
+       "title": "Build a test dataset",
+       "why": "Repeat the same cases each time",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateDataset",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html"
+      },
+      {
+       "title": "Score a batch",
+       "why": "Get a baseline across many sessions",
+       "kind": "cli",
+       "code": "agentcore eval batch-evaluation evaluate \\\n  --agent <AGENT_ID> \\\n  --evaluators Builtin.GoalSuccessRate \\\n  --name my_baseline_eval",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--agent",
+         "text": "The deployed runtime or harness ID."
+        },
+        {
+         "line": 3,
+         "title": "--name",
+         "text": "Name it so you can compare later."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-start.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch live traffic",
+     "steps": [
+      {
+       "title": "Add online evaluation",
+       "why": "Scores a sample of real sessions",
+       "kind": "cli",
+       "code": "agentcore add online-eval \\\n  --name QualityMonitor \\\n  --agent agent \\\n  --evaluators Builtin.Helpfulness \\\n  --sampling-rate 10\nagentcore deploy",
+       "notes": [
+        {
+         "line": 4,
+         "title": "--sampling-rate",
+         "text": "Percentage of sessions to score."
+        },
+        {
+         "line": 5,
+         "title": "deploy",
+         "text": "Creates the configuration in AWS."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-migration-breaking-changes.html"
+      },
+      {
+       "title": "Read scores and alarm",
+       "why": "Act when quality drops",
+       "kind": "steps",
+       "do": [
+        "Read the results in CloudWatch.",
+        "Alarm on metrics in the Bedrock-AgentCore/Evaluations namespace."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/results-and-output.html"
+      },
+      {
+       "title": "Pause or delete it",
+       "why": "Stops evaluation charges",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteOnlineEvaluationConfig",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/update-online-evaluations.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "title": "Insights",
+   "sub": "Find failures that keep happening",
+   "intro": "Insights groups failed sessions into patterns with root causes and suggested fixes.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Insight",
+   "groups": [
+    {
+     "title": "Turn it on",
+     "steps": [
+      {
+       "title": "Enable the insight store",
+       "why": "Off by default; once per Region",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "UpdateAgentInsightStore",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-store.html"
+      },
+      {
+       "title": "Wait until it is active",
+       "why": "Findings are not saved before then",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "GetAgentInsightStore",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-store.html"
+      },
+      {
+       "title": "Evaluate with FailureAnalysis",
+       "why": "Add Builtin.FailureAnalysis to live scoring",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateOnlineEvaluationConfig",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/online-evaluations-insights.html"
+      }
+     ]
+    },
+    {
+     "title": "Use the findings",
+     "steps": [
+      {
+       "title": "List the patterns",
+       "why": "See how many sessions each affects",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "ListAgentInsights",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html"
+      },
+      {
+       "title": "Read the root causes",
+       "why": "Check the traces before changing anything",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "GetAgentInsight",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html"
+      },
+      {
+       "title": "Archive what you have handled",
+       "why": "Hides it from the active view",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "UpdateAgentInsight",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-how-it-works.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optimisation",
+   "title": "Optimisation",
+   "sub": "Improve prompts and prove the change works",
+   "intro": "Get suggested prompt changes from traces, then A/B test them on real traffic.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Recommendation",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Have traces and a measure",
+       "why": "Changes need evidence",
+       "kind": "steps",
+       "do": [
+        "Deploy the agent with observability on.",
+        "Find a failure pattern with Insights.",
+        "Pick one numeric evaluator for the behaviour to improve."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-how-it-works.html"
+      },
+      {
+       "title": "Make the agent read the bundle",
+       "why": "A bundle changes nothing until code reads it",
+       "kind": "steps",
+       "do": [
+        "Read the bundle with BedrockAgentCoreContext.get_config_bundle().",
+        "Apply its system prompt before each model call.",
+        "Deploy the agent again."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      }
+     ]
+    },
+    {
+     "title": "Propose a change",
+     "steps": [
+      {
+       "title": "Start a recommendation",
+       "why": "Suggests a better system prompt",
+       "kind": "cli",
+       "code": "agentcore eval recommendation start \\\n  --name my-prompt-rec \\\n  --type SYSTEM_PROMPT_RECOMMENDATION \\\n  --recommendation-config \\\n  file://recommendation-config.json",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--type",
+         "text": "What to improve."
+        },
+        {
+         "line": 4,
+         "title": "config file",
+         "text": "Current prompt, trace log groups, time window and evaluator."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/recommendations-system-prompt.html"
+      },
+      {
+       "title": "Get the result",
+       "why": "It runs in the background",
+       "kind": "cli",
+       "code": "agentcore eval recommendation get \\\n  --id <recommendation-id> --json",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--id",
+         "text": "From the start response."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/recommendations-system-prompt.html"
+      },
+      {
+       "title": "Save two bundles",
+       "why": "Run once for the old prompt, once for the new",
+       "kind": "cli",
+       "code": "agentcore eval config-bundle create \\\n  --name myAgentConfig \\\n  --branch-name mainline \\\n  --commit-message \"Initial bundle\" \\\n  --components file://components.json",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "Make one for the current prompt and one for the new."
+        },
+        {
+         "line": 4,
+         "title": "--components",
+         "text": "Settings keyed by runtime ARN."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      }
+     ]
+    },
+    {
+     "title": "Test it",
+     "steps": [
+      {
+       "title": "Score live traffic",
+       "why": "The A/B test needs these scores",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateOnlineEvaluationConfig",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Create a gateway",
+       "why": "Traffic is split there",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGateway",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Point it at the runtime",
+       "why": "Callers now go through the gateway",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGatewayTarget",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Create the A/B test",
+       "why": "Current version against the new one",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "CreateABTest",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Send traffic through the gateway",
+       "why": "The test only scores requests that go this way",
+       "kind": "steps",
+       "do": [
+        "Point callers at the gateway, not the runtime.",
+        "Use a new session ID for each conversation.",
+        "A session keeps the same variant."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Read the results",
+       "why": "Wait for statistical significance",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "GetABTest",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      }
+     ]
+    },
+    {
+     "title": "Finish",
+     "steps": [
+      {
+       "title": "Stop the test",
+       "why": "Once you have a clear result",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "UpdateABTest",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Send all traffic to the winner",
+       "why": "A rule applies the winning bundle to calls",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreateGatewayRule",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      },
+      {
+       "title": "Delete the rule when you clean up",
+       "why": "Do this before its bundle or the gateway",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeleteGatewayRule",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing-config-bundle.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registry",
+   "title": "Agent Registry",
+   "sub": "One approved catalogue of agents and tools",
+   "intro": "Publish agents, tools and skills so teams can find and reuse approved ones.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Set permissions",
+       "why": "Split publishers from approvers",
+       "kind": "steps",
+       "do": [
+        "Use the agent-registry namespace, not the old preview one.",
+        "Grant create and submit to publishers.",
+        "Grant UpdateRegistryRecordStatus only to curators.",
+        "Choose IAM or JWT for discovery, and whether approval is automatic."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-prerequisites.html"
+      }
+     ]
+    },
+    {
+     "title": "Publish",
+     "steps": [
+      {
+       "title": "Create a registry",
+       "why": "Manual approval unless you change it",
+       "kind": "cli",
+       "code": "aws agent-registry-control create-registry \\\n  --name \"MyFirstRegistry\" \\\n  --region us-east-1",
+       "notes": [
+        {
+         "line": 0,
+         "title": "agent-registry-control",
+         "text": "The management commands."
+        },
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "The registry name."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html"
+      },
+      {
+       "title": "Add a record",
+       "why": "It starts as a draft",
+       "kind": "cli",
+       "code": "aws agent-registry-control create-registry-record \\\n  --registry-id <registryId> \\\n  --name \"weather-server\" \\\n  --record-type MCP \\\n  --descriptors file://descriptors.json \\\n  --record-version \"1.0\"",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--registry-id",
+         "text": "Wait until the registry is READY."
+        },
+        {
+         "line": 3,
+         "title": "--record-type",
+         "text": "What the record describes."
+        },
+        {
+         "line": 4,
+         "title": "--descriptors",
+         "text": "The MCP server or agent details as JSON."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html"
+      },
+      {
+       "title": "Submit for approval",
+       "why": "Moves it to pending approval",
+       "kind": "cli",
+       "code": "aws agent-registry-control \\\n  submit-registry-record-for-approval \\\n  --registry-id <registryId> \\\n  --record-id <recordId>",
+       "notes": [
+        {
+         "line": 1,
+         "title": "submit",
+         "text": "With auto-approval on, it is approved at once."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html"
+      },
+      {
+       "title": "Approve it",
+       "why": "Only approved records can be found",
+       "kind": "cli",
+       "code": "aws agent-registry-control \\\n  update-registry-record-status \\\n  --registry-id <registryId> \\\n  --record-id <recordId> \\\n  --status APPROVED \\\n  --status-reason \"Reviewed\"",
+       "notes": [
+        {
+         "line": 4,
+         "title": "--status",
+         "text": "Approve or reject."
+        },
+        {
+         "line": 5,
+         "title": "--status-reason",
+         "text": "Kept with the record."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Find and govern",
+     "steps": [
+      {
+       "title": "Search approved records",
+       "why": "Look before you build",
+       "kind": "cli",
+       "code": "aws agent-registry \\\n  search-discoverable-registry-records \\\n  --search-query \"weather\" \\\n  --registry-ids \"<registry-id>\"",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--search-query",
+         "text": "Matches by meaning and keywords."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html"
+      },
+      {
+       "title": "Quarantine a bad agent",
+       "why": "Only for agents that auto-detection found",
+       "kind": "steps",
+       "do": [
+        "Auto-detection must be on for the registry.",
+        "Open a record it created from an AgentCore Runtime agent.",
+        "Quarantine it and give a reason.",
+        "New calls are denied and live sessions stop until you lift it."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html"
+      },
+      {
+       "title": "Retire a record",
+       "why": "Deprecation cannot be undone",
+       "kind": "steps",
+       "do": [
+        "Set the record status to DEPRECATED.",
+        "Delete records and then the registry if you no longer need them."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-lifecycle.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "title": "Payments",
+   "sub": "Let agents pay, within limits you set",
+   "intro": "These steps set up an agent that pays for APIs and content from a stablecoin wallet.",
+   "apis": [
+    "bedrock-agentcore-control",
+    "bedrock-agentcore"
+   ],
+   "match": "Payment",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Create the IAM roles",
+       "why": "No one role can both set budgets and spend",
+       "kind": "steps",
+       "do": [
+        "Make an administrator role for managers, connectors and credentials.",
+        "Make a developer role for instruments and sessions, denied ProcessPayment.",
+        "Make a payment role that executes payments.",
+        "Make the service role that AgentCore payments assumes."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-iam-roles.html"
+      },
+      {
+       "title": "Set up the wallet provider",
+       "why": "Coinbase or Stripe (Privy)",
+       "kind": "steps",
+       "do": [
+        "Check payments is in your Region.",
+        "Create the provider account and get its API credentials.",
+        "For Coinbase, subscribe in AWS Marketplace."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      }
+     ]
+    },
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Store the provider credential",
+       "why": "Manual setup only; Coinbase Quick create skips it",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePaymentCredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Create the payment manager",
+       "why": "Choose IAM or JWT and the service role",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePaymentManager",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-getting-started.html"
+      },
+      {
+       "title": "Add the connector",
+       "why": "Links the manager to the credential",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "CreatePaymentConnector",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Create a payment instrument",
+       "why": "The user’s wallet",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "CreatePaymentInstrument",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-create-instrument.html"
+      },
+      {
+       "title": "User funds and grants signing",
+       "why": "Payments fail until both are done",
+       "kind": "steps",
+       "do": [
+        "Send the user to the wallet page (redirectUrl for Coinbase).",
+        "The user adds USDC and grants the agent permission to sign.",
+        "Use test network funds while you build."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-fund-wallet.html"
+      }
+     ]
+    },
+    {
+     "title": "Pay",
+     "steps": [
+      {
+       "title": "Open a session with a limit",
+       "why": "Caps spend and time",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "CreatePaymentSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Process a payment",
+       "why": "Run it with the payment role",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "ProcessPayment",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Check what was spent",
+       "why": "Compare with the session limit",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "GetPaymentSession",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the instrument",
+       "why": "Remove it first",
+       "kind": "api",
+       "api": "bedrock-agentcore",
+       "op": "DeletePaymentInstrument",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Delete the connector",
+       "why": "Before the manager",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeletePaymentConnector",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Delete the manager",
+       "why": "Stops the manager and its use",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeletePaymentManager",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      },
+      {
+       "title": "Delete the stored credential",
+       "why": "Only if you added it yourself",
+       "kind": "api",
+       "api": "bedrock-agentcore-control",
+       "op": "DeletePaymentCredentialProvider",
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-processing.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mcp",
+   "title": "AgentCore MCP Server",
+   "sub": "Help your coding assistant build on AgentCore",
+   "intro": "It gives your coding assistant AgentCore documentation and guidance.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check the prerequisites",
+       "why": "Node.js, AWS CLI and an MCP client",
+       "kind": "steps",
+       "do": [
+        "Have AWS credentials with AgentCore permissions.",
+        "Install Node.js 20 or later and uv.",
+        "Use Kiro, Cursor, Claude Code or Amazon Q CLI."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Install",
+     "steps": [
+      {
+       "title": "Add it to your MCP settings",
+       "why": "Kiro file: .kiro/settings/mcp.json",
+       "kind": "cli",
+       "code": "{\n  \"mcpServers\": {\n    \"bedrock-agentcore-mcp-server\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"awslabs.amazon-bedrock-agentcore-mcp-server@latest\"\n      ],\n      \"env\": { \"FASTMCP_LOG_LEVEL\": \"ERROR\" }\n    }\n  }\n}",
+       "notes": [
+        {
+         "line": 3,
+         "title": "command",
+         "text": "uvx downloads and runs the server."
+        },
+        {
+         "line": 5,
+         "title": "package",
+         "text": "The AgentCore MCP server."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html"
+      },
+      {
+       "title": "Restart and check",
+       "why": "Two tools should appear",
+       "kind": "steps",
+       "do": [
+        "Restart your MCP client.",
+        "Look for search_agentcore_docs and fetch_agentcore_doc.",
+        "Approve other actions yourself and review any code it changes."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

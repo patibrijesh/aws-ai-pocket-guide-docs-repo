@@ -151,6 +151,18 @@
       [
        "Callers use the Messages, Responses or Chat Completions APIs on the Bedrock Runtime endpoint with the gateway ID in the path. Each request carries one credential. Background Responses requests, application inference profiles and FIPS endpoints are not supported."
       ]
+     ],
+     [
+      "Rules of a policy document",
+      [
+       "A policy document is one JSON object with three top-level fields: schema_version (must be 1), gateway (the authorizer, an optional resource-based policy and an optional role for AWS Marketplace subscriptions) and models (resource_providers, user_models, target_filtering, limits and routing). Every object is closed, so an undefined or misspelt field, or a duplicate key, is an error. Amounts are strings, such as \"0.25\". IDs in target_filtering, limits and routing are unique across all three, use lowercase letters, digits and hyphens, and are never serve or refuse. A document is at most 256 KiB. GetGatewayPolicyVersion returns it as you sent it, although an embedded resource-based policy can be shown differently. Version numbers are never reused, and GetGateway returns activePolicyVersion to show which is active."
+      ]
+     ],
+     [
+      "Paths a gateway serves",
+      [
+       "Under /gateway/<gatewayId>/ the gateway serves Responses (POST openai/v1/responses, with GET and DELETE on openai/v1/responses/{response_id} for a stored response), Chat Completions (POST openai/v1/chat/completions), Messages (POST anthropic/v1/messages) and model lists (GET openai/v1/models and anthropic/v1/models). In Cursor, set the OpenAI base URL to the path ending openai/v1; in Claude Code, set ANTHROPIC_BASE_URL to the path ending anthropic. Any other path, including token counting, Responses compaction, single-model lookups, embeddings and image generation, is refused with 400 validation_error. The path is checked before the credential."
+      ]
      ]
     ],
     "recap": [
@@ -161,7 +173,9 @@
     "links": {
      "Testing a policy first": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html",
      "Caller authentication": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-authentication.html",
-     "Sending requests": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-requests.html"
+     "Sending requests": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-requests.html",
+     "Rules of a policy document": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html",
+     "Paths a gateway serves": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-requests.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html",
@@ -327,6 +341,12 @@
        "All three are off until the policy turns them on, and none changes the model. A policy can ask for more, but the service limits each request to 1 same-provider retry. On Bedrock providers, only capacity refusals at the start of streaming requests are retried. A 429 quota refusal never is.",
        "Failover can send a request once to a backup provider, when the failure shows that it never started and nothing has reached the caller. A circuit breaker diverts new requests while a provider's health is poor, and needs an account opt-in. Both apply to the Responses API only, so Messages and Chat Completions requests are never failed over."
       ]
+     ],
+     [
+      "Settings of a circuit breaker",
+      [
+       "A circuit_breaker rule watches one model on one provider and lists 1 to 7 backups in to. open_when.health_below_percent (1 to 95) opens the circuit when the share of successful first attempts falls below that value, measured over open_when.health_window (PT5M to PT1H). open_period (PT1H to PT12H) is how long it stays open before the gateway tests the provider again, and close_after_successes (3 to 100) is how many test requests in a row must succeed to close it."
+      ]
      ]
     ],
     "recap": [
@@ -336,7 +356,8 @@
     ],
     "links": {
      "Model names and aliases": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-model-access.html",
-     "Retries, failover and circuit breakers": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html"
+     "Retries, failover and circuit breakers": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html",
+     "Settings of a circuit breaker": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-model-access.html",
@@ -506,6 +527,12 @@
        "CloudWatch metrics are published in the AWS/Bedrock namespace with a GatewayId dimension. Inference through a gateway is recorded as a CloudTrail data event, which is not logged by default.",
        "Gateway requests also work through a Bedrock Runtime interface VPC endpoint."
       ]
+     ],
+     [
+      "Limits on a policy document",
+      [
+       "A document is at most 256 KiB of text (262,144 characters), any key at most 400 characters, and matching work for one request at most 16,384 units. A policy has 1 authorizer, up to 5 identity labels, 8 resource providers, 8 rate cards across its models, 128 target filtering nodes, 100 limits with 100 entries each, 8 group_by keys per limit, 100 caps across all limits, 32 routing rules of all types, 7 to entries in a failover or circuit_breaker rule and 2 retries per retry entry. Each list of findings (errors, warnings) returns at most 100. Matching work estimates the cost of comparing one request with the policy, and a policy over the bound is refused when you create or dry-run the version."
+      ]
      ]
     ],
     "recap": [
@@ -515,7 +542,8 @@
     ],
     "links": {
      "Pricing": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html",
-     "Changing balances": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html"
+     "Changing balances": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html",
+     "Limits on a policy document": "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-quotas.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html",
@@ -650,6 +678,12 @@
       [
        "BMA is available in Asia Pacific (Mumbai), US East (N. Virginia), US East (Ohio) and US West (Oregon). There is no additional BMA charge during the preview. You pay for model inference and for the AWS resources your application uses. Pricing may change at general availability."
       ]
+     ],
+     [
+      "What you set when you create a session",
+      [
+       "Give an inline agent or a saved agent_id; with both, the inline fields override the saved agent for this session only. You also give environment (none, self_hosted or aws_bedrock_agentcore) and role_arn, unless the saved agent has a role. input is required when the environment type is none, and stream is false by default. Agent settings include reasoning.effort (none, minimal, low, medium, high, xhigh or max), reasoning.summary (auto, concise or detailed), text.verbosity (low, medium or high), text.format (plain text or a JSON schema) and service_tier (auto, default, fast, flex or priority). An unknown field or out-of-range value returns 400."
+      ]
      ]
     ],
     "recap": [
@@ -659,7 +693,8 @@
     ],
     "links": {
      "Sessions and turns": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-sessions.html",
-     "Following work and retrying": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-sessions.html"
+     "Following work and retrying": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-sessions.html",
+     "What you set when you create a session": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-sessions.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html",
@@ -953,6 +988,18 @@
       [
        "The preview is offered in Regions across North America, South America, Europe and Asia Pacific, including Europe (London). It has no additional service charge. You pay for Claude model usage and AWS resources. Amazon ECR image storage and CloudWatch Logs storage are billed even when no session is running, until you delete them."
       ]
+     ],
+     [
+      "Events you send and what a session takes",
+      [
+       "A session create needs agent and environment_id, which says where the tools run: an AgentCore Runtime ARN, one of its endpoint ARNs or your project's self-hosted ID. Optional fields are working_directory (default /mnt/workspace), title (up to 500 characters), metadata (up to 16 string pairs), resources and initial_events. You send events with POST /sessions/{id}/events: user.message starts a turn, user.interrupt stops the current turn, user.tool_confirmation allows or denies a tool call waiting for permission, and user.custom_tool_result returns the result of a custom tool. A request body can be at most 2 MiB. The send returns once the events are stored, not when the turn ends."
+      ]
+     ],
+     [
+      "Other differences from Anthropic's API",
+      [
+       "Also missing from the preview are the environments API, MCP servers by URL, file and GitHub repository session resources, scheduled deployments, outcomes and Anthropic's newer multi-agent types; the coordinator type, where an agent calls subagents, is supported. To schedule sessions, use Amazon EventBridge Scheduler. Name models by inference profile ID, such as us.anthropic.claude-sonnet-5-5, because Claude model names are refused and inference_geo cannot be set. JWT and on-behalf-of identity are available only in a private preview. There are no customer audit rights until general availability. A field the API accepts is not a promise that its feature works."
+      ]
      ]
     ],
     "recap": [
@@ -962,7 +1009,9 @@
     ],
     "links": {
      "Why a turn stopped": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html",
-     "Preview limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html"
+     "Preview limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html",
+     "Events you send and what a session takes": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html",
+     "Other differences from Anthropic's API": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html",
@@ -1421,6 +1470,12 @@
       [
        "Claude Opus 4.7, Opus 4.8 and the Claude 5 models return a 400 error for type enabled and use adaptive thinking instead. On Claude Opus 4.6 and Sonnet 4.6, type enabled still works but is deprecated."
       ]
+     ],
+     [
+      "Models with extended thinking, and clearing old blocks",
+      [
+       "Extended thinking is supported on Claude Opus 4, Claude Opus 4.5, Claude Opus 4.6, Claude Sonnet 4, Claude Sonnet 4.5, Claude Sonnet 4.6, Claude Haiku 4.5 and Claude 3.7 Sonnet. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Mythos 5 and Claude Fable 5 use adaptive thinking only. Thinking block clearing (beta) lets Claude clear thinking blocks from older turns. It needs the context-management-2025-06-27 beta header and the clear_thinking_20251015 strategy, whose keep option defaults to 1 thinking turn. It is supported on Claude Sonnet 4 and 4.5, Claude Haiku 4.5, and Claude Opus 4, 4.1 and 4.5."
+      ]
      ]
     ],
     "recap": [
@@ -1431,7 +1486,8 @@
     "links": {
      "Extended thinking and budgets": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html",
      "Restrictions": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html",
-     "Model differences": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html"
+     "Model differences": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html",
+     "Models with extended thinking, and clearing old blocks": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-reasoning.html",
@@ -1601,6 +1657,12 @@
       [
        "Switching thinking modes invalidates the prompt cache, including breakpoints on the system prompt and tools. Keep one mode for each conversation."
       ]
+     ],
+     [
+      "Which models think, and whether you can turn it off",
+      [
+       "Adaptive thinking is supported on Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5, Claude Sonnet 5, Claude Mythos 5, Claude Fable 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6 and Claude Sonnet 4.6. Thinking cannot be turned off on Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5 or Claude Mythos 5. On Claude Sonnet 5.5, between_tools turns up-front thinking off at high effort or below, and disabled returns a 400 error. On Claude Haiku 5.5 and Claude Opus 5, disabled works at high effort or below. On Claude Sonnet 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6 and Claude Sonnet 4.6, disabled turns thinking off. Type enabled with budget_tokens returns a 400 error on all of these except Claude Opus 4.6 and Claude Sonnet 4.6, where it is deprecated."
+      ]
      ]
     ],
     "recap": [
@@ -1613,7 +1675,8 @@
      "Defaults differ by model": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html",
      "Effort and token limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html",
      "Visibility and billing": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html",
-     "Prompt caching": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html"
+     "Prompt caching": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html",
+     "Which models think, and whether you can turn it off": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html"
@@ -2320,6 +2383,12 @@
        "Compaction adds a sampling step that counts toward rate limits and billing. Top-level usage leaves out compaction iterations, so add up usage.iterations to find what you are billed. Triggering compaction can cause a cache miss on the next request.",
        "Reapplying an earlier compaction block with the threshold mechanism adds no compaction cost."
       ]
+     ],
+     [
+      "Models for threshold-triggered compaction",
+      [
+       "The compact-2026-01-12 mechanism is supported on Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5, Claude Sonnet 5, Claude Fable 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 4.6 and Claude Opus 4.6."
+      ]
      ]
     ],
     "recap": [
@@ -2331,7 +2400,8 @@
      "What compaction does": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html",
      "Threshold-triggered compaction": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html",
      "The compaction parameter": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html",
-     "Cost and caching": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html"
+     "Cost and caching": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html",
+     "Models for threshold-triggered compaction": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-compaction.html"
@@ -2465,6 +2535,12 @@
        "On Claude Opus 4.8 and the Claude 5 family, you can add system messages to the messages array without invalidating the cached prefix. Such a message cannot be first. It must follow a user message, or an assistant message ending in a server tool result, and must be last or followed by an assistant turn. Breaking these rules returns a 400 error.",
        "Editing or removing one you have already sent invalidates the cache from that point."
       ]
+     ],
+     [
+      "Which models read each other's thinking",
+      [
+       "When you switch models, blocks the new model cannot read are dropped for that request but stay in your messages. Blocks from Claude Opus 5.6 are read only by Claude Opus 5.6. Blocks from Claude Sonnet 5.6 are read by Claude Sonnet 5.6 and Claude Opus 5.6. Blocks from Claude Fable 5.2 or Claude Mythos 5.2 are read by those two and Claude Opus 5.6. Blocks from Claude Fable 5.1 or Claude Mythos 5.1 are read by those two, Claude Fable 5.2 and Claude Mythos 5.2. Blocks from Claude Opus 5.5 are read by itself, Claude Opus 5.6, Claude Sonnet 5.6 and the Fable and Mythos 5.1 and 5.2 models. Blocks from Claude Sonnet 5.5 are read by itself, Claude Opus 5.5, Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2 and Claude Mythos 5.2; blocks from Claude Haiku 5.5 are read by those same models and Claude Haiku 5.5. Claude Opus 5.6 and Claude Sonnet 5.6 also read thinking from Claude Opus 5, Claude Sonnet 5, Claude Opus 4.8 and earlier models."
+      ]
      ]
     ],
     "recap": [
@@ -2475,7 +2551,8 @@
     "links": {
      "Preserved thinking": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-thinking-block-binding.html",
      "When a check fails": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-thinking-block-binding.html",
-     "Mid-conversation system messages": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-mid-conversation-system.html"
+     "Mid-conversation system messages": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-mid-conversation-system.html",
+     "Which models read each other's thinking": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-thinking-block-binding.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-thinking-block-binding.html",
@@ -3046,6 +3123,12 @@
        "ApplyGuardrail evaluates all the content that you pass, and requires at least one block that contains a claim to validate. Converse needs guardContent blocks, and InvokeModel needs XML tags with a tagSuffix.",
        "Plain text in Converse, or untagged input to InvokeModel, skips the checks without an error. Confirm that automatedReasoningPolicyUnits in the response is greater than 0."
       ]
+     ],
+     [
+      "Premises and claims",
+      [
+       "The checks turn what you submit into an if-then statement. Premises are the conditions and scenario facts that set the context, and they are optional. Claims are the assertions checked against your policy rules, typically the main statements in the model's response. The checks decide which is which during translation; through the API you control only whether content enters as user-side input (the query qualifier) or agent-side input (guardContent or untagged text). groundingSource is ignored. On Converse and InvokeModel the model's response is added as a claim automatically, so an input tagged only with query is still checked. ApplyGuardrail does not add a response, so at least one block must be agent-side."
+      ]
      ]
     ],
     "recap": [
@@ -3056,7 +3139,8 @@
     "links": {
      "Deploying a fixed version": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-automated-reasoning-policy.html",
      "Acting on findings": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
-     "Tagging content at run time": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
+     "Tagging content at run time": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "Premises and claims": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-policy-best-practices.html",
@@ -3392,7 +3476,7 @@
      "id": "ko7",
      "text": "A managed knowledge base VPC configuration takes between 1 and 6 subnets.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-vpc-configuration.html",
-     "evidence": "You provide 1\u20136 subnets"
+     "evidence": "You provide 1–6 subnets"
     },
     {
      "id": "ko9",
@@ -3487,6 +3571,12 @@
       [
        "A configuration belongs to the account and Region, not to one knowledge base. Any knowledge base in the account can reference it. An account can have at most five per Region, including failed ones, so delete those that you do not need. Creation is asynchronous; if the status becomes CREATE_FAILED, statusMessage gives the cause."
       ]
+     ],
+     [
+      "Fields of a VPC configuration request",
+      [
+       "CreateVpcConfiguration requires vpcId, subnetIds (1 to 6), resourceTarget (an IPv4 address or DNS name), port, protocol (HTTP or HTTPS) and resolutionMode, which is PUBLIC or IN_VPC; use IN_VPC when the target resolves only inside your VPC. tlsServerName is required for HTTPS and must not include a port. hostHeader is optional, for a resource that routes by the Host header. name, description and clientToken are also optional. The knowledgeBaseId in the path does not limit the configuration to that knowledge base."
+      ]
      ]
     ],
     "recap": [
@@ -3496,7 +3586,8 @@
     ],
     "links": {
      "VPC configuration inputs": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-vpc-configuration.html",
-     "Scope and limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-vpc-configuration.html"
+     "Scope and limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-vpc-configuration.html",
+     "Fields of a VPC configuration request": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-vpc-configuration.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html",
@@ -4364,7 +4455,7 @@
      [
       "Enabling reasoning",
       [
-       "For Claude 3.7 Sonnet, you turn reasoning on or off with RetrieveAndGenerate by passing a reasoningConfig entry in additionalModelRequestFields. DeepSeek-R1 always reasons, and you cannot switch this off. The models at a glance page shows which other models support reasoning. The reasoningConfig entry takes a type key that enables or disables the feature, and budget_tokens is required when it is enabled. Direct InvokeModel calls are configured separately."
+       "For Claude 3.7 Sonnet, you turn reasoning on or off with RetrieveAndGenerate by passing a reasoningConfig entry in additionalModelRequestFields. DeepSeek-R1 always reasons, and you cannot switch this off. Other models also support reasoning. The reasoningConfig entry takes a type key that enables or disables the feature, and budget_tokens is required when it is enabled. Direct InvokeModel calls are configured separately."
       ]
      ],
      [
@@ -5005,6 +5096,12 @@
       [
        "A session accepts 20 s3_mount, s3_object and sandbox_path resources in all. One object can be at most 100 MB, and a session's objects 250 MB in total. Entries are set when the session is created and cannot be added or changed later."
       ]
+     ],
+     [
+      "Naming entries and mount paths",
+      [
+       "Each s3_mount and s3_object entry needs s3_uri, region and mount_path, and a mounted session resource also needs mount_as, either read_only or read_write. A mount_path begins with /mnt/; a folder's cannot be at or under /mnt/workspace, although an object can be copied under it. An s3_uri can use {session_id} as a whole folder name, which the service replaces with the session's ID, giving each session its own folder. Build the tool runner image from Dockerfile.s3-mounts, because the standard image cannot mount folders. The model is told each entry's path and how it may be used, but never the s3_uri, bucket or Region. Because files cannot be run from a mount, a script is passed to bash or python3."
+      ]
      ]
     ],
     "recap": [
@@ -5016,7 +5113,8 @@
      "S3 entries": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html",
      "Separating sessions": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html",
      "Behaviour of mounted folders": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html",
-     "Limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html"
+     "Limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html",
+     "Naming entries and mount paths": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html"
@@ -5361,7 +5459,7 @@
      "id": "stf2",
      "text": "They judge each request together with the system prompt and relevant session history, not just the current message.",
      "source": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/",
-     "evidence": "evaluate each request with the application\u2019s system prompt and the relevant session history"
+     "evidence": "evaluate each request with the application’s system prompt and the relevant session history"
     },
     {
      "id": "stf3",

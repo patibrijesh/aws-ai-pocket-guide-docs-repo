@@ -1,0 +1,756 @@
+{
+ "id": "transform",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up",
+   "sub": "Turn it on, add people, open a workspace",
+   "intro": "You enable the service, decide who can get in and create the workspace every job lives in.",
+   "groups": [
+    {
+     "title": "Enable it",
+     "steps": [
+      {
+       "title": "Choose how people sign in",
+       "why": "This cannot be changed later",
+       "kind": "steps",
+       "do": [
+        "Pick IAM Identity Center, a third party identity provider or IAM only access.",
+        "With IAM only access you cannot add an identity provider afterwards.",
+        "For users, set up IAM Identity Center first if you choose it."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-setup.html"
+      },
+      {
+       "title": "Enable AWS Transform",
+       "why": "Creates the profile in your Region",
+       "kind": "steps",
+       "do": [
+        "In the console open AWS Transform in the Region you want and choose Get started.",
+        "Pick an encryption key, and your own S3 bucket if you need one.",
+        "Turn on the web application, the CLI or both.",
+        "Choose Enable AWS Transform."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/getting-started.html"
+      },
+      {
+       "title": "Give people access",
+       "why": "Nobody has access at first",
+       "kind": "steps",
+       "do": [
+        "Add users or groups from your identity provider.",
+        "For IAM, grant transform:AccessTransformProfile on the profile.",
+        "Send users the web application URL from the Settings tab."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-setup.html"
+      }
+     ]
+    },
+    {
+     "title": "Start a project",
+     "steps": [
+      {
+       "title": "Create a workspace",
+       "why": "It is the permission boundary",
+       "kind": "steps",
+       "do": [
+        "Sign in to the web application.",
+        "Choose Create workspace and name it.",
+        "Open it."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-environment.html"
+      },
+      {
+       "title": "Invite collaborators with roles",
+       "why": "Approvals depend on the role",
+       "kind": "steps",
+       "do": [
+        "Invite people to the workspace.",
+        "Choose Admin, Approver, Contributor or Read only.",
+        "Only Approvers and Admins can do critical actions, such as merging to main."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/collaborator-permissions.html"
+      },
+      {
+       "title": "Create a job",
+       "why": "Say what you want in chat",
+       "kind": "steps",
+       "do": [
+        "In the Chat pane type create a job.",
+        "Choose the job type and follow the questions.",
+        "Answer requests in the Collaboration pane."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-environment.html"
+      }
+     ]
+    },
+    {
+     "title": "Cross account access",
+     "steps": [
+      {
+       "title": "Create and approve connectors",
+       "why": "A job needs consent to reach resources",
+       "kind": "steps",
+       "do": [
+        "For an account outside your organisation, first add it to the trusted list.",
+        "Create a source connector with the target account and permissions.",
+        "Send the verification link to an administrator of that account.",
+        "Approve it there with an IAM role.",
+        "To see who did what, turn on Background session for Identity Center users."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-user-connectors.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom",
+   "title": "Custom transformations",
+   "sub": "Upgrade code from your terminal",
+   "intro": "You install the CLI, run a ready made transformation, then write and share your own.",
+   "groups": [
+    {
+     "title": "Install and sign in",
+     "steps": [
+      {
+       "title": "Check the prerequisites",
+       "why": "Transformations need a Git repository",
+       "kind": "steps",
+       "do": [
+        "Have Node.js 22 or later and Git.",
+        "Allow transform-cli.awsstatic.com, transform-custom.<region>.api.aws and Amazon S3.",
+        "Commit your code so you can review the changes."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-get-started.html"
+      },
+      {
+       "title": "Install the CLI",
+       "why": "The atx command",
+       "kind": "cli",
+       "code": "curl -fsSL \\\n  https://transform-cli.awsstatic.com/install.sh | bash\natx --version",
+       "notes": [
+        {
+         "line": 1,
+         "title": "install.sh",
+         "text": "Linux and macOS. Windows uses install.ps1."
+        },
+        {
+         "line": 2,
+         "title": "--version",
+         "text": "Confirms the install."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-get-started.html"
+      },
+      {
+       "title": "Grant IAM permissions",
+       "why": "Least privilege for runs",
+       "kind": "steps",
+       "do": [
+        "Attach AWSTransformCustomExecuteTransformations to run only.",
+        "Use AWSTransformCustomManageTransformations to write definitions.",
+        "Use AWSTransformCustomFullAccess only where needed."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-get-started.html"
+      },
+      {
+       "title": "Set credentials and Region",
+       "why": "The CLI uses your AWS credentials",
+       "kind": "cli",
+       "code": "export AWS_PROFILE=your_profile_name\nexport AWS_REGION=eu-west-2",
+       "notes": [
+        {
+         "line": 0,
+         "title": "AWS_PROFILE",
+         "text": "The credentials to use."
+        },
+        {
+         "line": 1,
+         "title": "AWS_REGION",
+         "text": "Must be a supported Region. London and Frankfurt are."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Run one",
+     "steps": [
+      {
+       "title": "List the transformations",
+       "why": "See what exists already",
+       "kind": "cli",
+       "code": "atx custom def list",
+       "notes": [
+        {
+         "line": 0,
+         "title": "def list",
+         "text": "Shows managed, own and shared definitions."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-command-reference.html"
+      },
+      {
+       "title": "Run it with a build check",
+       "why": "The build tells the agent what failed",
+       "kind": "cli",
+       "code": "atx custom def exec \\\n  -n AWS/java-aws-sdk-v1-to-v2 \\\n  -p ./my-java-project \\\n  -c \"mvn clean install\"",
+       "notes": [
+        {
+         "line": 1,
+         "title": "-n",
+         "text": "The transformation name."
+        },
+        {
+         "line": 2,
+         "title": "-p",
+         "text": "Path to the repository."
+        },
+        {
+         "line": 3,
+         "title": "-c",
+         "text": "Build or validation command. Add -x and -t only for trusted automation."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-workflows.html"
+      },
+      {
+       "title": "Review the changes",
+       "why": "Changes are committed to Git",
+       "kind": "cli",
+       "code": "git log\ngit diff <original commit-id>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "git log",
+         "text": "The intermediate commits."
+        },
+        {
+         "line": 1,
+         "title": "git diff",
+         "text": "Everything that changed."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-get-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Write your own",
+     "steps": [
+      {
+       "title": "Describe the transformation",
+       "why": "The agent drafts it with you",
+       "kind": "steps",
+       "do": [
+        "Run atx and ask to create a new transformation.",
+        "Give documentation and code samples.",
+        "Test and refine it on a real repository."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-get-started.html"
+      },
+      {
+       "title": "Publish it",
+       "why": "Makes it available in your account",
+       "kind": "cli",
+       "code": "atx custom def publish \\\n  -n <transformation-name> \\\n  --sd <directory> \\\n  --description \"What it does\" \\\n  --category remediation",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--sd",
+         "text": "Folder with the definition files."
+        },
+        {
+         "line": 3,
+         "title": "--description",
+         "text": "Short text describing the transformation."
+        },
+        {
+         "line": 4,
+         "title": "--category",
+         "text": "analysis reads code, remediation changes it."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-command-reference.html"
+      },
+      {
+       "title": "Review what it learned",
+       "why": "Bad lessons affect later runs",
+       "kind": "cli",
+       "code": "atx custom def learnings \\\n  -n <transformation-name>",
+       "notes": [
+        {
+         "line": 1,
+         "title": "learnings",
+         "text": "Browse, archive or delete lessons."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-command-reference.html"
+      }
+     ]
+    },
+    {
+     "title": "Share and control",
+     "steps": [
+      {
+       "title": "Share it with another account",
+       "why": "Needs AWS RAM permissions as well",
+       "kind": "cli",
+       "code": "atx custom def share create -n <name> \\\n  --target <account-or-ou-arn>",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--target",
+         "text": "Account ID, organisation ARN or OU ARN. The default permission is Execute."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-sharing.html"
+      },
+      {
+       "title": "Cap the agent minutes",
+       "why": "You pay for active agent time",
+       "kind": "cli",
+       "code": "atx custom def exec -n <name> \\\n  -p . --limit 30",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--limit",
+         "text": "Stops at the budget. You can resume with a higher one."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-workflows.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete a definition",
+       "why": "Cannot be undone",
+       "kind": "cli",
+       "code": "atx custom def delete -n <transformation-name>",
+       "notes": [
+        {
+         "line": 0,
+         "title": "delete",
+         "text": "Removes the definition permanently."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/custom-command-reference.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "continuous",
+   "title": "Continuous modernisation",
+   "sub": "Scan many repositories and fix them",
+   "intro": "You connect your repositories, scan them, review findings and let it raise pull requests.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Sign in with IAM",
+       "why": "It is hidden for Identity Center sign-in",
+       "kind": "steps",
+       "do": [
+        "Check IAM access is enabled under Service management, Users.",
+        "Open the web application URL with IAM.",
+        "Choose Continuous modernisation."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-working-with.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect",
+     "steps": [
+      {
+       "title": "Add a source",
+       "why": "One organisation or group",
+       "kind": "cli",
+       "code": "atx ct source add --name my-source \\\n  --provider github --org my-org \\\n  --token <token>",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--provider",
+         "text": "github, gitlab, bitbucket or local."
+        },
+        {
+         "line": 2,
+         "title": "--token",
+         "text": "Use the narrowest scope. OAuth avoids a stored token."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-developer-tools.html"
+      },
+      {
+       "title": "Discover the repositories",
+       "why": "Lists what can be scanned",
+       "kind": "cli",
+       "code": "atx ct discovery scan --source my-source",
+       "notes": [
+        {
+         "line": 0,
+         "title": "discovery scan",
+         "text": "Finds repositories in the source."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-developer-tools.html"
+      }
+     ]
+    },
+    {
+     "title": "Analyse and fix",
+     "steps": [
+      {
+       "title": "Run an analysis",
+       "why": "On AWS managed infrastructure",
+       "kind": "cli",
+       "code": "atx ct remote analysis \\\n  --type tech-debt-comprehensive \\\n  --mode aws-managed --sources my-source",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--type",
+         "text": "The kind of analysis."
+        },
+        {
+         "line": 2,
+         "title": "--mode",
+         "text": "aws-managed needs nothing to provision."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-developer-tools.html"
+      },
+      {
+       "title": "Review the findings",
+       "why": "Decide what is worth fixing",
+       "kind": "cli",
+       "code": "atx ct findings list --severity high --json",
+       "notes": [
+        {
+         "line": 0,
+         "title": "findings list",
+         "text": "Filter by severity, repository or type."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-developer-tools.html"
+      },
+      {
+       "title": "Remediate",
+       "why": "Opens pull requests for review",
+       "kind": "cli",
+       "code": "atx ct remediation create \\\n  --ids id1,id2 --name \"remediation-name\"",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--ids",
+         "text": "The findings to fix. Nothing changes until you merge."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-developer-tools.html"
+      }
+     ]
+    },
+    {
+     "title": "Keep it going",
+     "steps": [
+      {
+       "title": "Schedule it",
+       "why": "Catches new issues",
+       "kind": "cli",
+       "code": "atx ct schedule create --name my-tech-debt \\\n  --mode aws-managed --execution-role <arn> \\\n  --recurrence weekly:MONDAY \\\n  --type tech-debt-comprehensive --sources my-source",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--execution-role",
+         "text": "The role the scheduled run uses."
+        },
+        {
+         "line": 2,
+         "title": "--recurrence",
+         "text": "How often it runs."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-developer-tools.html"
+      },
+      {
+       "title": "Remove a source when done",
+       "why": "Also deletes its findings",
+       "kind": "steps",
+       "do": [
+        "Open the Sources tab, select the source and choose Remove.",
+        "This cannot be undone.",
+        "Revoke the access token at your provider."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/ct-working-with.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mainframe",
+   "title": "Mainframe",
+   "sub": "Modernise z/OS COBOL and PL/I",
+   "intro": "You upload the code to S3, create a job and approve each stage.",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Upload code and data to S3",
+       "why": "The job reads from your bucket",
+       "kind": "steps",
+       "do": [
+        "Upload COBOL, JCL, copybooks and data files.",
+        "Add a glossary CSV and test data if you have them.",
+        "Add SMF records as a zip if you want activity analysis."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe-workflow.html"
+      }
+     ]
+    },
+    {
+     "title": "Create the job",
+     "steps": [
+      {
+       "title": "Create a workspace and job",
+       "why": "Pick a ready plan or choose steps",
+       "kind": "steps",
+       "do": [
+        "Create a workspace.",
+        "Create a job and state your objective, such as assess and reimagine.",
+        "Keep the Kickoff step, which sets where the code is."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe-workflow.html"
+      },
+      {
+       "title": "Set up the connector",
+       "why": "First job in a workspace only",
+       "kind": "steps",
+       "do": [
+        "Follow the job to create the S3 connector.",
+        "For assess and reimagine, deploy the Neptune cluster it needs.",
+        "Have the account administrator approve it."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe-workflow.html"
+      }
+     ]
+    },
+    {
+     "title": "Run and review",
+     "steps": [
+      {
+       "title": "Review each stage",
+       "why": "Your approval moves it on",
+       "kind": "steps",
+       "do": [
+        "Follow progress in Worklog and Dashboard.",
+        "Check analysis, documentation and business rules.",
+        "Approve intermediate artefacts such as domain decomposition and wave plans."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe.html"
+      },
+      {
+       "title": "Test before you trust it",
+       "why": "Behaviour must match the old system",
+       "kind": "steps",
+       "do": [
+        "Create a test plan.",
+        "Generate test data collection and test automation scripts.",
+        "Compare results with the mainframe."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-mainframe-workflow.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "migration",
+   "title": "Server migration",
+   "sub": "Move servers to Amazon EC2",
+   "intro": "You discover servers, plan waves, build the network and cut over wave by wave.",
+   "groups": [
+    {
+     "title": "Start",
+     "steps": [
+      {
+       "title": "Create a migration job",
+       "why": "In a workspace in the right Region",
+       "kind": "steps",
+       "do": [
+        "Create a workspace and a migration job in chat.",
+        "Invite people with the right roles."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-app-vmware.html"
+      }
+     ]
+    },
+    {
+     "title": "Discover and plan",
+     "steps": [
+      {
+       "title": "Discover your servers",
+       "why": "Planning needs an inventory",
+       "kind": "steps",
+       "do": [
+        "Run the discovery tool, or use Export for vCenter, or upload your own data.",
+        "For the discovery tool, open port 5000 on its IP address.",
+        "Create its login password. There is no way to recover it."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/discovery-tool-configure.html"
+      },
+      {
+       "title": "Build the wave plan",
+       "why": "Groups what must move together",
+       "kind": "steps",
+       "do": [
+        "Scope the servers and remove what will not move.",
+        "Group servers into applications, then move groups.",
+        "Build waves and review them before you accept."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-review-groupings-and-waves.html"
+      }
+     ]
+    },
+    {
+     "title": "Build the target",
+     "steps": [
+      {
+       "title": "Connect the target account",
+       "why": "Deployment needs its consent",
+       "kind": "steps",
+       "do": [
+        "Create the connector for the target account and Region.",
+        "Have its administrator approve it."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-user-connectors.html"
+      },
+      {
+       "title": "Migrate the network",
+       "why": "Review before anything deploys",
+       "kind": "steps",
+       "do": [
+        "Choose new VPCs, a new design, or security groups only.",
+        "Review the generated configuration.",
+        "Approve deployment."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-migrate-network.html"
+      }
+     ]
+    },
+    {
+     "title": "Move and finish",
+     "steps": [
+      {
+       "title": "Run each wave",
+       "why": "Test instances before cutover",
+       "kind": "steps",
+       "do": [
+        "Confirm the inventory and launch settings.",
+        "Deploy replication agents and wait for data to copy.",
+        "Launch test instances and check them.",
+        "Cut over. Only an Admin can approve deployment."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-migrate-servers.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dotnet",
+   "title": ".NET",
+   "sub": "Move .NET Framework to modern .NET",
+   "intro": "You connect repositories, review the plan and take the changes as a new branch.",
+   "groups": [
+    {
+     "title": "Start",
+     "steps": [
+      {
+       "title": "Create a .NET job",
+       "why": "Web application for many repositories",
+       "kind": "steps",
+       "do": [
+        "Create a workspace and a .NET modernisation job.",
+        "For CodeConnections, create the connection in the same Region first.",
+        "Connect the source with it, an access token or a zip.",
+        "Have the AWS administrator approve a CodeConnections connector."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/dotnet-web-connect-source-code.html"
+      }
+     ]
+    },
+    {
+     "title": "Assess and plan",
+     "steps": [
+      {
+       "title": "Confirm repositories and mode",
+       "why": "Autonomous or interactive",
+       "kind": "steps",
+       "do": [
+        "Review the discovered repositories.",
+        "Choose the transformation mode.",
+        "Read the assessment."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/dotnet-web-app.html"
+      },
+      {
+       "title": "Customise the plan",
+       "why": "It decides what changes",
+       "kind": "steps",
+       "do": [
+        "Fix missing package dependencies.",
+        "Add steering documents for your conventions.",
+        "Approve the plan in chat."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/dotnet-web-app.html"
+      }
+     ]
+    },
+    {
+     "title": "Transform",
+     "steps": [
+      {
+       "title": "Or transform one solution locally",
+       "why": "From the command line",
+       "kind": "cli",
+       "code": "atx custom def exec \\\n  -n AWS/dotnet-modernization \\\n  -p <path-to-solution>",
+       "notes": [
+        {
+         "line": 1,
+         "title": "-n",
+         "text": "The AWS managed .NET transformation."
+        },
+        {
+         "line": 2,
+         "title": "-p",
+         "text": "Your solution. It is changed in place."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/dotnet-work-with-agent.html"
+      },
+      {
+       "title": "Review and test",
+       "why": "Output is a new branch",
+       "kind": "steps",
+       "do": [
+        "Review each repository at its checkpoint.",
+        "Run the ported unit tests.",
+        "Merge only when the build and tests pass."
+       ],
+       "source": "https://docs.aws.amazon.com/transform/latest/userguide/dotnet-work-with-agent.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,526 @@
+{
+ "id": "s3",
+ "parts": [
+  {
+   "id": "bucket",
+   "title": "General purpose bucket",
+   "sub": "Store any file as an object",
+   "intro": "The usual S3 bucket, with its access, protection and clean-up settings.",
+   "groups": [
+    {
+     "title": "Create and lock down",
+     "steps": [
+      {
+       "title": "Create the bucket",
+       "why": "Name and Region cannot change later",
+       "kind": "api",
+       "api": "s3api",
+       "op": "CreateBucket",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html"
+      },
+      {
+       "title": "Check Block Public Access",
+       "why": "On by default for new buckets; keep it on",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutPublicAccessBlock",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      },
+      {
+       "title": "Set default encryption",
+       "why": "Use a KMS key if you need key control",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutBucketEncryption",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      },
+      {
+       "title": "Add a bucket policy",
+       "why": "Grant only what is needed; require TLS",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutBucketPolicy",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      },
+      {
+       "title": "Turn on versioning",
+       "why": "Recover from overwrites and deletes",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutBucketVersioning",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      }
+     ]
+    },
+    {
+     "title": "Put data in",
+     "steps": [
+      {
+       "title": "Upload an object",
+       "why": "One request for a small file",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutObject",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+      },
+      {
+       "title": "Start a multipart upload",
+       "why": "For large objects, sent in parts",
+       "kind": "api",
+       "api": "s3api",
+       "op": "CreateMultipartUpload",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      },
+      {
+       "title": "Upload each part",
+       "why": "Parts can run in parallel",
+       "kind": "api",
+       "api": "s3api",
+       "op": "UploadPart",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      },
+      {
+       "title": "Complete the upload",
+       "why": "S3 joins the parts into one object",
+       "kind": "api",
+       "api": "s3api",
+       "op": "CompleteMultipartUpload",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      },
+      {
+       "title": "Read an object",
+       "why": "Get it back by its key",
+       "kind": "api",
+       "api": "s3api",
+       "op": "GetObject",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and control cost",
+     "steps": [
+      {
+       "title": "Turn on access logging",
+       "why": "Record requests made to the bucket",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutBucketLogging",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html"
+      },
+      {
+       "title": "Add lifecycle rules",
+       "why": "Move or expire old objects",
+       "kind": "api",
+       "api": "s3api",
+       "op": "PutBucketLifecycleConfiguration",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Empty the bucket",
+       "why": "A bucket must be empty before deletion",
+       "kind": "steps",
+       "do": [
+        "Delete every object in the bucket.",
+        "If versioning was used, delete all versions and delete markers too.",
+        "In the console, choose the bucket, then Empty."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html"
+      },
+      {
+       "title": "Delete the bucket",
+       "why": "The name may then be taken by others",
+       "kind": "api",
+       "api": "s3api",
+       "op": "DeleteBucket",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "s3api"
+   ]
+  },
+  {
+   "id": "vectors",
+   "title": "S3 Vectors",
+   "sub": "Store and search embeddings in S3",
+   "intro": "A vector bucket holds indexes that you query for similar items.",
+   "groups": [
+    {
+     "title": "Set up the store",
+     "steps": [
+      {
+       "title": "Create a vector bucket",
+       "why": "Encryption type cannot change later",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "CreateVectorBucket",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html"
+      },
+      {
+       "title": "Add a bucket policy",
+       "why": "Only for access beyond IAM policies",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "PutVectorBucketPolicy",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.html"
+      },
+      {
+       "title": "Create a vector index",
+       "why": "Dimension and metric match your model",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "CreateIndex",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-create-index.html"
+      }
+     ]
+    },
+    {
+     "title": "Load and search",
+     "steps": [
+      {
+       "title": "Make embeddings",
+       "why": "Turn text into vectors with a model",
+       "kind": "api",
+       "api": "bedrock-runtime",
+       "op": "InvokeModel",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html"
+      },
+      {
+       "title": "Insert vectors",
+       "why": "Attach metadata you want to filter on",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "PutVectors",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html"
+      },
+      {
+       "title": "Query for similar items",
+       "why": "Embed the question with the same model",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "QueryVectors",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-query.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch and clean up",
+     "steps": [
+      {
+       "title": "Turn on logging",
+       "why": "Target bucket policy must allow log delivery",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "PutVectorBucketLogging",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html"
+      },
+      {
+       "title": "Delete the index",
+       "why": "Removes the index and its vectors",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "DeleteIndex",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-indexes.html"
+      },
+      {
+       "title": "Delete the vector bucket",
+       "why": "After its indexes are gone",
+       "kind": "api",
+       "api": "s3vectors",
+       "op": "DeleteVectorBucket",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "s3vectors",
+    "bedrock-runtime"
+   ]
+  },
+  {
+   "id": "tables",
+   "title": "S3 Tables",
+   "sub": "Managed Apache Iceberg tables",
+   "intro": "A table bucket stores Iceberg tables and maintains them for you.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Get permissions and the CLI",
+       "why": "You need S3 Tables rights first",
+       "kind": "steps",
+       "do": [
+        "Give your IAM identity S3 Tables permissions; the tutorial uses AmazonS3TablesFullAccess.",
+        "Install AWS CLI version 2.23.10 or higher."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Create the tables",
+     "steps": [
+      {
+       "title": "Create a table bucket",
+       "why": "The home for namespaces and tables",
+       "kind": "cli",
+       "code": "aws s3tables create-table-bucket \\\n  --name analytics",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--name",
+         "text": "3 to 63 lowercase letters, numbers or hyphens. It cannot be changed."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/s3tables/create-table-bucket.html"
+      },
+      {
+       "title": "Integrate with the Data Catalog",
+       "why": "Once per Region; the console does it for you",
+       "kind": "cli",
+       "code": "aws glue create-catalog --name s3tablescatalog \\\n  --catalog-input '{\n  \"FederatedCatalog\": {\n    \"Identifier\":\n      \"arn:aws:s3tables:us-east-1:111122223333:bucket/*\",\n    \"ConnectionName\": \"aws:s3tables\"},\n  \"CreateDatabaseDefaultPermissions\": [{\"Principal\":\n    {\"DataLakePrincipalIdentifier\":\n      \"IAM_ALLOWED_PRINCIPALS\"}, \"Permissions\": [\"ALL\"]}],\n  \"CreateTableDefaultPermissions\": [{\"Principal\":\n    {\"DataLakePrincipalIdentifier\":\n      \"IAM_ALLOWED_PRINCIPALS\"}, \"Permissions\": [\"ALL\"]}]}'",
+       "notes": [
+        {
+         "line": 0,
+         "title": "s3tablescatalog",
+         "text": "Lets Athena and other engines find your tables."
+        },
+        {
+         "line": 5,
+         "title": "Identifier",
+         "text": "Covers every table bucket in this account and Region."
+        },
+        {
+         "line": 8,
+         "title": "default permissions",
+         "text": "Leaves access to IAM. Use Lake Formation grants instead for finer control."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/glue/latest/dg/enable-s3-tables-catalog-integration.html"
+      },
+      {
+       "title": "Create a namespace",
+       "why": "Like a database for tables",
+       "kind": "cli",
+       "code": "aws s3tables create-namespace \\\n  --table-bucket-arn arn:aws:s3tables:us-east-1:111122223333:bucket/analytics \\\n  --namespace sales",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--table-bucket-arn",
+         "text": "Returned when you created the table bucket."
+        },
+        {
+         "line": 2,
+         "title": "--namespace",
+         "text": "Lowercase letters, numbers and underscores."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.html"
+      },
+      {
+       "title": "Create a table",
+       "why": "Use lowercase names or engines miss it",
+       "kind": "cli",
+       "code": "aws s3tables create-table \\\n  --cli-input-json file://mytabledefinition.json",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--cli-input-json",
+         "text": "A file naming the bucket ARN, namespace, table name, format ICEBERG and the schema."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and control",
+     "steps": [
+      {
+       "title": "Query with Athena",
+       "why": "Name it \"s3tablescatalog/bucket\".ns.table",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.html"
+      },
+      {
+       "title": "Add a table bucket policy",
+       "why": "Control who can reach the tables",
+       "kind": "cli",
+       "code": "aws s3tables put-table-bucket-policy \\\n  --table-bucket-arn arn:aws:s3tables:us-east-1:111122223333:bucket/analytics \\\n  --resource-policy file://policy.json",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--resource-policy",
+         "text": "The policy JSON. It replaces any existing one."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/s3tables/put-table-bucket-policy.html"
+      },
+      {
+       "title": "Tune file removal",
+       "why": "Sets when unused files are deleted",
+       "kind": "cli",
+       "code": "aws s3tables \\\n  put-table-bucket-maintenance-configuration \\\n  --table-bucket-arn arn:aws:s3tables:us-east-1:111122223333:bucket/analytics \\\n  --type icebergUnreferencedFileRemoval \\\n  --value '{\"status\":\"enabled\",\"settings\":{\n    \"icebergUnreferencedFileRemoval\":{\n    \"unreferencedDays\":3,\"nonCurrentDays\":10}}}'",
+       "notes": [
+        {
+         "line": 3,
+         "title": "--type",
+         "text": "Compaction and snapshot settings are set per table, not here."
+        },
+        {
+         "line": 6,
+         "title": "days",
+         "text": "3 and 10 are the defaults. Deletion is permanent."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/v1/reference/s3tables/put-table-bucket-maintenance-configuration.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the table",
+       "why": "Tables go first",
+       "kind": "cli",
+       "code": "aws s3tables delete-table \\\n  --table-bucket-arn arn:aws:s3tables:us-east-1:111122223333:bucket/analytics \\\n  --namespace sales --name orders",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--name",
+         "text": "The table to delete."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html"
+      },
+      {
+       "title": "Delete the namespace",
+       "why": "Once it has no tables",
+       "kind": "cli",
+       "code": "aws s3tables delete-namespace \\\n  --table-bucket-arn arn:aws:s3tables:us-east-1:111122223333:bucket/analytics \\\n  --namespace sales",
+       "notes": [
+        {
+         "line": 2,
+         "title": "--namespace",
+         "text": "The empty namespace."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-delete.html"
+      },
+      {
+       "title": "Delete the table bucket",
+       "why": "Once tables and namespaces are gone",
+       "kind": "cli",
+       "code": "aws s3tables delete-table-bucket \\\n  --table-bucket-arn arn:aws:s3tables:us-east-1:111122223333:bucket/analytics",
+       "notes": [
+        {
+         "line": 1,
+         "title": "--table-bucket-arn",
+         "text": "The bucket to delete."
+        }
+       ],
+       "source": "https://docs.aws.amazon.com/cli/latest/reference/s3tables/delete-table-bucket.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "athena"
+   ]
+  },
+  {
+   "id": "metadata",
+   "title": "S3 Metadata",
+   "sub": "Query what is in a bucket with SQL",
+   "intro": "S3 Metadata keeps queryable tables about the objects in a bucket.",
+   "groups": [
+    {
+     "title": "Turn it on",
+     "steps": [
+      {
+       "title": "Check permissions and Region",
+       "why": "Needed before you configure it",
+       "kind": "steps",
+       "do": [
+        "Confirm S3 Metadata is available in the bucket Region.",
+        "Give yourself permission to create the metadata configuration and its tables.",
+        "If you want your own KMS key for the tables, create it first."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html"
+      },
+      {
+       "title": "Create the metadata configuration",
+       "why": "Journal of changes, optional inventory",
+       "kind": "api",
+       "api": "s3api",
+       "op": "CreateBucketMetadataConfiguration",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.html"
+      },
+      {
+       "title": "Check the table status",
+       "why": "Wait for Active before querying",
+       "kind": "api",
+       "api": "s3api",
+       "op": "GetBucketMetadataConfiguration",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.html"
+      }
+     ]
+    },
+    {
+     "title": "Use it",
+     "steps": [
+      {
+       "title": "Integrate the metadata table bucket",
+       "why": "Athena cannot see the tables until you do",
+       "kind": "steps",
+       "do": [
+        "Integrate the AWS managed table bucket with the Glue Data Catalog.",
+        "Give yourself permission to query the metadata tables."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-querying.html"
+      },
+      {
+       "title": "Query the tables",
+       "why": "Use catalogue s3tablescatalog/aws-s3",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-querying.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the configuration",
+       "why": "Stops updates; the tables remain",
+       "kind": "api",
+       "api": "s3api",
+       "op": "DeleteBucketMetadataConfiguration",
+       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-delete-configuration.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "s3api",
+    "athena"
+   ],
+   "match": "BucketMetadata"
+  }
+ ]
+}

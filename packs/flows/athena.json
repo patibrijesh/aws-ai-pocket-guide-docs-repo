@@ -1,0 +1,304 @@
+{
+ "id": "athena",
+ "parts": [
+  {
+   "id": "queries",
+   "title": "Workgroups and queries",
+   "sub": "Run SQL on data in Amazon S3",
+   "intro": "A workgroup holds the settings, limits and history for a team's queries.",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Give users Athena permissions",
+       "why": "Plus access to the data and results",
+       "kind": "steps",
+       "do": [
+        "Allow the Athena actions, for example with a scoped policy or AmazonAthenaFullAccess for trials.",
+        "Allow read access to the source data and Glue catalogue.",
+        "Choose an S3 location for results, or use managed query results."
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/getting-started.html"
+      },
+      {
+       "title": "Create a workgroup",
+       "why": "Set results, encryption and scan limits",
+       "kind": "api",
+       "api": "athena",
+       "op": "CreateWorkGroup",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-create-update-delete.html"
+      }
+     ]
+    },
+    {
+     "title": "Define and query",
+     "steps": [
+      {
+       "title": "Create a database",
+       "why": "Run CREATE DATABASE as a query",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/creating-databases.html"
+      },
+      {
+       "title": "Create a table",
+       "why": "CREATE EXTERNAL TABLE over your files",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/creating-tables.html"
+      },
+      {
+       "title": "Run a query",
+       "why": "Name the workgroup and database",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/querying.html"
+      },
+      {
+       "title": "Wait for it to finish",
+       "why": "Check state, errors and data scanned",
+       "kind": "api",
+       "api": "athena",
+       "op": "GetQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/querying.html"
+      },
+      {
+       "title": "Read the results",
+       "why": "Page through the rows",
+       "kind": "api",
+       "api": "athena",
+       "op": "GetQueryResults",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/querying.html"
+      }
+     ]
+    },
+    {
+     "title": "Reuse and clean up",
+     "steps": [
+      {
+       "title": "Save a prepared statement",
+       "why": "Parameterised query, safer reuse",
+       "kind": "api",
+       "api": "athena",
+       "op": "CreatePreparedStatement",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/querying-with-prepared-statements.html"
+      },
+      {
+       "title": "Stop a running query",
+       "why": "Cancel one you no longer want",
+       "kind": "api",
+       "api": "athena",
+       "op": "StopQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/querying.html"
+      },
+      {
+       "title": "Delete the workgroup",
+       "why": "Removes its settings and saved queries",
+       "kind": "api",
+       "api": "athena",
+       "op": "DeleteWorkGroup",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-create-update-delete.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "athena"
+   ],
+   "match": "Query"
+  },
+  {
+   "id": "federated",
+   "title": "Federated data sources",
+   "sub": "Query data outside S3",
+   "intro": "A connector lets Athena read other databases without moving the data first.",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Gather what the connector needs",
+       "why": "Network, secret and spill location",
+       "kind": "steps",
+       "do": [
+        "Store database credentials in AWS Secrets Manager.",
+        "Add a VPC endpoint for Secrets Manager.",
+        "Create an S3 location for data that spills over.",
+        "Note the VPC, subnet and security group that reach the source."
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/federated-queries.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect and query",
+     "steps": [
+      {
+       "title": "Register the data source",
+       "why": "Creates the catalogue Athena queries",
+       "kind": "api",
+       "api": "athena",
+       "op": "CreateDataCatalog",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-to-a-data-source.html"
+      },
+      {
+       "title": "Query it",
+       "why": "Name it catalogue.database.table",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartQueryExecution",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/running-federated-queries.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the data source",
+       "why": "Removes the catalogue registration",
+       "kind": "api",
+       "api": "athena",
+       "op": "DeleteDataCatalog",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/connect-to-a-data-source.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "athena"
+   ],
+   "match": "DataCatalog"
+  },
+  {
+   "id": "spark",
+   "title": "Apache Spark",
+   "sub": "Run PySpark in Athena sessions",
+   "intro": "A Spark workgroup runs code in serverless sessions.",
+   "groups": [
+    {
+     "title": "Set up",
+     "steps": [
+      {
+       "title": "Create an execution role",
+       "why": "Sessions access your data with it",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role that Athena can assume.",
+        "Allow it the S3 data, result location, Glue catalogue and logs it needs."
+       ],
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-getting-started.html"
+      },
+      {
+       "title": "Create a Spark workgroup",
+       "why": "Pick a Spark version and the role",
+       "kind": "api",
+       "api": "athena",
+       "op": "CreateWorkGroup",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-getting-started.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start a session",
+       "why": "Billed while it runs",
+       "kind": "api",
+       "api": "athena",
+       "op": "StartSession",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html"
+      },
+      {
+       "title": "Get the Spark Connect endpoint",
+       "why": "Version 3.5 connects by Spark Connect",
+       "kind": "api",
+       "api": "athena",
+       "op": "GetSessionEndpoint",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html"
+      },
+      {
+       "title": "End the session",
+       "why": "Stops the charges",
+       "kind": "api",
+       "api": "athena",
+       "op": "TerminateSession",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "athena"
+   ],
+   "match": "Session"
+  },
+  {
+   "id": "capacity",
+   "title": "Capacity reservations",
+   "sub": "Dedicated query capacity",
+   "intro": "Reserve processing capacity and point chosen workgroups at it.",
+   "groups": [
+    {
+     "title": "Reserve",
+     "steps": [
+      {
+       "title": "Create a reservation",
+       "why": "Choose the number of DPUs",
+       "kind": "api",
+       "api": "athena",
+       "op": "CreateCapacityReservation",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management-creating-capacity-reservations.html"
+      },
+      {
+       "title": "Assign workgroups",
+       "why": "Their queries use the reserved capacity",
+       "kind": "api",
+       "api": "athena",
+       "op": "PutCapacityAssignmentConfiguration",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management.html"
+      },
+      {
+       "title": "Check the status",
+       "why": "Wait until it is active",
+       "kind": "api",
+       "api": "athena",
+       "op": "GetCapacityReservation",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Cancel the reservation",
+       "why": "Stops the reservation",
+       "kind": "api",
+       "api": "athena",
+       "op": "CancelCapacityReservation",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management-cancelling-a-capacity-reservation.html"
+      },
+      {
+       "title": "Delete the reservation",
+       "why": "Only after it is cancelled",
+       "kind": "api",
+       "api": "athena",
+       "op": "DeleteCapacityReservation",
+       "source": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management.html"
+      }
+     ]
+    }
+   ],
+   "apis": [
+    "athena"
+   ],
+   "match": "Capacity"
+  }
+ ]
+}

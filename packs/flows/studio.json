@@ -1,0 +1,1209 @@
+{
+ "id": "studio",
+ "parts": [
+  {
+   "id": "iam-domain",
+   "title": "Quick set up with IAM",
+   "sub": "An IAM-based domain from your current role",
+   "intro": "The fastest way in: people use IAM roles to sign in.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Prepare the login role",
+       "why": "You sign in and administer with it",
+       "kind": "steps",
+       "do": [
+        "Use a role with administrator access to set up.",
+        "Attach SageMakerStudioAdminIAMConsolePolicy to the login role.",
+        "Add the inline policy it needs for your execution role choice."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/gs-admin-setup.html"
+      },
+      {
+       "title": "Decide the execution role",
+       "why": "It decides what projects can reach",
+       "kind": "steps",
+       "do": [
+        "Let Studio create a default execution role, or bring your own.",
+        "For your own role, attach SageMakerStudioAdminIAMPermissiveExecutionPolicy.",
+        "Give it a trust policy for Unified Studio and related services."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/gs-admin-setup.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the domain",
+       "why": "A default project comes with it",
+       "kind": "steps",
+       "do": [
+        "In the console, open Amazon SageMaker and choose Get started.",
+        "Confirm the login and execution roles.",
+        "Choose S3 Tables integration and the encryption key.",
+        "Choose Set up and wait for the default project."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/gs-admin-setup.html"
+      }
+     ]
+    },
+    {
+     "title": "Share and secure",
+     "steps": [
+      {
+       "title": "Add single sign-on",
+       "why": "Lets workforce users join projects",
+       "kind": "steps",
+       "do": [
+        "On the domain administration page, choose Users.",
+        "Under IAM Identity Center connect, choose Connect.",
+        "Add SSO users and groups to the projects."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/setting-up-sso-iam-based.html"
+      },
+      {
+       "title": "Put it in your VPC",
+       "why": "Keep project traffic private",
+       "kind": "steps",
+       "do": [
+        "Choose the VPC and private subnets for the domain.",
+        "Add the VPC endpoints your tools need."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/configure-vpc-networking-iam-based-domains.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idc-domain",
+   "title": "Domain with Identity Center",
+   "sub": "Single sign-on for a whole organisation",
+   "intro": "The organisation wide set up that people join with SSO.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Domain",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Set up IAM Identity Center",
+       "why": "Users and groups must exist first",
+       "kind": "steps",
+       "do": [
+        "Enable IAM Identity Center and connect your identity source.",
+        "Create the users and groups."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/identity-center-based-domains.html"
+      },
+      {
+       "title": "Prepare the network and roles",
+       "why": "Projects deploy into them",
+       "kind": "steps",
+       "do": [
+        "Choose a VPC with private subnets.",
+        "Make sure you have administrator rights to create the roles."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/create-domain-sagemaker-unified-studio-quick.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the domain",
+       "why": "Quick or manual set up",
+       "kind": "steps",
+       "do": [
+        "Open the Amazon SageMaker console.",
+        "Choose to create an Identity Center-based domain.",
+        "Pick quick or manual set up and finish the choices.",
+        "Note the domain portal address."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/identity-center-based-domains.html"
+      },
+      {
+       "title": "Check the domain",
+       "why": "Note its ID for later calls",
+       "kind": "api",
+       "api": "datazone",
+       "op": "GetDomain",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/working-with-domains.html"
+      },
+      {
+       "title": "Add users to the domain",
+       "why": "SSO users need a profile",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateUserProfile",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/user-management.html"
+      },
+      {
+       "title": "Add other accounts",
+       "why": "Optional; projects can deploy there",
+       "kind": "steps",
+       "do": [
+        "Request association with the other account.",
+        "Accept the request in that account.",
+        "Enable blueprints there."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/associated-accounts.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete projects first",
+       "why": "Projects hold the AWS resources",
+       "kind": "steps",
+       "do": [
+        "Back up anything you need.",
+        "Delete each project from the domain."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/delete-project-idc.html"
+      },
+      {
+       "title": "Delete the domain",
+       "why": "Some AWS resources are left behind",
+       "kind": "api",
+       "api": "datazone",
+       "op": "DeleteDomain",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/delete-domain.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "templates",
+   "title": "Blueprints and profiles",
+   "sub": "Templates that projects are built from",
+   "intro": "Administrators decide which tools a new project gets.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Blueprint",
+   "groups": [
+    {
+     "title": "Choose the tools",
+     "steps": [
+      {
+       "title": "Enable blueprints",
+       "why": "Each one is a set of AWS resources",
+       "kind": "api",
+       "api": "datazone",
+       "op": "PutEnvironmentBlueprintConfiguration",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/blueprints.html"
+      },
+      {
+       "title": "Customise Tooling if required",
+       "why": "Only for special role or policy rules",
+       "kind": "steps",
+       "do": [
+        "Write a custom blueprint in the Tooling category.",
+        "Declare the domain, environment and project ID parameters.",
+        "Note that such projects are created by API only."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/tooling-custom-blueprints.html"
+      }
+     ]
+    },
+    {
+     "title": "Build the template",
+     "steps": [
+      {
+       "title": "Create a project profile",
+       "why": "Blueprints bundled for one kind of work",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateProjectProfile",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-profiles.html"
+      },
+      {
+       "title": "Organise by business unit",
+       "why": "Domain units group projects",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateDomainUnit",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/domain-units.html"
+      },
+      {
+       "title": "Say who may use it",
+       "why": "Authorisation policy per unit",
+       "kind": "api",
+       "api": "datazone",
+       "op": "AddPolicyGrant",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/domain-units.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Projects and members",
+   "sub": "Where a team works together",
+   "intro": "A project holds a team, its data, tools and permissions.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Project",
+   "groups": [
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the project",
+       "why": "Pick the profile; the name is fixed",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateProject",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-new-project.html"
+      },
+      {
+       "title": "Wait for it to deploy",
+       "why": "Resources take a few minutes",
+       "kind": "api",
+       "api": "datazone",
+       "op": "GetProject",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/projects.html"
+      }
+     ]
+    },
+    {
+     "title": "Add people",
+     "steps": [
+      {
+       "title": "Add members",
+       "why": "Give each a designation",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateProjectMembership",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/add-project-members.html"
+      },
+      {
+       "title": "Make a custom designation",
+       "why": "When owner or contributor is too broad",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateDesignation",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/designations.html"
+      },
+      {
+       "title": "Turn on per-user data access",
+       "why": "Otherwise members share one role",
+       "kind": "steps",
+       "do": [
+        "Set up trusted identity propagation with IAM Identity Center.",
+        "Grant data access to the users or groups."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/trusted-identity-propagation.html"
+      },
+      {
+       "title": "Connect a Git repository",
+       "why": "Know who gets access to it",
+       "kind": "steps",
+       "do": [
+        "An administrator creates the third party Git connection.",
+        "Everyone who can use it gets read and write access to its repositories."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/projects-iam-based-domains.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Remove a member",
+       "why": "Ends their access to the project",
+       "kind": "api",
+       "api": "datazone",
+       "op": "DeleteProjectMembership",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/add-project-members.html"
+      },
+      {
+       "title": "Delete the project",
+       "why": "Permanent; back up first",
+       "kind": "api",
+       "api": "datazone",
+       "op": "DeleteProject",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/delete-project-idc.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Data and lakehouse",
+   "sub": "Bring data into a project",
+   "intro": "Connect existing tables and databases so the project can read them.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Connection",
+   "groups": [
+    {
+     "title": "Give access",
+     "steps": [
+      {
+       "title": "Register the S3 location",
+       "why": "Lake Formation must govern the data",
+       "kind": "steps",
+       "do": [
+        "In Lake Formation, register the data location.",
+        "Choose Lake Formation or hybrid access mode."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/lake-formation-permissions-for-amazon-sagemaker-unified-studio.html"
+      },
+      {
+       "title": "Grant Lake Formation permissions",
+       "why": "Needed for Glue tables made outside the project",
+       "kind": "steps",
+       "do": [
+        "Grant the project role access to the database and tables.",
+        "To publish them, grant the Glue manage access role Describe on the database.",
+        "Grant it Select and Describe on the tables.",
+        "Include the grantable form of each of these."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/lake-formation-permissions-for-amazon-sagemaker-unified-studio.html"
+      }
+     ]
+    },
+    {
+     "title": "Connect",
+     "steps": [
+      {
+       "title": "Create a connection",
+       "why": "Warehouses, databases and other sources",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateConnection",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html"
+      },
+      {
+       "title": "Set up zero-ETL",
+       "why": "Copies operational data without pipelines",
+       "kind": "steps",
+       "do": [
+        "Choose a supported source such as Aurora.",
+        "Create the integration into the lakehouse.",
+        "Grant the project access to the new data."
+       ],
+       "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.smlh.html"
+      },
+      {
+       "title": "Check the data appears",
+       "why": "Browse before you query",
+       "kind": "steps",
+       "do": [
+        "Open Data in the project.",
+        "Find the database and preview a table."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/connect-data-sources.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete a connection",
+       "why": "When the source is no longer used",
+       "kind": "api",
+       "api": "datazone",
+       "op": "DeleteConnection",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-connections.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "publish",
+   "title": "Catalogue and publishing",
+   "sub": "Describe data so others can find it",
+   "intro": "Turn a table into a described, searchable catalogue asset.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Asset",
+   "groups": [
+    {
+     "title": "Bring assets in",
+     "steps": [
+      {
+       "title": "Create a data source",
+       "why": "Reads Glue or Redshift metadata",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateDataSource",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-publishing.html"
+      },
+      {
+       "title": "Run it",
+       "why": "Creates assets in the project inventory",
+       "kind": "api",
+       "api": "datazone",
+       "op": "StartDataSourceRun",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-publishing.html"
+      },
+      {
+       "title": "Check the run",
+       "why": "See what was added or failed",
+       "kind": "api",
+       "api": "datazone",
+       "op": "GetDataSourceRun",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-publishing.html"
+      }
+     ]
+    },
+    {
+     "title": "Describe them",
+     "steps": [
+      {
+       "title": "Create a glossary",
+       "why": "Shared business words",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateGlossary",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-governance.html"
+      },
+      {
+       "title": "Add terms",
+       "why": "Attach these to assets",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateGlossaryTerm",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-governance.html"
+      },
+      {
+       "title": "Generate descriptions",
+       "why": "AI drafts names and summaries",
+       "kind": "api",
+       "api": "datazone",
+       "op": "StartMetadataGenerationRun",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/autodoc.html"
+      },
+      {
+       "title": "Accept what is right",
+       "why": "Review before others see it",
+       "kind": "api",
+       "api": "datazone",
+       "op": "AcceptPredictions",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/autodoc.html"
+      }
+     ]
+    },
+    {
+     "title": "Publish",
+     "steps": [
+      {
+       "title": "Publish the asset",
+       "why": "Choose whether approval is needed",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateListingChangeSet",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/catalog-iam-publish.html"
+      },
+      {
+       "title": "Group into a data product",
+       "why": "Subscribe to a set in one go",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateDataProduct",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-products.html"
+      }
+     ]
+    },
+    {
+     "title": "Withdraw",
+     "steps": [
+      {
+       "title": "Unpublish, then delete",
+       "why": "Revoke subscriptions first",
+       "kind": "steps",
+       "do": [
+        "Revoke active subscriptions; unpublishing leaves them in place.",
+        "Unpublish the asset.",
+        "Delete the asset and data source if no longer needed."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/update-metadata.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subscribe",
+   "title": "Find and subscribe",
+   "sub": "Ask for data and get access",
+   "intro": "Another project requests an asset and its owner decides.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Subscription",
+   "groups": [
+    {
+     "title": "Request",
+     "steps": [
+      {
+       "title": "Search the catalogue",
+       "why": "Find published assets",
+       "kind": "api",
+       "api": "datazone",
+       "op": "SearchListings",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/discover-data.html"
+      },
+      {
+       "title": "Request a subscription",
+       "why": "Say which project and why",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateSubscriptionRequest",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/discover-data.html"
+      }
+     ]
+    },
+    {
+     "title": "Decide (data owner)",
+     "steps": [
+      {
+       "title": "Approve",
+       "why": "Glue and Redshift grants are automatic",
+       "kind": "api",
+       "api": "datazone",
+       "op": "AcceptSubscriptionRequest",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/subscribe-to-data-assets-managed.html"
+      },
+      {
+       "title": "Or reject",
+       "why": "Give a reason",
+       "kind": "api",
+       "api": "datazone",
+       "op": "RejectSubscriptionRequest",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/discover-data.html"
+      },
+      {
+       "title": "Handle unmanaged assets",
+       "why": "You grant the access yourself",
+       "kind": "steps",
+       "do": [
+        "Listen for the approval event in EventBridge.",
+        "Grant access in the owning system."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/grant-access-to-unmanaged-asset.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Check the grant",
+       "why": "Wait for it to be fulfilled",
+       "kind": "api",
+       "api": "datazone",
+       "op": "ListSubscriptionGrants",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/grant-access-to-glue-asset.html"
+      },
+      {
+       "title": "Query the data",
+       "why": "From the subscribing project",
+       "kind": "steps",
+       "do": [
+        "Open the Query Editor or a notebook.",
+        "Select the subscribed table and run a query."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sql-query.html"
+      }
+     ]
+    },
+    {
+     "title": "End access",
+     "steps": [
+      {
+       "title": "Revoke",
+       "why": "Done by the owning project",
+       "kind": "api",
+       "api": "datazone",
+       "op": "RevokeSubscription",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/revoke-subscription.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lineage",
+   "title": "Lineage and data quality",
+   "sub": "Trust the data you use",
+   "intro": "See where data came from and whether it passes checks.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Lineage",
+   "groups": [
+    {
+     "title": "Lineage",
+     "steps": [
+      {
+       "title": "Turn on lineage capture",
+       "why": "Set on connections and data sources",
+       "kind": "steps",
+       "do": [
+        "Edit the data source or connection.",
+        "Choose to import data lineage.",
+        "Run the source again to capture it."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-data-lineage-support.html"
+      },
+      {
+       "title": "Send your own events",
+       "why": "OpenLineage from other tools",
+       "kind": "api",
+       "api": "datazone",
+       "op": "PostLineageEvent",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-data-lineage.html"
+      },
+      {
+       "title": "Read the graph",
+       "why": "Upstream and downstream of an asset",
+       "kind": "api",
+       "api": "datazone",
+       "op": "GetLineageNode",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-data-lineage.html"
+      }
+     ]
+    },
+    {
+     "title": "Quality",
+     "steps": [
+      {
+       "title": "Define and run checks",
+       "why": "Scores show how good a table is over time",
+       "kind": "steps",
+       "do": [
+        "Open the catalogue table and its Data quality tab.",
+        "Define rules in DQDL.",
+        "Run them on demand or on a schedule."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-quality-catalog.html"
+      },
+      {
+       "title": "Add results from other tools",
+       "why": "Post them as time series data",
+       "kind": "api",
+       "api": "datazone",
+       "op": "PostTimeSeriesDataPoints",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/data-quality-catalog.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analyse",
+   "title": "Query and notebooks",
+   "sub": "SQL, Python and Spark in one place",
+   "intro": "Explore data with the query editor or a notebook.",
+   "apis": [
+    "datazone"
+   ],
+   "match": "Notebook",
+   "groups": [
+    {
+     "title": "Query",
+     "steps": [
+      {
+       "title": "Run SQL in the Query Editor",
+       "why": "Uses the project role for data",
+       "kind": "steps",
+       "do": [
+        "Open the Query Editor in the project.",
+        "Choose the connection, such as Athena or Redshift.",
+        "Pick the catalogue and database, then run the query.",
+        "Save queries the team will reuse."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sql-query.html"
+      }
+     ]
+    },
+    {
+     "title": "Notebook",
+     "steps": [
+      {
+       "title": "Create a notebook",
+       "why": "SQL and Python cells side by side",
+       "kind": "api",
+       "api": "datazone",
+       "op": "CreateNotebook",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html"
+      },
+      {
+       "title": "Choose the compute",
+       "why": "Match it to the data size",
+       "kind": "steps",
+       "do": [
+        "Start the notebook.",
+        "Use local Python for small data, or Spark for large data."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks-spark-connect.html"
+      },
+      {
+       "title": "Ask the Data Agent",
+       "why": "Drafts SQL and code for you",
+       "kind": "steps",
+       "do": [
+        "Open the agent panel in the notebook or Query Editor.",
+        "Describe the task.",
+        "Read the code before you run it."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sagemaker-data-agent.html"
+      }
+     ]
+    },
+    {
+     "title": "Run unattended",
+     "steps": [
+      {
+       "title": "Start a background run",
+       "why": "With parameter values",
+       "kind": "api",
+       "api": "datazone",
+       "op": "StartNotebookRun",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks-schedule-runs.html"
+      },
+      {
+       "title": "Schedule the notebook",
+       "why": "Repeats without you",
+       "kind": "steps",
+       "do": [
+        "Choose to schedule from the notebook.",
+        "Set the frequency and parameters.",
+        "Check the run history."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks-schedule-runs.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete a notebook",
+       "why": "When no longer needed",
+       "kind": "api",
+       "api": "datazone",
+       "op": "DeleteNotebook",
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "etl",
+   "title": "Visual ETL and workflows",
+   "sub": "Move data on a schedule",
+   "intro": "Draw a data job, then run it alone or as part of a workflow.",
+   "groups": [
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Design a visual job",
+       "why": "No code needed to start",
+       "kind": "steps",
+       "do": [
+        "Open Visual ETL in the project.",
+        "Add a source, transforms and a target.",
+        "Preview the data, then save."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/visual-etl.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Run and check the job",
+       "why": "Fix errors before scheduling",
+       "kind": "steps",
+       "do": [
+        "Run the job.",
+        "Open the run details and logs."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/smus-running-jobs.html"
+      },
+      {
+       "title": "Schedule a single job",
+       "why": "From the editor itself",
+       "kind": "steps",
+       "do": [
+        "Choose schedule in the Visual ETL editor.",
+        "Set how often it runs."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/iam-scheduling-running-jobs.html"
+      }
+     ]
+    },
+    {
+     "title": "Orchestrate",
+     "steps": [
+      {
+       "title": "Set up the workflow environment",
+       "why": "Some projects need it first",
+       "kind": "steps",
+       "do": [
+        "A project owner opens Compute in the project.",
+        "On the Workflow environments tab, choose Create.",
+        "Wait several minutes for it to be ready."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/workflow-environments.html"
+      },
+      {
+       "title": "Create a workflow",
+       "why": "Orders jobs, notebooks and queries",
+       "kind": "steps",
+       "do": [
+        "Open Workflows and create one.",
+        "Add the tasks in order.",
+        "Run it once by hand, then set the schedule."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/serverless-workflows.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "title": "Code spaces and CI/CD",
+   "sub": "JupyterLab, local IDE and releases",
+   "intro": "Write code in the project and promote it to production.",
+   "groups": [
+    {
+     "title": "Work",
+     "steps": [
+      {
+       "title": "Start a space",
+       "why": "JupyterLab or Code Editor",
+       "kind": "steps",
+       "do": [
+        "In the project, open Code spaces and choose Create.",
+        "Pick JupyterLab or Code Editor, instance and storage.",
+        "Open the space once it is running."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/code-spaces-iam.html"
+      },
+      {
+       "title": "Connect your local VS Code",
+       "why": "Use your own editor on cloud compute",
+       "kind": "steps",
+       "do": [
+        "Stop the space and turn on remote access.",
+        "Start the space again.",
+        "In the AWS Toolkit, sign in with the domain URL.",
+        "Choose the project and connect to the space."
+       ],
+       "source": "https://aws.amazon.com/blogs/big-data/accelerate-your-data-and-ai-workflows-by-connecting-to-amazon-sagemaker-unified-studio-from-visual-studio-code/"
+      },
+      {
+       "title": "Commit to the repository",
+       "why": "Keeps the team in step",
+       "kind": "steps",
+       "do": [
+        "In JupyterLab, open the Git panel.",
+        "Commit and push to the project repository."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/performing-git-operations.html"
+      }
+     ]
+    },
+    {
+     "title": "Release",
+     "steps": [
+      {
+       "title": "Write the manifest",
+       "why": "Lists what to deploy and where",
+       "kind": "steps",
+       "do": [
+        "Create manifest.yaml with the application resources.",
+        "Add a stage for each target project, such as test and prod."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/cicd-key-concepts.html"
+      },
+      {
+       "title": "Bundle and deploy",
+       "why": "The same artefact goes to each stage",
+       "kind": "cli",
+       "code": "pip install aws-smus-cicd-cli\naws-smus-cicd-cli bundle --manifest manifest.yaml\naws-smus-cicd-cli deploy --manifest app.tar.gz \\\n  --targets test\naws-smus-cicd-cli test --manifest manifest.yaml \\\n  --targets test\naws-smus-cicd-cli deploy --manifest app.tar.gz \\\n  --targets prod",
+       "notes": [
+        {
+         "line": 0,
+         "title": "pip install",
+         "text": "Installs the CLI. Each stage in the manifest needs an existing project."
+        },
+        {
+         "line": 1,
+         "title": "bundle",
+         "text": "Packages code and workflows from the source project."
+        },
+        {
+         "line": 2,
+         "title": "deploy",
+         "text": "Applies the bundle to the named target."
+        },
+        {
+         "line": 4,
+         "title": "test",
+         "text": "Checks the deployment before promoting it."
+        },
+        {
+         "line": 6,
+         "title": "prod",
+         "text": "Promotes the same bundle without rebuilding."
+        }
+       ],
+       "source": "https://aws.amazon.com/blogs/big-data/automate-deployment-of-data-and-ai-applications-with-amazon-sagemaker-unified-studio-ci-cd-cli/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "title": "Models in the studio",
+   "sub": "Train, track, register and deploy",
+   "intro": "Do the machine learning work inside the project.",
+   "groups": [
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Explore models",
+       "why": "Start from a ready model if one fits",
+       "kind": "steps",
+       "do": [
+        "Open the models area of the project.",
+        "Choose a model to train or deploy."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sagemaker-discover-models.html"
+      },
+      {
+       "title": "Train",
+       "why": "Uses SageMaker AI training jobs",
+       "kind": "steps",
+       "do": [
+        "Open a notebook or JupyterLab space.",
+        "Run a training job with data the project can read."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/gs-ml.html"
+      },
+      {
+       "title": "Track with MLflow",
+       "why": "Connect an app made in SageMaker AI",
+       "kind": "steps",
+       "do": [
+        "Create the MLflow App in SageMaker AI first.",
+        "In the project, choose MLflow, then Connect MLflow App.",
+        "Enter the app ARN and connect.",
+        "Log runs from your code."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/use-mlflow-experiments.html"
+      }
+     ]
+    },
+    {
+     "title": "Release",
+     "steps": [
+      {
+       "title": "Register the model",
+       "why": "Versions with approval status",
+       "kind": "steps",
+       "do": [
+        "Register the trained model.",
+        "Set its approval status after review."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/manage-registered-models.html"
+      },
+      {
+       "title": "Deploy to an endpoint",
+       "why": "Serves predictions",
+       "kind": "steps",
+       "do": [
+        "Choose the registered model and deploy it.",
+        "Test the endpoint."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sagemaker-deploy-models.html"
+      },
+      {
+       "title": "Delete the endpoint",
+       "why": "It bills while it runs",
+       "kind": "steps",
+       "do": [
+        "Delete the endpoint when you have finished."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sagemaker-deploy-models.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "genai",
+   "title": "Generative AI apps",
+   "sub": "Bedrock chat apps with guardrails",
+   "intro": "Try Bedrock models and build a chat or flow app for your team.",
+   "groups": [
+    {
+     "title": "Experiment",
+     "steps": [
+      {
+       "title": "Try models in a playground",
+       "why": "Pick the model before building",
+       "kind": "steps",
+       "do": [
+        "Open the playground in the studio.",
+        "Choose a model and compare its answers."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/bedrock-playgrounds.html"
+      }
+     ]
+    },
+    {
+     "title": "Build",
+     "steps": [
+      {
+       "title": "Create a guardrail",
+       "why": "Blocks content you do not want",
+       "kind": "steps",
+       "do": [
+        "In the project, create a guardrail.",
+        "Set filters and denied topics, then test it."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/guardrails.html"
+      },
+      {
+       "title": "Create a chat agent app",
+       "why": "A model plus your instructions",
+       "kind": "steps",
+       "do": [
+        "Create a chat agent app in the project.",
+        "Choose the model and write the system instructions.",
+        "Add a knowledge base, guardrail or function if needed.",
+        "Test the draft, then save."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-chat-app.html"
+      }
+     ]
+    },
+    {
+     "title": "Share",
+     "steps": [
+      {
+       "title": "Share the app",
+       "why": "Sharing deploys it",
+       "kind": "steps",
+       "do": [
+        "Share with chosen users or a link.",
+        "Or export it to run outside the studio."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-chat-app.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "operate",
+   "title": "Security, cost and audit",
+   "sub": "Keys, network, spend and records",
+   "intro": "Keep the studio private, traceable and affordable.",
+   "groups": [
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Choose encryption keys",
+       "why": "Set when the domain is created",
+       "kind": "steps",
+       "do": [
+        "Use the AWS owned key, or your own KMS key.",
+        "Grant the key to the roles that provisioned resources use."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/sagemaker-unified-studio-provisioned-resources-key-permissions.html"
+      },
+      {
+       "title": "Isolate the network",
+       "why": "Restrict where traffic can go",
+       "kind": "steps",
+       "do": [
+        "Place resources in private subnets.",
+        "Add VPC endpoints for the services you use."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/network-isolation.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Track cost by project",
+       "why": "Resources carry project tags",
+       "kind": "steps",
+       "do": [
+        "Activate the project resource tags for cost allocation.",
+        "Filter Cost Explorer by project."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/project-resource-tags.html"
+      },
+      {
+       "title": "Audit calls",
+       "why": "CloudTrail records the DataZone API",
+       "kind": "steps",
+       "do": [
+        "Keep a CloudTrail trail on.",
+        "Search events from datazone.amazonaws.com."
+       ],
+       "source": "https://docs.aws.amazon.com/datazone/latest/userguide/logging-using-cloudtrail.html"
+      },
+      {
+       "title": "React to catalogue events",
+       "why": "For example, a new subscription request",
+       "kind": "steps",
+       "do": [
+        "Create an EventBridge rule for DataZone events.",
+        "Send it to your notification or ticket system."
+       ],
+       "source": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html"
+      },
+      {
+       "title": "Check usage tables",
+       "why": "See who uses what",
+       "kind": "steps",
+       "do": [
+        "Enable the usage system tables.",
+        "Query them for adoption and activity."
+       ],
+       "source": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/usage-system-tables.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

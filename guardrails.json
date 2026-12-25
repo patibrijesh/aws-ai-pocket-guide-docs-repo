@@ -834,6 +834,12 @@
       [
        "The filter evaluates text content only. It does not check the tool call arguments a model generates, the tool results your application returns, or your tool definitions. An email address that the model puts into a tool call argument is therefore neither blocked nor masked."
       ]
+     ],
+     [
+      "Built-in PII types",
+      [
+       "General: ADDRESS, AGE, NAME, EMAIL, PHONE, USERNAME, PASSWORD, DRIVER_ID, LICENSE_PLATE, VEHICLE_IDENTIFICATION_NUMBER. Finance: CREDIT_DEBIT_CARD_CVV, CREDIT_DEBIT_CARD_EXPIRY, CREDIT_DEBIT_CARD_NUMBER, PIN, INTERNATIONAL_BANK_ACCOUNT_NUMBER, SWIFT_CODE. IT: IP_ADDRESS, MAC_ADDRESS, URL, AWS_ACCESS_KEY, AWS_SECRET_KEY. USA specific: US_BANK_ACCOUNT_NUMBER, US_BANK_ROUTING_NUMBER, US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER, US_PASSPORT_NUMBER, US_SOCIAL_SECURITY_NUMBER. Canada specific: CA_HEALTH_NUMBER, CA_SOCIAL_INSURANCE_NUMBER. UK specific: UK_NATIONAL_HEALTH_SERVICE_NUMBER, UK_NATIONAL_INSURANCE_NUMBER, UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER. You can also add custom regex filters."
+      ]
      ]
     ],
     "recap": [
@@ -845,7 +851,8 @@
      "What it detects": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
      "Block or mask": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
      "Logs and trace output": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
-     "Tool use limitations": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+     "Tool use limitations": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+     "Built-in PII types": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
@@ -1014,6 +1021,12 @@
        "The source can be up to 100,000 characters, the query 1,000 and the response 5,000. Summarisation, paraphrasing and question answering are supported. The Classic tier does not support conversational use cases, and supports only English, French and Spanish.",
        "Relevance is checked for each chunk: if any one chunk is relevant, the whole response counts as relevant. With streaming, an irrelevant response can reach the user before it is marked, because the mark arrives only after the whole response."
       ]
+     ],
+     [
+      "How qualifiers are evaluated",
+      [
+       "A block marked grounding_source is used only as the reference, and a block marked query only as the query; other guardrail policies do not evaluate either. A block marked guard_content, or with no qualifier, is evaluated as the response by the grounding check and also by the other policies. [\"grounding_source\", \"guard_content\"] and [\"query\", \"guard_content\"] keep the reference or query role and add the other policies. For those other policies to evaluate anything, at least one block must be unqualified or marked guard_content."
+      ]
      ]
     ],
     "recap": [
@@ -1025,7 +1038,8 @@
      "What it checks": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
      "Scores and thresholds": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
      "Required inputs": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
-     "Limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+     "Limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+     "How qualifiers are evaluated": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"

@@ -815,6 +815,12 @@
        "By default, the conductor starts one parallel subagent task per Unit. Setting AIDLC_USE_SWARM to 1 requests the Dynamic Workflow driver instead. If that tool is unavailable, the conductor falls back to the default and SWARM_DEGRADED is recorded.",
        "Both drivers use the same project check. With either, a failure halts the run and returns to a person, even in autonomous mode."
       ]
+     ],
+     [
+      "Other work that can run in parallel",
+      [
+       "Besides Units in Construction, two other things can overlap. In Per-Unit design passes on a stage-major walk, several Units can be designed side by side, even when one depends on another for implementation; their questions are asked first, one Unit after another. For People, in team mode (Unit Ownership: team), each person claims a Unit and builds it in their own checkout at the same time; a claim is refused until its dependencies and any required walking skeleton are complete."
+      ]
      ]
     ],
     "recap": [
@@ -826,7 +832,8 @@
      "What a swarm is": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
      "Preconditions": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
      "What decides success": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "Drivers and failures": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md"
+     "Drivers and failures": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "Other work that can run in parallel": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
@@ -1148,6 +1155,12 @@
       [
        "CodeKB is an external MCP server that provides pre-computed structural analysis of a codebase, such as call graphs. It is optional and not shipped with AI-DLC. Without it, the composer relies on a bounded scan of the workspace. It is different from the codekb folder in your space, where Reverse Engineering writes its artifacts."
       ]
+     ],
+     [
+      "Forcing a custom plan",
+      [
+       "/aidlc compose \"<task>\" forces the composer to propose a tailored EXECUTE/SKIP plan. /aidlc --new-scope '<task>' forces it to synthesise a custom plan even when a stock scope matches. With /aidlc [description] the agent proposes a plan and offers to compose one when none fits."
+      ]
      ]
     ],
     "recap": [
@@ -1159,7 +1172,8 @@
      "What the composer does": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
      "The proposal": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
      "Reports and changes mid-workflow": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "Optional code analysis": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
+     "Optional code analysis": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "Forcing a custom plan": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
@@ -1548,7 +1562,7 @@
      "id": "dlx9",
      "text": "Code knowledge (codekb) is committed per repository within a space.",
      "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "CODE KNOWLEDGE \u2014 what each repo is (committed, per-repo)"
+     "evidence": "CODE KNOWLEDGE — what each repo is (committed, per-repo)"
     }
    ],
    "questions": [
@@ -1626,6 +1640,12 @@
       [
        "A space made with space-create starts with a copy of the default space's org.md, the framework's phase rules and empty team and project practice files. Its knowledge and codekb folders are empty too. Later changes to the default org.md do not reach the new space."
       ]
+     ],
+     [
+      "What is shared and what is not",
+      [
+       "Within a space, intents share rules, learnings, documents and code knowledge. Between spaces, rules (org.md, team.md, project.md and phases/) do not flow, apart from a one-time copy of the default space's org.md and the framework's phase rules into a new space. Learnings you keep, your documents and code knowledge are not shared between spaces. Saved scopes (aidlc/scopes/), agents you add, the repo list (repos.json), model and flag policy and Kiro CLI's Workflows switch are shared across spaces, whereas output-format overrides (memory/templates/) are per space. Between separate projects nothing is shared automatically, apart from settings held on the machine or in the tool and the active release."
+      ]
      ]
     ],
     "recap": [
@@ -1637,7 +1657,8 @@
      "Intents and spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
      "Creating an intent": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
      "Archiving and deleting": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "New spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md"
+     "New spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "What is shared and what is not": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
@@ -2146,7 +2167,7 @@
      "id": "dlt4",
      "text": "Audit files are per-clone shards inside the intent record and are meant to be committed.",
      "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/14-artifacts-reference.md",
-     "evidence": "Audit trail \u2014 per-clone shards (commit)"
+     "evidence": "Audit trail — per-clone shards (commit)"
     },
     {
      "id": "dlt5",
@@ -2258,6 +2279,12 @@
       [
        "The .aidlc-engine/ folders and runtime-graph.json hold framework working data and are listed in .gitignore."
       ]
+     ],
+     [
+      "The 27 event categories",
+      [
+       "With their event counts, the categories are: Workflow Lifecycle (10), Phase Lifecycle (4), Stage Lifecycle (10), Session (6), Initialization (3), Navigation (9), Guard Policy (5), Ceremony (1), Interaction (19), Unit Configuration and Lifecycle (16), Artifact (3), Subagent (4), Reviewer Enforcement (2), Plan Approval (4), Guard Refusals (2), System Install (3), Documents (3), Utility (1), Error/Recovery (3), Construction Bolt (4), Worktree (7), Practices (4), Merge Dispatch (3), Sensors (6), Learning Loop (3), Swarm (9), Commit Provenance (1)."
+      ]
      ]
     ],
     "recap": [
@@ -2270,7 +2297,8 @@
      "The audit trail": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",
      "What is and is not logged": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",
      "Masking secrets": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",
-     "What stays on your machine": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/14-artifacts-reference.md"
+     "What stays on your machine": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/14-artifacts-reference.md",
+     "The 27 event categories": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",
@@ -2576,6 +2604,12 @@
        "AI-DLC works best with capable reasoning models. The current recommendation is Claude Opus 5.5, which is a point-in-time choice and can change.",
        "Choosing the model and provider is part of setting up the harness. Neither Kiro product asks you for a model provider, since Kiro supplies the models, and aidlc config providers can apply Amazon Bedrock settings on supported tools."
       ]
+     ],
+     [
+      "Minimum versions for the other tools",
+      [
+       "Kiro CLI (V2) >= 2.6 is configured with aidlc config --harness kiro-v2 and opened with kiro-cli --v2, which needs Kiro CLI 2.21.4 or later. opencode >= 1.18.29 / OpenCode 2 uses --harness opencode. GitHub Copilot CLI >= 1.0.74 / VS Code >= 1.130 uses --harness copilot. On AI-DLC 2.11.3 and earlier, and the 2.11.4 previews of 2026-11-04 and 2026-11-05, the Kiro names differ: Kiro is --harness kiro-ide and Kiro CLI (V2) is --harness kiro."
+      ]
      ]
     ],
     "recap": [
@@ -2587,7 +2621,8 @@
      "Supported harnesses": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
      "Enforcement differs": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
      "Making sure hooks run": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "Recommended model": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
+     "Recommended model": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "Minimum versions for the other tools": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
@@ -2732,6 +2767,30 @@
       [
        "If a checksum does not match, stop and do not reuse the downloaded folder. Download the complete set of release files and checksums.txt again from the same release."
       ]
+     ],
+     [
+      "Installer options",
+      [
+       "The Unix installer takes --version <version> (one exact release), --from <dir> (local release files, implies offline), --offline (needs --from), --release-base-url <url> (a mirror), --ca-bundle <absolute-path>, --profile <absolute-path> (adds the PATH block), --allow-root or AIDLC_ALLOW_ROOT=1 (where root is the only user), --yes (automation; integrity checks still run), --quiet, --json, --no-color and --help. PowerShell has matching forms such as -Version and -Offline, has no profile or allow-root option, and adds -NoModifyPath to skip PATH changes."
+      ]
+     ],
+     [
+      "Options for aidlc config",
+      [
+       "aidlc config accepts --project-dir <path>, --harness <name>, --from <dir-or-tgz> (local release files), --download (fetch and verify the release the project needs), --mcp defaults|none, --dry-run (calculate the plan without changing anything), --plan-token <token> (apply only the plan approved from a JSON dry run), --show, --force (replace locally modified framework files where policy permits), --yes (does not imply MCP consent), --json, --quiet and --no-color."
+      ]
+     ],
+     [
+      "Root files that setup touches",
+      [
+       "aidlc config manages only its own part of these files: a marked block in .gitignore, .gitattributes and AGENTS.md; consented mcpServers entries in .mcp.json and .kiro/settings/mcp.json; its own entries in opencode.json; and two settings in .vscode/settings.json for Copilot. Your other content is preserved. Claude Code can share a project with any other harness, but Kiro CLI and Kiro IDE cannot coexist, nor can OpenCode and Copilot, and Copilot cannot be paired with another harness that uses the shared AGENTS.md block."
+      ]
+     ],
+     [
+      "Mirrors, proxies and certificates",
+      [
+       "For a Mirror set AIDLC_RELEASE_BASE_URL, for a CA bundle AIDLC_CA_BUNDLE, for Offline use AIDLC_OFFLINE=1, and for the Preview releases API AIDLC_RELEASE_API_URL. The machine keys are update-check, offline, release-base-url and ca-bundle, set with aidlc system config global set. Explicit options win over environment variables, then machine configuration, then defaults. Mirror URLs must use HTTPS except for loopback testing. The native client honours HTTPS_PROXY and NO_PROXY but does not read HTTP_PROXY."
+      ]
      ]
     ],
     "recap": [
@@ -2743,7 +2802,11 @@
      "The native installer": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
      "Setting up a project": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md",
      "Verification": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md",
-     "Checksum failures": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md"
+     "Checksum failures": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "Installer options": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md",
+     "Options for aidlc config": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md",
+     "Root files that setup touches": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md",
+     "Mirrors, proxies and certificates": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
@@ -2889,6 +2952,24 @@
       [
        "Where the host allows it, runners are explicit-only, so the agent never starts one itself. This applies on Claude Code, Cursor, GitHub Copilot and Codex. Kiro CLI, Kiro IDE and opencode have no such setting, so the agent can still start a runner there."
       ]
+     ],
+     [
+      "More commands for work, repos and knowledge",
+      [
+       "Start with /aidlc [description] for a proposed plan, /aidlc compose \"<task>\" to force the composer, or /aidlc --new-scope '<task>' for a custom plan even when a stock scope matches. /aidlc park parks work at a stage boundary and /aidlc team-board shows the read-only team board. For repos use /aidlc intent add-repo <name> (and remove-repo <name>), /aidlc intent set-repos <name,...> and /aidlc intent add-checkout <path> (and remove-checkout <path>). Also: /aidlc space [name], /aidlc space-create <name>, /aidlc knowledge <verb> for your own documents, /aidlc <plugin command> [args], /aidlc --config [section] for project policy, /aidlc --version and /aidlc --help."
+      ]
+     ],
+     [
+      "Commands for Units built by teams",
+      [
+       "Claiming and building: /aidlc --claim <unit>, /aidlc --release <unit>, /aidlc unit assign --here <unit>, /aidlc unit take <unit> --plan <work id> --from <address>, /aidlc unit push, /aidlc unit send-back <unit>, /aidlc unit propose --input <file>, /aidlc unit rebase. Changes, sign-off and merge reporting: /aidlc unit amend, /aidlc unit lead-sign-off on|off, /aidlc unit plan-change keep|take-out --tip <commit>, /aidlc unit lead-here [--off], /aidlc unit sign-off <unit>, /aidlc unit turned-down <unit> --repo <repo>, /aidlc unit merged <unit> --repo <repo>. Checkouts, sharing and records: /aidlc unit adopt <unit>, /aidlc unit participate, /aidlc unit catch-up, /aidlc unit share, /aidlc unit commit-record, /aidlc unit publish <unit>. Merging from a claim: /aidlc unit pin <unit>, /aidlc unit gate <unit>, /aidlc unit land <unit>, /aidlc unit merge-status <unit>, /aidlc unit status."
+      ]
+     ],
+     [
+      "Flags that change settings",
+      [
+       "To change how work runs, use /aidlc --scope <name>, /aidlc --depth <level> (minimal, standard, comprehensive), /aidlc --test-strategy <level> (minimal, standard, comprehensive), /aidlc --project-type <type> (greenfield, brownfield), /aidlc --guard-policy <value> (strict, relaxed, off), /aidlc --sensors <on|off>, /aidlc --learnings <on|off>, /aidlc --summary-confirmation <on|off>, /aidlc --plan-approval <on|off> (only the person turns it off), /aidlc --collaborators <on|off> and /aidlc --statusline <on|off>. /aidlc config get <key> prints a setting, and /aidlc config set guard.<fence> <on|off> turns one guard off or back on."
+      ]
      ]
     ],
     "recap": [
@@ -2900,7 +2981,10 @@
      "Status and health": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
      "Moving and settings": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
      "Runner skills": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md",
-     "Who can start a runner": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md"
+     "Who can start a runner": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md",
+     "More commands for work, repos and knowledge": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "Commands for Units built by teams": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "Flags that change settings": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
@@ -2947,7 +3031,7 @@
      "id": "dlu6",
      "text": "For a ceremony, a global kill switch outranks the intent setting, which outranks the scope default.",
      "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md",
-     "evidence": "global kill switch (1) \u2192 valid intent field \u2192 scope default"
+     "evidence": "global kill switch (1) → valid intent field → scope default"
     },
     {
      "id": "dlu7",
@@ -3217,6 +3301,12 @@
        "Authors check a plugin with aidlc plugin validate, which works offline, and create the version for a particular harness with aidlc plugin build.",
        "Validation exits with 0 when the plugin is valid, 1 for authoring findings and 2 for incorrect command use. A build is refused if validation reports errors."
       ]
+     ],
+     [
+      "Choosing and testing plugins",
+      [
+       "/aidlc plugin select [names] shows or sets which plugins are enabled for the install, and /aidlc plugin list shows installed plugins and their state. Authors can run aidlc plugin test [path] --install <project-root> from a terminal to check that a plugin composes into a copy of a project, which is never changed."
+      ]
      ]
     ],
     "recap": [
@@ -3228,7 +3318,8 @@
      "What a plugin is": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/10-authoring-a-plugin.md",
      "Structure and naming": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/10-authoring-a-plugin.md",
      "Trust": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/10-authoring-a-plugin.md",
-     "Working with plugins": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/10-authoring-a-plugin.md"
+     "Working with plugins": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/10-authoring-a-plugin.md",
+     "Choosing and testing plugins": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/10-authoring-a-plugin.md",
@@ -3547,6 +3638,12 @@
        "Trusting a Kiro project folder lets its .kiro hooks run commands on your machine, so review an unfamiliar folder first. The installed engine never reads a project's .env files as settings, so a cloned repository cannot change AI-DLC's behaviour that way.",
        "Releases are verified with SHA-256, plus a GitHub attestation when a compatible GitHub CLI is present."
       ]
+     ],
+     [
+      "Which MCP servers are shipped",
+      [
+       "The default set is context7 (library and SDK documentation, using CONTEXT7_API_KEY), aws-mcp (AWS API access), aws-pricing (pricing queries), aws-iac (infrastructure-as-code tools) and aws-serverless (serverless development tools). Never put secrets in the committed .mcp.json."
+      ]
      ]
     ],
     "recap": [
@@ -3555,7 +3652,8 @@
      "Gates and write guards are not security boundaries"
     ],
     "links": {
-     "Secrets in records": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md"
+     "Secrets in records": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",
+     "Which MCP servers are shipped": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",

@@ -150,6 +150,12 @@
       [
        "Charges are based on what you actually use. You do not buy a set amount of capacity in advance, and there are no overage charges."
       ]
+     ],
+     [
+      "Object and upload size quotas",
+      [
+       "An object can be at most 48.828125 terabytes, or 160 gigabytes when uploaded in the console. A multipart upload can have up to 10,000 parts, each between 5 megabytes and 5 gigabytes, although the last part can be smaller than the minimum. A bucket can have 50 tags and 100 event notifications. None of these can be increased."
+      ]
      ]
     ],
     "recap": [
@@ -159,7 +165,8 @@
     ],
     "links": {
      "Data consistency model": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
-     "Paying for Amazon S3": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+     "Paying for Amazon S3": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+     "Object and upload size quotas": "https://docs.aws.amazon.com/general/latest/gr/s3.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
@@ -493,6 +500,12 @@
       [
        "The class is offered only in particular Regions and Availability Zones, listed by AZ ID. Zone names such as us-east-1a can point to different physical locations in different accounts. An AZ ID identifies the same location in every account, so use it to coordinate across accounts."
       ]
+     ],
+     [
+      "Everything directory buckets do not support",
+      [
+       "Security and access: AWS managed policies, AWS PrivateLink for S3, multi-factor authentication (MFA) delete, S3 Access Grants, S3 Object Lock, DSSE-KMS, SSE-C, SigV2 and enhanced 403 access denied messages. Data management: S3 Versioning, S3 Replication, S3 Lifecycle transition actions, object tags, MD5 checksums and copying an existing bucket's settings in the console. Features and access paths: S3 Event Notifications, S3 Multi-Region Access Points, S3 Object Lambda Access Points, S3 Select, static website hosting, S3 Transfer Acceleration, Requester Pays and HTTP. Monitoring: server access logs, S3 Storage Lens and S3 Storage Lens groups."
+      ]
      ]
     ],
     "recap": [
@@ -502,7 +515,8 @@
     ],
     "links": {
      "Differences for directory buckets": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-differences.html",
-     "Availability Zones and Regions": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html"
+     "Availability Zones and Regions": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html",
+     "Everything directory buckets do not support": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-differences.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-high-performance.html",
@@ -1114,6 +1128,18 @@
       [
        "AWS CloudTrail records bucket-level operations as management events. It can also record object-level calls such as GetObject and PutObject, but these are data events that a trail must be configured to log. Amazon S3 is validated as compliant with PCI DSS."
       ]
+     ],
+     [
+      "Other access controls and audit tools",
+      [
+       "Amazon S3 access points and IAM Access Analyzer for S3 also help you manage and audit access."
+      ]
+     ],
+     [
+      "Endpoint policies and organisation-wide blocking",
+      [
+       "With ACLs disabled through S3 Object Ownership (the default bucket owner enforced setting), the bucket owner owns every object, and access is controlled by policies, which include virtual private cloud (VPC) endpoint policies. Organisations with several accounts can use AWS Organizations to apply one S3 Block Public Access policy to all member accounts, and new accounts inherit it automatically when it is attached at the root or an organisational unit."
+      ]
      ]
     ],
     "recap": [
@@ -1123,7 +1149,9 @@
     ],
     "links": {
      "Server-side encryption": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
-     "Blocking SSE-C": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html"
+     "Blocking SSE-C": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html",
+     "Other access controls and audit tools": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+     "Endpoint policies and organisation-wide blocking": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
@@ -2740,6 +2768,12 @@
       [
        "Glue versions 0.9, 1.0 and 2.0 reached end of life on 1 April 2026. You can no longer create jobs on them or start job runs, so migrate to a supported version."
       ]
+     ],
+     [
+      "Spark and Python versions by Glue version",
+      [
+       "AWS Glue 6.1 runs Spark 4.1.3 and Python 3.14, and 6.0 runs Spark 4.1.1 and Python 3.13. AWS Glue 5.1 has Spark 3.5.6 and Python 3.11, and AWS Glue 5.0 has Spark 3.5.4 and Python 3.11. AWS Glue 4.0 has Spark 3.3.0 and Python 3.10, and AWS Glue 3.0 has Spark 3.1.1 and Python 3.7. Versions 5.0 to 6.1 use Java 17; 3.0 and 4.0 use Java 8."
+      ]
      ]
     ],
     "recap": [
@@ -2748,7 +2782,8 @@
      "Glue 0.9, 1.0 and 2.0 can no longer run jobs"
     ],
     "links": {
-     "End of life versions": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html"
+     "End of life versions": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+     "Spark and Python versions by Glue version": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/glue/latest/dg/add-job.html",
@@ -2794,7 +2829,7 @@
     },
     {
      "id": "gw6",
-     "text": "G.12X, G.16X and R workers are only for Spark ETL jobs on Glue 4.0 or later, in eight Regions as checked: N. Virginia, Ohio, Oregon, Ireland, Frankfurt, Spain, Tokyo and S\u00e3o Paulo. London is not among them.",
+     "text": "G.12X, G.16X and R workers are only for Spark ETL jobs on Glue 4.0 or later, in eight Regions as checked: N. Virginia, Ohio, Oregon, Ireland, Frankfurt, Spain, Tokyo and São Paulo. London is not among them.",
      "source": "https://docs.aws.amazon.com/glue/latest/dg/add-job.html",
      "evidence": "Europe (Spain), Asia Pacific (Tokyo), and South America"
     },
@@ -2884,7 +2919,7 @@
      [
       "Regional availability",
       [
-       "G.12X, G.16X and R workers are limited to Spark ETL jobs on Glue 4.0 or later in eight Regions: N. Virginia, Ohio and Oregon in the US; Frankfurt, Ireland and Spain in Europe; Tokyo; and S\u00e3o Paulo. Europe (London) is not among them, although support for more Regions is planned. G.4X and G.8X need Glue 3.0 or later Spark ETL jobs and are also limited to listed Regions, which include London."
+       "G.12X, G.16X and R workers are limited to Spark ETL jobs on Glue 4.0 or later in eight Regions: N. Virginia, Ohio and Oregon in the US; Frankfurt, Ireland and Spain in Europe; Tokyo; and São Paulo. Europe (London) is not among them, although support for more Regions is planned. G.4X and G.8X need Glue 3.0 or later Spark ETL jobs and are also limited to listed Regions, which include London."
       ]
      ],
      [
@@ -2892,6 +2927,12 @@
       [
        "On Glue 6.0 or later, G and R workers can run on arm64 Graviton processors. A worker type you specify needs the .GRAVITON suffix to do so; without it, the job runs on x86. Streaming jobs on Graviton support only G.1X and G.2X, and availability can vary by Region and account.",
        "On Glue 6.1, a new Spark job created without a WorkerType runs on G.1X.GRAVITON by default, while existing jobs keep their configured worker type when upgraded. Before moving to Graviton, check that any native libraries your job depends on work on arm64."
+      ]
+     ],
+     [
+      "Size of each worker type",
+      [
+       "Figures are DPU, vCPUs, memory and disk. G.1X: 1, 4, 16 GB, 94 GB. G.2X: 2, 8, 32 GB, 138 GB. G.4X: 4, 16, 64 GB, 256 GB. G.8X: 8, 32, 128 GB, 512 GB. G.12X: 12, 48, 192 GB, 768 GB. G.16X: 16, 64, 256 GB, 1024 GB. R.1X: 1, 4, 32 GB, 94 GB. R.2X: 2, 8, 64 GB, 138 GB. R.4X: 4, 16, 128 GB, 256 GB. R.8X: 8, 32, 256 GB, 512 GB. Each of these runs one Spark executor per node."
       ]
      ]
     ],
@@ -2902,7 +2943,8 @@
     ],
     "links": {
      "DPUs and worker families": "https://docs.aws.amazon.com/glue/latest/dg/worker-types.html",
-     "Choosing a worker type": "https://docs.aws.amazon.com/glue/latest/dg/worker-types.html"
+     "Choosing a worker type": "https://docs.aws.amazon.com/glue/latest/dg/worker-types.html",
+     "Size of each worker type": "https://docs.aws.amazon.com/glue/latest/dg/worker-types.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/glue/latest/dg/worker-types.html",
@@ -3619,6 +3661,12 @@
       [
        "For DynamoDB to the lakehouse on S3, the source table can be at most 100TB. It must be encrypted with an AWS owned or customer managed KMS key; an AWS managed key is not supported."
       ]
+     ],
+     [
+      "Full list of sources",
+      [
+       "AWS sources are Amazon DynamoDB and Oracle Database@AWS. Third-party application sources are Facebook Ads, Instagram Ads, Salesforce, Salesforce Marketing Cloud Account Engagement, SAP OData, ServiceNow, Zendesk and Zoho CRM. Self-managed database sources are Oracle, SQL Server, MySQL and PostgreSQL."
+      ]
      ]
     ],
     "recap": [
@@ -3629,7 +3677,8 @@
     "links": {
      "Sources and targets": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-using.html",
      "Limitations": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-limitations.html",
-     "DynamoDB source requirements": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-limitations.html"
+     "DynamoDB source requirements": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-limitations.html",
+     "Full list of sources": "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-using.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/glue/latest/dg/zero-etl-using.html",
@@ -5645,7 +5694,7 @@
      [
       "Creating a k-NN index",
       [
-       "An index needs the index.knn setting and at least one field of type knn_vector, whose dimension parameter gives the vector length. The documentation gives two different maximums for vector length, 10,000 floats and 16,000 dimensions, so check the limit that applies to your engine and version."
+       "An index needs the index.knn setting and at least one field of type knn_vector, whose dimension parameter gives the vector length. The maximum vector length may be 10,000 floats or 16,000 dimensions, so check the limit for your engine and version."
       ]
      ],
      [
@@ -5982,6 +6031,12 @@
       [
        "It is supported for Serverless vector search collections and for domains on OpenSearch 2.19, 3.1 and 3.3, in nine Regions, which do not include Europe (London) or Europe (Stockholm). Only HNSW indexes are tuned: Faiss on Serverless, and Faiss or Lucene on domains."
       ]
+     ],
+     [
+      "What auto-optimize needs before a job",
+      [
+       "The column names and vector dimensions in your dataset must match what you enter in the console. Your federated role needs s3:Get*, s3:List* and s3:Describe* on the dataset, and opensearch permissions to submit, get, delete, cancel and list auto-optimize jobs; resource-based policies are not supported. Its session credentials should last at least 1 hour, or up to 3 hours for very large datasets or high dimensions. To create the index and ingest data from a recommendation, you must also give auto-optimize permission on the domain or collection."
+      ]
      ]
     ],
     "recap": [
@@ -5993,7 +6048,8 @@
      "GPU acceleration": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html",
      "GPU pricing and Regions": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html",
      "Auto-optimize": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-auto-optimize.html",
-     "Auto-optimize limitations": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-auto-optimize.html"
+     "Auto-optimize limitations": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-auto-optimize.html",
+     "What auto-optimize needs before a job": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-auto-optimize.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html",
@@ -6153,6 +6209,12 @@
       [
        "Indexes that use the engine cannot be captured in snapshots, so accidental delete protection is not available for them. They also cannot migrate to UltraWarm or use cross-cluster replication, and the split, shrink and clone APIs fail. Radial search, nested vector fields and field-level security on s3vector fields are not supported."
       ]
+     ],
+     [
+      "Mapping parameters",
+      [
+       "For a knn_vector field on this engine, type, dimension and method.engine (set to s3vector) are required. space_type and method.name are optional. store and doc_values are not supported: turning them on or off does nothing, because the vector data is not stored in OpenSearch."
+      ]
      ]
     ],
     "recap": [
@@ -6164,7 +6226,8 @@
      "What the engine does": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html",
      "Requirements and setup": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html",
      "Queries and mappings": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html",
-     "Features not supported": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html"
+     "Features not supported": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html",
+     "Mapping parameters": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html"
@@ -6327,7 +6390,7 @@
      [
       "Network path for VPC domains",
       [
-       "By default, a VPC domain reaches custom endpoints over the public internet. In supported Regions you can enable egress through your VPC, so that your route tables, security groups and network ACLs apply and private endpoints become reachable. Changing this triggers a blue/green deployment. For third-party connectors, the documentation also requires the provider to allow inbound traffic from public IP addresses, because connector requests do not originate from the OpenSearch VPC."
+       "By default, a VPC domain reaches custom endpoints over the public internet. In supported Regions you can enable egress through your VPC, so that your route tables, security groups and network ACLs apply and private endpoints become reachable. Changing this triggers a blue/green deployment. For third-party connectors, the provider must also allow inbound traffic from public IP addresses, because connector requests do not come from the OpenSearch VPC."
       ]
      ]
     ],
@@ -6882,13 +6945,13 @@
     },
     {
      "id": "ol9",
-     "text": "From November 7, 2026, the extended support surcharge equals the instance price (doubling instance cost, not storage) for Elasticsearch 1.5, 2.3, 5.1\u20135.5, 6.0\u20136.7 and 7.1\u20137.8 and OpenSearch 1.0\u20131.2 and 2.3\u20132.9.",
+     "text": "From November 7, 2026, the extended support surcharge equals the instance price (doubling instance cost, not storage) for Elasticsearch 1.5, 2.3, 5.1–5.5, 6.0–6.7 and 7.1–7.8 and OpenSearch 1.0–1.2 and 2.3–2.9.",
      "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
      "evidence": "charges are equal to your instance pricing for the extension period"
     },
     {
      "id": "ol10",
-     "text": "Elasticsearch 6.8, 7.9 and 7.10 and OpenSearch 1.3 and 2.11\u20132.19 instead pay the flat fee per Normalized Instance Hour, from November 2027. Elasticsearch 5.6 pays that flat fee already, until 7 November 2028.",
+     "text": "Elasticsearch 6.8, 7.9 and 7.10 and OpenSearch 1.3 and 2.11–2.19 instead pay the flat fee per Normalized Instance Hour, from November 2027. Elasticsearch 5.6 pays that flat fee already, until 7 November 2028.",
      "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
      "evidence": "you will be charged the standard Extended Support rate"
     }
@@ -6967,6 +7030,12 @@
        "A domain running a version past standard support incurs an extra charge automatically, which upgrading avoids. From 7 November 2026, the surcharge equals the instance price, doubling instance cost but not storage cost, for Elasticsearch 1.5, 2.3, 5.1 to 5.5, 6.0 to 6.7 and 7.1 to 7.8, and OpenSearch 1.0 to 1.2 and 2.3 to 2.9.",
        "Elasticsearch 6.8, 7.9 and 7.10, and OpenSearch 1.3 and 2.11 to 2.19, instead pay a flat fee per Normalised Instance Hour from November 2027. Elasticsearch 5.6 already pays the flat fee, until 7 November 2028."
       ]
+     ],
+     [
+      "Normalisation factors",
+      [
+       "The flat extended support fee is charged per Normalised Instance Hour: instance hours multiplied by a factor for the instance size. The factors are nano 0.25, micro 0.5, small 1, medium 2, large 4, xlarge 8, 2xlarge 16, 4xlarge 32, 8xlarge 64, 9xlarge 72, 10xlarge 80, 12xlarge 96, 16xlarge 128, 18xlarge 144, 24xlarge 192 and 32xlarge 256. The rate in US East (N. Virginia) is $0.0065 per Normalised Instance Hour, so an m7g.medium.search instance running for 24 hours adds $0.0065 x 24 x 2 = $0.312 a day."
+      ]
      ]
     ],
     "recap": [
@@ -6977,7 +7046,8 @@
     "links": {
      "Domain charges": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
      "Reserved Instances": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ri.html",
-     "Extended support charges": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+     "Extended support charges": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+     "Normalisation factors": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
@@ -7106,7 +7176,7 @@
      [
       "Domains and nodes",
       [
-       "You can have 500 domains per Region, which is adjustable. A domain defaults to 200 instances and can be raised to 1002. Dedicated master instances are capped at 5 per domain, a fixed limit. The general quota table lists a fixed 150 warm instances per domain, but the node limit tables show higher figures of up to 750, so check the limit for your engine version."
+       "You can have 500 domains per Region, which is adjustable. A domain defaults to 200 instances and can be raised to 1002. Dedicated master instances are capped at 5 per domain, a fixed limit. The number of warm instances per domain may be fixed at 150 or go up to 750, so check the limit for your engine version."
       ]
      ],
      [
@@ -7126,6 +7196,18 @@
       [
        "A collection can hold 1000 indexes, and an account can have 300 collection groups. A NextGen collection group defaults to 10,000 collections, which is adjustable through Service Quotas, while a Classic group is fixed at 1,500. Maximum indexing and search capacity is 1,700 OCUs each. The policy quotas are 500 data access, 500 network and 150 encryption policies."
       ]
+     ],
+     [
+      "T2 and custom package quotas",
+      [
+       "A domain can have at most 10 T2 instances, and this quota is not adjustable. Custom packages are limited to 25 per Region and 20 per domain, both not adjustable."
+      ]
+     ],
+     [
+      "Shard defaults on older versions",
+      [
+       "Elasticsearch 1.5 to 6.x has no default shard count limit. Elasticsearch 7.x, like OpenSearch 1.x to 2.15, has a default limit of 1000 that can be changed with the cluster.max_shards_per_node setting."
+      ]
      ]
     ],
     "recap": [
@@ -7138,7 +7220,9 @@
      "Domains and nodes": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html",
      "Data node limits": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/limits.html",
      "Shards": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/limits.html",
-     "Serverless": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html"
+     "Serverless": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html",
+     "T2 and custom package quotas": "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html",
+     "Shard defaults on older versions": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html",
@@ -7625,6 +7709,12 @@
       [
        "On NextGen time series collections, the index.data.retention setting keeps data for 1 to 3650 days, after which it is permanently deleted. Lowering the value also applies to data already indexed. Classic collections use data lifecycle policies instead."
       ]
+     ],
+     [
+      "Encryption policy rules",
+      [
+       "A collection can match only one encryption policy. When rules in several policies match, the more specific rule is used, and the same name or prefix cannot appear in two policies. A key given in the CreateCollection request takes precedence over any matching policy. Updating or deleting a policy does not change the keys of existing collections. Collections with unique KMS keys cannot share OpenSearch Compute Units (OCUs) with other collections unless they are in the same collection group. If you use a customer managed key, AWS recommends automatic key rotation. OpenSearch Serverless does not explicitly check user permissions on that key, so anyone allowed by a data access policy can ingest and query the encrypted data."
+      ]
      ]
     ],
     "recap": [
@@ -7636,7 +7726,8 @@
      "Encryption policies": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html",
      "Network policies": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html",
      "Data access policies": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html",
-     "Data retention": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-retention.html"
+     "Data retention": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-retention.html",
+     "Encryption policy rules": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-comparison.html",
@@ -7796,6 +7887,18 @@
        "Third-party auditors assess both OpenSearch Service and OpenSearch Serverless under AWS compliance programmes, including SOC, PCI and HIPAA. Audit reports are available from AWS Artifact. The new AWS sign-up experience is not designed for regulated workloads. Your own compliance responsibility depends on the sensitivity of your data, your organisation's objectives and the applicable laws.",
        "For domains, Elasticsearch 6.0 or later or any OpenSearch version is suggested where there are compliance requirements. Choosing a particular engine version does not guarantee compliance. Versions earlier than Elasticsearch 6.0 do not offer both encryption at rest and node-to-node encryption."
       ]
+     ],
+     [
+      "Audit categories",
+      [
+       "Audit logs can be enabled or disabled for a whole layer or per category. The REST layer covers HTTP requests that arrive at the cluster, and the transport layer covers communication between nodes. FAILED_LOGIN, MISSING_PRIVILEGES, GRANTED_PRIVILEGES and AUTHENTICATED are available on both layers. OPENSEARCH_SECURITY_INDEX_ATTEMPT (a request tried to modify the .opendistro_security index) and INDEX_EVENT (an administrative operation on an index) are available for transport only. The compliance categories are COMPLIANCE_DOC_READ and COMPLIANCE_DOC_WRITE (read and write events on a document), and COMPLIANCE_INTERNAL_CONFIG_READ and COMPLIANCE_INTERNAL_CONFIG_WRITE (read and write events on the .opendistro_security index)."
+      ]
+     ],
+     [
+      "Audit log settings",
+      [
+       "General settings turn categories or layers on and off (enable_rest, disabled_rest_categories, enable_transport, disabled_transport_categories). Attribute settings control detail: resolve_bulk_requests logs each document in a bulk request, log_request_body includes request bodies and resolve_indices resolves aliases to indices. ignore_users and ignore_requests exclude users or request patterns. Compliance logging is switched by enable_compliance, and internal_config covers events on the .opendistro_security index. Read events have read_metadata_only, read_ignore_users and read_watched_fields. Write events have write_metadata_only, write_log_diffs, write_ignore_users and write_watched_indices. You can set these in OpenSearch Dashboards, which AWS recommends, or through the fine-grained access control REST API."
+      ]
      ]
     ],
     "recap": [
@@ -7807,7 +7910,9 @@
      "What audit logs record": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html",
      "Enabling audit logs": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html",
      "Audit log limitations": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html",
-     "Configuration history": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+     "Configuration history": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+     "Audit categories": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html",
+     "Audit log settings": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html",
@@ -7868,7 +7973,7 @@
      "id": "cw8",
      "text": "The graph is stored and queried in Amazon Neptune Analytics, which AWS Context manages; you do not provision a graph.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/how-it-works-related-neptune.html",
-     "evidence": "you don\u2019t need to provision or manage a separate Neptune Analytics graph"
+     "evidence": "you don’t need to provision or manage a separate Neptune Analytics graph"
     },
     {
      "id": "cw9",
@@ -7886,7 +7991,7 @@
      "id": "cw11",
      "text": "Automatic graph building only proposes changes; the curation policy decides whether each one is applied, held for review or discarded.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-concepts.html",
-     "evidence": "It doesn\u2019t write directly to the graph"
+     "evidence": "It doesn’t write directly to the graph"
     }
    ],
    "questions": [
@@ -8011,7 +8116,7 @@
      "id": "cs2",
      "text": "AWS Glue tables and S3 Tables can be discovered and queried without an AWS Glue connection.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html",
-     "evidence": "These sources don\u2019t need an AWS Glue connection"
+     "evidence": "These sources don’t need an AWS Glue connection"
     },
     {
      "id": "cs3",
@@ -8029,7 +8134,7 @@
      "id": "cs5",
      "text": "RDS for PostgreSQL, MySQL, MariaDB and SQL Server are metadata only: agents cannot query their data.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/aws-metadata-only-sources.html",
-     "evidence": "Metadata only; you can\u2019t map an AWS Glue connection"
+     "evidence": "Metadata only; you can’t map an AWS Glue connection"
     },
     {
      "id": "cs6",
@@ -8041,17 +8146,17 @@
      "id": "cs7",
      "text": "Documents and application content come in through Amazon Bedrock Managed Knowledge Bases, whose document access lists are copied onto graph nodes.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/unstructured-sources.html",
-     "evidence": "copies each document\u2019s access control list (ACL) onto the nodes"
+     "evidence": "copies each document’s access control list (ACL) onto the nodes"
     },
     {
      "id": "cs8",
-     "text": "A connection reads with the caller\u2019s credentials or a data access role, and you cannot add or remove that role after creation.",
+     "text": "A connection reads with the caller’s credentials or a data access role, and you cannot add or remove that role after creation.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html",
-     "evidence": "You can\u2019t add or remove the data access role after you create"
+     "evidence": "You can’t add or remove the data access role after you create"
     },
     {
      "id": "cs9",
-     "text": "A connection\u2019s data scope limits every Agent Context that uses it; data filtering narrows ingestion for one Agent Context.",
+     "text": "A connection’s data scope limits every Agent Context that uses it; data filtering narrows ingestion for one Agent Context.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/filters-and-scoping.html",
      "evidence": "narrows what AWS Context ingests from the connection"
     },
@@ -8063,9 +8168,9 @@
     },
     {
      "id": "cs11",
-     "text": "Cross-Region access is not supported: sources, Glue connections and knowledge bases must be in the Agent Context\u2019s Region.",
+     "text": "Cross-Region access is not supported: sources, Glue connections and knowledge bases must be in the Agent Context’s Region.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/what-is-cross-region.html",
-     "evidence": "AWS Context doesn\u2019t support cross-Region access"
+     "evidence": "AWS Context doesn’t support cross-Region access"
     }
    ],
    "questions": [
@@ -8200,7 +8305,7 @@
      "id": "cr4",
      "text": "AgenticRetrieve has a fixed 100-second budget and may return context with no answer; the streaming form is closed after 300 seconds.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/control-scope-depth-and-timing.html",
-     "evidence": "100-second retrieval budget that you can\u2019t change"
+     "evidence": "100-second retrieval budget that you can’t change"
     },
     {
      "id": "cr5",
@@ -8230,13 +8335,13 @@
      "id": "cr9",
      "text": "AWS hosts a regional MCP server whose tools cover search, traversal, agentic retrieval, SQL and knowledge base retrieval.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/mcp-server.html",
-     "evidence": "AWS hosts the server; you don\u2019t deploy anything"
+     "evidence": "AWS hosts the server; you don’t deploy anything"
     },
     {
      "id": "cr10",
      "text": "The MCP tool list is paged and the first page holds only 4 tools, so a client must follow the cursor.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/mcp-server.html",
-     "evidence": "A client that doesn\u2019t follow the cursor sees only the first 4"
+     "evidence": "A client that doesn’t follow the cursor sees only the first 4"
     },
     {
      "id": "cr11",
@@ -8367,7 +8472,7 @@
      "id": "co1",
      "text": "An ontology is a model of a business domain: its concepts, properties, relationships and rules. It holds no table rows or document text.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/ontology-what-and-why.html",
-     "evidence": "An ontology isn\u2019t data"
+     "evidence": "An ontology isn’t data"
     },
     {
      "id": "co2",
@@ -8421,7 +8526,7 @@
      "id": "co10",
      "text": "Under the default curation policy a grounding proposal not reviewed within 14 days is rejected.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/ontology-grounding-how-it-works.html",
-     "evidence": "if you don\u2019t review it within 14 days"
+     "evidence": "if you don’t review it within 14 days"
     },
     {
      "id": "co11",
@@ -8512,6 +8617,18 @@
       [
        "An uploaded ontology used in an Agent Context can be up to 2 MB with 2,048 classes, among other limits. Use in document extraction from knowledge bases is limited to 400 KB and 128 classes. A larger ontology is still accepted, with a warning that you cannot map it to a knowledge base connection."
       ]
+     ],
+     [
+      "Other limits on an uploaded ontology",
+      [
+       "For use in an Agent Context, an ontology can also have at most 7,952 properties, 128 properties for each class including inherited ones, 200,000 statements (triples) and 1,024 characters in one Internationalized Resource Identifier (IRI), and an account can have 400 ontologies. For document and file extraction the limits are 49 properties for each class and 2,000 properties in all."
+      ]
+     ],
+     [
+      "Standard vocabularies you can use",
+      [
+       "An OWL ontology can use terms from RDF Schema (RDFS) for hierarchies and definitions, Simple Knowledge Organization System (SKOS) for labels and matching terms, Shapes Constraint Language (SHACL) for rules and Dublin Core for metadata."
+      ]
      ]
     ],
     "recap": [
@@ -8522,7 +8639,9 @@
     "links": {
      "Induction from documents": "https://docs.aws.amazon.com/context/latest/userguide/ontology-induce-inputs.html",
      "Grounding catalog data": "https://docs.aws.amazon.com/context/latest/userguide/ontology-grounding-how-it-works.html",
-     "Size limits": "https://docs.aws.amazon.com/context/latest/userguide/ontology-byo-limits.html"
+     "Size limits": "https://docs.aws.amazon.com/context/latest/userguide/ontology-byo-limits.html",
+     "Other limits on an uploaded ontology": "https://docs.aws.amazon.com/context/latest/userguide/ontology-byo-limits.html",
+     "Standard vocabularies you can use": "https://docs.aws.amazon.com/context/latest/userguide/ontology-what-and-why.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/context/latest/userguide/ontology-what-and-why.html",
@@ -8565,7 +8684,7 @@
      "id": "cu4",
      "text": "Retrieval instructions of up to 2,048 characters steer agentic retrieval. AWS documentation differs: search and traversal ignore them, or they apply to every query.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/retrieval-instructions.html",
-     "evidence": "SearchAgentContext and TraverseAgentContext don\u2019t use them"
+     "evidence": "SearchAgentContext and TraverseAgentContext don’t use them"
     },
     {
      "id": "cu5",
@@ -8601,7 +8720,7 @@
      "id": "cu10",
      "text": "One evaluation takes 1 to 500 scenarios.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/eval-scenario-limits.html",
-     "evidence": "1\u2013500"
+     "evidence": "1–500"
     },
     {
      "id": "cu11",
@@ -8675,7 +8794,7 @@
       "Customisation and retrieval instructions",
       [
        "Customisation adds knowledge that the sources do not carry. You can associate an ontology, or upload data dictionaries and trusted query examples. These run as one-off tasks that never re-run.",
-       "Retrieval instructions, up to 2,048 characters, tell the retrieval agent which sources to trust, what terms mean and what to cite. The user guide states that they affect agentic retrieval only, so search and traversal ignore them. The features page words this more broadly, as applying to every query."
+       "Retrieval instructions, up to 2,048 characters, tell the retrieval agent which sources to trust, what terms mean and what to cite. They affect agentic retrieval only, so search and traversal ignore them. The features page words this more broadly, as applying to every query."
       ]
      ],
      [
@@ -8721,15 +8840,15 @@
    "claims": [
     {
      "id": "ce1",
-     "text": "For AWS sources, AWS Context reads with the caller\u2019s own credentials unless the connection has a data access role; callers with no user identity then all get the role\u2019s data.",
+     "text": "For AWS sources, AWS Context reads with the caller’s own credentials unless the connection has a data access role; callers with no user identity then all get the role’s data.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/how-access-controls-apply-when-aws-context-queries-data.html",
-     "evidence": "It doesn\u2019t fall back to the caller\u2019s credentials"
+     "evidence": "It doesn’t fall back to the caller’s credentials"
     },
     {
      "id": "ce2",
-     "text": "Per-user results need a session carrying the user\u2019s identity, such as IAM Identity Center; tool arguments cannot name another user.",
+     "text": "Per-user results need a session carrying the user’s identity, such as IAM Identity Center; tool arguments cannot name another user.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/authentication-and-identity-for-mcp.html",
-     "evidence": "you can\u2019t pass a different user in tool arguments"
+     "evidence": "you can’t pass a different user in tool arguments"
     },
     {
      "id": "ce3",
@@ -8771,7 +8890,7 @@
      "id": "ce9",
      "text": "One interface VPC endpoint covers both the API and the MCP server.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/automation-vpc-endpoints.html",
-     "evidence": "You don\u2019t need a separate endpoint for the MCP server"
+     "evidence": "You don’t need a separate endpoint for the MCP server"
     },
     {
      "id": "ce10",
@@ -8931,7 +9050,7 @@
      "id": "cc7",
      "text": "The retrieval quotas are not yet in Service Quotas; ask AWS Support for an increase.",
      "source": "https://docs.aws.amazon.com/context/latest/userguide/quotas-and-limits-for-retrieval.html",
-     "evidence": "aren\u2019t listed in Service Quotas yet"
+     "evidence": "aren’t listed in Service Quotas yet"
     },
     {
      "id": "cc8",
@@ -9078,7 +9197,7 @@
     },
     {
      "id": "ad3",
-     "text": "AWS documentation differs: choose DuckDB specifically as a workgroup\u2019s engine version, because automatic selection does not pick it; or new workgroups use DuckDB by default in the preview.",
+     "text": "AWS documentation differs: choose DuckDB specifically as a workgroup’s engine version, because automatic selection does not pick it; or new workgroups use DuckDB by default in the preview.",
      "source": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-workgroups.html",
      "evidence": "Automatic engine selection doesn't choose DuckDB"
     },
@@ -9208,7 +9327,7 @@
      [
       "Choosing the engine",
       [
-       "The user guide tells you to create a workgroup and select DuckDB as its engine version. It states that automatic engine selection, used when no version is given, runs queries on engine version 3. The Athena FAQ, however, says that new workgroups use DuckDB by default in supported Regions during the preview. Set the engine explicitly rather than rely on a default.",
+       "To start, create a workgroup and select DuckDB as its engine version. It states that automatic engine selection, used when no version is given, runs queries on engine version 3. The Athena FAQ, however, says that new workgroups use DuckDB by default in supported Regions during the preview. Set the engine explicitly rather than rely on a default.",
        "You can also run a single query on DuckDB without changing your workgroup."
       ]
      ],

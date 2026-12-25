@@ -162,7 +162,7 @@
       "Request rates and serverless limits",
       [
        "CreateTrainingJob accepts 1 request per second and InvokeEndpoint 10,000 requests per second, per account and Region. Neither rate is adjustable.",
-       "The two sources disagree on serverless limits. The General Reference table gives new accounts a default of 5 serverless endpoints and a total concurrency of 10, both adjustable. The Serverless Inference page states 50 endpoints per Region, and a total concurrency of 1000 or 500 depending on the Region."
+       "The two sources disagree on serverless limits. New accounts may start with only 5 serverless endpoints and a total concurrency of 10, both adjustable. Higher figures also apply: 50 endpoints per Region, and a total concurrency of 1000 or 500 depending on the Region."
       ]
      ],
      [
@@ -333,7 +333,7 @@
      [
       "Instance type availability",
       [
-       "The instance types on offer differ between Regions. The Amazon SageMaker pricing page lists what is available in each one."
+       "The instance types on offer differ between Regions. What is available differs for each one."
       ]
      ]
     ],
@@ -1906,6 +1906,12 @@
       [
        "By default, CloudWatch Logs keeps log data indefinitely. To limit how long it is stored, set a retention period on each log group. Retention is configured per group, so apply it to each one that you want to expire."
       ]
+     ],
+     [
+      "Other log group names",
+      [
+       "Compilation jobs log to /aws/sagemaker/CompilationJobs, Ground Truth worker activity to /aws/sagemaker/groundtruth/WorkerActivity, labelling jobs to /aws/sagemaker/LabelingJobs and Inference Recommender jobs to /aws/sagemaker/InferenceRecommendationsJobs. Notebook instance lifecycle output goes to the stream [notebook-instance-name]/[LifecycleConfigHook] and Jupyter output to [notebook-instance-name]/jupyter.log."
+      ]
      ]
     ],
     "recap": [
@@ -1917,7 +1923,8 @@
      "CloudWatch Logs": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
      "Log groups for jobs": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
      "Endpoints, Studio and notebooks": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
-     "Retention": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
+     "Retention": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html",
+     "Other log group names": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html"
@@ -1957,7 +1964,7 @@
      "id": "am5",
      "text": "CPUUtilization sums the cores, so four CPUs range from 0% to 400%.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
-     "evidence": "range is 0%\u2013400%"
+     "evidence": "range is 0%–400%"
     },
     {
      "id": "am6",
@@ -2067,6 +2074,18 @@
       [
        "Processing, training and batch transform jobs publish to /aws/sagemaker/ProcessingJobs, /aws/sagemaker/TrainingJobs and /aws/sagemaker/TransformJobs, at 1-minute frequency. DiskUtilization is not supported for batch transform jobs. For jobs on several instances, the default CloudWatch view shows the average across instances."
       ]
+     ],
+     [
+      "Job metric ranges",
+      [
+       "The job metrics are CPUUtilization, DiskUtilization, GPUMemoryUtilization, GPUUtilization and MemoryUtilization. MemoryUtilization and DiskUtilization range from 0% to 100%. GPUUtilization and GPUMemoryUtilization are multiplied by the number of GPUs, so four GPUs give a range of 0% to 400%."
+      ]
+     ],
+     [
+      "Feature Store metrics",
+      [
+       "Consumption metrics are ConsumedReadRequestsUnits, ConsumedWriteRequestsUnits, ConsumedReadCapacityUnits and ConsumedWriteCapacityUnits, filtered by FeatureGroupName and OperationName. Operational metrics are Invocations, Operation4XXErrors, Operation5XXErrors, ThrottledRequests and Latency (in microseconds). For batch operations such as BatchGetRecord and BatchWriteRecord, filter by OperationName alone."
+      ]
      ]
     ],
     "recap": [
@@ -2078,7 +2097,9 @@
      "CloudWatch metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
      "Endpoint instance and invocation metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
      "Frequency and detail": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
-     "Job metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html"
+     "Job metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "Job metric ranges": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html",
+     "Feature Store metrics": "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html"
@@ -2100,7 +2121,7 @@
      "id": "au2",
      "text": "Data events such as InvokeEndpoint are not logged by default.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html",
-     "evidence": "CloudTrail doesn\u2019t log\ndata events"
+     "evidence": "CloudTrail doesn’t log\ndata events"
     },
     {
      "id": "au3",
@@ -2393,6 +2414,12 @@
        "SageMaker AI might send several events for a single state change. This is expected and does not necessarily indicate an error.",
        "The published examples of endpoint deployment state changes might not work for every endpoint, because some features exclude an endpoint."
       ]
+     ],
+     [
+      "Job and image events",
+      [
+       "SageMaker Job State Change events are emitted for reinforcement fine-tuning (RFT) jobs, with a JobCategory of AgentRFT for training jobs or AgentRFTEvaluation for evaluation jobs. When JobStatus is Failed, the event carries FailureReason. A separate SageMaker image state change event reports changes to an image, alongside the image version event."
+      ]
      ]
     ],
     "recap": [
@@ -2404,7 +2431,8 @@
      "Events in Amazon EventBridge": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
      "Event types": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
      "Targets": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
-     "Considerations": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html"
+     "Considerations": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html",
+     "Job and image events": "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/automating-sagemaker-with-eventbridge.html"
@@ -2563,9 +2591,15 @@
       "Supported Regions",
       [
        "Unified Studio is available in these Regions:",
-       "US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central) and South America (S\u00e3o Paulo).",
+       "US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central) and South America (São Paulo).",
        "Europe (Ireland), Europe (London), Europe (Frankfurt), Europe (Paris) and Europe (Stockholm).",
        "Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney) and Asia Pacific (Mumbai)."
+      ]
+     ],
+     [
+      "DataZone API rate limits",
+      [
+       "Per account and Region, CreateGlossary allows 5 transactions per second. UpdateGlossary, GetGlossary, DeleteGlossary, UpdateGlossaryTerm, DeleteGlossaryTerm, CreateAsset and UpdateAsset each allow 20 transactions per second."
       ]
      ]
     ],
@@ -2579,7 +2613,8 @@
      "Default limits": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
      "Catalogue limits": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html",
      "Raising quotas": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
-     "Supported Regions": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/supported-regions.html"
+     "Supported Regions": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/supported-regions.html",
+     "DataZone API rate limits": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/quotas.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/service-quotas.html",
@@ -2732,6 +2767,12 @@
        "With features such as Spaces, Workflows and Connections, a session can sometimes stay active for up to 12 hours after you sign out of IAM Identity Center. Review session duration settings and take care on shared workstations.",
        "You cannot edit AWS managed policies. AWS might add permissions to them, which affects every identity they are attached to."
       ]
+     ],
+     [
+      "Features whose sessions can outlast sign-out",
+      [
+       "The affected features are Spaces, Local IDE (Visual Studio Code) Support, Workflows, ML Experiments (MLFlow), Connections, Hyperpod and Amazon SageMaker partner applications."
+      ]
      ]
     ],
     "recap": [
@@ -2741,7 +2782,8 @@
     ],
     "links": {
      "IAM support in Unified Studio": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
-     "Console and studio authorisation": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html"
+     "Console and studio authorisation": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-authorization.html",
+     "Features whose sessions can outlast sign-out": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-iam.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_service-with-iam.html",
@@ -3662,6 +3704,12 @@
        "To match every event from the service, a pattern that names only the source is enough.",
        "AWS services deliver events to CloudTrail on a best effort basis as well."
       ]
+     ],
+     [
+      "All DataZone event types",
+      [
+       "The full list of direct event detail types, by area. Assets and listings: Asset Publication Approval Update, New Asset Version Available, Asset Publication Expiration Warning, Asset Added To Inventory, Asset Added To Catalog, Asset Schema Changed, Asset Unpublished, Asset Listing Deleted, Business Name Generation Succeeded, Business Name Generation Failed, Metadata Generation Succeeded, Metadata Generation Failed, Metadata Generation Canceled, Metadata Generation Accepted, Metadata Generation Rejected. Accounts, domains and domain units: Account Association State Change, Account Association Repair Notification, Domain Creation Succeeded, Domain Creation Failed, Domain Deletion Succeeded, Domain Deletion Failed, Domain Unit Created, Domain Unit Updated, Domain Unit Deleted, Domain Unit Owner Added, Domain Unit Owner Removed, Policy Grant Added, Policy Grant Removed. Projects and environments: Project Owner Added With Override, Project Moved Between Domain Unit, Environment Deployment Started, Environment Deployment Completed, Environment Deployment Failed, Environment Deletion Started, Environment Deletion Completed, Environment Deletion Failed, Project Creation Succeeded, Project Member Addition Succeeded, Project Member Removal Succeeded, Project Member Role Change Succeeded, Environment Deployment Customer Workflow Initiated, Project Membership Sync Failed, Project Quick Sight Custom Connection Sync Failed. Subscriptions: Subscription Request Created, Subscription Request Accepted, Subscription Request Rejected, Subscription Request Deleted, Subscription Created, Subscription Revoked, Subscription Cancelled, Subscription Grant Requested, Subscription Grant Completed, Subscription Grant Failed, Subscription Grant Revoke Requested, Subscription Grant Revoke Completed, Subscription Grant Revoke Failed, Subscribed Data Product Updated. Data sources and data products: Data Source Created, Data Source Updated, Data Source Run Triggered, Data Source Run Succeeded, Data Source Run Failed, Data Product Added To Catalog, Data Product Publishing Failed, Data Product Revised."
+      ]
      ]
     ],
     "recap": [
@@ -3671,7 +3719,8 @@
     ],
     "links": {
      "DataZone events in EventBridge": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
-     "Matching API calls": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html"
+     "Matching API calls": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html",
+     "All DataZone event types": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-datazone.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security-best-practices.html",

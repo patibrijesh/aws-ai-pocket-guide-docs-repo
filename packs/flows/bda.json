@@ -1,0 +1,268 @@
+{
+ "id": "bda",
+ "parts": [
+  {
+   "id": "processing",
+   "title": "Data Automation",
+   "sub": "Turn files into structured data",
+   "intro": "Extract data from documents, images, audio and video.",
+   "apis": [
+    "bedrock-data-automation",
+    "bedrock-data-automation-runtime"
+   ],
+   "match": "DataAutomation",
+   "groups": [
+    {
+     "title": "Before you process",
+     "steps": [
+      {
+       "title": "Check your files",
+       "why": "Types, sizes and pages have limits",
+       "kind": "steps",
+       "do": [
+        "Check format, size, page count and language.",
+        "Upload the files to S3, with a place for output."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-limits.html"
+      },
+      {
+       "title": "Set permissions and the profile",
+       "why": "Cross-Region inference is required",
+       "kind": "steps",
+       "do": [
+        "Allow your role the Data Automation actions and the S3 locations.",
+        "Allow the data automation profile ARN and its Regions.",
+        "For your own KMS key, add key permissions and use the API."
+       ],
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-cris.html"
+      }
+     ]
+    },
+    {
+     "title": "Configure",
+     "steps": [
+      {
+       "title": "Create a project",
+       "why": "Sets outputs, and sync or async use",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "CreateDataAutomationProject",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html"
+      },
+      {
+       "title": "Turn on detection or redaction",
+       "why": "Optional personal data setting per file type",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "UpdateDataAutomationProject",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-sensitive-data.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Process files",
+       "why": "Asynchronous, for all file types",
+       "kind": "api",
+       "api": "bedrock-data-automation-runtime",
+       "op": "InvokeDataAutomationAsync",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-using-api.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Then read the output in S3",
+       "kind": "api",
+       "api": "bedrock-data-automation-runtime",
+       "op": "GetDataAutomationStatus",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-using-api.html"
+      },
+      {
+       "title": "Or process a small file at once",
+       "why": "Needs a SYNC project; images or short documents",
+       "kind": "api",
+       "api": "bedrock-data-automation-runtime",
+       "op": "InvokeDataAutomation",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-limits.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the project",
+       "why": "Output in S3 stays until you remove it",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "DeleteDataAutomationProject",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blueprints",
+   "title": "Blueprints",
+   "sub": "Choose exactly which fields come out",
+   "intro": "A blueprint lists the fields to extract from one kind of file.",
+   "apis": [
+    "bedrock-data-automation"
+   ],
+   "match": "Blueprint",
+   "groups": [
+    {
+     "title": "Define the fields",
+     "steps": [
+      {
+       "title": "See existing blueprints",
+       "why": "A catalogue one may already fit",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "ListBlueprints",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html"
+      },
+      {
+       "title": "Create a blueprint",
+       "why": "Field names, types and instructions",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "CreateBlueprint",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html"
+      },
+      {
+       "title": "Add it to a project",
+       "why": "So matching files use it",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "UpdateDataAutomationProject",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-cli-guide.html"
+      },
+      {
+       "title": "Test on sample files",
+       "why": "Compare the output with the truth",
+       "kind": "api",
+       "api": "bedrock-data-automation-runtime",
+       "op": "InvokeDataAutomationAsync",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-using-api.html"
+      }
+     ]
+    },
+    {
+     "title": "Improve and release",
+     "steps": [
+      {
+       "title": "Optimise the instructions",
+       "why": "Uses samples with correct answers",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "InvokeBlueprintOptimizationAsync",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-using-api.html"
+      },
+      {
+       "title": "Check the optimisation",
+       "why": "Review the result before using it",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "GetBlueprintOptimizationStatus",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-using-api.html"
+      },
+      {
+       "title": "Create a version",
+       "why": "An unchanging snapshot for production",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "CreateBlueprintVersion",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_data-automation_CreateBlueprintVersion.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete a blueprint",
+       "why": "Remove blueprints you no longer use",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "DeleteBlueprint",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_data-automation_DeleteBlueprint.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "title": "Data Automation Library",
+   "sub": "Teach it your own words",
+   "intro": "Add custom vocabulary to improve audio and video results.",
+   "apis": [
+    "bedrock-data-automation"
+   ],
+   "match": "Library",
+   "groups": [
+    {
+     "title": "Build and use",
+     "steps": [
+      {
+       "title": "Create a library",
+       "why": "An empty container",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "CreateDataAutomationLibrary",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-library.html"
+      },
+      {
+       "title": "Add your vocabulary",
+       "why": "Names and terms for each language",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "InvokeDataAutomationLibraryIngestionJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-library.html"
+      },
+      {
+       "title": "Check the ingestion",
+       "why": "Jobs run one at a time",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "GetDataAutomationLibraryIngestionJob",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-library.html"
+      },
+      {
+       "title": "Link it to a project",
+       "why": "A project takes one library",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "UpdateDataAutomationProject",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-library.html"
+      },
+      {
+       "title": "Process your files",
+       "why": "Jobs use the words automatically",
+       "kind": "api",
+       "api": "bedrock-data-automation-runtime",
+       "op": "InvokeDataAutomationAsync",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-library.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the library",
+       "why": "Remove it when no project needs it",
+       "kind": "api",
+       "api": "bedrock-data-automation",
+       "op": "DeleteDataAutomationLibrary",
+       "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_data-automation_DeleteDataAutomationLibrary.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "runtime": [
+  "Execution role credentials",
+  "The user-id header",
+  "Prompt validation",
+  "Gateway bypass",
+  "VPC and the internet"
+ ],
+ "gateway": [
+  "Semantic search",
+  "Rate limits",
+  "OpenAPI version",
+  "Tool names",
+  "Interceptors"
+ ],
+ "memory": [
+  "Memory poisoning",
+  "Deleting events",
+  "Record expiry",
+  "Event metadata"
+ ],
+ "identity": [
+  "Credential providers",
+  "Unverified user ID",
+  "Shared token issuers"
+ ],
+ "harness": [
+  "Managed memory charges",
+  "Per-user identity",
+  "Skill fetch failure",
+  "Shared credentials",
+  "Prompt screening",
+  "What it cannot do"
+ ],
+ "code": [
+  "S3 transfers",
+  "Time limits"
+ ],
+ "browser": [
+  "Session recordings",
+  "Proxy settings",
+  "Keyboard actions",
+  "Idle sessions",
+  "Saved profiles"
+ ],
+ "policy": [
+  "Switching to LOG_ONLY",
+  "Execution role",
+  "Masking",
+  "Chat history",
+  "Lost encryption key"
+ ],
+ "observability": [
+  "CloudWatch charges",
+  "Sensitive traces",
+  "Secrets in variables",
+  "Billed usage"
+ ],
+ "evaluations": [
+  "What scoring needs",
+  "Redaction",
+  "Judge model cost"
+ ],
+ "registry": [
+  "Trusting records",
+  "Public discovery",
+  "Encryption key",
+  "Source changes"
+ ],
+ "payments": [
+  "Buyer approval",
+  "Approval URL",
+  "CONFIRMED status",
+  "Spending limits",
+  "CAPTURE_PENDING"
+ ],
+ "kb": [
+  "S3 access",
+  "ACL awareness",
+  "Guardrail coverage",
+  "Deleting a knowledge base",
+  "Connector changes"
+ ],
+ "guardrails": [
+  "Tool content unfiltered",
+  "Untagged input",
+  "Logs keep originals",
+  "Asynchronous streaming",
+  "Blocked responses",
+  "Automated Reasoning"
+ ],
+ "agents-classic": [
+  "Inactive accounts",
+  "Cross-session memory",
+  "Moving to AgentCore"
+ ],
+ "flows": [
+  "Inline code nodes",
+  "Role permissions",
+  "Old executions"
+ ],
+ "prompts": [
+  "Managed prompt calls",
+  "Prompt injection"
+ ],
+ "managed-agents": [
+  "Environment access",
+  "202 Accepted",
+  "Cancelling a turn",
+  "Deleting a session"
+ ],
+ "customisation": [
+  "Training charges",
+  "Stopped jobs",
+  "Import limits"
+ ],
+ "evaluation": [
+  "What workers see",
+  "CORS"
+ ],
+ "quotas": [
+  "max_tokens",
+  "Quota increases",
+  "Ramping up"
+ ],
+ "caching-batch": [
+  "Caching with batch",
+  "KMS permissions",
+  "Tools in batch",
+  "Cache write price"
+ ],
+ "sm-studio": [
+  "Studio Classic",
+  "Idle shutdown image",
+  "Remote access memory",
+  "Changing instance type"
+ ],
+ "sm-training": [
+  "Warm pools",
+  "Checkpoint deletion",
+  "Training plan purchases",
+  "Hyperband early stopping"
+ ],
+ "sm-hyperpod": [
+  "Node recovery",
+  "Slurm auto-resume",
+  "Borrowed capacity",
+  "Elastic training"
+ ],
+ "sm-inference": [
+  "Serverless gaps",
+  "Scale to zero",
+  "Blue/green cost",
+  "Shadow tests"
+ ],
+ "sm-featurestore": [
+  "Standard_V2 migration",
+  "InMemory store",
+  "TTL deletion"
+ ],
+ "sm-mlops": [
+  "Closed features",
+  "Step caching",
+  "CodeCommit templates"
+ ],
+ "us-domains": [
+  "Project names",
+  "Shared access",
+  "Designations",
+  "Git connections"
+ ],
+ "us-catalog": [
+  "AI-generated metadata",
+  "Lineage from Glue",
+  "Quick dashboards",
+  "Opt-in Regions"
+ ],
+ "us-data": [
+  "Creating S3 tables",
+  "Lowercase names",
+  "Shared project access"
+ ],
+ "us-compute": [
+  "Athena Spark and VPC",
+  "Switching runtime",
+  "Cross-Region inference"
+ ]
+}

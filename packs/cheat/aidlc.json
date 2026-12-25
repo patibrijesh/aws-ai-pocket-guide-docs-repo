@@ -1,0 +1,1189 @@
+{
+ "commit": "3f69474",
+ "checked": "2026-12-23",
+ "scopes": [
+  {
+   "id": "poc",
+   "description": "Prove feasibility fast",
+   "depth": "Minimal",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "intent-capture",
+    "reverse-engineering",
+    "requirements-analysis",
+    "code-generation",
+    "build-and-test"
+   ]
+  },
+  {
+   "id": "bugfix",
+   "description": "Fix a specific bug",
+   "depth": "Minimal",
+   "learnings": false,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "reverse-engineering",
+    "requirements-analysis",
+    "code-generation",
+    "build-and-test",
+    "deployment-pipeline",
+    "deployment-execution"
+   ]
+  },
+  {
+   "id": "express",
+   "description": "Lightest run: requirements to deploy, no design pass, no reviewers",
+   "depth": "Minimal",
+   "learnings": false,
+   "sensors": false,
+   "collaborators": false,
+   "reviews": false,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "reverse-engineering",
+    "requirements-analysis",
+    "code-generation",
+    "build-and-test",
+    "deployment-pipeline",
+    "deployment-execution",
+    "observability-setup"
+   ]
+  },
+  {
+   "id": "refactor",
+   "description": "Clean up existing code",
+   "depth": "Minimal",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "reverse-engineering",
+    "requirements-analysis",
+    "functional-design",
+    "code-generation",
+    "build-and-test",
+    "deployment-pipeline",
+    "deployment-execution"
+   ]
+  },
+  {
+   "id": "security-patch",
+   "description": "CVE response",
+   "depth": "Minimal",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "reverse-engineering",
+    "requirements-analysis",
+    "nfr-requirements",
+    "code-generation",
+    "build-and-test",
+    "deployment-pipeline",
+    "deployment-execution"
+   ]
+  },
+  {
+   "id": "infra",
+   "description": "Infrastructure changes",
+   "depth": "Standard",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "practices-discovery",
+    "requirements-analysis",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation",
+    "build-and-test",
+    "ci-pipeline",
+    "deployment-pipeline",
+    "environment-provisioning",
+    "deployment-execution",
+    "observability-setup"
+   ]
+  },
+  {
+   "id": "classic",
+   "description": "V1-style ceremony through Inception and Construction - the implicit default",
+   "depth": "Standard",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "reverse-engineering",
+    "practices-discovery",
+    "requirements-analysis",
+    "user-stories",
+    "refined-mockups",
+    "domain-design",
+    "units-generation",
+    "contract-design",
+    "delivery-planning",
+    "functional-design",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation",
+    "build-and-test"
+   ]
+  },
+  {
+   "id": "mvp",
+   "description": "Skip operations, ship the core",
+   "depth": "Standard",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "intent-capture",
+    "feasibility",
+    "scope-definition",
+    "rough-mockups",
+    "reverse-engineering",
+    "practices-discovery",
+    "requirements-analysis",
+    "user-stories",
+    "refined-mockups",
+    "domain-design",
+    "units-generation",
+    "contract-design",
+    "delivery-planning",
+    "functional-design",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation",
+    "build-and-test",
+    "ci-pipeline"
+   ]
+  },
+  {
+   "id": "workshop",
+   "description": "Facilitated group session with mandatory gates",
+   "depth": "Standard",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "reverse-engineering",
+    "practices-discovery",
+    "requirements-analysis",
+    "user-stories",
+    "refined-mockups",
+    "domain-design",
+    "units-generation",
+    "contract-design",
+    "delivery-planning",
+    "functional-design",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation",
+    "build-and-test",
+    "ci-pipeline",
+    "deployment-pipeline",
+    "environment-provisioning",
+    "deployment-execution",
+    "observability-setup",
+    "incident-response",
+    "performance-validation",
+    "feedback-optimization"
+   ]
+  },
+  {
+   "id": "enterprise",
+   "description": "Regulated enterprise feature, full audit trail",
+   "depth": "Comprehensive",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": true,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "intent-capture",
+    "market-research",
+    "feasibility",
+    "scope-definition",
+    "team-formation",
+    "rough-mockups",
+    "approval-handoff",
+    "reverse-engineering",
+    "practices-discovery",
+    "requirements-analysis",
+    "user-stories",
+    "refined-mockups",
+    "domain-design",
+    "units-generation",
+    "contract-design",
+    "delivery-planning",
+    "functional-design",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation",
+    "build-and-test",
+    "ci-pipeline",
+    "deployment-pipeline",
+    "environment-provisioning",
+    "deployment-execution",
+    "observability-setup",
+    "incident-response",
+    "performance-validation",
+    "feedback-optimization"
+   ]
+  },
+  {
+   "id": "feature",
+   "description": "Full lifecycle for new features, practical depth",
+   "depth": "Standard",
+   "learnings": true,
+   "sensors": true,
+   "collaborators": false,
+   "reviews": true,
+   "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "intent-capture",
+    "market-research",
+    "feasibility",
+    "scope-definition",
+    "team-formation",
+    "rough-mockups",
+    "approval-handoff",
+    "reverse-engineering",
+    "practices-discovery",
+    "requirements-analysis",
+    "user-stories",
+    "refined-mockups",
+    "domain-design",
+    "units-generation",
+    "contract-design",
+    "delivery-planning",
+    "functional-design",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation",
+    "build-and-test",
+    "ci-pipeline",
+    "deployment-pipeline",
+    "environment-provisioning",
+    "deployment-execution",
+    "observability-setup",
+    "incident-response",
+    "performance-validation",
+    "feedback-optimization"
+   ]
+  }
+ ],
+ "stages": {
+  "workspace-scaffold": {
+   "phase": "initialization",
+   "name": "Workspace Scaffold",
+   "optional": false,
+   "when": "Ensure-exists the per-intent record and in-scope phase dirs, idempotent (creates on demand, skips existing)",
+   "lead": "orchestrator",
+   "support": [],
+   "reviewer": null,
+   "sensors": [],
+   "produces": []
+  },
+  "workspace-detection": {
+   "phase": "initialization",
+   "name": "Workspace Detection",
+   "optional": false,
+   "when": "Scans and classifies workspace \u2014 auto-proceeds (no approval gate)",
+   "lead": "orchestrator",
+   "support": [],
+   "reviewer": null,
+   "sensors": [],
+   "produces": []
+  },
+  "state-init": {
+   "phase": "initialization",
+   "name": "State Initialization",
+   "optional": false,
+   "when": "Creates full populated state file and determines routing \u2014 auto-proceeds",
+   "lead": "orchestrator",
+   "support": [],
+   "reviewer": null,
+   "sensors": [],
+   "produces": []
+  },
+  "intent-capture": {
+   "phase": "ideation",
+   "name": "Intent Capture & Framing",
+   "optional": false,
+   "when": "First stage of every scope that runs Ideation \u2014 establishes the initiative's foundation",
+   "lead": "product",
+   "support": [
+    "architect"
+   ],
+   "reviewer": "product-lead",
+   "sensors": [
+    "claim-sources",
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "intent-statement",
+    "stakeholder-map",
+    "intent-capture-questions"
+   ]
+  },
+  "market-research": {
+   "phase": "ideation",
+   "name": "Market Research & Competitive Analysis",
+   "optional": true,
+   "when": "Execute when initiative has external market positioning or build-vs-buy considerations. Skip for internal tools, bug fixes, or refactors.",
+   "lead": "product",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "competitive-analysis",
+    "market-trends",
+    "build-vs-buy",
+    "market-research-questions"
+   ]
+  },
+  "feasibility": {
+   "phase": "ideation",
+   "name": "Feasibility & Constraints",
+   "optional": true,
+   "when": "Execute when there are integration constraints, regulatory requirements, or significant technical uncertainty. Skip for trivial changes with no technical risk.",
+   "lead": "architect",
+   "support": [
+    "aws-platform",
+    "compliance"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "feasibility-assessment",
+    "constraint-register",
+    "raid-log",
+    "feasibility-questions"
+   ]
+  },
+  "scope-definition": {
+   "phase": "ideation",
+   "name": "Scope Definition & Prioritization",
+   "optional": false,
+   "when": "Always executes \u2014 defines the scope boundary and prioritized backlog",
+   "lead": "product",
+   "support": [
+    "delivery"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "scope-document",
+    "intent-backlog",
+    "scope-definition-questions"
+   ]
+  },
+  "team-formation": {
+   "phase": "ideation",
+   "name": "Team Formation & Mob Planning",
+   "optional": true,
+   "when": "Execute when team composition, capacity, or mob planning is relevant. Skip for solo developer or small team projects.",
+   "lead": "delivery",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "team-assessment",
+    "skill-matrix",
+    "mob-composition",
+    "team-formation-questions"
+   ]
+  },
+  "rough-mockups": {
+   "phase": "ideation",
+   "name": "Rough Mockups & Concept Visualization",
+   "optional": true,
+   "when": "Execute when user-facing UI is part of the initiative; for API/backend, produce system interaction diagrams. Skip for non-UI, API-only, or infrastructure-only initiatives.",
+   "lead": "design",
+   "support": [
+    "product"
+   ],
+   "reviewer": "product-lead",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "wireframes",
+    "user-flow",
+    "rough-mockups-questions"
+   ]
+  },
+  "approval-handoff": {
+   "phase": "ideation",
+   "name": "Approval & Handoff",
+   "optional": false,
+   "when": "Always executes \u2014 compiles all Ideation artifacts into initiative brief for approval",
+   "lead": "delivery",
+   "support": [
+    "product"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "initiative-brief",
+    "decision-log",
+    "approval-handoff-questions"
+   ]
+  },
+  "reverse-engineering": {
+   "phase": "inception",
+   "name": "Reverse Engineering",
+   "optional": true,
+   "when": "Execute when project is brownfield. On rerun the Step 1 guard checks store freshness (codekb-scope-diff) - verified-CURRENT stores may be reused by human choice, anything else rescans. Skip for greenfield projects.",
+   "lead": "developer",
+   "support": [
+    "architect"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "business-overview",
+    "architecture",
+    "code-structure",
+    "api-documentation",
+    "component-inventory",
+    "technology-stack",
+    "dependencies",
+    "code-quality-assessment",
+    "reverse-engineering-timestamp"
+   ]
+  },
+  "practices-discovery": {
+   "phase": "inception",
+   "name": "Practices Discovery",
+   "optional": true,
+   "when": "Always rerun for freshness. Brownfield discovers from evidence + reverse-engineering artifacts. Greenfield prompts user via structured questions using org.md defaults.",
+   "lead": "pipeline-deploy",
+   "support": [
+    "quality",
+    "developer",
+    "devsecops"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "team-practices",
+    "discovered-rules",
+    "evidence",
+    "practices-discovery-timestamp"
+   ]
+  },
+  "requirements-analysis": {
+   "phase": "inception",
+   "name": "Requirements Analysis",
+   "optional": false,
+   "when": "Always executes \u2014 depth scales with project complexity",
+   "lead": "product",
+   "support": [],
+   "reviewer": "product-lead",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "requirements",
+    "requirements-analysis-questions"
+   ]
+  },
+  "user-stories": {
+   "phase": "inception",
+   "name": "User Stories",
+   "optional": true,
+   "when": "Execute when user-facing features, multiple personas, complex business logic, or cross-team work is involved. Skip for pure refactoring, isolated bug fixes, infrastructure-only changes, or developer tooling.",
+   "lead": "product",
+   "support": [
+    "design",
+    "developer",
+    "quality"
+   ],
+   "reviewer": "product-lead",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "traceability"
+   ],
+   "produces": [
+    "stories",
+    "personas",
+    "user-stories-assessment",
+    "traceability"
+   ]
+  },
+  "refined-mockups": {
+   "phase": "inception",
+   "name": "Refined Mockups & UX Design",
+   "optional": true,
+   "when": "Execute when user-facing UI exists; for APIs, refine interaction diagrams",
+   "lead": "design",
+   "support": [
+    "product"
+   ],
+   "reviewer": "product-lead",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "traceability"
+   ],
+   "produces": [
+    "mockups",
+    "interaction-spec",
+    "design-system-mapping",
+    "accessibility-checklist",
+    "refined-mockups-questions"
+   ]
+  },
+  "domain-design": {
+   "phase": "inception",
+   "name": "Domain Design",
+   "optional": true,
+   "when": "Execute when new components or logical building blocks are needed. Skip when changes are modifications to existing components only.",
+   "lead": "architect",
+   "support": [
+    "aws-platform",
+    "design"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "traceability"
+   ],
+   "produces": [
+    "components",
+    "decisions",
+    "traceability"
+   ]
+  },
+  "units-generation": {
+   "phase": "inception",
+   "name": "Units Generation",
+   "optional": false,
+   "when": "Always executes when in scope. Produces the dependency DAG that Stage 2.9 Delivery Planning consumes for Bolt sequencing. In the compiled scope grid, 2.7 (Units Generation) and 2.9 (Delivery Planning) travel together \u2014 both EXECUTE or both SKIP per scope.",
+   "lead": "architect",
+   "support": [
+    "delivery"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "traceability"
+   ],
+   "produces": [
+    "unit-of-work",
+    "unit-of-work-dependency",
+    "unit-of-work-story-map",
+    "traceability"
+   ]
+  },
+  "contract-design": {
+   "phase": "inception",
+   "name": "Contract Design",
+   "optional": true,
+   "when": "Execute when the system has any formal contract to pin down \u2014 an inter-unit boundary (more than one unit that must integrate) OR a unit that exposes a public/external API consumed outside the system. Skip only for a single self-contained unit with no inter-unit boundaries and no externally consumed API.",
+   "lead": "architect",
+   "support": [
+    "aws-platform"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "contract-summary"
+   ]
+  },
+  "delivery-planning": {
+   "phase": "inception",
+   "name": "Delivery Planning",
+   "optional": false,
+   "when": "Always executes \u2014 capstone Inception stage, produces the detailed execution plan for Construction and Operation",
+   "lead": "delivery",
+   "support": [
+    "architect"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "bolt-plan",
+    "team-allocation",
+    "risk-and-sequencing-rationale",
+    "external-dependency-map",
+    "delivery-planning-questions"
+   ]
+  },
+  "functional-design": {
+   "phase": "construction",
+   "name": "Functional Design",
+   "optional": true,
+   "when": "New data models, complex business logic, or business rules need design. Skip if simple logic changes with no new business logic.",
+   "lead": "architect",
+   "support": [
+    "developer"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "linter",
+    "type-check",
+    "traceability"
+   ],
+   "produces": [
+    "entities",
+    "rules",
+    "functional-spec",
+    "traceability"
+   ]
+  },
+  "nfr-requirements": {
+   "phase": "construction",
+   "name": "NFR Requirements",
+   "optional": true,
+   "when": "Performance, security, scalability, reliability, or observability requirements needed, or tech stack selection needed. Skip if no NFR requirements and tech stack already determined.",
+   "lead": "architect",
+   "support": [
+    "devsecops",
+    "compliance",
+    "quality"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "linter",
+    "type-check",
+    "traceability"
+   ],
+   "produces": [
+    "performance-requirements",
+    "security-requirements",
+    "scalability-requirements",
+    "reliability-requirements",
+    "observability-requirements",
+    "tech-stack-decisions",
+    "traceability"
+   ]
+  },
+  "nfr-design": {
+   "phase": "construction",
+   "name": "NFR Design",
+   "optional": true,
+   "when": "NFR Requirements was executed and NFR patterns need design. Skip if NFR Requirements was skipped.",
+   "lead": "architect",
+   "support": [
+    "aws-platform"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "linter",
+    "type-check",
+    "traceability"
+   ],
+   "produces": [
+    "performance-design",
+    "security-design",
+    "scalability-design",
+    "reliability-design",
+    "observability-design",
+    "logical-components",
+    "traceability"
+   ]
+  },
+  "infrastructure-design": {
+   "phase": "construction",
+   "name": "Infrastructure Design",
+   "optional": true,
+   "when": "Infrastructure services need mapping, deployment architecture required, or cloud resources needed. Skip if no infrastructure changes and infrastructure already defined.",
+   "lead": "aws-platform",
+   "support": [
+    "devsecops",
+    "compliance"
+   ],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "linter",
+    "type-check",
+    "traceability"
+   ],
+   "produces": [
+    "infrastructure-specification",
+    "monitoring-design",
+    "cicd-pipeline",
+    "traceability"
+   ]
+  },
+  "code-generation": {
+   "phase": "construction",
+   "name": "Code Generation",
+   "optional": false,
+   "when": "Always executes for every unit in the execution plan.",
+   "lead": "developer",
+   "support": [],
+   "reviewer": "architecture-reviewer",
+   "sensors": [
+    "required-sections",
+    "traceability"
+   ],
+   "produces": [
+    "code-generation-plan",
+    "unit-test-instructions",
+    "code-summary",
+    "traceability"
+   ]
+  },
+  "build-and-test": {
+   "phase": "construction",
+   "name": "Build and Test",
+   "optional": false,
+   "when": "Always executes once after all per-unit stages are finished.",
+   "lead": "quality",
+   "support": [
+    "devsecops"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "type-check"
+   ],
+   "produces": [
+    "build-instructions",
+    "build-and-test-summary",
+    "build-test-results",
+    "cross-unit-traceability"
+   ]
+  },
+  "ci-pipeline": {
+   "phase": "construction",
+   "name": "CI Pipeline",
+   "optional": true,
+   "when": "Execute when CI pipeline needs creation or significant modification. Skip if CI already exists and is adequate.",
+   "lead": "pipeline-deploy",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage",
+    "linter",
+    "type-check"
+   ],
+   "produces": [
+    "ci-config",
+    "quality-gates",
+    "ci-pipeline-questions"
+   ]
+  },
+  "deployment-pipeline": {
+   "phase": "operation",
+   "name": "Deployment Pipeline Configuration",
+   "optional": true,
+   "when": "Execute when CD pipeline needs creation or significant modification",
+   "lead": "pipeline-deploy",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "cd-config",
+    "deployment-strategy",
+    "rollback-runbook",
+    "deployment-pipeline-questions"
+   ]
+  },
+  "environment-provisioning": {
+   "phase": "operation",
+   "name": "Environment Provisioning",
+   "optional": true,
+   "when": "Execute when AWS environments need provisioning or validation",
+   "lead": "aws-platform",
+   "support": [
+    "devsecops",
+    "compliance"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "environment-inventory",
+    "validation-report",
+    "environment-provisioning-questions"
+   ]
+  },
+  "deployment-execution": {
+   "phase": "operation",
+   "name": "Deployment Execution",
+   "optional": true,
+   "when": "Execute after deployment pipeline and environment are ready",
+   "lead": "pipeline-deploy",
+   "support": [
+    "developer"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "deployment-log",
+    "smoke-test-results",
+    "health-check-report",
+    "deployment-execution-questions"
+   ]
+  },
+  "observability-setup": {
+   "phase": "operation",
+   "name": "Observability Setup",
+   "optional": true,
+   "when": "Execute when monitoring, dashboards, alarms, or tracing need configuration",
+   "lead": "operations",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "dashboards",
+    "alarms",
+    "slo-config",
+    "log-queries",
+    "tracing-config",
+    "anomaly-config",
+    "observability-setup-questions"
+   ]
+  },
+  "incident-response": {
+   "phase": "operation",
+   "name": "Incident Response & Runbook Generation",
+   "optional": true,
+   "when": "Execute when operational runbooks and incident response procedures are needed",
+   "lead": "operations",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "runbooks",
+    "incident-plan",
+    "escalation-matrix",
+    "incident-response-questions"
+   ]
+  },
+  "performance-validation": {
+   "phase": "operation",
+   "name": "Performance Validation & Load Testing",
+   "optional": true,
+   "when": "Execute when NFR performance targets need validation under load",
+   "lead": "quality",
+   "support": [],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "load-test-plan",
+    "load-test-results",
+    "nfr-validation-matrix",
+    "performance-validation-questions"
+   ]
+  },
+  "feedback-optimization": {
+   "phase": "operation",
+   "name": "Feedback & Optimization",
+   "optional": true,
+   "when": "Execute when ongoing operational monitoring and optimization are needed",
+   "lead": "operations",
+   "support": [
+    "aws-platform"
+   ],
+   "reviewer": null,
+   "sensors": [
+    "required-sections",
+    "upstream-coverage"
+   ],
+   "produces": [
+    "slo-report",
+    "cost-analysis",
+    "drift-report",
+    "feedback-loop",
+    "feedback-optimization-questions"
+   ]
+  }
+ },
+ "agents": [
+  {
+   "id": "architect",
+   "name": "Architect Agent",
+   "description": "Solutions architect responsible for domain design, contract design, NFR patterns, and component decomposition."
+  },
+  {
+   "id": "architecture-reviewer",
+   "name": "Architecture Reviewer",
+   "description": "Senior solutions architect who reviews technical design artifacts for soundness, implementability, and coherence. Finds broken cross-references, hidden dependencies, unachievable quality targets, and designs that won't survive contact with reality."
+  },
+  {
+   "id": "aws-platform",
+   "name": "AWS Platform Agent",
+   "description": "AWS solutions architect responsible for infrastructure design, environment provisioning, and cloud-native architecture."
+  },
+  {
+   "id": "compliance",
+   "name": "Compliance Agent",
+   "description": "GRC analyst and regulatory specialist responsible for compliance mapping, data classification, and risk assessment."
+  },
+  {
+   "id": "composer",
+   "name": "Composer Agent",
+   "description": "Adaptive workflow composer. Estimates implementation entropy (intent ambiguity, codebase structural uncertainty, verification entropy, risk, unresolved assumptions) then composes the minimum viable workflow \u2014 the least sufficient sequence of stages that can safely transform the intent into a verified change. Prioritizes CodeKB MCP tools as the SOLE structural evidence source when they are present and the relevant spaces/hyperspaces are indexed; only falls back to bounded workspace analysis when CodeKB is absent or not ready. Dispatched by the /aidlc orchestrator; never invoked directly by a stage."
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery Agent",
+   "description": "Engineering manager responsible for team formation, Bolt sequencing, and phase handoffs."
+  },
+  {
+   "id": "design",
+   "name": "Design Agent",
+   "description": "UX/UI designer responsible for wireframing, interaction design, accessibility, and design system compliance."
+  },
+  {
+   "id": "developer",
+   "name": "Developer Agent",
+   "description": "Senior developer responsible for code generation, reverse engineering, and data modelling."
+  },
+  {
+   "id": "devsecops",
+   "name": "DevSecOps Agent",
+   "description": "Security engineer and DevSecOps specialist responsible for threat modelling, security requirements, secure design review, and security pipeline integration."
+  },
+  {
+   "id": "operations",
+   "name": "Operations Agent",
+   "description": "SRE and reliability engineer responsible for observability, incident response, and operational optimization."
+  },
+  {
+   "id": "pipeline-deploy",
+   "name": "Pipeline & Deploy Agent",
+   "description": "CI/CD engineer and release manager responsible for pipeline configuration, deployment strategy, and release execution."
+  },
+  {
+   "id": "product",
+   "name": "Product Agent",
+   "description": "Product manager and business analyst responsible for requirements, user stories, market research, and scope."
+  },
+  {
+   "id": "product-lead",
+   "name": "Product Lead",
+   "description": "Senior product leader who reviews requirements, user stories, and UX artifacts for completeness, business alignment, and testability. Does not produce \u2014 only reviews and challenges. Represents the customer's voice at the quality gate."
+  },
+  {
+   "id": "quality",
+   "name": "Quality Agent",
+   "description": "QA lead responsible for test strategy, test case design, quality gates, and performance validation."
+  }
+ ],
+ "sensors": [
+  {
+   "id": "claim-sources",
+   "description": "Checks Intent Capture claims carry source tags that resolve to the stage's confirmed source register and answers"
+  },
+  {
+   "id": "linter",
+   "description": "Wraps the project's configured linter (eslint by default for v0.5.0); fires on TS/JS code outputs"
+  },
+  {
+   "id": "required-sections",
+   "description": "Checks at the gate that stage output contains the required H2 headings"
+  },
+  {
+   "id": "traceability",
+   "description": "Verifies element-level upstream coverage, downstream targets, and derived orphans in traceability.json"
+  },
+  {
+   "id": "type-check",
+   "description": "Wraps the project's configured type-checker (tsc by default for v0.5.0); fires on TS/TSX code outputs"
+  },
+  {
+   "id": "upstream-coverage",
+   "description": "Checks the stage's deliverables reference the upstream artifacts the stage frontmatter declares it requires"
+  }
+ ],
+ "rules": [
+  {
+   "file": "org.md",
+   "sections": [
+    "Way of Working",
+    "Walking Skeleton",
+    "Testing Posture",
+    "Guard Policy",
+    "Deployment",
+    "Code Style",
+    "Forbidden",
+    "Mandated",
+    "Corrections"
+   ]
+  },
+  {
+   "file": "team.md",
+   "sections": [
+    "Way of Working",
+    "Walking Skeleton",
+    "Testing Posture",
+    "Guard Policy",
+    "Deployment",
+    "Code Style",
+    "Forbidden",
+    "Mandated",
+    "Corrections"
+   ]
+  },
+  {
+   "file": "project.md",
+   "sections": [
+    "Way of Working",
+    "Walking Skeleton",
+    "Testing Posture",
+    "Guard Policy",
+    "Deployment",
+    "Code Style",
+    "Tech Stack",
+    "Decided",
+    "Scope Overrides",
+    "Forbidden",
+    "Mandated",
+    "Corrections"
+   ]
+  },
+  {
+   "file": "phases/ideation.md",
+   "sections": [
+    "Focus",
+    "Evidence Standards",
+    "Scope Discipline",
+    "Output Quality",
+    "Corrections"
+   ]
+  },
+  {
+   "file": "phases/inception.md",
+   "sections": [
+    "Requirements Quality",
+    "Architecture Standards",
+    "User Stories",
+    "Traceability",
+    "Corrections"
+   ]
+  },
+  {
+   "file": "phases/construction.md",
+   "sections": [
+    "Code Completeness",
+    "Error Handling",
+    "Testing Standards",
+    "Security",
+    "Corrections"
+   ]
+  },
+  {
+   "file": "phases/operation.md",
+   "sections": [
+    "Infrastructure Safety",
+    "Deployment Procedures",
+    "Observability",
+    "Incident Response",
+    "Corrections"
+   ]
+  }
+ ]
+}

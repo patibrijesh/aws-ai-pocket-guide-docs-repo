@@ -1,0 +1,1399 @@
+{
+ "checked": "2026-12-23",
+ "sheets": [
+  {
+   "id": "kb",
+   "title": "Knowledge Bases",
+   "intro": "Lets an application get quotes from your sources, or answers generated from them.",
+   "chapters": [
+    "k-how",
+    "k-types",
+    "k-managed",
+    "k-sources",
+    "k-sync",
+    "k-parsing",
+    "k-chunking",
+    "k-transform",
+    "k-embed",
+    "k-multimodal",
+    "k-stores",
+    "k-retrieve",
+    "k-agentic",
+    "k-query",
+    "k-filters",
+    "k-rerank",
+    "k-sql",
+    "k-graph",
+    "k-kendra",
+    "k-acl",
+    "bm-kblife",
+    "bm-kbidentity",
+    "bm-kbops",
+    "bm-chatdoc",
+    "bm-kbreason",
+    "bm-kbconn",
+    "bo-kb-limits",
+    "bo-kb-iam",
+    "bo-kb-encrypt",
+    "bo-kb-logging",
+    "bo-kbm-security",
+    "bo-kbm-operate"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Two kinds",
+     "items": [
+      {
+       "term": "Managed",
+       "text": "Bedrock runs ingestion, indexing, storage and retrieval. Recommended by AWS.",
+       "src": [
+        "ty2",
+        "ty4"
+       ]
+      },
+      {
+       "term": "Customer-managed",
+       "text": "You run the RAG pipeline yourself, including the vector store.",
+       "src": [
+        "ty3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Getting content in",
+     "items": [
+      {
+       "term": "Ingestion",
+       "text": "Content becomes text, is split into chunks, embedded and written to a vector index.",
+       "src": [
+        "ho2"
+       ]
+      },
+      {
+       "term": "Chunking",
+       "text": "How documents are split. Cannot be changed once the data source is connected.",
+       "src": [
+        "ch10"
+       ]
+      },
+      {
+       "term": "Parsing",
+       "text": "Customer-managed: the default parser is free and text only; for tables, charts and images use Data Automation or a model parser. Managed: Smart Parsing by default.",
+       "src": [
+        "pa1",
+        "pa2",
+        "pa8",
+        "pa9"
+       ]
+      },
+      {
+       "term": "Embedding",
+       "text": "Numbers that represent a chunk so texts can be compared. Queries use the same model as ingestion.",
+       "src": [
+        "em1",
+        "em9"
+       ]
+      },
+      {
+       "term": "Sync",
+       "text": "Run it after files change. Only added, changed or deleted documents are processed.",
+       "src": [
+        "ho8",
+        "sy1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Asking questions",
+     "items": [
+      {
+       "term": "Retrieve",
+       "text": "Returns the most relevant chunks with scores.",
+       "src": [
+        "ap1",
+        "ap8"
+       ]
+      },
+      {
+       "term": "RetrieveAndGenerate",
+       "text": "Retrieves, then a model answers with citations. Not for managed bases.",
+       "src": [
+        "ap2",
+        "ap4"
+       ]
+      },
+      {
+       "term": "AgenticRetrieveStream",
+       "text": "A model splits a complex question into sub-queries. Managed bases only.",
+       "src": [
+        "ag1",
+        "ag3"
+       ]
+      },
+      {
+       "term": "Hybrid search",
+       "text": "Vector search plus search over the raw text. Managed bases always use it.",
+       "src": [
+        "qc4",
+        "qc7"
+       ]
+      },
+      {
+       "term": "Reranking",
+       "text": "Reorders chunks by relevance, so you can keep fewer. Text only.",
+       "src": [
+        "rr1",
+        "rr2",
+        "rr3"
+       ]
+      },
+      {
+       "term": "Metadata filters",
+       "text": "Narrow results using attributes, for S3 kept in a .metadata.json file beside the source.",
+       "src": [
+        "fi1",
+        "fi4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "5",
+       "label": "results by default (1 to 100 for vector search)",
+       "src": [
+        "qc1",
+        "qc3"
+       ]
+      },
+      {
+       "value": "50 MB",
+       "label": "largest source file (images 3.75 MB)",
+       "src": [
+        "ds8"
+       ]
+      },
+      {
+       "value": "20/s",
+       "label": "Retrieve, customer-managed (fixed)",
+       "src": [
+        "bo-kb-limits/kl7"
+       ]
+      },
+      {
+       "value": "600/min",
+       "label": "Retrieve per managed knowledge base (default)",
+       "src": [
+        "ko2"
+       ]
+      },
+      {
+       "value": "1,000",
+       "label": "characters per query, in the customer-managed quota set",
+       "src": [
+        "bo-kb-limits/kl9"
+       ]
+      },
+      {
+       "value": "10,000",
+       "label": "characters per query, managed (English)",
+       "src": [
+        "mk10"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Customer-managed S3: synced content is open to anyone with bedrock:Retrieve, including data restricted at the source",
+       "src": [
+        "ds10"
+       ]
+      },
+      {
+       "text": "ACL awareness filters results but is not a security boundary: authenticate users yourself",
+       "src": [
+        "ac2"
+       ]
+      },
+      {
+       "text": "Guardrails check the question and answer, not the retrieved references",
+       "src": [
+        "ho9"
+       ]
+      },
+      {
+       "text": "Deleting a customer-managed knowledge base leaves the vector store, and a Neptune graph can keep costing money",
+       "src": [
+        "bm-kblife/kl2",
+        "gr8"
+       ]
+      },
+      {
+       "text": "From 30 September 2026, customer-managed bases take no new Confluence, SharePoint, Salesforce or Web Crawler connectors",
+       "src": [
+        "ds3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guardrails",
+   "title": "Guardrails",
+   "intro": "Policies that check what goes into a model and what comes out.",
+   "chapters": [
+    "how",
+    "content",
+    "denied",
+    "words",
+    "pii",
+    "grounding",
+    "reasoning",
+    "bm-grchecks",
+    "bm-grruntime",
+    "bm-grmanage",
+    "bm-ar",
+    "bb-arpolicy",
+    "bo-gr-enforce",
+    "bo-gr-security",
+    "bo-gr-limits",
+    "bo-gr-tiers",
+    "bo-gr-checks"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The policies",
+     "items": [
+      {
+       "term": "Content filters",
+       "text": "Hate, Insults, Sexual, Violence, Misconduct and Prompt Attack, for text and images. Strength is set per category.",
+       "src": [
+        "c1",
+        "c11",
+        "c2"
+       ]
+      },
+      {
+       "term": "Prompt attack",
+       "text": "Jailbreaks and prompt injection; prompt leakage on the Standard tier only.",
+       "src": [
+        "c6"
+       ]
+      },
+      {
+       "term": "Denied topics",
+       "text": "Subjects to avoid, each with a name and a definition.",
+       "src": [
+        "d1",
+        "d2"
+       ]
+      },
+      {
+       "term": "Word filters",
+       "text": "Exact words and phrases, plus a ready-made profanity list.",
+       "src": [
+        "w1",
+        "w2",
+        "w5"
+       ]
+      },
+      {
+       "term": "Sensitive information",
+       "text": "Finds PII and your regex patterns, then blocks, masks or only detects.",
+       "src": [
+        "s1",
+        "s2",
+        "s5"
+       ]
+      },
+      {
+       "term": "Contextual grounding",
+       "text": "Is the answer supported by the source, and does it address the question?",
+       "src": [
+        "g1",
+        "g2",
+        "g3"
+       ]
+      },
+      {
+       "term": "Automated Reasoning",
+       "text": "Checks answers against your rules using formal logic. Returns findings; does not block.",
+       "src": [
+        "r1",
+        "r2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Using it",
+     "items": [
+      {
+       "term": "Draft and version",
+       "text": "Edit the working draft, then create a version. Calls pass the guardrail ID and version.",
+       "src": [
+        "h5",
+        "h6"
+       ]
+      },
+      {
+       "term": "ApplyGuardrail",
+       "text": "Checks text without calling a foundation model.",
+       "src": [
+        "h8"
+       ]
+      },
+      {
+       "term": "InvokeGuardrailChecks",
+       "text": "Runs checks with no guardrail resource; returns scores and you decide.",
+       "src": [
+        "ic1",
+        "ic2"
+       ]
+      },
+      {
+       "term": "Enforcement",
+       "text": "Apply a guardrail across accounts with AWS Organizations; the most restrictive control wins.",
+       "src": [
+        "en1",
+        "en7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "30",
+       "label": "denied topics per guardrail",
+       "src": [
+        "d4"
+       ]
+      },
+      {
+       "value": "200 / 1,000",
+       "label": "characters per topic definition: Classic / Standard",
+       "src": [
+        "bo-gr-tiers/gt2"
+       ]
+      },
+      {
+       "value": "10,000",
+       "label": "custom word filter items",
+       "src": [
+        "w4"
+       ]
+      },
+      {
+       "value": "30",
+       "label": "regex patterns",
+       "src": [
+        "gl3"
+       ]
+      },
+      {
+       "value": "20",
+       "label": "versions per guardrail",
+       "src": [
+        "gl2"
+       ]
+      },
+      {
+       "value": "100",
+       "label": "guardrails per account per Region (fixed)",
+       "src": [
+        "gl1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Tool results, tool definitions and tool call arguments are not checked by content filters",
+       "src": [
+        "c5"
+       ]
+      },
+      {
+       "text": "With InvokeModel, untagged input is not checked for prompt attacks",
+       "src": [
+        "c8"
+       ]
+      },
+      {
+       "text": "Invocation logs and the trace match field keep the original sensitive value",
+       "src": [
+        "s9",
+        "s11"
+       ]
+      },
+      {
+       "text": "Asynchronous streaming can show unsafe content before the scan, and cannot mask",
+       "src": [
+        "bm-grruntime/gt7",
+        "bm-grruntime/gt8"
+       ]
+      },
+      {
+       "text": "A blocked response is charged for both guardrail checks and the model",
+       "src": [
+        "h10"
+       ]
+      },
+      {
+       "text": "Automated Reasoning: English (US) only, no streaming, no protection against prompt injection",
+       "src": [
+        "r5",
+        "r6",
+        "r7"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agents-classic",
+   "title": "Agents Classic",
+   "intro": "Amazon Bedrock Agents, renamed Agents Classic and closed to new customers.",
+   "chapters": [
+    "bb-agents",
+    "bb-agentbuild",
+    "bb-agentfeatures"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Where it stands",
+     "items": [
+      {
+       "term": "Closed",
+       "text": "No new customers since 30 July 2026. Existing agents keep working, with no planned end date and no new features.",
+       "src": [
+        "ag2",
+        "ag6",
+        "ag7"
+       ]
+      },
+      {
+       "term": "Move to",
+       "text": "Amazon Bedrock AgentCore: the managed harness, or code-defined agents for more control.",
+       "src": [
+        "ag9"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "How it works",
+     "items": [
+      {
+       "term": "Agent",
+       "text": "A model, instructions and at least one action group or knowledge base.",
+       "src": [
+        "ab1"
+       ]
+      },
+      {
+       "term": "Action group",
+       "text": "Actions declared with an OpenAPI or function schema; Lambda is optional, or return control to your app.",
+       "src": [
+        "ab2",
+        "ab3"
+       ]
+      },
+      {
+       "term": "Orchestration",
+       "text": "The model picks an action or query, reads the result and repeats until it can answer or must ask.",
+       "src": [
+        "ab5"
+       ]
+      },
+      {
+       "term": "Draft and alias",
+       "text": "Call PrepareAgent before testing; deploy with an alias and call InvokeAgent.",
+       "src": [
+        "ab8",
+        "ab9"
+       ]
+      },
+      {
+       "term": "Supervisor",
+       "text": "Plans and routes work to collaborator agents.",
+       "src": [
+        "af1"
+       ]
+      },
+      {
+       "term": "Trace",
+       "text": "Shows rationale, actions and observations at each step, including full prompts.",
+       "src": [
+        "ab7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "1 to 365",
+       "label": "days a memory session can be kept",
+       "src": [
+        "af7"
+       ]
+      },
+      {
+       "value": "25",
+       "label": "active code interpretation sessions per account (default)",
+       "src": [
+        "af9"
+       ]
+      },
+      {
+       "value": "5 / 10 MB",
+       "label": "files for code interpretation / total size",
+       "src": [
+        "af10"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Accounts without Agents activity in the past 12 months get AccessDeniedException on CreateAgent and InvokeInlineAgent",
+       "src": [
+        "ag3",
+        "ag4"
+       ]
+      },
+      {
+       "text": "Memory across sessions is off until you enable it",
+       "src": [
+        "af4"
+       ]
+      },
+      {
+       "text": "Multi-agent collaboration and stage-specific prompts do not carry over directly to AgentCore",
+       "src": [
+        "ag10",
+        "ag11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "title": "Flows",
+   "intro": "Links prompts, models and AWS services into a workflow, built visually or through APIs.",
+   "chapters": [
+    "bb-flows",
+    "bb-flownodes",
+    "bb-flowexec"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Building",
+     "items": [
+      {
+       "term": "Nodes",
+       "text": "Exactly one input node, which starts the flow; one or more output nodes.",
+       "src": [
+        "fn1"
+       ]
+      },
+      {
+       "term": "Condition",
+       "text": "Checked in order; the earliest true condition wins.",
+       "src": [
+        "fn2"
+       ]
+      },
+      {
+       "term": "Iterator / collector",
+       "text": "Process array items one at a time, then gather them back.",
+       "src": [
+        "fn3"
+       ]
+      },
+      {
+       "term": "Versions and aliases",
+       "text": "Versions cannot change. Apps call InvokeFlow on an alias; repoint it to upgrade or roll back.",
+       "src": [
+        "fl4",
+        "fl5"
+       ]
+      },
+      {
+       "term": "Long-running (preview)",
+       "text": "StartFlowExecution, then poll GetFlowExecution.",
+       "src": [
+        "fx3",
+        "fx4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "40",
+       "label": "nodes per flow (fixed)",
+       "src": [
+        "fl8"
+       ]
+      },
+      {
+       "value": "100",
+       "label": "flows per account per Region (default)",
+       "src": [
+        "fl7"
+       ]
+      },
+      {
+       "value": "10 / 10",
+       "label": "versions / aliases per flow (fixed)",
+       "src": [
+        "fl9"
+       ]
+      },
+      {
+       "value": "1 h",
+       "label": "an InvokeFlow run at most",
+       "src": [
+        "fx1"
+       ]
+      },
+      {
+       "value": "24 h",
+       "label": "a flow execution (preview), 5 min per node",
+       "src": [
+        "fx2"
+       ]
+      },
+      {
+       "value": "10",
+       "label": "DoWhile iterations (default)",
+       "src": [
+        "fn4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Inline code nodes are preview: Python 3.12 only, no internet, not in asynchronous executions",
+       "src": [
+        "fn9",
+        "fn10"
+       ]
+      },
+      {
+       "text": "Removing nodes does not remove permissions the console added to the role",
+       "src": [
+        "fl12"
+       ]
+      },
+      {
+       "text": "Finished executions are deleted after 90 days",
+       "src": [
+        "fx8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prompts",
+   "title": "Prompt management",
+   "intro": "Stores reusable prompts with variables, model choice and inference settings.",
+   "chapters": [
+    "bb-prompts",
+    "bb-promptopt",
+    "bb-advpo",
+    "bb-prompteng"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Using it",
+     "items": [
+      {
+       "term": "Variables",
+       "text": "Written in double curly braces.",
+       "src": [
+        "pm2"
+       ]
+      },
+      {
+       "term": "Draft and version",
+       "text": "Saving makes a draft; create a version for production.",
+       "src": [
+        "pm5"
+       ]
+      },
+      {
+       "term": "Running one",
+       "text": "Pass the prompt ARN as modelId to InvokeModel or Converse with promptVariables.",
+       "src": [
+        "pm6"
+       ]
+      },
+      {
+       "term": "CHAT type",
+       "text": "Needed for prompt caching; only for Converse-capable models.",
+       "src": [
+        "pm3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Improving a prompt",
+     "items": [
+      {
+       "term": "Simple optimisation",
+       "text": "A fast rewrite of one short prompt for one model, with no scores.",
+       "src": [
+        "po1",
+        "po7"
+       ]
+      },
+      {
+       "term": "Advanced optimisation",
+       "text": "A job that tests templates against your examples and compares up to 5 models.",
+       "src": [
+        "ap1",
+        "ap3"
+       ]
+      },
+      {
+       "term": "Writing well",
+       "text": "Simple, direct instructions, with the question at the end.",
+       "src": [
+        "pe1",
+        "pe2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "500",
+       "label": "prompts per account per Region (default)",
+       "src": [
+        "pm11"
+       ]
+      },
+      {
+       "value": "10",
+       "label": "versions per prompt (fixed)",
+       "src": [
+        "pm12"
+       ]
+      },
+      {
+       "value": "10 / 100",
+       "label": "templates per job / samples each",
+       "src": [
+        "ap2"
+       ]
+      },
+      {
+       "value": "20",
+       "label": "concurrent optimisation jobs per account per Region",
+       "src": [
+        "ap11"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "With a managed prompt, Converse does not accept inferenceConfig, system, toolConfig or additionalModelRequestFields",
+       "src": [
+        "pm7"
+       ]
+      },
+      {
+       "text": "Preventing prompt injection in your application is your job: validate all input",
+       "src": [
+        "pe4",
+        "pe5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "managed-agents",
+   "title": "Managed Agents (preview)",
+   "intro": "Bedrock Managed Agents for OpenAI: you define an agent and it runs the loop. In preview.",
+   "chapters": [
+    "bb-bma",
+    "bm-managed",
+    "bm-managedsec"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Flow",
+       "text": "Define an agent, create a session, send messages; it keeps the conversation.",
+       "src": [
+        "bm2"
+       ]
+      },
+      {
+       "term": "API",
+       "text": "OpenAI Agents API under /openai/v1/, signed with SigV4; no OpenAI key.",
+       "src": [
+        "bm3"
+       ]
+      },
+      {
+       "term": "Environment",
+       "text": "Where commands run: AgentCore Runtime, your own machine, or none (then only Gateway tools).",
+       "src": [
+        "bm4",
+        "ma5"
+       ]
+      },
+      {
+       "term": "Changing a session",
+       "text": "Tools, role or model need a new session.",
+       "src": [
+        "ma12"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Commands can use the credentials and network the environment has: limit both",
+       "src": [
+        "bm10",
+        "bm11"
+       ]
+      },
+      {
+       "text": "202 means accepted, not finished; in the preview a failed turn is not recorded durably",
+       "src": [
+        "ma10",
+        "ma11"
+       ]
+      },
+      {
+       "text": "Cancelling a turn does not undo completed actions",
+       "src": [
+        "ms10"
+       ]
+      },
+      {
+       "text": "Deleting a session leaves files the agent wrote elsewhere",
+       "src": [
+        "ms11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customisation",
+   "title": "Model customisation",
+   "intro": "Fine-tune, distil or import models.",
+   "chapters": [
+    "bb-custom",
+    "bb-rft",
+    "bb-distill",
+    "bb-custom-use",
+    "bb-import",
+    "bb-custjobs"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Methods",
+     "items": [
+      {
+       "term": "Supervised fine-tuning",
+       "text": "Learns from labelled examples.",
+       "src": [
+        "cm2"
+       ]
+      },
+      {
+       "term": "Reinforcement fine-tuning",
+       "text": "A reward function (Lambda or model judge) scores responses.",
+       "src": [
+        "cm3",
+        "rf1"
+       ]
+      },
+      {
+       "term": "Distillation",
+       "text": "A larger teacher teaches a smaller, cheaper student. Not available for Anthropic models.",
+       "src": [
+        "cm4",
+        "ds7"
+       ]
+      },
+      {
+       "term": "Custom Model Import",
+       "text": "Bring a model trained elsewhere, from S3 in Hugging Face format.",
+       "src": [
+        "im1"
+       ]
+      },
+      {
+       "term": "On-demand deployment",
+       "text": "Call the deployment ARN as modelId; only some bases and Regions.",
+       "src": [
+        "cu1",
+        "cu2",
+        "cu4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "100",
+       "label": "custom models per account per Region (default)",
+       "src": [
+        "cm9"
+       ]
+      },
+      {
+       "value": "100 to 15,000",
+       "label": "prompts per distillation job (fixed)",
+       "src": [
+        "ds11"
+       ]
+      },
+      {
+       "value": "15k",
+       "label": "most pairs data synthesis grows to",
+       "src": [
+        "ds4"
+       ]
+      },
+      {
+       "value": "10",
+       "label": "model deployments per account per Region (default)",
+       "src": [
+        "cu6"
+       ]
+      },
+      {
+       "value": "3",
+       "label": "imported models per account per Region (default)",
+       "src": [
+        "im11"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Training is charged by tokens times epochs, plus monthly storage; reinforcement fine-tuning is priced differently, so check the pricing page",
+       "src": [
+        "cm5"
+       ]
+      },
+      {
+       "text": "A stopped job cannot resume and is still charged",
+       "src": [
+        "cj3",
+        "cj4"
+       ]
+      },
+      {
+       "text": "Imports: no batch inference, CloudFormation or embedding models; Converse not for some Qwen and GPT-OSS models",
+       "src": [
+        "im3",
+        "im5",
+        "bb-import/im8",
+        "im13"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evaluation",
+   "title": "Model and RAG evaluation",
+   "intro": "Scores models or retrieval with automatic metrics, a judge model or people.",
+   "chapters": [
+    "bb-eval",
+    "bb-rageval",
+    "bb-humaneval"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Job types",
+     "items": [
+      {
+       "term": "Automatic",
+       "text": "Scored by the service, one model per job.",
+       "src": [
+        "ev1",
+        "ev11"
+       ]
+      },
+      {
+       "term": "Judge model",
+       "text": "A second model scores and explains each response.",
+       "src": [
+        "ev2"
+       ]
+      },
+      {
+       "term": "Human workers",
+       "text": "People rate or compare up to two models.",
+       "src": [
+        "he1"
+       ]
+      },
+      {
+       "term": "RAG",
+       "text": "Retrieve-only, or retrieve-and-generate, against ground truth.",
+       "src": [
+        "re1",
+        "re3"
+       ]
+      },
+      {
+       "term": "Bring your own responses",
+       "text": "Including from non-Bedrock models.",
+       "src": [
+        "ev3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "1,000 / 4 KB",
+       "label": "prompts per custom dataset / size of each (fixed)",
+       "src": [
+        "ev10"
+       ]
+      },
+      {
+       "value": "20 / 10",
+       "label": "concurrent automatic / human jobs per account per Region (fixed)",
+       "src": [
+        "ev12"
+       ]
+      },
+      {
+       "value": "5",
+       "label": "turns in retrieve-and-generate conversations",
+       "src": [
+        "re5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Human workers can see prompt and referenceResponse",
+       "src": [
+        "he6"
+       ]
+      },
+      {
+       "text": "Console-created human jobs need CORS on the S3 output bucket",
+       "src": [
+        "he5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quotas",
+   "title": "Quotas and throttling",
+   "intro": "How tokens count against quotas, and what the errors mean.",
+   "chapters": [
+    "bo-quotas",
+    "bo-tokens",
+    "bo-otps",
+    "bo-scaling",
+    "bo-errors",
+    "bo-mantle-quotas"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Token accounting",
+     "items": [
+      {
+       "term": "At the start",
+       "text": "On bedrock-runtime, input tokens plus max_tokens are held from the minute and day quotas.",
+       "src": [
+        "tk1"
+       ]
+      },
+      {
+       "term": "At the end",
+       "text": "On bedrock-runtime: input, plus cache writes, plus output times the model’s burndown rate.",
+       "src": [
+        "tk3"
+       ]
+      },
+      {
+       "term": "Two endpoints",
+       "text": "bedrock-runtime and bedrock-mantle count separately. Mantle has no requests-per-minute quota.",
+       "src": [
+        "qa4",
+        "sc7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Errors",
+     "items": [
+      {
+       "term": "429",
+       "text": "Usually your account quota or a rate limit was exceeded.",
+       "src": [
+        "er1"
+       ]
+      },
+      {
+       "term": "503 / 529",
+       "text": "Temporary capacity, not your limits. A higher quota alone will not stop them.",
+       "src": [
+        "er2",
+        "er3",
+        "sc2"
+       ]
+      },
+      {
+       "term": "403",
+       "text": "Missing permission.",
+       "src": [
+        "er4"
+       ]
+      },
+      {
+       "term": "Dropped connections",
+       "text": "NAT gateways, interface VPC endpoints and NLBs drop connections idle for 350 seconds: enable TCP keep-alive in the SDK and set the OS interval below that.",
+       "src": [
+        "er5",
+        "er6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Set max_tokens realistically: too high and fewer requests run at once",
+       "src": [
+        "tk8"
+       ]
+      },
+      {
+       "text": "Quota increases are not automatic, and your applied quota may be below the default",
+       "src": [
+        "qa1",
+        "qa3"
+       ]
+      },
+      {
+       "text": "Raise traffic by no more than about 50% every 15 minutes",
+       "src": [
+        "sc3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caching-batch",
+   "title": "Caching and batch",
+   "intro": "Reuse prompt prefixes, or run many requests as one job.",
+   "chapters": [
+    "bo-cache",
+    "bo-batch",
+    "bm-batchoai",
+    "bm-fallback"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Prompt caching",
+     "items": [
+      {
+       "term": "Total input",
+       "text": "In Converse: inputTokens plus cache read plus cache write tokens. Responses API input_tokens already includes them.",
+       "src": [
+        "ca1",
+        "ca13"
+       ]
+      },
+      {
+       "term": "No guarantee",
+       "text": "Explicit caching does not guarantee a hit; a request served elsewhere writes a new entry.",
+       "src": [
+        "ca3",
+        "ca4"
+       ]
+      },
+      {
+       "term": "Claude checkpoints",
+       "text": "Look back only about 20 content blocks.",
+       "src": [
+        "ca6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Batch",
+     "items": [
+      {
+       "term": "Role",
+       "text": "Needs access to the input and output S3 buckets.",
+       "src": [
+        "ba6"
+       ]
+      },
+      {
+       "term": "OpenAI Batch API",
+       "text": "For supported OpenAI models through bedrock-runtime, with the input as an S3 URI.",
+       "src": [
+        "bx1",
+        "bx3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "100 to 100,000",
+       "label": "records per job, Claude Sonnet 4.6 (maximum is a default)",
+       "src": [
+        "ba1",
+        "ba2"
+       ]
+      },
+      {
+       "value": "1 GB / 5 GB",
+       "label": "one input file / all files, Claude Sonnet 4.6",
+       "src": [
+        "ba3",
+        "ba4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Prompt caching does not work with the batch inference API",
+       "src": [
+        "ca12"
+       ]
+      },
+      {
+       "text": "Missing KMS permissions fail a batch job minutes later, with no mention of KMS",
+       "src": [
+        "ba8"
+       ]
+      },
+      {
+       "text": "Converse-type batch jobs cannot use tools",
+       "src": [
+        "ba13"
+       ]
+      },
+      {
+       "text": "GPT-5.6 and later: cache writes cost 1.25 times uncached input",
+       "src": [
+        "ca10"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

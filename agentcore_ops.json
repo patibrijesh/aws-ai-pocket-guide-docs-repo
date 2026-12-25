@@ -200,13 +200,13 @@
      "id": "reg2",
      "text": "The Region table marks the AgentCore harness as unavailable in US West (N. California).",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html",
-     "evidence": "| AgentCore harness | \u2713 Yes | \u2713 Yes | No |"
+     "evidence": "| AgentCore harness | ✓ Yes | ✓ Yes | No |"
     },
     {
      "id": "reg11",
      "text": "The Region table lists Web Answer in US East (N. Virginia) only.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html",
-     "evidence": "| Web Answer | \u2713 Yes | No | No |"
+     "evidence": "| Web Answer | ✓ Yes | No | No |"
     },
     {
      "id": "reg3",
@@ -216,7 +216,7 @@
     },
     {
      "id": "reg4",
-     "text": "For Policy, requests from Canada (Central) and S\u00e3o Paulo use global cross-Region inference across commercial Regions.",
+     "text": "For Policy, requests from Canada (Central) and São Paulo use global cross-Region inference across commercial Regions.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/cross-region-inference.html",
      "evidence": "use global cross-region inference"
     },
@@ -230,7 +230,7 @@
      "id": "reg6",
      "text": "There is no additional cost for cross-Region inference, and CloudWatch and CloudTrail logs do not say which Region did it.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/cross-region-inference.html",
-     "evidence": "won\u2019t specify the AWS Region in which data inference occurs"
+     "evidence": "won’t specify the AWS Region in which data inference occurs"
     },
     {
      "id": "reg7",
@@ -240,7 +240,7 @@
     },
     {
      "id": "reg8",
-     "text": "From December 14, 2026, Evaluations and Optimizations, including Insights, may send data from S\u00e3o Paulo to any commercial Region.",
+     "text": "From December 14, 2026, Evaluations and Optimizations, including Insights, may send data from São Paulo to any commercial Region.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-cross-region-inference.html",
      "evidence": "Starting December 14, 2026"
     },
@@ -275,11 +275,11 @@
     },
     {
      "id": "ao-regions-q2",
-     "question": "A S\u00e3o Paulo workload with strict data residency rules uses built-in AgentCore Evaluations. What should the team expect?",
+     "question": "A São Paulo workload with strict data residency rules uses built-in AgentCore Evaluations. What should the team expect?",
      "options": [
-      "Data is processed only within the S\u00e3o Paulo Region",
+      "Data is processed only within the São Paulo Region",
       "Data may be processed in any commercial Region",
-      "Data is stored abroad but processed in S\u00e3o Paulo"
+      "Data is stored abroad but processed in São Paulo"
      ],
      "answer": 1,
      "hint": "Global cross-Region inference applies to some source Regions.",
@@ -287,7 +287,7 @@
       "reg8",
       "reg9"
      ],
-     "explanation": "From December 14, 2026, Evaluations may send data from S\u00e3o Paulo to any commercial Region. Custom evaluators can avoid this."
+     "explanation": "From December 14, 2026, Evaluations may send data from São Paulo to any commercial Region. Custom evaluators can avoid this."
     },
     {
      "id": "ao-regions-q3",
@@ -310,8 +310,8 @@
      [
       "Supported AWS Regions",
       [
-       "Amazon Bedrock AgentCore is made up of several features, and they are not all offered in the same AWS Regions. The supported Regions table lists each feature against each Region, so check it before you design around a capability.",
-       "Gateway, Identity, Built-in Tools and Observability are marked as available in every Region in the table. Other features have gaps. The harness, for example, is unavailable in US West (N. California), and Web Answer is listed only in US East (N. Virginia). AgentCore payments also covers a smaller set of Regions than Runtime or Memory."
+       "Amazon Bedrock AgentCore is made up of several features, and they are not all offered in the same AWS Regions. Features differ by Region, so check yours before you design around a capability.",
+       "Gateway, Identity, Built-in Tools and Observability are available in every supported Region. Other features have gaps. The harness, for example, is unavailable in US West (N. California), and Web Answer is listed only in US East (N. Virginia). AgentCore payments also covers a smaller set of Regions than Runtime or Memory."
       ]
      ],
      [
@@ -325,7 +325,7 @@
       "Global cross-Region inference",
       [
        "Some source Regions use global cross-Region inference, which can process requests in any commercial Region. If you have data residency or compliance requirements, assess whether this is acceptable.",
-       "For Policy, the source Regions are Hyderabad, Malaysia, Thailand, Canada (Central) and S\u00e3o Paulo. For Evaluations, they are Hyderabad, Malaysia, Mumbai, Seoul, Singapore and Thailand. From December 14, 2026, S\u00e3o Paulo requests also use it, and AgentCore Evaluations and Optimizations, including Insights, may send data to any commercial Region."
+       "For Policy, the source Regions are Hyderabad, Malaysia, Thailand, Canada (Central) and São Paulo. For Evaluations, they are Hyderabad, Malaysia, Mumbai, Seoul, Singapore and Thailand. From December 14, 2026, São Paulo requests also use it, and AgentCore Evaluations and Optimizations, including Insights, may send data to any commercial Region."
       ]
      ],
      [
@@ -419,7 +419,7 @@
      "id": "rq11",
      "text": "For cross-account invocation, requests count against the quotas of the account that owns the runtime.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
-     "evidence": "requests count against the resource owner\u2019s per-account rate quotas"
+     "evidence": "requests count against the resource owner’s per-account rate quotas"
     },
     {
      "id": "rq12",
@@ -519,6 +519,12 @@
        "Direct code deployment supports specific Python and Node.js runtimes, each with a forecast deprecation date and a later date when updates are blocked. For Python 3.10 and 3.11 these are June 30 and August 31, 2026. For Node.js 22 they are April 30 and July 1, 2027. The dates can change.",
        "A deprecated runtime may no longer receive security patches and is not eligible for technical support. You can create and update runtimes on it only for a limited period."
       ]
+     ],
+     [
+      "Limits on WebSocket and concurrent connections",
+      [
+       "A WebSocket frame can be at most 64 KB, which is fixed, and each connection is limited to 250 frames per second. On platform version V2 a session allows 150 concurrent connections plus 50 per vCPU, counting concurrent requests, WebSocket connections and SSE streams; without a resource configuration, a 2 vCPU session supports up to 250."
+      ]
      ]
     ],
     "recap": [
@@ -527,7 +533,8 @@
      "Language runtimes have deprecation and update-block dates"
     ],
     "links": {
-     "Language runtime deprecation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-code-deploy-supported-runtimes.html"
+     "Language runtime deprecation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-code-deploy-supported-runtimes.html",
+     "Limits on WebSocket and concurrent connections": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
@@ -734,7 +741,7 @@
      "id": "rs7",
      "text": "A gateway in front of a runtime protects only if the runtime refuses calls that bypass the gateway.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-security-best-practices.html",
-     "evidence": "it bypasses the gateway\u2019s policies, guardrails, and interceptors entirely"
+     "evidence": "it bypasses the gateway’s policies, guardrails, and interceptors entirely"
     },
     {
      "id": "rs8",
@@ -892,7 +899,7 @@
      "id": "in1",
      "text": "Instances run in your account, so your EC2, EBS, VPC and Auto Scaling quotas apply in addition to AgentCore quotas.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
-     "evidence": "your account\u2019s quotas for those resources apply in addition"
+     "evidence": "your account’s quotas for those resources apply in addition"
     },
     {
      "id": "in2",
@@ -928,7 +935,7 @@
      "id": "in7",
      "text": "Code on an instance can read the execution role credentials of every agent on it.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-security.html",
-     "evidence": "can read every agent\u2019s execution role credentials"
+     "evidence": "can read every agent’s execution role credentials"
     },
     {
      "id": "in8",
@@ -1222,6 +1229,12 @@
       [
        "The harness checks the structure of a request but does not screen what prompts mean. Model additionalParams are passed to the provider unchecked and can redirect requests, so validate or strip them for callers you do not fully trust. Sessions use the public network by default; deploy the harness in your VPC to reach private resources."
       ]
+     ],
+     [
+      "Gateway policies gate tool calls",
+      [
+       "When tools are served through AgentCore Gateway, policies written in Dogwood or Cedar can gate every call: which actions a caller can invoke, under which conditions and with which arguments. Each harness session also runs in its own Firecracker microVM, with no shared state or filesystem."
+      ]
      ]
     ],
     "recap": [
@@ -1233,7 +1246,8 @@
      "Charges": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
      "Execution limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
      "Caller permissions and identity": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html",
-     "Inputs and network": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html"
+     "Inputs and network": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html",
+     "Gateway policies gate tool calls": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
@@ -1291,7 +1305,7 @@
     },
     {
      "id": "cn8",
-     "text": "Your agents depend on each external service\u2019s availability, rate limits, licences and data terms.",
+     "text": "Your agents depend on each external service’s availability, rate limits, licences and data terms.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html",
      "evidence": "availability, rate limits, licenses, credential model"
     }
@@ -1680,7 +1694,7 @@
       "Writing events",
       [
        "CreateEvent defaults to 200 requests per second per account and Region, and this can be raised. For one actor in one session, calls with conversational payloads are limited to 5 per second, which is fixed. One operation takes up to 100 messages of up to 100 KB each, and an event can be at most 10 MB. An IngestData request accepts at most 100 KB of payload in total.",
-       "Raw event retention can be up to 365 days. The CLI wizard offers 3 to 365 days with a default of 30, but the quotas table lists a minimum of 7."
+       "Raw event retention can be up to 365 days. The CLI wizard offers 3 to 365 days with a default of 30, although the minimum quota is 7."
       ]
      ],
      [
@@ -1737,7 +1751,7 @@
     },
     {
      "id": "ms4",
-     "text": "Preventing prompt injection and memory poisoning is the customer\u2019s responsibility; Guardrails and adversarial testing help.",
+     "text": "Preventing prompt injection and memory poisoning is the customer’s responsibility; Guardrails and adversarial testing help.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/storage-encryption.html",
      "evidence": "responsibility for secure application development"
     },
@@ -1775,7 +1789,7 @@
      "id": "ms10",
      "text": "Deleting an event does not remove long-term information already derived from it.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html",
-     "evidence": "doesn\u2019t remove the structured information derived out of it"
+     "evidence": "doesn’t remove the structured information derived out of it"
     },
     {
      "id": "ms11",
@@ -1883,6 +1897,12 @@
       [
        "Principals in another account can call data plane APIs when a resource policy on the memory and their own IAM policy allow it. Delivery to another account needs an execution role and policies on the target resources. For record streaming, the FULL_CONTENT level includes record text, whereas METADATA_ONLY does not."
       ]
+     ],
+     [
+      "Metrics for record streaming",
+      [
+       "In the AWS/Bedrock-AgentCore namespace, StreamPublishingSuccess counts record events published to your Kinesis data stream, StreamPublishingFailure counts those that failed to publish, and StreamUserError counts failures caused by your own configuration, such as missing IAM permissions or an invalid KMS key state. Terminal publishing failures are also logged."
+      ]
      ]
     ],
     "recap": [
@@ -1891,7 +1911,8 @@
      "An allow-only memory policy does not override an IAM allow"
     ],
     "links": {
-     "Access control": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-fgac.html"
+     "Access control": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-fgac.html",
+     "Metrics for record streaming": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
@@ -2097,7 +2118,7 @@
      "id": "gs1",
      "text": "A customer managed key can be set when a gateway is created or updated.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-encryption.html",
-     "evidence": "Update a gateway\u2019s configurations"
+     "evidence": "Update a gateway’s configurations"
     },
     {
      "id": "gs2",
@@ -2429,7 +2450,7 @@
      "id": "pa3",
      "text": "A customer managed key encrypts only the name and description of payment managers and connectors.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-encryption.html",
-     "evidence": "Your customer managed key doesn\u2019t encrypt data plane records"
+     "evidence": "Your customer managed key doesn’t encrypt data plane records"
     },
     {
      "id": "pa4",
@@ -2459,7 +2480,7 @@
      "id": "pa8",
      "text": "With OAuth (CUSTOM_JWT) authorisation, IAM policies do not limit which data plane operations the caller can use.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-security-best-practices.html",
-     "evidence": "IAM policies don\u2019t restrict which data plane operations"
+     "evidence": "IAM policies don’t restrict which data plane operations"
     },
     {
      "id": "pa9",
@@ -2918,6 +2939,12 @@
       [
        "Web Bot Auth signs each request cryptographically so that websites and bot control vendors can identify the agent, which reduces CAPTCHA challenges. It is based on a draft IETF protocol and might change. Not every website recognises signed traffic, and site owners can still block, monitor or rate-limit the agent."
       ]
+     ],
+     [
+      "What session replay shows",
+      [
+       "In the console, open a browser session with Terminated status and choose View Recording. The replay page offers a Video Player with a timeline scrubber, Pages Navigation listing visited pages with time ranges, User Actions, Page DOM with the HTML of each page, Console Logs, CDP Events (Chrome DevTools Protocol) and Network Events."
+      ]
      ]
     ],
     "recap": [
@@ -2928,7 +2955,8 @@
     "links": {
      "Session recording": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-session-recording.html",
      "Enterprise policies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-enterprise-policies.html",
-     "Web Bot Auth (Preview)": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-web-bot-auth.html"
+     "Web Bot Auth (Preview)": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-web-bot-auth.html",
+     "What session replay shows": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-session-recording.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
@@ -2984,13 +3012,13 @@
      "id": "ws7",
      "text": "CloudTrail records InvokeWebSearch as data events, which are not logged by default.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-cloudtrail.html",
-     "evidence": "CloudTrail doesn\u2019t log data events"
+     "evidence": "CloudTrail doesn’t log data events"
     },
     {
      "id": "ws8",
      "text": "Those events do not record the search text or filters.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/web-search-api-cloudtrail.html",
-     "evidence": "CloudTrail doesn\u2019t record the search text or the filters"
+     "evidence": "CloudTrail doesn’t record the search text or the filters"
     },
     {
      "id": "ws9",
@@ -3122,7 +3150,7 @@
      "id": "ob4",
      "text": "Do not put secrets in OTEL_RESOURCE_ATTRIBUTES or OTEL_SERVICE_NAME, which appear in traces.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html",
-     "evidence": "Don\u2019t put secrets or sensitive data in"
+     "evidence": "Don’t put secrets or sensitive data in"
     },
     {
      "id": "ob5",
@@ -3134,7 +3162,7 @@
      "id": "ob6",
      "text": "Without Transaction Search, the harness cannot deliver spans.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
-     "evidence": "Without Transaction Search, the harness can\u2019t deliver spans"
+     "evidence": "Without Transaction Search, the harness can’t deliver spans"
     },
     {
      "id": "ob7",
@@ -3309,7 +3337,7 @@
      "id": "cv9",
      "text": "Cost attribution needs telemetry produced by ADOT.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-coverage-by-primitive.html",
-     "evidence": "supported when ADOT produces the agent\u2019s telemetry"
+     "evidence": "supported when ADOT produces the agent’s telemetry"
     },
     {
      "id": "cv10",
@@ -3405,6 +3433,12 @@
       [
        "Publishing cost as CloudWatch metrics is off by default because the metrics themselves have CloudWatch charges. You enable it for each agent in each Region. You can read costs in the console without it, but you need it for alarms and anomaly detection. Only spans ingested afterwards are counted, with no backfill. You cannot alarm on the cost of a single session."
       ]
+     ],
+     [
+      "Finer detail that is missing",
+      [
+       "Runtime compute is measured for the session as a whole and is not split below it. For self-hosted agents, Runtime compute is not covered because Runtime is not in the path, and neither are the Tag filter or the Spans, Traces, latency and error views beyond model-call spans."
+      ]
      ]
     ],
     "recap": [
@@ -3415,7 +3449,8 @@
     "links": {
      "What the estimate is": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-how-agent-cost-is-calculated.html",
      "Gaps in coverage": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-coverage-by-primitive.html",
-     "Cost metrics": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-turn-on-cost-metrics.html"
+     "Cost metrics": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-turn-on-cost-metrics.html",
+     "Finer detail that is missing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-coverage-by-primitive.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-how-agent-cost-is-calculated.html",
@@ -3446,7 +3481,7 @@
      "id": "po3",
      "text": "A temporal condition looks back at most 24 hours.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
-     "evidence": "can\u2019t exceed 24 hours"
+     "evidence": "can’t exceed 24 hours"
     },
     {
      "id": "po4",
@@ -3625,7 +3660,7 @@
      "id": "ev5",
      "text": "A customer managed key on a custom evaluator encrypts only its instructions and rating scale.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html",
-     "evidence": "encrypts the evaluator\u2019s **instructions** and **rating scale**"
+     "evidence": "encrypts the evaluator’s **instructions** and **rating scale**"
     },
     {
      "id": "ev6",
@@ -3730,6 +3765,12 @@
        "You give a batch evaluation its own key when you call StartBatchEvaluation. The output that the service writes to Amazon S3, including session metadata, evaluation results and insight results, is then encrypted with SSE-KMS.",
        "The key policy must allow the service principal to use kms:GenerateDataKey and kms:Decrypt. When you call GetBatchEvaluation, the service checks that your credentials can still use the key, and returns AccessDeniedException with no results if they cannot."
       ]
+     ],
+     [
+      "Other operations without the key",
+      [
+       "If the batch evaluation key is disabled or deleted, the encrypted results cannot be read: GetBatchEvaluation returns only metadata, such as name, status and timestamps. If the caller is denied use of the key, it can instead return AccessDeniedException with no results. StartBatchEvaluation fails with ValidationException. ListBatchEvaluations still succeeds because it returns only metadata, StopBatchEvaluation succeeds because nothing has to be decrypted, and DeleteBatchEvaluation succeeds because deleting S3 objects needs no KMS decryption."
+      ]
      ]
     ],
     "recap": [
@@ -3739,7 +3780,8 @@
     ],
     "links": {
      "AgentCore Evaluations quotas": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
-     "Batch evaluation encryption": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-encryption.html"
+     "Batch evaluation encryption": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-encryption.html",
+     "Other operations without the key": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-encryption.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
@@ -3939,7 +3981,7 @@
      "id": "is3",
      "text": "The Store key setting does not cover online evaluation logs or batch evaluation results.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights-security.html",
-     "evidence": "doesn\u2019t configure encryption for online evaluation logs"
+     "evidence": "doesn’t configure encryption for online evaluation logs"
     },
     {
      "id": "is4",
@@ -4112,13 +4154,13 @@
      "id": "rg7",
      "text": "The registry does not verify packages, repositories or endpoints a record references; you must.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-protection.html",
-     "evidence": "It doesn\u2019t verify the packages, repositories, or endpoints"
+     "evidence": "It doesn’t verify the packages, repositories, or endpoints"
     },
     {
      "id": "rg8",
      "text": "Acceptance of a skill package does not check what its scripts do.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-protection.html",
-     "evidence": "It doesn\u2019t check what the scripts and other files"
+     "evidence": "It doesn’t check what the scripts and other files"
     },
     {
      "id": "rg9",
@@ -4209,6 +4251,12 @@
        "The registry generates embeddings for hybrid and semantic search using geographic cross-Region inference, so processing can happen in another Region of the same geography while stored data stays where it was. Requests from EU Regions are not processed in Europe (London), although requests from London might be processed in EU Regions.",
        "You can add your own record fields with a custom metadata schema. Fields are Text, Enum, URL or Boolean and cannot be nested. Once added, a field cannot be renamed or removed, apart from moving a record type field into the common attributes."
       ]
+     ],
+     [
+      "What your key does not cover",
+      [
+       "These stay under the AWS owned key even with a customer managed key: registry name and description; record name, description, protocol and external version; registry and record identifiers (IDs, ARNs); quarantine status and quarantine reason; the SHA-256 checksum of a skill package; and the record visibility configuration document. Do not put sensitive information in the conditions of that document."
+      ]
      ]
     ],
     "recap": [
@@ -4219,7 +4267,8 @@
     "links": {
      "AWS Agent Registry quotas": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
      "Encryption at rest": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-encryption.html",
-     "Validating what records reference": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-protection.html"
+     "Validating what records reference": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-protection.html",
+     "What your key does not cover": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-encryption.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
@@ -4374,6 +4423,12 @@
        "AWSServiceRoleForBedrockAgentCoreNetwork lets AgentCore create and manage network interfaces in your VPC. Other roles cover Runtime identity, private connectivity for Gateway and Identity, and cleanup for Runtime Instances.",
        "AWS Agent Registry has its own role, AWSServiceRoleForAgentRegistry. It can manage records only in registries owned by the same account."
       ]
+     ],
+     [
+      "Other IAM features that work",
+      [
+       "AgentCore also supports policy resources, policy condition keys, temporary credentials, principal permissions, service roles and service-linked roles. ABAC (tags in policies) is the partial one, along with resource-based policies."
+      ]
      ]
     ],
     "recap": [
@@ -4384,7 +4439,8 @@
     "links": {
      "IAM features in AgentCore": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security_iam_service-with-iam.html",
      "VPC condition keys": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security-vpc-condition.html",
-     "BedrockAgentCoreFullAccess": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security-iam-awsmanpol.html"
+     "BedrockAgentCoreFullAccess": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security-iam-awsmanpol.html",
+     "Other IAM features that work": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security_iam_service-with-iam.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security_iam_service-with-iam.html",
@@ -4591,7 +4647,7 @@
      "id": "dr7",
      "text": "Managed session storage belongs to one runtime session, so a standby cannot read it; checkpoint important files elsewhere.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/disaster-recovery-resiliency.html",
-     "evidence": "so the standby can\u2019t read it"
+     "evidence": "so the standby can’t read it"
     },
     {
      "id": "dr8",
@@ -4898,7 +4954,7 @@
      "id": "out8",
      "text": "Caller IAM credentials lets a target authorize the original caller instead of the gateway role.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html",
-     "evidence": "authorize based on the original caller\u2019s identity"
+     "evidence": "authorize based on the original caller’s identity"
     }
    ],
    "questions": [
@@ -4978,6 +5034,12 @@
       [
        "Creating a gateway or target through the API, AWS CLI or an SDK does not change the service role. In that case, attach the permissions for the target's credential provider yourself. The console and the AgentCore CLI attach them only in certain cases, for roles that they created."
       ]
+     ],
+     [
+      "What each target type supports",
+      [
+       "API Gateway stage: no authorisation, gateway service role or API key. Lambda function: service role only. MCP server: none, service role, all three OAuth grants (client credentials, authorisation code, token exchange), API key or JWT-SVID. OpenAPI schema: the same as MCP server. Smithy schema: service role or client credentials. AgentCore Runtime (HTTP): service role, caller IAM credentials, client credentials, token exchange, token passthrough or JWT-SVID. HTTP passthrough: the Runtime set plus none and API key. Inference: service role or API key."
+      ]
      ]
     ],
     "recap": [
@@ -4986,7 +5048,8 @@
      "With token passthrough, the target checks the token"
     ],
     "links": {
-     "Gateway outbound authorisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html"
+     "Gateway outbound authorisation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html",
+     "What each target type supports": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html"
@@ -5032,7 +5095,7 @@
      "id": "fs6",
      "text": "A runtime version update wipes managed session storage, while capacity provider volumes keep their data.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html",
-     "evidence": "Data wiped \u2013 fresh file system on next invoke"
+     "evidence": "Data wiped – fresh file system on next invoke"
     },
     {
      "id": "fs7",
@@ -5153,7 +5216,7 @@
      "id": "pm1",
      "text": "STANDARD is the default: on Linux the agent is not root and has no Linux capabilities.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-privilege-mode.html",
-     "evidence": "the agent doesn\u2019t run as root and has no Linux capabilities"
+     "evidence": "the agent doesn’t run as root and has no Linux capabilities"
     },
     {
      "id": "pm2",
@@ -5411,7 +5474,7 @@
      [
       "Proxy limits",
       [
-       "Two different sets of proxy limits are published. The quotas page gives 50 domain patterns per proxy and 100 in total, neither adjustable. The proxies page gives 100 per proxy and 100 bypass patterns, both adjustable. Both pages allow 5 proxies per session, but only the proxies page describes that limit as adjustable."
+       "Two different sets of proxy limits are published. You may see a limit of 50 domain patterns per proxy and 100 in total, neither adjustable. AWS also gives 100 per proxy and 100 bypass patterns, both adjustable, so check Service Quotas. You can have 5 proxies per session; check Service Quotas to see whether yours can be raised."
       ]
      ],
      [
@@ -5428,6 +5491,12 @@
        "Profiles can hold sensitive data such as authentication cookies, so restrict access to them with IAM policies. Data is saved only when you call the save operation, and each save overwrites what the profile held before.",
        "A session that is already running does not see later changes to its profile. A profile can hold up to 50 MB and an account up to 100 profiles by default, both adjustable."
       ]
+     ],
+     [
+      "Cookies can still expire",
+      [
+       "A profile keeps cookies, but each cookie still has the expiry time that the website set, and the browser removes expired ones. A saved sign-in state can therefore lapse even though the profile is intact."
+      ]
      ]
     ],
     "recap": [
@@ -5437,7 +5506,8 @@
     ],
     "links": {
      "Proxy security and behaviour": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-proxies.html",
-     "Profile data": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-profiles.html"
+     "Profile data": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-profiles.html",
+     "Cookies can still expire": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-profiles.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
@@ -5613,7 +5683,7 @@
      "id": "fc1",
      "text": "Fleet costs are estimates from span usage, not your bill.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-limitations.html",
-     "evidence": "They aren\u2019t your bill and can differ from it"
+     "evidence": "They aren’t your bill and can differ from it"
     },
     {
      "id": "fc2",
@@ -5631,19 +5701,19 @@
      "id": "fc4",
      "text": "Only the registry Region is shown.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-limitations.html",
-     "evidence": "shows cost only for the registry\u2019s Region"
+     "evidence": "shows cost only for the registry’s Region"
     },
     {
      "id": "fc5",
      "text": "Spans recorded before the centralization rule was created do not appear.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-limitations.html",
-     "evidence": "Spans recorded before then don\u2019t appear"
+     "evidence": "Spans recorded before then don’t appear"
     },
     {
      "id": "fc6",
      "text": "On-demand evaluation cost does not appear.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability-limitations.html",
-     "evidence": "so their cost doesn\u2019t appear"
+     "evidence": "so their cost doesn’t appear"
     },
     {
      "id": "fc7",
@@ -6324,6 +6394,12 @@
        "Other headers from the interceptor follow the same validation rules, must be allowlisted on the target, and override client values with the same name. Remove or mask sensitive data before forwarding headers to external MCP servers.",
        "This suits adding short-lived tokens, or tenant identifiers taken from authenticated claims rather than from values that the client supplies."
       ]
+     ],
+     [
+      "The full restricted list",
+      [
+       "These cannot be configured for propagation (Authorization can still be added by an interceptor). Authentication & Authorization: Authorization, Proxy-Authorization, WWW-Authenticate. Content Negotiation: Accept, Accept-Charset, Accept-Encoding, Accept-Language, Content-Type, Content-Length, Content-Encoding, Content-Language, Content-Location, Content-Range. Caching: Cache-Control, ETag, Expires, If-Match, If-Modified-Since, If-None-Match, If-Range, If-Unmodified-Since, Last-Modified, Pragma, Vary. Connection Management: Connection, Keep-Alive, Proxy-Connection, Upgrade. Request Context: Host, User-Agent, Referer, From. Range / Transfer: Range, Accept-Ranges, Transfer-Encoding, TE, Trailer. Server Information: Server, Date, Location, Retry-After. Cookies: Set-Cookie, Cookie. Security: Content-Security-Policy, Content-Security-Policy-Report-Only, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy, Cross-Origin-Embedder-Policy, Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy. CORS: Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers, Access-Control-Allow-Credentials, Access-Control-Expose-Headers, Access-Control-Max-Age, Access-Control-Request-Method, Access-Control-Request-Headers, Origin. Client Hints: Accept-CH, Accept-CH-Lifetime, DPR, Width, Viewport-Width, Downlink, ECT, RTT, Save-Data. Experimental / Proposed: Clear-Site-Data, Feature-Policy, Expect-CT, Public-Key-Pins, Public-Key-Pins-Report-Only. Proxy: X-Forwarded-For, X-Forwarded-Host, X-Forwarded-Proto, X-Real-IP, X-Requested-With, X-CSRF-Token. CDN / Proxy: CF-Ray, CF-Connecting-IP, X-Amz-Cf-Id, X-Cache, X-Served-By. HTTP/2 Pseudo Headers: :method, :path, :scheme, :authority, :status. Server Push: Link. WebSocket: Sec-WebSocket-Key, Sec-WebSocket-Accept, Sec-WebSocket-Version, Sec-WebSocket-Protocol, Sec-WebSocket-Extensions."
+      ]
      ]
     ],
     "recap": [
@@ -6332,7 +6408,8 @@
      "Allow only the headers that the target needs"
     ],
     "links": {
-     "Gateway header propagation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-headers.html"
+     "Gateway header propagation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-headers.html",
+     "The full restricted list": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-headers.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-headers.html"
@@ -6811,7 +6888,7 @@
      "id": "wa4",
      "text": "Agents cannot see the target-level domain lists.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
-     "evidence": "Your agent can\u2019t see these lists"
+     "evidence": "Your agent can’t see these lists"
     },
     {
      "id": "wa5",
@@ -6962,7 +7039,7 @@
      "id": "su_a5",
      "text": "It uses its own AWS Config service-linked recorder to discover resources, with no AWS Config charges for that recorder.",
      "source": "https://docs.aws.amazon.com/assurance/latest/userguide/what-is-service.html",
-     "evidence": "You don\u2019t pay AWS Config charges for this recorder"
+     "evidence": "You don’t pay AWS Config charges for this recorder"
     },
     {
      "id": "su_a6",
@@ -7221,6 +7298,12 @@
        "A met requirement earns full credit and a partially met one earns half. Unmet requirements and those that cannot be assessed earn nothing, and requirements that are not applicable are left out. To score a framework, Assurance averages the outcome percentages of the controls that apply and rounds to a whole number. Controls that are not applicable are left out.",
        "A control that has never completed an assessment counts as 0%. Error and User error are not compliance results, so the control keeps its last completed result. User error points to something for you to fix, such as a missing permission."
       ]
+     ],
+     [
+      "Status values in the API",
+      [
+       "GetAssessment returns SCHEDULED, IN_PROGRESS, NEEDS_ATTENTION (finished below 100 with open tasks), FINISHED (100 with no open tasks), NOT_APPLICABLE, ERROR or USER_ERROR. Control status, from GetControlStatus, is COMPLIANT, NEEDS_ATTENTION, NOT_APPLICABLE or NOT_ASSESSED (no completed assessment that can be scored yet). Requirement status is one of met (full credit), partial (half), not_met (none), not_applicable or unable_to_assess."
+      ]
      ]
     ],
     "recap": [
@@ -7231,7 +7314,8 @@
     "links": {
      "Assessments": "https://docs.aws.amazon.com/assurance/latest/userguide/assessments.html",
      "Assessment modes": "https://docs.aws.amazon.com/assurance/latest/userguide/assessments.html",
-     "Control types": "https://docs.aws.amazon.com/assurance/latest/userguide/concepts.html"
+     "Control types": "https://docs.aws.amazon.com/assurance/latest/userguide/concepts.html",
+     "Status values in the API": "https://docs.aws.amazon.com/assurance/latest/userguide/assessments.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/assurance/latest/userguide/assessments.html",
@@ -7246,7 +7330,7 @@
    "claims": [
     {
      "id": "ac1",
-     "text": "Data is stored in the environment\u2019s Region, but inference may use other Regions within the same geography.",
+     "text": "Data is stored in the environment’s Region, but inference may use other Regions within the same geography.",
      "source": "https://docs.aws.amazon.com/assurance/latest/userguide/data-protection.html",
      "evidence": "To process inference requests, AWS Assurance can use other Regions within the same geography"
     },
@@ -7290,7 +7374,7 @@
      "id": "ac8",
      "text": "Quotas are fixed, including 5 environments per account per Region and 10 projects per environment.",
      "source": "https://docs.aws.amazon.com/assurance/latest/userguide/quotas.html",
-     "evidence": "These quotas are fixed, and you can\u2019t request an increase"
+     "evidence": "These quotas are fixed, and you can’t request an increase"
     }
    ],
    "questions": [
@@ -7361,15 +7445,21 @@
       "Pricing",
       [
        "One Assurance Processing Unit (APU) is one assessment of one control across 100 resources, priced at $0.10. Uploaded documents count as resources by size, at 10 resources per 1 KB. Evidence storage costs $0.05 per GB a month.",
-       "Creating an environment is free. A 60-day free trial is offered to first-time customers, and the pricing page gives 30 January 2027 as its end date.",
+       "Creating an environment is free. First-time customers can have a 60-day free trial, which ends on 30 January 2027.",
        "Enabled frameworks continue to be assessed, and each assessment uses APUs. Deleting a project or environment stops this, but permanently removes its assessments, tasks and evidence."
       ]
      ],
      [
       "Regions and quotas",
       [
-       "The FAQ lists five Regions: two in the US (N. Virginia and Oregon), two in Asia Pacific (Sydney and Tokyo) and one in Europe (Ireland).",
+       "It is available in five Regions: two in the US (N. Virginia and Oregon), two in Asia Pacific (Sydney and Tokyo) and one in Europe (Ireland).",
        "Quotas are fixed and cannot be increased. They include 5 environments per account in each Region, 10 projects per environment and a maximum evidence file size of 10 MB."
+      ]
+     ],
+     [
+      "More resource quotas and limits",
+      [
+       "Fixed quotas also include 50 custom frameworks, 50 AWS Regions, 10 organisational units and 1,000 invitations per environment, 2,000 accounts per organisation assessment, 10 resource filters per project, 50 tags per resource and 20 active chat sessions per environment (a session stays active for 30 minutes after its last message). A custom control can have up to 100 requirements and 20 control intents. A tag key is limited to 128 characters and a tag value to 256."
       ]
      ]
     ],
@@ -7379,7 +7469,8 @@
      "One APU is one control across 100 resources"
     ],
     "links": {
-     "MCP server": "https://docs.aws.amazon.com/assurance/latest/userguide/mcp-server.html"
+     "MCP server": "https://docs.aws.amazon.com/assurance/latest/userguide/mcp-server.html",
+     "More resource quotas and limits": "https://docs.aws.amazon.com/assurance/latest/userguide/quotas.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/assurance/latest/userguide/data-protection.html",

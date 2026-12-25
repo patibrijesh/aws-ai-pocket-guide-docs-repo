@@ -1,0 +1,815 @@
+{
+ "id": "lex",
+ "parts": [
+  {
+   "id": "bot",
+   "title": "Build a bot",
+   "sub": "Intents, slots, build and test",
+   "intro": "Defines what people may ask and what to collect.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Intent",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the builder or caller",
+       "why": "Least permission for each job",
+       "kind": "steps",
+       "do": [
+        "Give builders the lex model actions they need.",
+        "Give applications only the runtime actions on the bot alias."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/security_iam_id-based-policy-examples.html"
+      },
+      {
+       "title": "Create the runtime role",
+       "why": "The bot needs it, so make it first",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role that lexv2.amazonaws.com can assume.",
+        "Allow polly:SynthesizeSpeech for voice bots.",
+        "Add comprehend:DetectSentiment if you want sentiment."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/security_iam_service-with-iam.html"
+      }
+     ]
+    },
+    {
+     "title": "Create",
+     "steps": [
+      {
+       "title": "Create the bot",
+       "why": "Set the role and child privacy flag",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateBot",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      },
+      {
+       "title": "Add a language",
+       "why": "Each locale is built separately",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateBotLocale",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Teach it",
+     "steps": [
+      {
+       "title": "Add your own slot types",
+       "why": "Values that built-in types lack",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateSlotType",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/add-slot-types.html"
+      },
+      {
+       "title": "Add an intent",
+       "why": "A goal, with sample phrases",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateIntent",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/add-intents.html"
+      },
+      {
+       "title": "Add its slots",
+       "why": "The details the intent needs",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateSlot",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      },
+      {
+       "title": "Set the slot order",
+       "why": "Update the intent with priorities",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "UpdateIntent",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/add-intents.html"
+      },
+      {
+       "title": "Handle the unexpected",
+       "why": "A fallback catches unmatched input",
+       "kind": "steps",
+       "do": [
+        "Edit the built-in FallbackIntent response.",
+        "Set the confidence threshold on the locale."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/built-in-intent-fallback.html"
+      }
+     ]
+    },
+    {
+     "title": "Build and try",
+     "steps": [
+      {
+       "title": "Build the language",
+       "why": "Trains the draft",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "BuildBotLocale",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      },
+      {
+       "title": "Send a test phrase",
+       "why": "Use the test alias on the draft",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "RecognizeText",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the bot",
+       "why": "Removes the bot and its parts",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "DeleteBot",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "title": "Versions and aliases",
+   "sub": "Release safely and roll back",
+   "intro": "Freezes a build and points your app at it.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Version",
+   "groups": [
+    {
+     "title": "Release",
+     "steps": [
+      {
+       "title": "Build the draft first",
+       "why": "A version copies the draft",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "BuildBotLocale",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html"
+      },
+      {
+       "title": "Create a version",
+       "why": "A numbered, fixed snapshot",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateBotVersion",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html"
+      },
+      {
+       "title": "Create an alias",
+       "why": "Your app calls the alias",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateBotAlias",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html"
+      }
+     ]
+    },
+    {
+     "title": "Change and move",
+     "steps": [
+      {
+       "title": "Point to a new version",
+       "why": "Or back to the old one",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "UpdateBotAlias",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html"
+      },
+      {
+       "title": "Limit who can use it",
+       "why": "Resource policy on the bot or alias",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateResourcePolicy",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/security_iam_service-with-iam.html"
+      },
+      {
+       "title": "Export the bot",
+       "why": "Copy it to another account",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateExport",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/export.html"
+      },
+      {
+       "title": "Download the export",
+       "why": "A short-lived link to the zip",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "DescribeExport",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/export.html"
+      },
+      {
+       "title": "Get an upload URL",
+       "why": "PUT the zip to it before importing",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateUploadUrl",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/import.html"
+      },
+      {
+       "title": "Import the bot",
+       "why": "Start it once the zip is uploaded",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "StartImport",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/import.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "channels",
+   "title": "Channels and contact centres",
+   "sub": "Messaging apps and Amazon Connect",
+   "intro": "Puts the bot where people already are.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Release an alias",
+       "why": "Channels connect to an alias",
+       "kind": "steps",
+       "do": [
+        "Build, create a version and create an alias."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html"
+      }
+     ]
+    },
+    {
+     "title": "Messaging",
+     "steps": [
+      {
+       "title": "Connect a messaging app",
+       "why": "Facebook, Slack or Twilio SMS",
+       "kind": "steps",
+       "do": [
+        "Create the app and get its keys from the provider.",
+        "In the Lex console, add a channel integration for your alias.",
+        "Copy the callback URL back to the provider."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/deploying-messaging-platform.html"
+      }
+     ]
+    },
+    {
+     "title": "Voice",
+     "steps": [
+      {
+       "title": "Add the bot to Amazon Connect",
+       "why": "Callers speak to the bot",
+       "kind": "steps",
+       "do": [
+        "Add the bot alias to your Connect instance.",
+        "Use it in a contact flow with the Get customer input block."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/contact-center-connect.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "title": "Testing and analytics",
+   "sub": "Measure and improve the bot",
+   "intro": "Checks accuracy before release and watches it after.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Test",
+   "groups": [
+    {
+     "title": "Test at scale",
+     "steps": [
+      {
+       "title": "Generate or load a test set",
+       "why": "From past conversations",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "StartTestSetGeneration",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/test-workbench.html"
+      },
+      {
+       "title": "Run the test",
+       "why": "Against a draft or an alias",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "StartTestExecution",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/test-workbench.html"
+      },
+      {
+       "title": "Read the results",
+       "why": "Intent and slot accuracy",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "ListTestExecutionResultItems",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/test-workbench.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch live use",
+     "steps": [
+      {
+       "title": "See session metrics",
+       "why": "Success, failure and drop-off",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "ListSessionMetrics",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/analytics.html"
+      },
+      {
+       "title": "See intent metrics",
+       "why": "Which goals fail",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "ListIntentMetrics",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/analytics.html"
+      },
+      {
+       "title": "See missed phrases",
+       "why": "Add them as samples",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "ListAggregatedUtterances",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/analytics.html"
+      },
+      {
+       "title": "Turn on sentiment",
+       "why": "Spot unhappy users",
+       "kind": "steps",
+       "do": [
+        "Enable sentiment analysis on the bot alias."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/sentiment.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "title": "Logs and privacy",
+   "sub": "Record chats without leaking data",
+   "intro": "Keeps conversation records under your control.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Alias",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Create the log stores",
+       "why": "Log group, bucket and permissions",
+       "kind": "steps",
+       "do": [
+        "Create a CloudWatch log group for text and an S3 bucket for audio.",
+        "Grant the IAM permissions that conversation logs need.",
+        "Logs cannot be used for bots covered by COPPA."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/conversation-logs.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Hide sensitive slots",
+       "why": "Masks values in the logs",
+       "kind": "steps",
+       "do": [
+        "Turn on obfuscation for each sensitive slot.",
+        "Build the bot again.",
+        "Test that the value is masked in logs."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/monitoring-obfuscate.html"
+      }
+     ]
+    },
+    {
+     "title": "Turn on",
+     "steps": [
+      {
+       "title": "Enable logs on the alias",
+       "why": "Text, audio or both",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "UpdateBotAlias",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/conversation-logs.html"
+      },
+      {
+       "title": "Read the logs",
+       "why": "Find failed turns",
+       "kind": "steps",
+       "do": [
+        "Open the log group in CloudWatch Logs and query by session ID."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/conversation-logs.html"
+      }
+     ]
+    },
+    {
+     "title": "Network and control",
+     "steps": [
+      {
+       "title": "Add a VPC endpoint",
+       "why": "Call Lex privately",
+       "kind": "steps",
+       "do": [
+        "Create an interface VPC endpoint for Lex V2."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/vpc-interface-endpoints.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "generative",
+   "title": "Generative AI features",
+   "sub": "Bedrock help for building and answers",
+   "intro": "Uses foundation models to build bots and understand people.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Generat",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check models and permissions",
+       "why": "These features call Amazon Bedrock",
+       "kind": "steps",
+       "do": [
+        "Choose a Region and model the feature supports.",
+        "Grant the Bedrock permissions the feature needs.",
+        "Check the price: some features add Bedrock charges."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/generative-features.html"
+      },
+      {
+       "title": "Turn it on for the locale",
+       "why": "Set generativeAISettings",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "UpdateBotLocale",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/generative-features.html"
+      }
+     ]
+    },
+    {
+     "title": "While building",
+     "steps": [
+      {
+       "title": "Build a bot from a description",
+       "why": "Suggests intents and slot types",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "StartBotResourceGeneration",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/generative-features.html"
+      },
+      {
+       "title": "Generate sample phrases",
+       "why": "More ways to say the same thing",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "GenerateBotElement",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/generative-features.html"
+      },
+      {
+       "title": "Turn on assisted NLU",
+       "why": "A model helps classify input",
+       "kind": "steps",
+       "do": [
+        "Enable it for the locale, then build and test."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/assisted-nlu.html"
+      }
+     ]
+    },
+    {
+     "title": "Answer questions",
+     "steps": [
+      {
+       "title": "Create a knowledge base first",
+       "why": "QnAIntent needs a data store",
+       "kind": "steps",
+       "do": [
+        "Set up a Bedrock knowledge base or an OpenSearch domain and load your content.",
+        "Amazon Kendra is closed to new customers."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/generative-qna.html"
+      },
+      {
+       "title": "Add AMAZON.QnAIntent",
+       "why": "Answers from your documents",
+       "kind": "steps",
+       "do": [
+        "Add the built-in intent and choose a model and data store.",
+        "Build and test."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/generative-qna.html"
+      },
+      {
+       "title": "Use a Bedrock agent",
+       "why": "Needs Bedrock Agents Classic",
+       "kind": "steps",
+       "do": [
+        "Agents Classic is closed to new customers.",
+        "Existing users can add AMAZON.BedrockAgentIntent and its permissions."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/bedrock-agent-intent.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "designer",
+   "title": "Design from transcripts",
+   "sub": "Draft intents from real calls",
+   "intro": "Reads past conversations and proposes a bot design.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Recommend",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Prepare transcripts",
+       "why": "English (US) only",
+       "kind": "steps",
+       "do": [
+        "Collect transcripts in the Contact Lens format.",
+        "Upload them to S3 and encrypt the bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/designing.html"
+      },
+      {
+       "title": "Create a bot and locale",
+       "why": "The suggestions attach to it",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateBotLocale",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the analysis",
+       "why": "Takes a while",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "StartBotRecommendation",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/designing.html"
+      },
+      {
+       "title": "Check the status",
+       "why": "Then review what it found",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "DescribeBotRecommendation",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/designing.html"
+      },
+      {
+       "title": "Add the good ideas",
+       "why": "You choose what goes in",
+       "kind": "steps",
+       "do": [
+        "Review intents and slot types in the console.",
+        "Add the ones you want, then edit and build."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/designing.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resiliency",
+   "title": "Global Resiliency",
+   "sub": "A copy of the bot in a second Region",
+   "intro": "Keeps a bot available if one Region fails.",
+   "apis": [
+    "lexv2-models"
+   ],
+   "match": "Replica",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Check you are eligible",
+       "why": "Fixed Region pairs; access on request",
+       "kind": "steps",
+       "do": [
+        "Ask your Amazon Connect contact for access.",
+        "Use us-east-1 with us-west-2, or eu-west-2 with eu-central-1."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/global-resiliency.html"
+      }
+     ]
+    },
+    {
+     "title": "Replicate",
+     "steps": [
+      {
+       "title": "Create the replica",
+       "why": "Aliases and versions copy across",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "CreateBotReplica",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/global-resiliency.html"
+      },
+      {
+       "title": "Check version copies",
+       "why": "Confirm they are in step",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "ListBotVersionReplicas",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/global-resiliency.html"
+      },
+      {
+       "title": "Check alias copies",
+       "why": "Same for aliases",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "ListBotAliasReplicas",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/global-resiliency.html"
+      },
+      {
+       "title": "Delete the replica",
+       "why": "When no longer wanted",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "DeleteBotReplica",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/global-resiliency.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "runtime",
+   "title": "Conversations and fulfilment",
+   "sub": "Call the bot and act on answers",
+   "intro": "Runs chats and calls your code to finish the task.",
+   "apis": [
+    "lexv2-runtime"
+   ],
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Release an alias",
+       "why": "Apps should not call the draft",
+       "kind": "steps",
+       "do": [
+        "Create a version and an alias for it."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/versions-aliases.html"
+      },
+      {
+       "title": "Allow the builder or caller",
+       "why": "Least permission for each job",
+       "kind": "steps",
+       "do": [
+        "Give builders the lex model actions they need.",
+        "Give applications only the runtime actions on the bot alias."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/security_iam_id-based-policy-examples.html"
+      }
+     ]
+    },
+    {
+     "title": "Add your code",
+     "steps": [
+      {
+       "title": "Write the Lambda function",
+       "why": "One per alias and language",
+       "kind": "steps",
+       "do": [
+        "Create a function that returns the Lex response format.",
+        "Deploy it.",
+        "Let lexv2.amazonaws.com invoke it for your bot alias."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/lambda.html"
+      },
+      {
+       "title": "Attach it to the alias",
+       "why": "Set it in the locale settings",
+       "kind": "api",
+       "api": "lexv2-models",
+       "op": "UpdateBotAlias",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/lambda.html"
+      },
+      {
+       "title": "Choose when it runs",
+       "why": "At the start, each turn or the end",
+       "kind": "steps",
+       "do": [
+        "Turn on the dialog or fulfilment code hook on each intent.",
+        "Build again and test."
+       ],
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/lambda.html"
+      }
+     ]
+    },
+    {
+     "title": "Talk to the bot",
+     "steps": [
+      {
+       "title": "Send text",
+       "why": "One turn of a chat",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "RecognizeText",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      },
+      {
+       "title": "Send speech or text",
+       "why": "Audio in, speech out if wanted",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "RecognizeUtterance",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
+      },
+      {
+       "title": "Stream a conversation",
+       "why": "Two-way, with interruptions",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "StartConversation",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/streaming.html"
+      },
+      {
+       "title": "Set up a session",
+       "why": "Start with context or an intent",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "PutSession",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/managing-sessions.html"
+      },
+      {
+       "title": "Read the session",
+       "why": "See the current state",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "GetSession",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/managing-sessions.html"
+      },
+      {
+       "title": "End the session",
+       "why": "Clear it when done",
+       "kind": "api",
+       "api": "lexv2-runtime",
+       "op": "DeleteSession",
+       "source": "https://docs.aws.amazon.com/lexv2/latest/dg/managing-sessions.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,781 @@
+{
+ "id": "transcribe",
+ "parts": [
+  {
+   "id": "setup",
+   "title": "Set up and secure",
+   "sub": "Access, encryption, privacy and logs",
+   "intro": "What to put in place before sending audio.",
+   "groups": [
+    {
+     "title": "Access",
+     "steps": [
+      {
+       "title": "Set up IAM, CLI and S3",
+       "why": "Jobs read audio from S3",
+       "kind": "steps",
+       "do": [
+        "Create an IAM identity and install the AWS CLI or an SDK.",
+        "Create an S3 bucket in the Region you will use.",
+        "Attach a policy for Transcribe and that bucket."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Decide on content use",
+       "why": "AI services may keep content to improve",
+       "kind": "steps",
+       "do": [
+        "In AWS Organizations, decide whether AWS may use your content to improve its AI services.",
+        "To refuse, create an AI services opt-out policy and attach it to your organisation or accounts.",
+        "Opting out also deletes content already shared for that purpose."
+       ],
+       "source": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html"
+      }
+     ]
+    },
+    {
+     "title": "Protect",
+     "steps": [
+      {
+       "title": "Encrypt audio and transcripts",
+       "why": "Your own KMS key if required",
+       "kind": "steps",
+       "do": [
+        "Turn on encryption on your buckets.",
+        "Pass a KMS key on the job to encrypt its output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/data-encryption.html"
+      }
+     ]
+    },
+    {
+     "title": "Watch",
+     "steps": [
+      {
+       "title": "Record the API calls",
+       "why": "Who started which job",
+       "kind": "steps",
+       "do": [
+        "Make sure a CloudTrail trail covers the Region."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/monitoring-transcribe-cloud-trail.html"
+      },
+      {
+       "title": "React when jobs finish",
+       "why": "No need to keep polling",
+       "kind": "steps",
+       "do": [
+        "Create an EventBridge rule for Transcribe job state changes.",
+        "Send it to SNS, SQS or Lambda."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/monitoring-events.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "batch",
+   "title": "Batch transcription",
+   "sub": "Recordings in S3 to text",
+   "intro": "Turns a stored recording into a transcript.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "TranscriptionJob",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Upload the recording",
+       "why": "The job reads it from S3",
+       "kind": "steps",
+       "do": [
+        "Put the audio or video file in your bucket.",
+        "FLAC or WAV with PCM gives the best results."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the job",
+       "why": "Set language, speakers and output",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "StartTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html"
+      },
+      {
+       "title": "Check the job",
+       "why": "Get the transcript when complete",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "GetTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html"
+      },
+      {
+       "title": "Queue extra jobs",
+       "why": "Avoid errors at the job limit",
+       "kind": "steps",
+       "do": [
+        "Set JobExecutionSettings with AllowDeferredExecution to true.",
+        "Give a DataAccessRoleArn with it."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/job-queueing.html"
+      }
+     ]
+    },
+    {
+     "title": "Options on the job",
+     "steps": [
+      {
+       "title": "Name the speakers or channels",
+       "why": "Know who said what",
+       "kind": "steps",
+       "do": [
+        "For one mixed track, turn on speaker labels and give the maximum.",
+        "For separate channels, use channel identification."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/diarization.html"
+      },
+      {
+       "title": "Identify the language",
+       "why": "When you do not know it",
+       "kind": "steps",
+       "do": [
+        "Set IdentifyLanguage or IdentifyMultipleLanguages.",
+        "Give LanguageOptions to improve accuracy."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/lang-id.html"
+      },
+      {
+       "title": "Ask for subtitles",
+       "why": "SRT or WebVTT files",
+       "kind": "steps",
+       "do": [
+        "Set Subtitles with the formats you want."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/subtitles.html"
+      },
+      {
+       "title": "Redact personal data",
+       "why": "Keeps PII out of the transcript",
+       "kind": "steps",
+       "do": [
+        "Set ContentRedaction on the job.",
+        "Choose whether to keep the unredacted transcript too."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/pii-redaction.html"
+      },
+      {
+       "title": "Flag toxic speech",
+       "why": "US English batch jobs only",
+       "kind": "steps",
+       "do": [
+        "Set ToxicityDetection with ToxicityCategories set to ALL.",
+        "Set the language code to en-US."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/toxicity.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the job",
+       "why": "Removes the job record",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instant",
+   "title": "Instant file transcription",
+   "sub": "A whole file, answer in one call",
+   "intro": "Sends a finished recording and waits for the text.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "TranscribeAudio",
+   "groups": [
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Transcribe the file",
+       "why": "0.5 seconds to 1 hour, no job",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "TranscribeAudio",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/APIReference/API_TranscribeAudio.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "streaming",
+   "title": "Streaming",
+   "sub": "Live speech to text",
+   "intro": "Returns words while the person is still speaking.",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow streaming",
+       "why": "Streaming has its own actions",
+       "kind": "steps",
+       "do": [
+        "Allow transcribe:StartStreamTranscription for HTTP/2.",
+        "Allow transcribe:StartStreamTranscriptionWebSocket for WebSockets."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming-setting-up.html"
+      },
+      {
+       "title": "Pick a client and audio format",
+       "why": "An SDK is strongly advised",
+       "kind": "steps",
+       "do": [
+        "Choose an SDK, HTTP/2 or WebSockets.",
+        "Send PCM, FLAC or Ogg Opus at a known sample rate."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Open the stream",
+       "why": "There is no job to create",
+       "kind": "steps",
+       "do": [
+        "Start the stream with language code, encoding and sample rate.",
+        "Send the audio as small events.",
+        "Read transcript events as they arrive.",
+        "End with an empty audio event."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming-setting-up.html"
+      },
+      {
+       "title": "Steady the partial results",
+       "why": "Less flicker in live captions",
+       "kind": "steps",
+       "do": [
+        "Turn on partial result stabilisation.",
+        "Choose low, medium or high stability."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming-partial-results.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vocabulary",
+   "title": "Vocabularies and filters",
+   "sub": "Teach words, hide words",
+   "intro": "Improves names and jargon, and masks unwanted words.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "Vocabulary",
+   "groups": [
+    {
+     "title": "Vocabulary",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Write the word table",
+       "why": "Use the table format, not a list",
+       "kind": "steps",
+       "do": [
+        "List each Phrase and how to DisplayAs it.",
+        "Leave out confidential and personal data.",
+        "Upload the text file to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"
+      },
+      {
+       "title": "Create the vocabulary",
+       "why": "Same Region as your jobs",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "CreateVocabulary",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"
+      },
+      {
+       "title": "Wait until ready",
+       "why": "State must be READY",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "GetVocabulary",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"
+      }
+     ]
+    },
+    {
+     "title": "Filter",
+     "steps": [
+      {
+       "title": "Create a word filter",
+       "why": "Words to mask, remove or tag",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "CreateVocabularyFilter",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html"
+      }
+     ]
+    },
+    {
+     "title": "Use",
+     "steps": [
+      {
+       "title": "Name them on a job",
+       "why": "VocabularyName and filter settings",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "StartTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the vocabulary",
+       "why": "When no job needs it",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteVocabulary",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html"
+      },
+      {
+       "title": "Delete the filter",
+       "why": "Same for filters",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteVocabularyFilter",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/vocabulary-filtering.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "title": "Custom language models",
+   "sub": "Train on your own domain text",
+   "intro": "Learns the context of your subject, not just words.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "LanguageModel",
+   "groups": [
+    {
+     "title": "Prepare",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output.",
+        "Allow your caller to pass the data access role (iam:PassRole)."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Collect plain text",
+       "why": "UTF-8 text from your domain",
+       "kind": "steps",
+       "do": [
+        "Gather training text, and tuning text if you have it.",
+        "Upload it to S3."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+      },
+      {
+       "title": "Create a data access role",
+       "why": "Training reads your bucket",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role with access to the training data.",
+        "Attach the policy to the role, not to a user."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models-create.html"
+      }
+     ]
+    },
+    {
+     "title": "Train",
+     "steps": [
+      {
+       "title": "Create the model",
+       "why": "Pick wideband or narrowband",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "CreateLanguageModel",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models-create.html"
+      },
+      {
+       "title": "Check training",
+       "why": "Wait until it completes",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DescribeLanguageModel",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+      }
+     ]
+    },
+    {
+     "title": "Use and remove",
+     "steps": [
+      {
+       "title": "Use it on a job",
+       "why": "Name it in ModelSettings",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "StartTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+      },
+      {
+       "title": "Delete the model",
+       "why": "When replaced",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteLanguageModel",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "callanalytics",
+   "title": "Call Analytics",
+   "sub": "Insight from contact centre calls",
+   "intro": "Adds sentiment, interruptions and categories to calls.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "CallAnalytics",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Create a data access role",
+       "why": "Lets Transcribe read your files",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role that transcribe.amazonaws.com can assume, with access to your buckets.",
+        "Add source account and source ARN conditions to its trust policy.",
+        "Allow your caller to pass the role."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/security-iam-confused-deputy.html"
+      },
+      {
+       "title": "Create categories first",
+       "why": "Rules to tag calls by",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "CreateCallAnalyticsCategory",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+      }
+     ]
+    },
+    {
+     "title": "After the call",
+     "steps": [
+      {
+       "title": "Start the analysis",
+       "why": "Agent and customer channels",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "StartCallAnalyticsJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+      },
+      {
+       "title": "Get the results",
+       "why": "Transcript and insights",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "GetCallAnalyticsJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+      },
+      {
+       "title": "Ask for a summary",
+       "why": "Issues, actions and outcomes",
+       "kind": "steps",
+       "do": [
+        "Turn on Summarization in the job settings."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/tca-enable-summarization.html"
+      }
+     ]
+    },
+    {
+     "title": "During the call",
+     "steps": [
+      {
+       "title": "Stream the call",
+       "why": "Live alerts and issue spotting",
+       "kind": "steps",
+       "do": [
+        "Start a StartCallAnalyticsStreamTranscription session.",
+        "Send both channels of audio and act on category matches."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+      },
+      {
+       "title": "Add post-call analytics",
+       "why": "Full report when the stream ends",
+       "kind": "steps",
+       "do": [
+        "Include PostCallAnalyticsSettings with an output location and role."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/tca-post-call.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the job",
+       "why": "Removes the job record",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteCallAnalyticsJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medical",
+   "title": "Transcribe Medical",
+   "sub": "Medical dictation and conversation",
+   "intro": "Speech to text tuned for medical terms.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "MedicalTranscription",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Plan for health data",
+       "why": "Check your compliance duties",
+       "kind": "steps",
+       "do": [
+        "Keep audio and transcripts in encrypted buckets.",
+        "Limit access to people who need it."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      }
+     ]
+    },
+    {
+     "title": "Optional",
+     "steps": [
+      {
+       "title": "Add a medical vocabulary",
+       "why": "For names it gets wrong",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "CreateMedicalVocabulary",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the job",
+       "why": "Set specialty and type",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "StartMedicalTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      },
+      {
+       "title": "Get the job",
+       "why": "Read the transcript",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "GetMedicalTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      },
+      {
+       "title": "Delete the job",
+       "why": "When you are done",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteMedicalTranscriptionJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "healthscribe",
+   "title": "HealthScribe",
+   "sub": "Clinical notes from consultations",
+   "intro": "Turns a patient visit into a transcript and draft note.",
+   "apis": [
+    "transcribe"
+   ],
+   "match": "MedicalScribe",
+   "groups": [
+    {
+     "title": "Before you start",
+     "steps": [
+      {
+       "title": "Allow the caller",
+       "why": "Transcribe actions and your buckets",
+       "kind": "steps",
+       "do": [
+        "Give your role the transcribe actions it will call.",
+        "Allow access to the S3 buckets that hold audio and output."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started.html"
+      },
+      {
+       "title": "Create the access role",
+       "why": "Read input, write output",
+       "kind": "steps",
+       "do": [
+        "Create an IAM role that transcribe.amazonaws.com can assume.",
+        "Allow read on the input, write on the output and use of your KMS key."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/APIReference/API_MedicalScribeJob.html"
+      },
+      {
+       "title": "Upload the recording",
+       "why": "US East (N. Virginia) and US English only",
+       "kind": "steps",
+       "do": [
+        "Put the conversation audio in a bucket in us-east-1."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe.html"
+      }
+     ]
+    },
+    {
+     "title": "Run",
+     "steps": [
+      {
+       "title": "Start the scribe job",
+       "why": "Speaker labels or channels, not both",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "StartMedicalScribeJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe.html"
+      },
+      {
+       "title": "Get the job",
+       "why": "Find the transcript and note files",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "GetMedicalScribeJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe.html"
+      },
+      {
+       "title": "Have a clinician check it",
+       "why": "The note is a preliminary draft",
+       "kind": "steps",
+       "do": [
+        "Review and correct the note before it enters a record."
+       ],
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe.html"
+      }
+     ]
+    },
+    {
+     "title": "Clean up",
+     "steps": [
+      {
+       "title": "Delete the job",
+       "why": "When you are done",
+       "kind": "api",
+       "api": "transcribe",
+       "op": "DeleteMedicalScribeJob",
+       "source": "https://docs.aws.amazon.com/transcribe/latest/dg/health-scribe.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

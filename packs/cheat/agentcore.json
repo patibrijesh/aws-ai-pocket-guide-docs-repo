@@ -1,0 +1,2020 @@
+{
+ "checked": "2026-12-23",
+ "sheets": [
+  {
+   "id": "runtime",
+   "title": "Runtime",
+   "intro": "Runs your agents, on a microVM for each user session or on EC2 instances in your account.",
+   "chapters": [
+    "a-runtime",
+    "a-instances",
+    "am-long",
+    "am-stop",
+    "am-sessep",
+    "am-invoke",
+    "ao-rtquota",
+    "ao-rtsec",
+    "ao-rtcost",
+    "ao-instances"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Where it runs",
+     "items": [
+      {
+       "term": "microVMs",
+       "text": "Each user session gets its own isolated CPU, memory and filesystem. Sessions last up to 8 hours.",
+       "src": [
+        "u1",
+        "u2"
+       ]
+      },
+      {
+       "term": "Instances",
+       "text": "EC2 managed instances in your account. Sessions default to 8 hours and can be set up to 14 days. GPUs available. Agents on the same capacity provider and session ID can share a session, except PRIVILEGED ones. Needs a VPC.",
+       "src": [
+        "i1",
+        "i3",
+        "i4",
+        "i5",
+        "i9"
+       ]
+      },
+      {
+       "term": "Choose early",
+       "text": "The compute type cannot be changed after a runtime is created.",
+       "src": [
+        "i6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Sessions",
+     "items": [
+      {
+       "term": "Session ID",
+       "text": "Reuse the same ID to keep conversation context; in-memory context lasts only while the compute does. Your backend must keep the link between users and session IDs.",
+       "src": [
+        "invoke4",
+        "u3"
+       ]
+      },
+      {
+       "term": "When compute stops",
+       "text": "After 15 minutes idle (default), at its maximum lifetime, on StopRuntimeSession, or if unhealthy. The same session ID gets new compute on the next call. On Instances, idle stops the agent; the instance has its own lifecycle settings.",
+       "src": [
+        "u2"
+       ]
+      },
+      {
+       "term": "Background work",
+       "text": "A ping status of HealthyBusy keeps a session alive past the idle timeout, but not past its maximum lifetime.",
+       "src": [
+        "long3",
+        "long10"
+       ]
+      },
+      {
+       "term": "Files",
+       "text": "Memory and disk last only as long as the compute. Session storage (up to 1 GB) keeps files across stop and resume, but is reset after 14 days unused or a version update. Instances use persistent EBS volumes.",
+       "src": [
+        "u9"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Calling an agent",
+     "items": [
+      {
+       "term": "InvokeAgentRuntime",
+       "text": "Sends a request to a runtime endpoint and streams the response back.",
+       "src": [
+        "invoke1"
+       ]
+      },
+      {
+       "term": "Protocols",
+       "text": "HTTP, MCP, A2A and AG-UI.",
+       "src": [
+        "u8"
+       ]
+      },
+      {
+       "term": "With OAuth",
+       "text": "The AWS SDK cannot be used; send an HTTPS request.",
+       "src": [
+        "invoke6"
+       ]
+      },
+      {
+       "term": "Versions",
+       "text": "Each configuration update creates a new immutable version. The DEFAULT endpoint moves to the latest.",
+       "src": [
+        "u6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "100 MB",
+       "label": "request payload",
+       "src": [
+        "u10",
+        "rq5"
+       ]
+      },
+      {
+       "value": "15 min",
+       "label": "synchronous request (fixed)",
+       "src": [
+        "rq3"
+       ]
+      },
+      {
+       "value": "60 min",
+       "label": "streaming connection",
+       "src": [
+        "rq4"
+       ]
+      },
+      {
+       "value": "1,000",
+       "label": "agents per account per Region (default)",
+       "src": [
+        "rq2"
+       ]
+      },
+      {
+       "value": "25",
+       "label": "new sessions/s per account, all endpoints (default)",
+       "src": [
+        "rq10"
+       ]
+      },
+      {
+       "value": "2 vCPU / 8 GB",
+       "label": "microVM default (up to 8 vCPU / 32 GB on V2)",
+       "src": [
+        "rq8"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Any code in the VM can read the execution role credentials, so scope the role tightly",
+       "src": [
+        "rs2"
+       ]
+      },
+      {
+       "text": "Prefer JWT in production: the user-id header is not verified with an identity provider",
+       "src": [
+        "rs6"
+       ]
+      },
+      {
+       "text": "Validate that the prompt is a string: there is no server-side protection against toolUse blocks",
+       "src": [
+        "rs5"
+       ]
+      },
+      {
+       "text": "A gateway in front protects only if the runtime refuses calls that bypass it",
+       "src": [
+        "rs7"
+       ]
+      },
+      {
+       "text": "A public subnet gives no internet access in VPC mode: use private subnets and a NAT gateway",
+       "src": [
+        "rs11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "title": "Gateway",
+   "intro": "One managed entry point that connects agents to tools, other agents and models.",
+   "chapters": [
+    "a-gateway",
+    "am-gwapigw",
+    "am-gwopenapi",
+    "am-gwmcp",
+    "am-gwruntime",
+    "am-gwpass",
+    "am-gwinfer",
+    "am-gwnames",
+    "am-gwsess",
+    "am-gwrules",
+    "am-gwrlenf",
+    "am-gwintercept",
+    "ao-gwlimit",
+    "ao-gwsec",
+    "ao-inbound",
+    "ao-outbound",
+    "ao-gwhdr"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Target types",
+     "items": [
+      {
+       "term": "MCP",
+       "text": "Tools from several targets are combined into one virtual MCP server.",
+       "src": [
+        "w2"
+       ]
+      },
+      {
+       "term": "HTTP",
+       "text": "Requests go straight to the target, with no aggregation or translation and no semantic tool search.",
+       "src": [
+        "w3"
+       ]
+      },
+      {
+       "term": "Inference",
+       "text": "One proxy for model traffic: the provider is chosen from the model named in the request.",
+       "src": [
+        "w4",
+        "gwinfer1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Inbound authorisation: who may call the gateway",
+     "items": [
+      {
+       "term": "JWT (OAuth)",
+       "text": "The caller sends a token from your identity provider and the gateway validates it. Missing or invalid token: 401. Missing scope: 403.",
+       "src": [
+        "in-5",
+        "jwtin1"
+       ]
+      },
+      {
+       "term": "IAM",
+       "text": "The caller signs with AWS credentials and needs an IAM policy allowing bedrock-agentcore:InvokeGateway.",
+       "src": []
+      },
+      {
+       "term": "Authenticate only",
+       "text": "Any authenticated IAM principal gets in, whatever its permissions. Authorise elsewhere.",
+       "src": [
+        "in-1",
+        "in-3"
+       ]
+      },
+      {
+       "term": "No authorisation",
+       "text": "Requests can be unauthenticated and all are forwarded. Authorise elsewhere; development and testing.",
+       "src": [
+        "in-2",
+        "in-3",
+        "w5"
+       ]
+      }
+     ],
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-inbound-auth.html"
+    },
+    {
+     "kind": "terms",
+     "title": "Outbound authorisation: how the gateway calls a target",
+     "items": [
+      {
+       "term": "Gateway service role",
+       "text": "The gateway signs the request with its own IAM role (SigV4). Every target using the role shares its permissions.",
+       "src": [
+        "out2"
+       ]
+      },
+      {
+       "term": "Caller IAM credentials",
+       "text": "The request is signed as the original caller, so the target can authorise that caller. Runtime and HTTP passthrough targets only.",
+       "src": [
+        "out8"
+       ]
+      },
+      {
+       "term": "OAuth: client credentials",
+       "text": "Machine to machine: the application acts for itself, not for a user.",
+       "src": []
+      },
+      {
+       "term": "OAuth: authorization code",
+       "text": "The user consents, and the application acts on their behalf.",
+       "src": []
+      },
+      {
+       "term": "OAuth: on behalf of",
+       "text": "The user token is exchanged for a new, scoped token carrying both user and agent identity.",
+       "src": [
+        "obo1",
+        "obo3"
+       ]
+      },
+      {
+       "term": "Token passthrough",
+       "text": "The incoming token is passed on unchanged; the target must validate it. Needs JWT or no-auth inbound; not available with authenticate only.",
+       "src": [
+        "out6"
+       ]
+      },
+      {
+       "term": "API key",
+       "text": "A key held by AgentCore Identity is used to call the target.",
+       "src": []
+      },
+      {
+       "term": "Depends on target",
+       "text": "Not every target type supports every method.",
+       "src": []
+      }
+     ],
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html"
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "1,000",
+       "label": "gateways per account (default)",
+       "src": [
+        "gl1"
+       ]
+      },
+      {
+       "value": "100",
+       "label": "targets per gateway (default)",
+       "src": [
+        "gl1"
+       ]
+      },
+      {
+       "value": "15 min",
+       "label": "invocation timeout (fixed)",
+       "src": [
+        "gl2"
+       ]
+      },
+      {
+       "value": "6 MB",
+       "label": "tool payload (default)",
+       "src": [
+        "gl4"
+       ]
+      },
+      {
+       "value": "2,000",
+       "label": "tool calls and lists/s, per gateway and per account (default)",
+       "src": [
+        "gl5"
+       ]
+      },
+      {
+       "value": "25",
+       "label": "searches per minute (fixed)",
+       "src": [
+        "gl3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Semantic search can be enabled only when the gateway is created",
+       "src": [
+        "w7"
+       ]
+      },
+      {
+       "text": "Rate limits fail open, so they are not a security boundary",
+       "src": [
+        "gl10"
+       ]
+      },
+      {
+       "text": "OpenAPI targets: 3.0 and 3.1 only, not Swagger 2.0",
+       "src": [
+        "gwopenapi2"
+       ]
+      },
+      {
+       "text": "Tool names are target___tool, with three underscores",
+       "src": [
+        "gwnames2"
+       ]
+      },
+      {
+       "text": "At most one request and one response interceptor",
+       "src": [
+        "w8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "title": "Memory",
+   "intro": "Keeps context within a session and across sessions.",
+   "chapters": [
+    "a-memory",
+    "am-semantic",
+    "am-pref",
+    "am-summary",
+    "am-episodic",
+    "am-ingest",
+    "am-ltmrag",
+    "ao-memquota",
+    "ao-memsec"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Two kinds",
+     "items": [
+      {
+       "term": "Short-term",
+       "text": "Raw interactions stored as events, organised by actorId and sessionId. Events cannot be changed.",
+       "src": [
+        "m1",
+        "m7"
+       ]
+      },
+      {
+       "term": "Long-term",
+       "text": "Summaries, facts and preferences extracted in the background and kept across sessions.",
+       "src": [
+        "m2",
+        "m3"
+       ]
+      },
+      {
+       "term": "No strategy, no long-term",
+       "text": "Without a strategy, no long-term records are extracted.",
+       "src": [
+        "m4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Built-in strategies",
+     "items": [
+      {
+       "term": "Semantic",
+       "text": "Extracts facts and contextual knowledge.",
+       "src": [
+        "semantic1"
+       ]
+      },
+      {
+       "term": "User preference",
+       "text": "Builds a profile of preferences, choices and styles.",
+       "src": [
+        "pref1"
+       ]
+      },
+      {
+       "term": "Summary",
+       "text": "Condensed running summary of one session.",
+       "src": [
+        "summary1"
+       ]
+      },
+      {
+       "term": "Episodic",
+       "text": "Compact records of meaningful episodes, with reflections that draw out lessons.",
+       "src": [
+        "episodic1",
+        "episodic2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Using it",
+     "items": [
+      {
+       "term": "RetrieveMemoryRecords",
+       "text": "Semantic search for the records most relevant to a query.",
+       "src": [
+        "m6"
+       ]
+      },
+      {
+       "term": "Namespaces",
+       "text": "Organise long-term records. Leading and trailing slashes stop tenants sharing a prefix.",
+       "src": [
+        "m8"
+       ]
+      },
+      {
+       "term": "Memory or RAG",
+       "text": "Memory answers who the user is; RAG answers what trusted sources say now.",
+       "src": [
+        "ltmrag5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "150",
+       "label": "memories per account per Region (default)",
+       "src": [
+        "mq1"
+       ]
+      },
+      {
+       "value": "6",
+       "label": "strategies per memory",
+       "src": [
+        "mq2"
+       ]
+      },
+      {
+       "value": "200/s",
+       "label": "CreateEvent per account (default); 5/s per actor per session for conversational payloads",
+       "src": [
+        "mq3"
+       ]
+      },
+      {
+       "value": "10 MB",
+       "label": "largest event",
+       "src": [
+        "mq7"
+       ]
+      },
+      {
+       "value": "100",
+       "label": "messages per CreateEvent, 100 KB each",
+       "src": [
+        "mq6"
+       ]
+      },
+      {
+       "value": "31 days",
+       "label": "shortest long-term record TTL",
+       "src": [
+        "ms7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Long-term memory can be poisoned with false content the agent later trusts",
+       "src": [
+        "ms3"
+       ]
+      },
+      {
+       "text": "Deleting an event does not remove what was already derived from it",
+       "src": [
+        "ms10"
+       ]
+      },
+      {
+       "text": "Long-term records do not expire by default",
+       "src": [
+        "ms6"
+       ]
+      },
+      {
+       "text": "Event metadata is not encrypted with your own KMS key: keep sensitive data out",
+       "src": [
+        "m9"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "identity",
+   "title": "Identity",
+   "intro": "Manages identities and credentials for agents and automated workloads.",
+   "chapters": [
+    "a-identity",
+    "am-jwtin",
+    "am-wat",
+    "am-obo",
+    "am-consent",
+    "am-pkjwt",
+    "ao-identity",
+    "ao-idaccess"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Workload identity",
+       "text": "The identity of an agent.",
+       "src": [
+        "d2"
+       ]
+      },
+      {
+       "term": "Token vault",
+       "text": "Stores OAuth tokens, OAuth client credentials and API keys, encrypted.",
+       "src": [
+        "d3"
+       ]
+      },
+      {
+       "term": "Workload access token",
+       "text": "An AWS-signed token for the agent, and the user when acting for one. Only for AgentCore services such as credential providers.",
+       "src": [
+        "wat1",
+        "wat3"
+       ]
+      },
+      {
+       "term": "Consent portal",
+       "text": "A hosted page where end users approve what an agent may access. Needs a gateway with JWT inbound auth and an identity provider that permits the openid scope.",
+       "src": [
+        "d9"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Coming in: checking the caller (JWT)",
+     "items": [
+      {
+       "term": "Discovery URL",
+       "text": "Tells AgentCore where to find your identity provider keys and endpoint.",
+       "src": [
+        "jwtin4"
+       ]
+      },
+      {
+       "term": "Audiences and clients",
+       "text": "Compared with the aud and client_id claims in the token.",
+       "src": [
+        "jwtin5"
+       ]
+      },
+      {
+       "term": "Scopes",
+       "text": "At least one scope in the token must match.",
+       "src": [
+        "jwtin6"
+       ]
+      },
+      {
+       "term": "Rule",
+       "text": "Configure at least one check; every one you configure is applied.",
+       "src": [
+        "jwtin7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Going out: getting access",
+     "items": [
+      {
+       "term": "Client credentials",
+       "text": "Machine to machine.",
+       "src": [
+        "d4"
+       ]
+      },
+      {
+       "term": "Authorization code",
+       "text": "Access delegated by a user.",
+       "src": [
+        "d4"
+       ]
+      },
+      {
+       "term": "On behalf of",
+       "text": "Exchanges the user token for a scoped one, without asking for consent again.",
+       "src": [
+        "obo1",
+        "obo2"
+       ]
+      },
+      {
+       "term": "Private key JWT",
+       "text": "Signs in with a KMS-held key instead of a client secret.",
+       "src": [
+        "pkjwt1",
+        "pkjwt2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "11,000",
+       "label": "workload identities (default)",
+       "src": [
+        "id1"
+       ]
+      },
+      {
+       "value": "50",
+       "label": "OAuth2 providers (default)",
+       "src": [
+        "id2"
+       ]
+      },
+      {
+       "value": "50",
+       "label": "API key providers (default)",
+       "src": [
+        "id2"
+       ]
+      },
+      {
+       "value": "200/s",
+       "label": "OAuth token and API key requests, each, per account (default)",
+       "src": [
+        "id3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "The IAM role decides which credential providers an agent can call: scope it to specific ARNs",
+       "src": [
+        "ia1",
+        "ia2"
+       ]
+      },
+      {
+       "text": "GetWorkloadAccessTokenForUserId does not verify the user ID; use the JWT version in production",
+       "src": [
+        "wat5",
+        "wat6"
+       ]
+      },
+      {
+       "text": "With shared issuers such as GitHub Actions, also require a claim naming your organisation",
+       "src": [
+        "jwtin8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harness",
+   "title": "Harness",
+   "intro": "You declare the model, tools, skills and instructions, and AgentCore runs the agent loop.",
+   "chapters": [
+    "a-harness",
+    "am-hhooks",
+    "am-hskills",
+    "am-hmem",
+    "am-henv",
+    "am-hshell",
+    "a-connections",
+    "am-exttools",
+    "ao-harness",
+    "ao-connections"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "Agent loop",
+       "text": "Run for you, powered by the Strands Agents framework. Models from Amazon Bedrock, OpenAI, Google Gemini or LiteLLM-compatible providers, switchable mid-session.",
+       "src": [
+        "h2",
+        "h4"
+       ]
+      },
+      {
+       "term": "Sessions",
+       "text": "Stateful by default, each in its own isolated microVM with a filesystem and shell.",
+       "src": [
+        "h3"
+       ]
+      },
+      {
+       "term": "Versions and endpoints",
+       "text": "Versions cannot change and endpoints are named; point an endpoint at an earlier version to roll back.",
+       "src": [
+        "h5"
+       ]
+      },
+      {
+       "term": "Skills",
+       "text": "Markdown and scripts with a SKILL.md. Only metadata is loaded at first; full instructions load when needed.",
+       "src": [
+        "hskills1",
+        "hskills2"
+       ]
+      },
+      {
+       "term": "Hooks",
+       "text": "Send events from the agent loop to Lambda, SNS or EventBridge. Only Lambda can change what the loop does.",
+       "src": [
+        "hhooks1",
+        "hhooks4"
+       ]
+      },
+      {
+       "term": "Memory",
+       "text": "With it on, the same session ID loads the stored history. Scoped by actor and session.",
+       "src": [
+        "hmem1",
+        "hmem11"
+       ]
+      },
+      {
+       "term": "Connections (Preview)",
+       "text": "Give agents the tools of an external service: an administrator sets it up once, developers attach it.",
+       "src": [
+        "n1",
+        "n2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "75",
+       "label": "reasoning and action cycles per invocation (default)",
+       "src": [
+        "ha2"
+       ]
+      },
+      {
+       "value": "3,600 s",
+       "label": "wall-clock time per invocation (default)",
+       "src": [
+        "ha3"
+       ]
+      },
+      {
+       "value": "20",
+       "label": "hooks per harness",
+       "src": [
+        "hhooks2"
+       ]
+      },
+      {
+       "value": "60 s",
+       "label": "hook Lambda timeout (default, up to 900)",
+       "src": [
+        "hhooks7"
+       ]
+      },
+      {
+       "value": "10",
+       "label": "active shells per session",
+       "src": [
+        "hshell2"
+       ]
+      },
+      {
+       "value": "1 GB",
+       "label": "largest S3 skill",
+       "src": [
+        "hskills6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Managed memory is created by default through the API and is charged; DeleteHarness also deletes it unless you say otherwise",
+       "src": [
+        "hmem2",
+        "hmem3",
+        "hmem4"
+       ]
+      },
+      {
+       "text": "With SigV4 callers, tool calls carry no per-user identity: use inbound OAuth",
+       "src": [
+        "ha8"
+       ]
+      },
+      {
+       "text": "A skill that cannot be fetched fails the invocation",
+       "src": [
+        "hskills9"
+       ]
+      },
+      {
+       "text": "Connections use a shared credential, so each employee\u2019s own permissions are not kept",
+       "src": [
+        "n4",
+        "n5"
+       ]
+      },
+      {
+       "text": "The harness does not screen the meaning of prompts",
+       "src": [
+        "ha11"
+       ]
+      },
+      {
+       "text": "Not possible: choosing the framework, bidirectional streaming, graph or workflow patterns",
+       "src": [
+        "h8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "title": "Code Interpreter",
+   "intro": "Lets agents write and run code in isolated sandboxes.",
+   "chapters": [
+    "a-code",
+    "am-cilibs",
+    "ao-code"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Basics",
+     "items": [
+      {
+       "term": "Languages",
+       "text": "Python, JavaScript and TypeScript. Python and Node.js libraries come preinstalled, such as pandas, numpy and scikit-learn for Python.",
+       "src": [
+        "k2",
+        "cilibs1",
+        "cilibs2",
+        "cilibs3"
+       ]
+      },
+      {
+       "term": "System or custom",
+       "text": "aws.codeinterpreter.v1 is ready made. A custom one lets you set the network and execution role.",
+       "src": [
+        "k8"
+       ]
+      },
+      {
+       "term": "Isolation",
+       "text": "Each session runs in its own microVM, terminated and sanitised at the end.",
+       "src": [
+        "k9",
+        "ci7"
+       ]
+      },
+      {
+       "term": "Files",
+       "text": "Session files are removed when it ends. Mounted S3 Files or EFS data persists, and needs VPC mode.",
+       "src": [
+        "k4",
+        "k10"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Network modes",
+     "items": [
+      {
+       "term": "Sandbox",
+       "text": "Limited access to AWS services, including Amazon S3 for data.",
+       "src": [
+        "k7"
+       ]
+      },
+      {
+       "term": "Public",
+       "text": "Internet access, with extra security considerations.",
+       "src": [
+        "ci9"
+       ]
+      },
+      {
+       "term": "VPC",
+       "text": "Reaches private resources while isolated from the public internet.",
+       "src": [
+        "ci10"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "15 min",
+       "label": "session timeout (default)",
+       "src": [
+        "k3"
+       ]
+      },
+      {
+       "value": "8 h",
+       "label": "longest session",
+       "src": [
+        "k3"
+       ]
+      },
+      {
+       "value": "2 vCPU / 8 GB",
+       "label": "per session (fixed)",
+       "src": [
+        "ci2"
+       ]
+      },
+      {
+       "value": "10 GB",
+       "label": "disk per session",
+       "src": [
+        "ci3"
+       ]
+      },
+      {
+       "value": "100 MB",
+       "label": "inline upload",
+       "src": [
+        "k5"
+       ]
+      },
+      {
+       "value": "5 GB",
+       "label": "S3 upload with commands",
+       "src": [
+        "k5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "S3 transfer with commands needs a custom Code Interpreter with an execution role",
+       "src": [
+        "ci11"
+       ]
+      },
+      {
+       "text": "Synchronous requests time out at 15 minutes; asynchronous commands can run 8 hours",
+       "src": [
+        "ci4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "browser",
+   "title": "Browser",
+   "intro": "A managed, isolated browser for agents to visit sites, fill forms and extract information.",
+   "chapters": [
+    "a-browser",
+    "am-osaction",
+    "ao-browser",
+    "ao-browserdata",
+    "ao-browseradd"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Basics",
+     "items": [
+      {
+       "term": "Driving it",
+       "text": "Over WebSocket, with libraries such as Playwright or Nova Act.",
+       "src": [
+        "b3"
+       ]
+      },
+      {
+       "term": "OS actions",
+       "text": "InvokeBrowser uses mouse, keyboard and screenshots, for native dialogs and alerts that block automation.",
+       "src": [
+        "osaction1",
+        "osaction3"
+       ]
+      },
+      {
+       "term": "Live View",
+       "text": "A person can watch a session and interact with it.",
+       "src": [
+        "b4"
+       ]
+      },
+      {
+       "term": "Recording",
+       "text": "For custom browsers only; stored in your S3 bucket and replayable.",
+       "src": [
+        "b5",
+        "b6"
+       ]
+      },
+      {
+       "term": "Profiles",
+       "text": "Keep cookies and localStorage. Saving overwrites; running sessions do not see updates.",
+       "src": [
+        "br4",
+        "pf2",
+        "pf3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "15 min",
+       "label": "session timeout (default, up to 8 h)",
+       "src": [
+        "b2"
+       ]
+      },
+      {
+       "value": "1 vCPU / 4 GB",
+       "label": "per session (fixed)",
+       "src": [
+        "br2"
+       ]
+      },
+      {
+       "value": "1,000",
+       "label": "concurrent sessions per account (default)",
+       "src": [
+        "br1"
+       ]
+      },
+      {
+       "value": "500",
+       "label": "sessions per browser tool",
+       "src": [
+        "br13"
+       ]
+      },
+      {
+       "value": "50 MB",
+       "label": "profile data (default)",
+       "src": [
+        "br4"
+       ]
+      },
+      {
+       "value": "5",
+       "label": "external proxies per session",
+       "src": [
+        "br5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Recordings include form input and network events: protect the bucket",
+       "src": [
+        "br8"
+       ]
+      },
+      {
+       "text": "A proxy is a browser setting, not a network control, so not all traffic is guaranteed to use it",
+       "src": [
+        "px2"
+       ]
+      },
+      {
+       "text": "keyType supports ASCII only; keyPress and keyShortcut return SUCCESS even for an unknown key name",
+       "src": [
+        "osaction6",
+        "osaction7"
+       ]
+      },
+      {
+       "text": "Stop sessions when finished to avoid charges",
+       "src": [
+        "b8"
+       ]
+      },
+      {
+       "text": "Profiles can hold sign-in cookies: restrict access with IAM",
+       "src": [
+        "pf1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "title": "Policy",
+   "intro": "Checks requests passing through Gateway before a tool is used, outside the agent code.",
+   "chapters": [
+    "a-policy",
+    "am-polscope",
+    "am-polcond",
+    "am-polschema",
+    "am-polstream",
+    "am-polredact",
+    "ao-policy"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "How it decides",
+     "items": [
+      {
+       "term": "Default deny",
+       "text": "Nothing is allowed unless permitted, and forbid wins over permit.",
+       "src": [
+        "l3"
+       ]
+      },
+      {
+       "term": "Cedar and Dogwood",
+       "text": "The policy languages. Every valid Cedar policy is also valid Dogwood.",
+       "src": [
+        "l4"
+       ]
+      },
+      {
+       "term": "Plain English",
+       "text": "Generates candidate policies, checks them against the tool schema and flags rules that are too open, too strict or never satisfied.",
+       "src": [
+        "l5"
+       ]
+      },
+      {
+       "term": "Temporal",
+       "text": "Uses the history of a session, such as requiring an earlier approval. The caller must send a policy session ID.",
+       "src": [
+        "l8",
+        "l9"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Reading a policy",
+     "items": [
+      {
+       "term": "Principal",
+       "text": "Who is calling: an OAuthUser (the JWT sub claim) or an IamEntity (the caller ARN).",
+       "src": [
+        "polscope2",
+        "polscope3"
+       ]
+      },
+      {
+       "term": "Action",
+       "text": "For MCP targets, the target name and tool name joined by three underscores. No wildcards.",
+       "src": [
+        "polscope4",
+        "polscope5"
+       ]
+      },
+      {
+       "term": "Resource",
+       "text": "The gateway. A policy naming specific actions needs a specific gateway ARN.",
+       "src": [
+        "polschema2",
+        "polscope6"
+       ]
+      },
+      {
+       "term": "when / unless",
+       "text": "Apply the policy if the condition is true, or if it is false. context.input holds the tool arguments.",
+       "src": [
+        "polcond1",
+        "polcond2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Modes",
+     "items": [
+      {
+       "term": "Engine LOG_ONLY",
+       "text": "No policy is enforced, including forbid rules.",
+       "src": [
+        "l6"
+       ]
+      },
+      {
+       "term": "Policy LOG_ONLY",
+       "text": "With the engine in ENFORCE, that one policy is only logged; ACTIVE policies still enforce.",
+       "src": [
+        "l12"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "1,000",
+       "label": "policies per engine",
+       "src": [
+        "po1"
+       ]
+      },
+      {
+       "value": "10 KB",
+       "label": "largest policy",
+       "src": [
+        "po1"
+       ]
+      },
+      {
+       "value": "20",
+       "label": "temporal policies per engine",
+       "src": [
+        "po2"
+       ]
+      },
+      {
+       "value": "24 h",
+       "label": "furthest a temporal condition looks back",
+       "src": [
+        "po3"
+       ]
+      },
+      {
+       "value": "40",
+       "label": "authorisations/s per account without temporal policies (fixed)",
+       "src": [
+        "po4"
+       ]
+      },
+      {
+       "value": "5",
+       "label": "authorisations/s with temporal policies (fixed)",
+       "src": [
+        "po4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Restrict UpdateGateway: it allows switching to LOG_ONLY or removing the engine",
+       "src": [
+        "l7"
+       ]
+      },
+      {
+       "text": "The gateway execution role needs the Policy permissions, or tool calls are denied",
+       "src": [
+        "po10"
+       ]
+      },
+      {
+       "text": "Masking does not authorise: a permit policy is still needed",
+       "src": [
+        "polredact4"
+       ]
+      },
+      {
+       "text": "Masking only the newest chat message leaves the original in client history, so it goes unmasked in later turns",
+       "src": [
+        "polredact8"
+       ]
+      },
+      {
+       "text": "If the service loses the customer managed key, requests are denied",
+       "src": [
+        "po9"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "observability",
+   "title": "Observability",
+   "intro": "Metrics, traces and logs for agents, stored in Amazon CloudWatch.",
+   "chapters": [
+    "a-obs",
+    "ao-obs"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "What you see",
+     "items": [
+      {
+       "term": "Session",
+       "text": "Contains traces.",
+       "src": [
+        "v1"
+       ]
+      },
+      {
+       "term": "Trace",
+       "text": "One request and response cycle.",
+       "src": [
+        "v2"
+       ]
+      },
+      {
+       "term": "Span",
+       "text": "One timed unit of work inside a trace.",
+       "src": [
+        "v2"
+       ]
+      },
+      {
+       "term": "OpenTelemetry",
+       "text": "Telemetry is compatible, so it can go to your existing tools.",
+       "src": [
+        "v3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Turning it on",
+     "items": [
+      {
+       "term": "Transaction Search",
+       "text": "A one-time CloudWatch setup needed to view metrics, spans and traces.",
+       "src": [
+        "v5"
+       ]
+      },
+      {
+       "term": "Instrumentation",
+       "text": "Trace data needs your agent code instrumented with ADOT (the AWS OpenTelemetry distribution).",
+       "src": [
+        "v10",
+        "v7"
+       ]
+      },
+      {
+       "term": "Harness",
+       "text": "Invocations produce traces, logs and metrics automatically.",
+       "src": [
+        "ob2"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "CloudWatch charges for ingestion, storage and queries",
+       "src": [
+        "ob1"
+       ]
+      },
+      {
+       "text": "Traces can include payloads: control log access",
+       "src": [
+        "ob3"
+       ]
+      },
+      {
+       "text": "Do not put secrets in OTEL_RESOURCE_ATTRIBUTES or OTEL_SERVICE_NAME",
+       "src": [
+        "ob4"
+       ]
+      },
+      {
+       "text": "Traces do not report billed usage; use AWS billing tools",
+       "src": [
+        "ob8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evaluations",
+   "title": "Evaluations",
+   "intro": "Measures how well agents and tools do their tasks, before and after deployment.",
+   "chapters": [
+    "a-eval",
+    "am-datasets",
+    "am-datagen",
+    "am-sim",
+    "am-evtel",
+    "am-evresults",
+    "ao-eval",
+    "ao-datasets"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Ways to evaluate",
+     "items": [
+      {
+       "term": "Online",
+       "text": "Continuously scores a sample of live traffic.",
+       "src": [
+        "e2"
+       ]
+      },
+      {
+       "term": "On demand",
+       "text": "Scores the spans or traces you name.",
+       "src": [
+        "e3"
+       ]
+      },
+      {
+       "term": "Batch",
+       "text": "Scores many sessions in one background job.",
+       "src": [
+        "e4"
+       ]
+      },
+      {
+       "term": "Dataset",
+       "text": "Runs the agent against scenarios and scores the results, for example in CI/CD.",
+       "src": [
+        "datasets1",
+        "datasets7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Evaluators",
+     "items": [
+      {
+       "term": "Built-in",
+       "text": "A model acts as judge; the configuration cannot be changed.",
+       "src": [
+        "e5"
+       ]
+      },
+      {
+       "term": "Third-party",
+       "text": "From the DeepEval and AutoEval libraries.",
+       "src": [
+        "e6"
+       ]
+      },
+      {
+       "term": "Code-based",
+       "text": "Your own Lambda function, for fixed checks without a model.",
+       "src": [
+        "e7"
+       ]
+      },
+      {
+       "term": "User simulation",
+       "text": "A model plays the user until its goal or the turn limit.",
+       "src": [
+        "sim1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "1,200",
+       "label": "on-demand built-in evaluations/min (200 in Mumbai and Singapore)",
+       "src": [
+        "ev2"
+       ]
+      },
+      {
+       "value": "1M",
+       "label": "input tokens/min, on-demand built-in (default)",
+       "src": [
+        "ev1"
+       ]
+      },
+      {
+       "value": "25",
+       "label": "evaluators per online configuration",
+       "src": [
+        "ev3"
+       ]
+      },
+      {
+       "value": "5",
+       "label": "active batch jobs (default)",
+       "src": [
+        "ev4"
+       ]
+      },
+      {
+       "value": "500",
+       "label": "sessions found per batch job (default)",
+       "src": [
+        "ev4"
+       ]
+      },
+      {
+       "value": "10",
+       "label": "simulated turns (default)",
+       "src": [
+        "sim6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Scoring needs prompts, completions and tool inputs and outputs in your telemetry",
+       "src": [
+        "evtel2"
+       ]
+      },
+      {
+       "text": "Redaction of generated examples is off unless you set it, and is best effort",
+       "src": [
+        "ds5",
+        "ds8"
+       ]
+      },
+      {
+       "text": "The judge model of a custom evaluator is billed separately by Amazon Bedrock",
+       "src": [
+        "evresults8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registry",
+   "title": "Agent Registry",
+   "intro": "A managed catalogue of MCP servers, tools, agents, skills and custom resources.",
+   "chapters": [
+    "a-registry",
+    "am-skillpkg",
+    "am-regsync",
+    "am-regpublic",
+    "am-regevents",
+    "am-regmeta",
+    "ao-registry",
+    "ao-regsec",
+    "ao-regshare"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Life of a record",
+     "items": [
+      {
+       "term": "Approval",
+       "text": "Draft, then pending approval, then approved or rejected. Auto-approval can skip review.",
+       "src": [
+        "g5"
+       ]
+      },
+      {
+       "term": "Editing",
+       "text": "Editing an approved record makes a new draft; the approved revision stays discoverable until the new one is approved.",
+       "src": [
+        "g6"
+       ]
+      },
+      {
+       "term": "Deprecated",
+       "text": "Final: it cannot be undone.",
+       "src": [
+        "g7"
+       ]
+      },
+      {
+       "term": "Quarantined",
+       "text": "Hidden from discovery, whatever its status.",
+       "src": [
+        "g8"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "Finding and sharing",
+     "items": [
+      {
+       "term": "Search",
+       "text": "Hybrid by default: meaning and keywords. There is also a remote MCP endpoint.",
+       "src": [
+        "g2",
+        "g3"
+       ]
+      },
+      {
+       "term": "Access",
+       "text": "IAM or JWT.",
+       "src": [
+        "g4"
+       ]
+      },
+      {
+       "term": "Public",
+       "text": "Needs both record approval and a publisher association; any AWS-authenticated caller can then find it.",
+       "src": [
+        "regpublic1",
+        "regpublic5"
+       ]
+      },
+      {
+       "term": "Other accounts",
+       "text": "Shared with AWS RAM; the default permission is read-only.",
+       "src": [
+        "sh1",
+        "sh6"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "10",
+       "label": "registries per account per Region (default)",
+       "src": [
+        "rg1"
+       ]
+      },
+      {
+       "value": "20",
+       "label": "results from hybrid or semantic search",
+       "src": [
+        "rg2"
+       ]
+      },
+      {
+       "value": "1,000",
+       "label": "results from keyword search",
+       "src": [
+        "rg2"
+       ]
+      },
+      {
+       "value": "5 MiB",
+       "label": "skill package, compressed",
+       "src": [
+        "rg3"
+       ]
+      },
+      {
+       "value": "50 MiB",
+       "label": "skill package, uncompressed",
+       "src": [
+        "rg3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "The registry does not verify or scan what a record points to: check it yourself",
+       "src": [
+        "rg7",
+        "skillpkg11"
+       ]
+      },
+      {
+       "text": "Public discovery cannot be limited to chosen organisations",
+       "src": [
+        "regpublic2"
+       ]
+      },
+      {
+       "text": "A customer managed key can only be set when the registry is created",
+       "src": [
+        "rg4"
+       ]
+      },
+      {
+       "text": "Source changes are not detected: request a synchronisation",
+       "src": [
+        "skillpkg3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "title": "Payments",
+   "intro": "Lets agents pay for resources and accept payments from buyers.",
+   "chapters": [
+    "a-payments",
+    "am-payintent",
+    "am-payapproval",
+    "am-paycapture",
+    "am-payprocess",
+    "ao-payments"
+   ],
+   "sections": [
+    {
+     "kind": "terms",
+     "title": "Two uses",
+     "items": [
+      {
+       "term": "Agent pays",
+       "text": "For APIs, MCP servers and content with stablecoin microtransactions (x402, MPP), or AWS Marketplace products on your AWS bill.",
+       "src": [
+        "y2"
+       ]
+      },
+      {
+       "term": "Buyer pays you",
+       "text": "Money goes to your Amazon Pay, Stripe or PayPal account, and the buyer approves each purchase.",
+       "src": [
+        "y3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terms",
+     "title": "The pieces",
+     "items": [
+      {
+       "term": "PaymentManager",
+       "text": "The top-level resource, holding one or more connectors.",
+       "src": [
+        "y6"
+       ]
+      },
+      {
+       "term": "Payment session",
+       "text": "Time limited, and can enforce a spending budget.",
+       "src": [
+        "payprocess2"
+       ]
+      },
+      {
+       "term": "Payment intent",
+       "text": "Tracks one purchase from creation to capture.",
+       "src": [
+        "payintent1"
+       ]
+      },
+      {
+       "term": "INSTANT / FUTURE / SETUP",
+       "text": "Take payment now; authorise now and capture later; or save the payment method (Stripe only).",
+       "src": [
+        "y7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "tiles",
+     "title": "Limits",
+     "items": [
+      {
+       "value": "15 min",
+       "label": "buyer approval lasts",
+       "src": [
+        "y8"
+       ]
+      },
+      {
+       "value": "USD, EUR",
+       "label": "intent currencies",
+       "src": [
+        "payintent5"
+       ]
+      },
+      {
+       "value": "2",
+       "label": "decimal places at most",
+       "src": [
+        "payintent5"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "warn",
+     "title": "Watch out",
+     "items": [
+      {
+       "text": "Approval does not prove the buyer approved: authenticate the buyer first if you need that",
+       "src": [
+        "payapproval3",
+        "payapproval10"
+       ]
+      },
+      {
+       "text": "Call CreateBuyerApprovalUrl from the merchant backend only, never from the agent",
+       "src": [
+        "payapproval5"
+       ]
+      },
+      {
+       "text": "CONFIRMED does not mean the payment succeeded",
+       "src": [
+        "payapproval9"
+       ]
+      },
+      {
+       "text": "Built-in limits cover stablecoin wallet and AWS Billing payments only",
+       "src": [
+        "y4"
+       ]
+      },
+      {
+       "text": "On CAPTURE_PENDING, do not retry with a new clientToken",
+       "src": [
+        "paycapture8"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
