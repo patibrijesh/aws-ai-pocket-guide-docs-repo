@@ -21,8 +21,8 @@
    "checked": "2026-12-23"
   },
   "aidlc": {
-   "hash": "1bb7dad99cb0549b",
-   "checked": "2026-12-23"
+   "hash": "5211aa2fd9d4db2e",
+   "checked": "2026-12-25"
   },
   "bedrock_build": {
    "hash": "51fc9d2cce26ddd0",
@@ -299,16 +299,16 @@
    "updated": "2026-12-25T17:07:21Z"
   },
   "strings/hi": {
-   "hash": "a47a8ffdaebb3a62",
-   "updated": "2026-12-25T17:07:21Z"
+   "hash": "07e78baa77d878c6",
+   "updated": "2026-12-25T18:14:57Z"
   },
   "strings/or": {
-   "hash": "134dd714157efba2",
-   "updated": "2026-12-25T17:07:21Z"
+   "hash": "1b7f23a43f09cef0",
+   "updated": "2026-12-25T18:14:57Z"
   },
   "strings/te": {
-   "hash": "b981b5e4f9240b5c",
-   "updated": "2026-12-25T17:07:21Z"
+   "hash": "53d3d548ae0a2d7c",
+   "updated": "2026-12-25T18:14:57Z"
   }
  }
 }

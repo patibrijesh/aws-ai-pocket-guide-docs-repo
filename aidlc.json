@@ -1,6 +1,6 @@
 {
  "unit": "AI-DLC (AI-Driven Development Life Cycle)",
- "checked": "2026-12-23",
+ "checked": "2026-12-25",
  "topics": [
   {
    "id": "dl-what",
@@ -169,11 +169,12 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/assets/AI-DLC-Workflows-2.0-Specification.pdf",
      "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
     ]
-   }
+   },
+   "part": 1
   },
   {
    "id": "dl-v1",
-   "title": "Version 2 compared with version 1",
+   "title": "Three phases, then five",
    "goal": "Recognise what changed from the earlier rules-based workflow.",
    "claims": [
     {
@@ -352,12 +353,13 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/14-artifacts-reference.md"
     ]
-   }
+   },
+   "part": 1
   },
   {
    "id": "dl-phases",
-   "title": "Phases and stages",
-   "goal": "Name the five phases and how stages move.",
+   "title": "How a run works",
+   "goal": "Follow a run from scope to phases, stages and approval.",
    "claims": [
     {
      "id": "dlp1",
@@ -476,17 +478,19 @@
    "lesson": {
     "sections": [
      [
-      "The five phases",
+      "From scope to approval",
       [
-       "AI-DLC arranges 33 stages into five phases that run in order, so that each piece of work moves from idea to operation along a known path.",
-       "Initialization creates the record folder, detects what is in the workspace and sets up state. Its three stages run automatically in one deterministic tool call, with no approval gates. Ideation validates the initiative by capturing intent, assessing feasibility, defining scope, forming the team and getting approval to proceed. Inception elaborates requirements, designs the architecture, splits the work into units and plans delivery. Construction designs, builds and tests. Operation deploys and runs the result.",
-       "Some stages depend on the project. Reverse Engineering, for instance, applies only to existing (brownfield) code. All seven Operation stages are conditional, and the classic, mvp and poc scopes run none of them."
+       "Every run follows the same path:",
+       "- You choose a scope, which decides which stages run",
+       "- The five phases run in order: Initialization, Ideation, Inception, Construction, Operation",
+       "- Inside a phase, stages run one at a time, each led by an agent",
+       "- Outside Initialization, work stops at approval gates; Construction can group them by unit"
       ]
      ],
      [
       "How stages move",
       [
-       "Stages run one at a time in lifecycle order, and a later phase does not start while an earlier stage is open. Each stage your scope runs, outside Initialization, ends with an approval gate, although in Construction you can let ordinary checkpoints pass without stopping. In Construction, stages repeat for each Unit of work. Some settings also let Units, or the agents within a stage, work in parallel."
+       "Stages run one at a time in lifecycle order, and a later phase does not start while an earlier stage is open. Each stage your scope runs, outside Initialization, ends with an approval gate, although in Construction you can let ordinary checkpoints pass without stopping. In Construction, stages 3.1 to 3.5 repeat for each Unit of work. Some settings also let Units, or the agents within a stage, work in parallel."
       ]
      ],
      [
@@ -509,18 +513,493 @@
      "Jumping ahead marks stages skipped; --single leaves you in place"
     ],
     "links": {
-     "The five phases": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+     "From scope to approval": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
     },
     "sources": [
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/00-introduction.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
     ]
+   },
+   "part": 1
+  },
+  {
+   "id": "dl-init",
+   "title": "Initialization",
+   "goal": "Know what happens before the first question is asked.",
+   "part": 2,
+   "phase": {
+    "n": 1,
+    "stages": [
+     {
+      "num": "0.1",
+      "name": "Workspace scaffold",
+      "what": "Creates the record folder for this piece of work",
+      "lead": "orchestrator",
+      "reviewer": "",
+      "output": "intents/<date>-<label>/",
+      "always": 1
+     },
+     {
+      "num": "0.2",
+      "name": "Workspace detection",
+      "what": "Scans what is already in the project",
+      "lead": "orchestrator",
+      "reviewer": "",
+      "output": "aidlc-state.md",
+      "always": 1
+     },
+     {
+      "num": "0.3",
+      "name": "State initialization",
+      "what": "Writes the state file and the audit trail",
+      "lead": "orchestrator",
+      "reviewer": "",
+      "output": "aidlc-state.md, audit/",
+      "always": 1
+     }
+    ]
+   },
+   "claims": [
+    {
+     "id": "dl-init-1",
+     "text": "All three Initialization stages run inside one deterministic tool call.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "All three stages run inline inside `aidlc-utility intent-create`"
+    },
+    {
+     "id": "dl-init-2",
+     "text": "Initialization stages run without approval gates.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "Initialization stages run **automatically** without approval gates."
+    },
+    {
+     "id": "dl-init-3",
+     "text": "Workspace detection is a rule-based scanner.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "Workspace detection is a rule-based scanner"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-init-p1",
+     "question": "How many approval gates does Initialization have?",
+     "options": [
+      "None",
+      "One",
+      "Three"
+     ],
+     "answer": 0,
+     "hint": "It is all automatic.",
+     "claims": [
+      "dl-init-2"
+     ],
+     "explanation": "Initialization runs automatically, with no approval gates."
+    },
+    {
+     "id": "dl-init-p2",
+     "question": "How does AI-DLC find out what is in your workspace?",
+     "options": [
+      "It asks you a set of questions",
+      "A rule-based scanner looks at the files",
+      "An architect agent reviews the code"
+     ],
+     "answer": 1,
+     "hint": "No model is involved yet.",
+     "claims": [
+      "dl-init-3"
+     ],
+     "explanation": "A rule-based scanner looks at file types, config files and package manifests."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What this phase does",
+      [
+       "Initialization prepares the ground for a new piece of work. It creates the record folder for that intent, detects what is already in the workspace and sets up the state file.",
+       "You do nothing here. All three stages run automatically inside one deterministic tool call, with no approval gate and no AI subagent."
+      ]
+     ],
+     [
+      "How it ends",
+      [
+       "The workflow moves straight on. There is no phase check between Initialization and Ideation."
+      ]
+     ]
+    ],
+    "recap": [
+     "Three stages, all automatic",
+     "No approval gates",
+     "It records whether the project already has code"
+    ],
+    "links": {
+     "What this phase does": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    ]
+   }
+  },
+  {
+   "id": "dl-ideation",
+   "title": "Ideation",
+   "goal": "Decide whether the work should go ahead.",
+   "part": 2,
+   "phase": {
+    "n": 2,
+    "stages": [
+     {
+      "num": "1.1",
+      "name": "Intent capture",
+      "what": "Frames what you want to build and who cares",
+      "lead": "product",
+      "reviewer": "product lead",
+      "output": "intent-statement.md",
+      "always": 1
+     },
+     {
+      "num": "1.2",
+      "name": "Market research",
+      "what": "For market positioning or build or buy",
+      "lead": "product",
+      "reviewer": "",
+      "output": "competitive-analysis.md",
+      "always": 0
+     },
+     {
+      "num": "1.3",
+      "name": "Feasibility",
+      "what": "For constraints, regulation or technical doubt",
+      "lead": "architect",
+      "reviewer": "",
+      "output": "feasibility-assessment.md",
+      "always": 0
+     },
+     {
+      "num": "1.4",
+      "name": "Scope definition",
+      "what": "Sets the boundary and a prioritised backlog",
+      "lead": "product",
+      "reviewer": "",
+      "output": "scope-document.md",
+      "always": 1
+     },
+     {
+      "num": "1.5",
+      "name": "Team formation",
+      "what": "When team make-up or capacity matters",
+      "lead": "delivery",
+      "reviewer": "",
+      "output": "team-assessment.md",
+      "always": 0
+     },
+     {
+      "num": "1.6",
+      "name": "Rough mockups",
+      "what": "When the work has a user interface",
+      "lead": "design",
+      "reviewer": "product lead",
+      "output": "wireframes.md",
+      "always": 0
+     },
+     {
+      "num": "1.7",
+      "name": "Approval and handoff",
+      "what": "Gathers everything into a brief for approval",
+      "lead": "delivery",
+      "reviewer": "",
+      "output": "initiative-brief.md",
+      "always": 1
+     }
+    ]
+   },
+   "claims": [
+    {
+     "id": "dl-ideation-1",
+     "text": "Ideation validates the initiative and secures approval to proceed.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "Validate the initiative — capture intent, assess feasibility, define scope, form the team, and secure approval to proceed."
+    },
+    {
+     "id": "dl-ideation-2",
+     "text": "The poc scope runs Intent Capture only.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "`poc` runs Intent Capture only"
+    },
+    {
+     "id": "dl-ideation-3",
+     "text": "The enterprise and feature scopes run all seven Ideation stages.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "`enterprise` and `feature` run all seven stages"
+    },
+    {
+     "id": "dl-ideation-4",
+     "text": "Scopes other than enterprise, feature, mvp and poc skip Ideation.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "every other plan skips Ideation"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-ideation-p1",
+     "question": "Which Ideation stages does the poc scope run?",
+     "options": [
+      "All seven",
+      "Intent capture only",
+      "None"
+     ],
+     "answer": 1,
+     "hint": "A proof of concept keeps it short.",
+     "claims": [
+      "dl-ideation-2"
+     ],
+     "explanation": "poc runs Intent capture only."
+    },
+    {
+     "id": "dl-ideation-p2",
+     "question": "What is Ideation for?",
+     "options": [
+      "Writing the code",
+      "Deciding whether the work should go ahead",
+      "Setting up monitoring"
+     ],
+     "answer": 1,
+     "hint": "It comes before requirements.",
+     "claims": [
+      "dl-ideation-1"
+     ],
+     "explanation": "It validates the initiative and secures approval to proceed."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The question it answers",
+      [
+       "Should we build this? Ideation captures the intent, checks it is feasible, defines the scope, forms the team and gets approval to proceed."
+      ]
+     ],
+     [
+      "Which scopes run it",
+      [
+       "Not every piece of work comes through here:",
+       "- enterprise and feature run all seven stages",
+       "- mvp runs Intent capture, Feasibility, Scope definition and Rough mockups",
+       "- poc runs Intent capture only",
+       "- every other scope skips Ideation"
+      ]
+     ],
+     [
+      "How it ends",
+      [
+       "In enterprise and feature, Approval and handoff compiles the results into an initiative brief. A phase check then verifies the links before Inception starts."
+      ]
+     ]
+    ],
+    "recap": [
+     "Should we build it?",
+     "Intent capture, scope and handoff always run when the phase runs in full",
+     "Many scopes skip it"
+    ],
+    "links": {
+     "The question it answers": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    ]
+   }
+  },
+  {
+   "id": "dl-inception",
+   "title": "Inception",
+   "goal": "Follow the work from intent to a delivery plan.",
+   "part": 2,
+   "phase": {
+    "n": 3,
+    "stages": [
+     {
+      "num": "2.1",
+      "name": "Reverse engineering",
+      "what": "Only for existing code",
+      "lead": "developer",
+      "reviewer": "",
+      "output": "architecture.md",
+      "always": 0
+     },
+     {
+      "num": "2.2",
+      "name": "Practices discovery",
+      "what": "How your team works, tests and deploys",
+      "lead": "pipeline and deploy",
+      "reviewer": "",
+      "output": "team-practices.md",
+      "always": 0
+     },
+     {
+      "num": "2.3",
+      "name": "Requirements analysis",
+      "what": "Turns the intent into requirements",
+      "lead": "product",
+      "reviewer": "product lead",
+      "output": "requirements.md",
+      "always": 1
+     },
+     {
+      "num": "2.4",
+      "name": "User stories",
+      "what": "For user-facing features",
+      "lead": "product",
+      "reviewer": "product lead",
+      "output": "stories.md",
+      "always": 0
+     },
+     {
+      "num": "2.5",
+      "name": "Refined mockups",
+      "what": "When there is a user interface",
+      "lead": "design",
+      "reviewer": "product lead",
+      "output": "mockups.md",
+      "always": 0
+     },
+     {
+      "num": "2.6",
+      "name": "Domain design",
+      "what": "When new components are needed",
+      "lead": "architect",
+      "reviewer": "architecture",
+      "output": "components.md",
+      "always": 0
+     },
+     {
+      "num": "2.7",
+      "name": "Units generation",
+      "what": "Splits the work into units",
+      "lead": "architect",
+      "reviewer": "architecture",
+      "output": "unit-of-work.md",
+      "always": 1
+     },
+     {
+      "num": "2.8",
+      "name": "Contract design",
+      "what": "Agrees how units and APIs connect",
+      "lead": "architect",
+      "reviewer": "architecture",
+      "output": "contract-summary.md",
+      "always": 0
+     },
+     {
+      "num": "2.9",
+      "name": "Delivery planning",
+      "what": "Orders the delivery slices",
+      "lead": "delivery",
+      "reviewer": "",
+      "output": "bolt-plan.md",
+      "always": 1
+     }
+    ]
+   },
+   "claims": [
+    {
+     "id": "dl-inception-1",
+     "text": "Inception elaborates requirements, designs architecture, splits units and plans delivery.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "Elaborate the requirements — analyze the codebase, elicit requirements, design architecture, decompose into units of work, and plan delivery."
+    },
+    {
+     "id": "dl-inception-2",
+     "text": "Stage 2.1 only runs for existing (brownfield) projects.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "It only executes for brownfield projects."
+    },
+    {
+     "id": "dl-inception-3",
+     "text": "Supporting agents take part only when collaborators are on.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "Supporting agents take part when collaborators are on"
+    },
+    {
+     "id": "dl-inception-4",
+     "text": "User Stories runs as a mob.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "Stage 2.4 runs as a **mob**"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-inception-p1",
+     "question": "When does Reverse engineering run?",
+     "options": [
+      "On every project",
+      "Only on existing code",
+      "Only for enterprise"
+     ],
+     "answer": 1,
+     "hint": "Think brownfield.",
+     "claims": [
+      "dl-inception-2"
+     ],
+     "explanation": "It only runs for brownfield projects."
+    },
+    {
+     "id": "dl-inception-p2",
+     "question": "When do supporting agents take part?",
+     "options": [
+      "Always",
+      "When the collaborators setting is on",
+      "Never"
+     ],
+     "answer": 1,
+     "hint": "It is a setting.",
+     "claims": [
+      "dl-inception-3"
+     ],
+     "explanation": "They take part when collaborators are on; otherwise the lead works alone."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The question it answers",
+      [
+       "What exactly are we building, and why? Inception looks at any existing code, gathers requirements, designs the architecture, splits the work into units and plans delivery."
+      ]
+     ],
+     [
+      "Who does the work",
+      [
+       "Each stage has a lead agent. Supporting agents join only when the collaborators setting is on; it is on by default for enterprise only. Where a stage names a reviewer, that agent reviews the work before you approve it, unless reviews are off, as they are in the express scope.",
+       "With collaborators on, three stages run in a special way:",
+       "- Reverse engineering: a developer agent scans the code, then an architect agent writes it up",
+       "- Practices discovery: the lead drafts and other agents inspect it independently",
+       "- User stories: several agents contribute at the same time"
+      ]
+     ],
+     [
+      "How it ends",
+      [
+       "Delivery planning produces the Bolt plan, the order of the delivery slices. A phase check then verifies that requirements and stories are linked before Construction starts."
+      ]
+     ]
+    ],
+    "recap": [
+     "What to build and why",
+     "Requirements always run; units and delivery planning run in the fuller scopes",
+     "Reverse engineering only for existing code"
+    ],
+    "links": {
+     "The question it answers": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    ]
    }
   },
   {
    "id": "dl-build",
-   "title": "Construction: units, walks and failures",
+   "title": "Construction",
    "goal": "Predict how Construction repeats stages, when it stops, and what still needs you.",
    "claims": [
     {
@@ -628,6 +1107,12 @@
    "lesson": {
     "sections": [
      [
+      "The question it answers",
+      [
+       "How is it built? Construction designs, codes and tests the work. Stages 3.1 to 3.5 repeat for each unit; Build and test and the CI pipeline run once, after all units."
+      ]
+     ],
+     [
       "Units and walk order",
       [
        "Construction builds the solution in reviewable slices called Units of work, repeating its design and code stages for each one. The order in which it does so is called the walk.",
@@ -671,173 +1156,233 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/glossary.md"
     ]
-   }
+   },
+   "phase": {
+    "n": 4,
+    "stages": [
+     {
+      "num": "3.1",
+      "name": "Functional design",
+      "what": "New data models or business rules",
+      "lead": "architect",
+      "reviewer": "architecture",
+      "output": "functional-spec.md",
+      "always": 0
+     },
+     {
+      "num": "3.2",
+      "name": "NFR requirements",
+      "what": "Performance, security, scale and reliability needs",
+      "lead": "architect",
+      "reviewer": "architecture",
+      "output": "performance-requirements.md",
+      "always": 0
+     },
+     {
+      "num": "3.3",
+      "name": "NFR design",
+      "what": "How those needs will be met",
+      "lead": "architect",
+      "reviewer": "architecture",
+      "output": "security-design.md",
+      "always": 0
+     },
+     {
+      "num": "3.4",
+      "name": "Infrastructure design",
+      "what": "Maps the design to cloud resources",
+      "lead": "AWS platform",
+      "reviewer": "architecture",
+      "output": "infrastructure-specification.md",
+      "always": 0
+     },
+     {
+      "num": "3.5",
+      "name": "Code generation",
+      "what": "Writes the code, for every unit",
+      "lead": "developer",
+      "reviewer": "architecture",
+      "output": "code-summary.md",
+      "always": 1
+     },
+     {
+      "num": "3.6",
+      "name": "Build and test",
+      "what": "Once, after all units",
+      "lead": "quality",
+      "reviewer": "",
+      "output": "test-results.md",
+      "always": 1
+     },
+     {
+      "num": "3.7",
+      "name": "CI pipeline",
+      "what": "When a pipeline is new or must change",
+      "lead": "pipeline and deploy",
+      "reviewer": "",
+      "output": "ci-config.md",
+      "always": 0
+     }
+    ]
+   },
+   "part": 2
   },
   {
-   "id": "dl-swarm",
-   "title": "Parallel Unit batches (swarm)",
-   "goal": "Know when Units can build in parallel and what judges success.",
+   "id": "dl-operation",
+   "title": "Operation",
+   "goal": "Deploy, watch and feed the results back.",
+   "part": 2,
+   "phase": {
+    "n": 5,
+    "stages": [
+     {
+      "num": "4.1",
+      "name": "Deployment pipeline",
+      "what": "Sets up delivery and rollback",
+      "lead": "pipeline and deploy",
+      "reviewer": "",
+      "output": "rollback-runbook.md",
+      "always": 0
+     },
+     {
+      "num": "4.2",
+      "name": "Environment provisioning",
+      "what": "Creates and checks the AWS environments",
+      "lead": "AWS platform",
+      "reviewer": "",
+      "output": "environment-inventory.md",
+      "always": 0
+     },
+     {
+      "num": "4.3",
+      "name": "Deployment execution",
+      "what": "Deploys and runs smoke and health checks",
+      "lead": "pipeline and deploy",
+      "reviewer": "",
+      "output": "deployment-log.md",
+      "always": 0
+     },
+     {
+      "num": "4.4",
+      "name": "Observability setup",
+      "what": "Dashboards, alarms and service targets",
+      "lead": "operations",
+      "reviewer": "",
+      "output": "dashboards.md",
+      "always": 0
+     },
+     {
+      "num": "4.5",
+      "name": "Incident response",
+      "what": "Runbooks and who to call",
+      "lead": "operations",
+      "reviewer": "",
+      "output": "incident-plan.md",
+      "always": 0
+     },
+     {
+      "num": "4.6",
+      "name": "Performance validation",
+      "what": "Load tests against the targets",
+      "lead": "quality",
+      "reviewer": "",
+      "output": "test-results.md",
+      "always": 0
+     },
+     {
+      "num": "4.7",
+      "name": "Feedback and optimisation",
+      "what": "Cost, drift and targets, fed back to Ideation",
+      "lead": "operations",
+      "reviewer": "",
+      "output": "slo-report.md",
+      "always": 0
+     }
+    ]
+   },
    "claims": [
     {
-     "id": "dls1",
-     "text": "Parallel batches need a stage-major walk with Construction Execution set to swarm; unit-major stays serial.",
+     "id": "dl-operation-1",
+     "text": "All seven Operation stages are conditional.",
      "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
-     "evidence": "explicitly choose stage-major and Construction Execution: swarm"
+     "evidence": "All 7 stages are **conditional**"
     },
     {
-     "id": "dls2",
-     "text": "Units whose dependencies are done build together in one batch and share one batch checkpoint.",
+     "id": "dl-operation-2",
+     "text": "The classic, mvp and poc scopes run no Operation stages.",
      "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
-     "evidence": "build together in one batch, then share one batch checkpoint"
+     "evidence": "`classic`, `mvp` and `poc` run none of them"
     },
     {
-     "id": "dls3",
-     "text": "Before parallel Units are prepared, approved application source (including an inline skeleton) must be committed and reproducible; the tool never commits it for you.",
+     "id": "dl-operation-3",
+     "text": "Stage 4.7 is the terminal stage.",
      "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
-     "evidence": "be committed and reproducible"
-    },
-    {
-     "id": "dls4",
-     "text": "The parallel surface exists only for scopes where the units-generation stage runs.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "This parallel surface exists only for the scopes where units-generation"
-    },
-    {
-     "id": "dls5",
-     "text": "If the dependency edge block is absent, malformed or cyclic, the Unit dependency graph is left out.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "absent, malformed, or cyclic block omits the node entirely"
-    },
-    {
-     "id": "dls6",
-     "text": "A referee runs the project check: exit code 0 means converged, anything else does not.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "exit 0 means genuinely converged, any other exit means not yet"
-    },
-    {
-     "id": "dls7",
-     "text": "A designated test file can be compared with its git baseline: a changed protected file fails the Unit unless Guard Policy is relaxed or off, when it is only reported in change_notices.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "so a worker cannot quietly weaken"
-    },
-    {
-     "id": "dls8",
-     "text": "Where the Dynamic Workflow driver is requested but unavailable, the conductor falls back and records SWARM_DEGRADED.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "the referee emits SWARM_DEGRADED"
-    },
-    {
-     "id": "dls9",
-     "text": "A failure always halts and goes to a human, whichever driver runs the swarm.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "a failure always halts and"
-    },
-    {
-     "id": "dls10",
-     "text": "The verification command is a single nonblank line of at most 1024 characters.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "evidence": "single line of at most 1024 characters"
+     "evidence": "Stage 4.7 is the **terminal stage**"
     }
    ],
    "questions": [
     {
-     "id": "dl-swarm-q1",
-     "question": "A team runs a swarm to build several Units in parallel. How does the referee decide that a Unit has converged?",
+     "id": "dl-operation-p1",
+     "question": "Which scopes run no Operation stages?",
      "options": [
-      "The worker reports that it has finished",
-      "The reviewer agent returns a READY verdict",
-      "The project check command exits with code 0"
+      "classic, mvp and poc",
+      "enterprise only",
+      "All of them run every stage"
      ],
-     "answer": 2,
-     "hint": "Think about what can be verified without trusting the worker.",
+     "answer": 0,
+     "hint": "The lighter scopes.",
      "claims": [
-      "dls6"
+      "dl-operation-2"
      ],
-     "explanation": "The referee runs the project check command, and only exit code 0 counts as converged."
+     "explanation": "classic, mvp and poc run none of them."
     },
     {
-     "id": "dl-swarm-q2",
-     "question": "A team expects independent Units to build in parallel during a unit-major walk, but they build serially. What should the team change?",
+     "id": "dl-operation-p2",
+     "question": "What happens when you approve Feedback and optimisation?",
      "options": [
-      "Set the verification command to one line",
-      "Use a stage-major walk with swarm execution",
-      "Set AIDLC_USE_SWARM to 1 and stay unit-major"
+      "The workflow is complete",
+      "Construction starts again",
+      "A new team is formed"
      ],
-     "answer": 1,
-     "hint": "Look at which walk order permits parallel batches.",
+     "answer": 0,
+     "hint": "It is the last stage.",
      "claims": [
-      "dls1"
+      "dl-operation-3"
      ],
-     "explanation": "Parallel batches need a stage-major walk with Construction Execution set to swarm. A unit-major walk always stays serial."
-    },
-    {
-     "id": "dl-swarm-q3",
-     "question": "Guard Policy is off and a swarm worker changes the protected test file. What is the result of the git baseline comparison?",
-     "options": [
-      "The Unit fails and the run halts",
-      "The worker is blocked from writing the file",
-      "The change is only reported in change_notices"
-     ],
-     "answer": 2,
-     "hint": "Consider how a relaxed or off policy treats this check.",
-     "claims": [
-      "dls7"
-     ],
-     "explanation": "Under a relaxed or off Guard Policy, a changed protected file is only reported in change_notices and does not fail the Unit."
+     "explanation": "It is the terminal stage."
     }
    ],
    "lesson": {
     "sections": [
      [
-      "What a swarm is",
+      "The question it answers",
       [
-       "A swarm builds several Units of work at the same time during Construction. Units whose dependencies are complete run together as one batch and share one batch checkpoint.",
-       "It needs a stage-major walk with Construction Execution set to swarm; a unit-major walk stays serial. It is available only where the units-generation stage runs, which means the enterprise, feature, mvp, classic and workshop scopes."
+       "How does it run in production? Operation sets up the deployment pipeline, provisions environments, deploys, adds monitoring and incident runbooks, tests performance and closes the feedback loop."
       ]
      ],
      [
-      "Preconditions",
+      "When it runs",
       [
-       "The units-generation stage writes a block listing each Unit and what it depends on. If that block is missing, malformed or contains a cycle, the dependency graph is left out and there is nothing to run in parallel.",
-       "Every Unit needs a plan that a person has approved. The approved application source, including a skeleton built earlier in line, must also be committed and reproducible before parallel Units are prepared. AI-DLC never commits it for you."
+       "All seven stages are conditional. The classic, mvp and poc scopes run none of them."
       ]
      ],
      [
-      "What decides success",
+      "How it ends",
       [
-       "A worker's own claim that it has finished is not accepted. A referee tool runs your project's check command: exit code 0 means the Unit has converged, and any other code means it has not. The verification command is a single non-blank line of no more than 1024 characters.",
-       "The referee can also compare a designated test file with its git baseline, so that a worker cannot weaken the test to make it pass. A changed protected file fails the Unit. Under a relaxed or off Guard Policy, the change is only reported in change_notices."
-      ]
-     ],
-     [
-      "Drivers and failures",
-      [
-       "By default, the conductor starts one parallel subagent task per Unit. Setting AIDLC_USE_SWARM to 1 requests the Dynamic Workflow driver instead. If that tool is unavailable, the conductor falls back to the default and SWARM_DEGRADED is recorded.",
-       "Both drivers use the same project check. With either, a failure halts the run and returns to a person, even in autonomous mode."
-      ]
-     ],
-     [
-      "Other work that can run in parallel",
-      [
-       "Besides Units in Construction, two other things can overlap. In Per-Unit design passes on a stage-major walk, several Units can be designed side by side, even when one depends on another for implementation; their questions are asked first, one Unit after another. For People, in team mode (Unit Ownership: team), each person claims a Unit and builds it in their own checkout at the same time; a claim is refused until its dependencies and any required walking skeleton are complete."
+       "Feedback and optimisation is the last stage. Approving it completes the workflow, and what it learned can start a new intent in Ideation."
       ]
      ]
     ],
     "recap": [
-     "Stage-major plus swarm builds ready Units in parallel",
-     "Your check command decides: exit 0 means converged",
-     "Any failure halts the swarm and goes to a person"
+     "Deploy and run",
+     "Every stage is conditional",
+     "classic, mvp and poc skip the whole phase"
     ],
     "links": {
-     "What a swarm is": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "Preconditions": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "What decides success": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "Drivers and failures": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
-     "Other work that can run in parallel": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+     "The question it answers": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
     },
     "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md"
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
     ]
    }
   },
@@ -1024,162 +1569,8 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md"
     ]
-   }
-  },
-  {
-   "id": "dl-compose",
-   "title": "Tailoring a plan with the composer",
-   "goal": "Know how a custom stage plan is proposed and applied.",
-   "claims": [
-    {
-     "id": "dlm1",
-     "text": "/aidlc compose asks the composer to propose a tailored plan of stages to execute or skip.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
-     "evidence": "propose a tailored EXECUTE/SKIP plan for the task"
-    },
-    {
-     "id": "dlm2",
-     "text": "The composer estimates intent ambiguity, structural uncertainty, verification entropy, risk and unresolved assumptions.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "evidence": "estimates five implementation-entropy components"
-    },
-    {
-     "id": "dlm3",
-     "text": "It aims for the least sufficient set of stages that still produces every artifact the outcome needs.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "evidence": "the least sufficient EXECUTE/SKIP grid"
-    },
-    {
-     "id": "dlm4",
-     "text": "Nothing starts before you answer the proposal.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "evidence": "nothing starts before you answer"
-    },
-    {
-     "id": "dlm5",
-     "text": "--report composes a plan from a scan report, turning findings into a compact fix-and-ship run.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
-     "evidence": "triage findings into a compact fix-and-ship run"
-    },
-    {
-     "id": "dlm6",
-     "text": "Mid-workflow, compose can reshape only the pending stages.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "evidence": "proposes re-shaping the PENDING stages of the running workflow"
-    },
-    {
-     "id": "dlm7",
-     "text": "CodeKB, an external MCP server for structural code analysis, is optional and not shipped.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "evidence": "AI-DLC does not ship or require it"
-    },
-    {
-     "id": "dlm8",
-     "text": "A plan you save as a scope is yours and is stored with your work, unlike stock scopes that are regenerated on each build.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "evidence": "A scope you save from a composed plan is yours"
-    }
-   ],
-   "questions": [
-    {
-     "id": "dl-compose-q1",
-     "question": "The composer has proposed a custom stage plan for a task. What must happen before the workflow starts?",
-     "options": [
-      "A reviewer agent returns a READY verdict",
-      "The user explicitly approves the proposal",
-      "The plan is first saved as a reusable scope"
-     ],
-     "answer": 1,
-     "hint": "Think about who has the final say on the proposal.",
-     "claims": [
-      "dlm4"
-     ],
-     "explanation": "No workflow starts until you explicitly approve the composer's proposal."
-    },
-    {
-     "id": "dl-compose-q2",
-     "question": "Halfway through a workflow, a developer asks the composer to reshape the plan. Which stages can it change?",
-     "options": [
-      "Only the pending stages",
-      "Only the completed stages",
-      "Any stage, including the one in progress"
-     ],
-     "answer": 0,
-     "hint": "Consider which work has not yet started.",
-     "claims": [
-      "dlm6"
-     ],
-     "explanation": "Mid-workflow, compose can reshape only pending stages. Completed and in-progress stages are frozen."
-    },
-    {
-     "id": "dl-compose-q3",
-     "question": "A team has a scan report and wants a compact plan that fixes the findings and ships. Which option should it pass to /aidlc compose?",
-     "options": [
-      "--single",
-      "--report",
-      "--resume"
-     ],
-     "answer": 1,
-     "hint": "The option takes the path of the file that holds the findings.",
-     "claims": [
-      "dlm5"
-     ],
-     "explanation": "/aidlc compose --report builds a compact fix-and-ship plan from the findings in a scan report."
-    }
-   ],
-   "lesson": {
-    "sections": [
-     [
-      "What the composer does",
-      [
-       "The composer is an agent that builds a stage plan to fit one task when a ready-made scope does not. You can ask for it with /aidlc compose followed by the task, and AI-DLC also offers it when no stock plan fits.",
-       "It estimates five things: how ambiguous the intent is, how uncertain the codebase structure is, how hard the result is to verify, the risk, and the assumptions still unresolved. It then proposes the smallest set of stages to execute that still produces every artifact the outcome depends on."
-      ]
-     ],
-     [
-      "The proposal",
-      [
-       "You see a short description of the change, the suggested steps and the plan's name, stage count and approval questions, with settings you can alter. You approve, edit or reject it. No files are written and no workflow starts until you approve explicitly.",
-       "A custom plan applies to that piece of work. It is kept for reuse only if you save it as a scope. A saved scope is stored with your work under aidlc/scopes, whereas stock scopes are regenerated on each build."
-      ]
-     ],
-     [
-      "Reports and changes mid-workflow",
-      [
-       "/aidlc compose --report <path> builds a plan from a scan report, turning its findings into a compact run that fixes and ships.",
-       "During a workflow, compose can reshape only the pending stages. Completed and in-progress stages are frozen, as is the first Construction stage due to execute."
-      ]
-     ],
-     [
-      "Optional code analysis",
-      [
-       "CodeKB is an external MCP server that provides pre-computed structural analysis of a codebase, such as call graphs. It is optional and not shipped with AI-DLC. Without it, the composer relies on a bounded scan of the workspace. It is different from the codekb folder in your space, where Reverse Engineering writes its artifacts."
-      ]
-     ],
-     [
-      "Forcing a custom plan",
-      [
-       "/aidlc compose \"<task>\" forces the composer to propose a tailored EXECUTE/SKIP plan. /aidlc --new-scope '<task>' forces it to synthesise a custom plan even when a stock scope matches. With /aidlc [description] the agent proposes a plan and offers to compose one when none fits."
-      ]
-     ]
-    ],
-    "recap": [
-     "The composer proposes the smallest sufficient stage plan",
-     "Nothing starts until you approve the proposal",
-     "Mid-workflow it can reshape only pending stages"
-    ],
-    "links": {
-     "What the composer does": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "The proposal": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "Reports and changes mid-workflow": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "Optional code analysis": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
-     "Forcing a custom plan": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
-    },
-    "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
-    ]
-   }
+   },
+   "part": 3
   },
   {
    "id": "dl-agents",
@@ -1349,7 +1740,8 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/00-introduction.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
     ]
-   }
+   },
+   "part": 3
   },
   {
    "id": "dl-gates",
@@ -1503,322 +1895,162 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/07-interaction-modes.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
     ]
-   }
+   },
+   "part": 3
   },
   {
-   "id": "dl-spaces",
-   "title": "Spaces and intents",
-   "goal": "Organise many pieces of work and know what is shared.",
+   "id": "dl-sensors",
+   "title": "Sensors",
+   "goal": "Tell advisory checks from blocking ones.",
    "claims": [
     {
-     "id": "dlx1",
-     "text": "An intent is one piece of work, one run of the lifecycle.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "an intent is one piece of work"
+     "id": "dln1",
+     "text": "A sensor is a deterministic check on stage output, firing on matching writes or once at the gate.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "A sensor is a deterministic check"
     },
     {
-     "id": "dlx2",
-     "text": "A space is one team's world of intents, knowledge and practices; most people use the one called default.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "a space is one team's world of intents, knowledge, and practices"
+     "id": "dln2",
+     "text": "fire_on write, the default, runs after a Write or Edit during authoring.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "runs each matching sensor after a Write or Edit"
     },
     {
-     "id": "dlx3",
-     "text": "The aidlc/ tree is committed to git, but the active-space and active-intent cursors are per-user and ignored.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "They are per-user (gitignored)"
+     "id": "dln3",
+     "text": "fire_on gate runs once per deliverable just before the gate.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "runs once per deliverable"
     },
     {
-     "id": "dlx4",
-     "text": "You need no special command to create an intent: describe the work and, after you confirm the proposed plan, AI-DLC creates it. With work already active, it asks before adding a second intent.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "Once you confirm the plan, AI-DLC creates the intent"
+     "id": "dln4",
+     "text": "Advisory findings are recorded and the gate still opens.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "advisory outcomes are recorded and the gate still opens"
     },
     {
-     "id": "dlx5",
-     "text": "When unrelated work comes up mid-intent, choices include treating it as part of the active work, separate new work, or a reshape.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "Separate new piece of work"
+     "id": "dln5",
+     "text": "A blocking binding needs a verified pass at the gate.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "A blocking binding requires a verified pass"
     },
     {
-     "id": "dlx6",
-     "text": "Archiving retires work without deleting its record or audit trail, and unarchive brings it back.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "Archiving never deletes anything"
+     "id": "dln6",
+     "text": "Blocking is enforced only for gate sensors; a write-fired sensor marked blocking stays advisory.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "A write-fired sensor may declare blocking, but its result remains advisory"
     },
     {
-     "id": "dlx7",
-     "text": "intent delete removes archived work and reports whether git can restore it.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
-     "evidence": "Delete archived work: its files and its place in your list go"
+     "id": "dln7",
+     "text": "Overriding a blocking failure is forbidden in autonomous mode.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "is forbidden in autonomous mode"
     },
     {
-     "id": "dlx8",
-     "text": "space-create starts from the default space's org rules with empty team and project practices.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
-     "evidence": "starts from the default space's org rules and empty team and project practices"
+     "id": "dln8",
+     "text": "Six sensor manifests ship, and a stage binds sensors by listing them in its own frontmatter.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "evidence": "Six manifests ship under .claude/sensors/"
     },
     {
-     "id": "dlx9",
-     "text": "Code knowledge (codekb) is committed per repository within a space.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "evidence": "CODE KNOWLEDGE — what each repo is (committed, per-repo)"
+     "id": "dln9",
+     "text": "--sensors off skips sensor runs and their gate checks for the work.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md",
+     "evidence": "Sensor runs and their gate checks"
     }
    ],
    "questions": [
     {
-     "id": "dl-spaces-q1",
-     "question": "In AI-DLC, which term describes a single task run through the lifecycle, with its own state and audit trail?",
+     "id": "dl-sensors-q1",
+     "question": "A team marks a sensor that fires on write as blocking. How does AI-DLC treat its findings in this release?",
      "options": [
-      "Space",
-      "Intent",
-      "Unit"
-     ],
-     "answer": 1,
-     "hint": "A team's space can collect many of these.",
-     "claims": [
-      "dlx1"
-     ],
-     "explanation": "An intent is one piece of work, meaning one run of the lifecycle."
-    },
-    {
-     "id": "dl-spaces-q2",
-     "question": "A team wants to retire a piece of work but keep its record and audit trail for later. Which command should it use?",
-     "options": [
-      "/aidlc intent delete",
-      "/aidlc intent archive",
-      "/aidlc park"
-     ],
-     "answer": 1,
-     "hint": "The command has a matching one that restores the work.",
-     "claims": [
-      "dlx6"
-     ],
-     "explanation": "Archiving retires work without deleting its record or audit trail, and unarchive restores it."
-    },
-    {
-     "id": "dl-spaces-q3",
-     "question": "Two teammates work on different intents in one repository. Why do their active-intent selections not conflict?",
-     "options": [
-      "The intents are stored outside the repository",
-      "The engine merges the cursors on each commit",
-      "The cursors are personal and ignored by git"
+      "They stop every later write",
+      "They stop the next approval gate",
+      "They remain advisory"
      ],
      "answer": 2,
-     "hint": "Consider which parts of the aidlc/ folder are committed.",
+     "hint": "Blocking applies to only one firing point.",
      "claims": [
-      "dlx3"
+      "dln6"
      ],
-     "explanation": "The aidlc/ tree is committed, but the active-space and active-intent cursors are per-user and ignored by git."
+     "explanation": "Blocking is enforced only for gate sensors, so a write sensor marked blocking stays advisory."
+    },
+    {
+     "id": "dl-sensors-q2",
+     "question": "A blocking gate sensor fails during an autonomous run. Can autonomous mode override the failure?",
+     "options": [
+      "Yes, and the override is logged",
+      "Yes, if Guard Policy is off",
+      "No, autonomous mode cannot override it"
+     ],
+     "answer": 2,
+     "hint": "Consider whether a person is needed for this decision.",
+     "claims": [
+      "dln7"
+     ],
+     "explanation": "Overriding a blocking sensor failure is forbidden in autonomous mode."
+    },
+    {
+     "id": "dl-sensors-q3",
+     "question": "A sensor with an advisory binding reports findings at a stage gate. What happens to the gate?",
+     "options": [
+      "It stays closed until they are fixed",
+      "It opens, and the findings are recorded",
+      "It stays closed until someone overrides"
+     ],
+     "answer": 1,
+     "hint": "Compare advisory bindings with blocking ones.",
+     "claims": [
+      "dln4"
+     ],
+     "explanation": "Advisory findings are recorded, but they do not stop the gate from opening."
     }
    ],
    "lesson": {
     "sections": [
      [
-      "Intents and spaces",
+      "What a sensor is",
       [
-       "Each separate task you run through the lifecycle is called an intent, and it keeps its own state, audit trail and artifacts. A space is one team's collection of intents, knowledge and practices. Most people use only the space called default.",
-       "Everything lives in an aidlc/ folder that is committed to git. The cursors that record your active space and active intent are personal and ignored by git, so teammates can work on different intents at once. Code knowledge (codekb) is committed per repository within a space.",
-       "Each intent has a status in the space's registry: in-flight from creation, complete once the last gate in its scope closes, or archived."
+       "A sensor is a deterministic check, written as code, on the output of a stage. Where a rule tells the agent what to do, a sensor verifies what was actually produced, for example that required headings are present or that code passes a type check.",
+       "A sensor fires at one of two points. With fire_on set to write, the default, it runs after a Write or Edit during authoring. With gate, it runs once per deliverable just before the approval gate.",
+       "Each run is recorded in the audit trail as fired, then passed, failed or unable to run. A failure links to a detail file that names the gap."
       ]
      ],
      [
-      "Creating an intent",
+      "Advisory and blocking",
       [
-       "No special command is needed. Describe the work, confirm the proposed plan, and AI-DLC creates the intent. If work is already active and your request looks unrelated, it asks first. You can treat the request as part of the active work, set it up as separate work, or reshape the remaining plan.",
-       "/aidlc intent lists the intents in a space, and adding a name switches to that one. It resumes where it stopped."
+       "Advisory findings are recorded and the gate still opens. A blocking binding needs a verified pass: findings, unavailable tools, errors and timeouts all stop the gate. You can fix the problem or choose to override it, and the override is logged. Autonomous mode cannot override.",
+       "Blocking is enforced only for gate sensors. A write sensor marked blocking stays advisory in this release. Guard Policy never softens a blocking check."
       ]
      ],
      [
-      "Archiving and deleting",
+      "Shipped sensors",
       [
-       "/aidlc intent archive <name> retires work without deleting its record, audit trail or Bolt worktrees, and unarchive restores it. /aidlc intent delete <name> removes archived work that you no longer want and reports whether git can still bring it back."
+       "Six sensors ship, all advisory: claim-sources, required-sections, upstream-coverage, traceability, linter and type-check. A stage chooses its sensors by listing them in its own frontmatter; a sensor file alone does nothing. --sensors off turns sensor runs and their gate checks off for a piece of work."
       ]
      ],
      [
-      "New spaces",
+      "Adding your own",
       [
-       "A space made with space-create starts with a copy of the default space's org.md, the framework's phase rules and empty team and project practice files. Its knowledge and codekb folders are empty too. Later changes to the default org.md do not reach the new space."
-      ]
-     ],
-     [
-      "What is shared and what is not",
-      [
-       "Within a space, intents share rules, learnings, documents and code knowledge. Between spaces, rules (org.md, team.md, project.md and phases/) do not flow, apart from a one-time copy of the default space's org.md and the framework's phase rules into a new space. Learnings you keep, your documents and code knowledge are not shared between spaces. Saved scopes (aidlc/scopes/), agents you add, the repo list (repos.json), model and flag policy and Kiro CLI's Workflows switch are shared across spaces, whereas output-format overrides (memory/templates/) are per space. Between separate projects nothing is shared automatically, apart from settings held on the machine or in the tool and the active release."
+       "Write a manifest file whose name starts with aidlc-, then add its id to each stage that should run it. Binding takes effect at the next compile. The learning loop can also install a sensor when you confirm a proposal at a gate."
       ]
      ]
     ],
     "recap": [
-     "An intent is one piece of work; a space belongs to one team",
-     "AI-DLC asks before adding a second intent",
-     "Archive keeps the record; delete removes archived work"
+     "Sensors check output; rules guide the agent",
+     "Only gate sensors can block",
+     "A stage must list a sensor before it runs"
     ],
     "links": {
-     "Intents and spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "Creating an intent": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "Archiving and deleting": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "New spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "What is shared and what is not": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md"
+     "What a sensor is": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "Advisory and blocking": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "Shipped sensors": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md"
     },
     "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md"
     ]
-   }
-  },
-  {
-   "id": "dl-know",
-   "title": "Knowledge and DocumentKB",
-   "goal": "Put team standards and documents where agents can use them.",
-   "claims": [
-    {
-     "id": "dlk1",
-     "text": "Knowledge has two tiers: methodology knowledge shipped with the framework and team standards you manage.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "two-tier knowledge system"
-    },
-    {
-     "id": "dlk2",
-     "text": "Shipped knowledge and agent files are overwritten on every upgrade.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "they are overwritten on every upgrade"
-    },
-    {
-     "id": "dlk3",
-     "text": "Team knowledge belongs to one space and is empty at bootstrap.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "# empty at bootstrap; create the subdirs you need"
-    },
-    {
-     "id": "dlk4",
-     "text": "A team aidlc-shared folder is loaded by every agent; per-agent folders load when that agent is active.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "if present, loaded by every agent"
-    },
-    {
-     "id": "dlk5",
-     "text": "Load order is rules, then shipped knowledge, then team knowledge, shared before agent-specific in each tier.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "The resolved rule chain loads first"
-    },
-    {
-     "id": "dlk6",
-     "text": "DocumentKB indexes team documents such as PDF, Word, Excel and HTML files with /aidlc knowledge onboard.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "/aidlc knowledge onboard [path ...]"
-    },
-    {
-     "id": "dlk7",
-     "text": "The derived index and extracted text live in knowledge/documentkb/ and are owned by AI-DLC.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "Derived index, metadata, and extracted text"
-    },
-    {
-     "id": "dlk8",
-     "text": "Use knowledge sync after documents are added, edited, moved or deleted.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "Use sync after files are added, edited, moved, or deleted"
-    },
-    {
-     "id": "dlk9",
-     "text": "PDFs are read with pdftotext where installed, or with a built-in reader.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "evidence": "with its own reader where it is not"
-    }
-   ],
-   "questions": [
-    {
-     "id": "dl-know-q1",
-     "question": "A company wants all AI-DLC agents in one space to follow its coding standard after future upgrades. Where should the file go?",
-     "options": [
-      "The shipped methodology knowledge folder",
-      "The space's knowledge/aidlc-shared folder",
-      "The state file of the active intent"
-     ],
-     "answer": 1,
-     "hint": "Pick the tier that the team owns.",
-     "claims": [
-      "dlk2",
-      "dlk4"
-     ],
-     "explanation": "Every agent loads the aidlc-shared team folder, and upgrades do not overwrite it as they do shipped knowledge."
-    },
-    {
-     "id": "dl-know-q2",
-     "question": "A user edits a document that DocumentKB has already catalogued. What should they do next?",
-     "options": [
-      "Run knowledge sync",
-      "Run doctor --export",
-      "Run plugin sync"
-     ],
-     "answer": 0,
-     "hint": "The index must be brought up to date with the originals.",
-     "claims": [
-      "dlk8"
-     ],
-     "explanation": "Knowledge sync updates the catalogue after documents are added, edited, moved or deleted."
-    },
-    {
-     "id": "dl-know-q3",
-     "question": "A project contains a knowledge/documentkb/ folder with an index and extracted text. Who owns and maintains this content?",
-     "options": [
-      "The user, who edits it by hand",
-      "AI-DLC, which derives it from the originals",
-      "The reviewer agent, which approves it"
-     ],
-     "answer": 1,
-     "hint": "Originals and derived data have different owners.",
-     "claims": [
-      "dlk7"
-     ],
-     "explanation": "AI-DLC owns the index and extracted text in knowledge/documentkb/, while the user owns the originals."
-    }
-   ],
-   "lesson": {
-    "sections": [
-     [
-      "Two tiers of knowledge",
-      [
-       "Knowledge is reference material that agents read while they work. Methodology knowledge ships with the framework. Team knowledge holds your own standards, policies and conventions.",
-       "Shipped knowledge and agent files are overwritten on every upgrade, so keep your material in the team tier. It belongs to one space, is shared by all intents in it and is empty at the start."
-      ]
-     ],
-     [
-      "Where to put team standards",
-      [
-       "Use aidlc/spaces/<space>/knowledge/. Files in its aidlc-shared folder are loaded by every agent. Files in a folder named after an agent load only when that agent is active. No configuration change is needed."
-      ]
-     ],
-     [
-      "Loading order",
-      [
-       "Rules always load first. For a dispatched agent, such as a reviewer or a subagent stage, shipped knowledge comes next and then team knowledge, with shared files before agent-specific ones. On inline stages, and for the lead of a mob stage, the agent reads your team knowledge before the shipped methodology. Earlier stage artifacts are added as each stage requires."
-      ]
-     ],
-     [
-      "Documents you already have",
-      [
-       "DocumentKB catalogues existing documents such as PDF, Word, Excel and HTML files. Add them with /aidlc knowledge onboard. You own the originals in knowledge/documents/, while AI-DLC owns the index and extracted text in knowledge/documentkb/. Inception stages read these documents and check their questions against them.",
-       "Run knowledge sync after documents are added, edited, moved or deleted. PDFs are read with pdftotext where it is installed, or with a built-in reader. Neither reads scanned pages, because there is no OCR.",
-       "The agent can also save a short summary and tags for a document. After the original changes and you sync, the old summary is marked invalidated and withheld, while tags remain."
-      ]
-     ]
-    ],
-    "recap": [
-     "Shipped knowledge is overwritten; team knowledge is yours",
-     "aidlc-shared loads for every agent",
-     "Onboard documents, then sync after changes"
-    ],
-    "links": {
-     "Two tiers of knowledge": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "Where to put team standards": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "Loading order": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
-     "Documents you already have": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md"
-    },
-    "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md"
-    ]
-   }
+   },
+   "part": 3
   },
   {
    "id": "dl-rules",
@@ -1985,160 +2217,163 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/09-rules-and-the-learning-loop.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
     ]
-   }
+   },
+   "part": 3
   },
   {
-   "id": "dl-sensors",
-   "title": "Sensors",
-   "goal": "Tell advisory checks from blocking ones.",
+   "id": "dl-know",
+   "title": "Knowledge and DocumentKB",
+   "goal": "Put team standards and documents where agents can use them.",
    "claims": [
     {
-     "id": "dln1",
-     "text": "A sensor is a deterministic check on stage output, firing on matching writes or once at the gate.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "A sensor is a deterministic check"
+     "id": "dlk1",
+     "text": "Knowledge has two tiers: methodology knowledge shipped with the framework and team standards you manage.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "two-tier knowledge system"
     },
     {
-     "id": "dln2",
-     "text": "fire_on write, the default, runs after a Write or Edit during authoring.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "runs each matching sensor after a Write or Edit"
+     "id": "dlk2",
+     "text": "Shipped knowledge and agent files are overwritten on every upgrade.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "they are overwritten on every upgrade"
     },
     {
-     "id": "dln3",
-     "text": "fire_on gate runs once per deliverable just before the gate.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "runs once per deliverable"
+     "id": "dlk3",
+     "text": "Team knowledge belongs to one space and is empty at bootstrap.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "# empty at bootstrap; create the subdirs you need"
     },
     {
-     "id": "dln4",
-     "text": "Advisory findings are recorded and the gate still opens.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "advisory outcomes are recorded and the gate still opens"
+     "id": "dlk4",
+     "text": "A team aidlc-shared folder is loaded by every agent; per-agent folders load when that agent is active.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "if present, loaded by every agent"
     },
     {
-     "id": "dln5",
-     "text": "A blocking binding needs a verified pass at the gate.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "A blocking binding requires a verified pass"
+     "id": "dlk5",
+     "text": "Load order is rules, then shipped knowledge, then team knowledge, shared before agent-specific in each tier.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "The resolved rule chain loads first"
     },
     {
-     "id": "dln6",
-     "text": "Blocking is enforced only for gate sensors; a write-fired sensor marked blocking stays advisory.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "A write-fired sensor may declare blocking, but its result remains advisory"
+     "id": "dlk6",
+     "text": "DocumentKB indexes team documents such as PDF, Word, Excel and HTML files with /aidlc knowledge onboard.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "/aidlc knowledge onboard [path ...]"
     },
     {
-     "id": "dln7",
-     "text": "Overriding a blocking failure is forbidden in autonomous mode.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "is forbidden in autonomous mode"
+     "id": "dlk7",
+     "text": "The derived index and extracted text live in knowledge/documentkb/ and are owned by AI-DLC.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "Derived index, metadata, and extracted text"
     },
     {
-     "id": "dln8",
-     "text": "Six sensor manifests ship, and a stage binds sensors by listing them in its own frontmatter.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "evidence": "Six manifests ship under .claude/sensors/"
+     "id": "dlk8",
+     "text": "Use knowledge sync after documents are added, edited, moved or deleted.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "Use sync after files are added, edited, moved, or deleted"
     },
     {
-     "id": "dln9",
-     "text": "--sensors off skips sensor runs and their gate checks for the work.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md",
-     "evidence": "Sensor runs and their gate checks"
+     "id": "dlk9",
+     "text": "PDFs are read with pdftotext where installed, or with a built-in reader.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "evidence": "with its own reader where it is not"
     }
    ],
    "questions": [
     {
-     "id": "dl-sensors-q1",
-     "question": "A team marks a sensor that fires on write as blocking. How does AI-DLC treat its findings in this release?",
+     "id": "dl-know-q1",
+     "question": "A company wants all AI-DLC agents in one space to follow its coding standard after future upgrades. Where should the file go?",
      "options": [
-      "They stop every later write",
-      "They stop the next approval gate",
-      "They remain advisory"
-     ],
-     "answer": 2,
-     "hint": "Blocking applies to only one firing point.",
-     "claims": [
-      "dln6"
-     ],
-     "explanation": "Blocking is enforced only for gate sensors, so a write sensor marked blocking stays advisory."
-    },
-    {
-     "id": "dl-sensors-q2",
-     "question": "A blocking gate sensor fails during an autonomous run. Can autonomous mode override the failure?",
-     "options": [
-      "Yes, and the override is logged",
-      "Yes, if Guard Policy is off",
-      "No, autonomous mode cannot override it"
-     ],
-     "answer": 2,
-     "hint": "Consider whether a person is needed for this decision.",
-     "claims": [
-      "dln7"
-     ],
-     "explanation": "Overriding a blocking sensor failure is forbidden in autonomous mode."
-    },
-    {
-     "id": "dl-sensors-q3",
-     "question": "A sensor with an advisory binding reports findings at a stage gate. What happens to the gate?",
-     "options": [
-      "It stays closed until they are fixed",
-      "It opens, and the findings are recorded",
-      "It stays closed until someone overrides"
+      "The shipped methodology knowledge folder",
+      "The space's knowledge/aidlc-shared folder",
+      "The state file of the active intent"
      ],
      "answer": 1,
-     "hint": "Compare advisory bindings with blocking ones.",
+     "hint": "Pick the tier that the team owns.",
      "claims": [
-      "dln4"
+      "dlk2",
+      "dlk4"
      ],
-     "explanation": "Advisory findings are recorded, but they do not stop the gate from opening."
+     "explanation": "Every agent loads the aidlc-shared team folder, and upgrades do not overwrite it as they do shipped knowledge."
+    },
+    {
+     "id": "dl-know-q2",
+     "question": "A user edits a document that DocumentKB has already catalogued. What should they do next?",
+     "options": [
+      "Run knowledge sync",
+      "Run doctor --export",
+      "Run plugin sync"
+     ],
+     "answer": 0,
+     "hint": "The index must be brought up to date with the originals.",
+     "claims": [
+      "dlk8"
+     ],
+     "explanation": "Knowledge sync updates the catalogue after documents are added, edited, moved or deleted."
+    },
+    {
+     "id": "dl-know-q3",
+     "question": "A project contains a knowledge/documentkb/ folder with an index and extracted text. Who owns and maintains this content?",
+     "options": [
+      "The user, who edits it by hand",
+      "AI-DLC, which derives it from the originals",
+      "The reviewer agent, which approves it"
+     ],
+     "answer": 1,
+     "hint": "Originals and derived data have different owners.",
+     "claims": [
+      "dlk7"
+     ],
+     "explanation": "AI-DLC owns the index and extracted text in knowledge/documentkb/, while the user owns the originals."
     }
    ],
    "lesson": {
     "sections": [
      [
-      "What a sensor is",
+      "Two tiers of knowledge",
       [
-       "A sensor is a deterministic check, written as code, on the output of a stage. Where a rule tells the agent what to do, a sensor verifies what was actually produced, for example that required headings are present or that code passes a type check.",
-       "A sensor fires at one of two points. With fire_on set to write, the default, it runs after a Write or Edit during authoring. With gate, it runs once per deliverable just before the approval gate.",
-       "Each run is recorded in the audit trail as fired, then passed, failed or unable to run. A failure links to a detail file that names the gap."
+       "Knowledge is reference material that agents read while they work. Methodology knowledge ships with the framework. Team knowledge holds your own standards, policies and conventions.",
+       "Shipped knowledge and agent files are overwritten on every upgrade, so keep your material in the team tier. It belongs to one space, is shared by all intents in it and is empty at the start."
       ]
      ],
      [
-      "Advisory and blocking",
+      "Where to put team standards",
       [
-       "Advisory findings are recorded and the gate still opens. A blocking binding needs a verified pass: findings, unavailable tools, errors and timeouts all stop the gate. You can fix the problem or choose to override it, and the override is logged. Autonomous mode cannot override.",
-       "Blocking is enforced only for gate sensors. A write sensor marked blocking stays advisory in this release. Guard Policy never softens a blocking check."
+       "Use aidlc/spaces/<space>/knowledge/. Files in its aidlc-shared folder are loaded by every agent. Files in a folder named after an agent load only when that agent is active. No configuration change is needed."
       ]
      ],
      [
-      "Shipped sensors",
+      "Loading order",
       [
-       "Six sensors ship, all advisory: claim-sources, required-sections, upstream-coverage, traceability, linter and type-check. A stage chooses its sensors by listing them in its own frontmatter; a sensor file alone does nothing. --sensors off turns sensor runs and their gate checks off for a piece of work."
+       "Rules always load first. For a dispatched agent, such as a reviewer or a subagent stage, shipped knowledge comes next and then team knowledge, with shared files before agent-specific ones. On inline stages, and for the lead of a mob stage, the agent reads your team knowledge before the shipped methodology. Earlier stage artifacts are added as each stage requires."
       ]
      ],
      [
-      "Adding your own",
+      "Documents you already have",
       [
-       "Write a manifest file whose name starts with aidlc-, then add its id to each stage that should run it. Binding takes effect at the next compile. The learning loop can also install a sensor when you confirm a proposal at a gate."
+       "DocumentKB catalogues existing documents such as PDF, Word, Excel and HTML files. Add them with /aidlc knowledge onboard. You own the originals in knowledge/documents/, while AI-DLC owns the index and extracted text in knowledge/documentkb/. Inception stages read these documents and check their questions against them.",
+       "Run knowledge sync after documents are added, edited, moved or deleted. PDFs are read with pdftotext where it is installed, or with a built-in reader. Neither reads scanned pages, because there is no OCR.",
+       "The agent can also save a short summary and tags for a document. After the original changes and you sync, the old summary is marked invalidated and withheld, while tags remain."
       ]
      ]
     ],
     "recap": [
-     "Sensors check output; rules guide the agent",
-     "Only gate sensors can block",
-     "A stage must list a sensor before it runs"
+     "Shipped knowledge is overwritten; team knowledge is yours",
+     "aidlc-shared loads for every agent",
+     "Onboard documents, then sync after changes"
     ],
     "links": {
-     "What a sensor is": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "Advisory and blocking": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "Shipped sensors": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md"
+     "Two tiers of knowledge": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "Where to put team standards": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "Loading order": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md",
+     "Documents you already have": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md"
     },
     "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/06-sensors.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md"
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/08-knowledge.md"
     ]
-   }
+   },
+   "part": 3
   },
   {
    "id": "dl-state",
@@ -2304,331 +2539,177 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/10-state-and-audit.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/14-artifacts-reference.md"
     ]
-   }
+   },
+   "part": 3
   },
   {
-   "id": "dl-session",
-   "title": "Sessions: resume, park and model changes",
-   "goal": "Pick work up again without losing it.",
+   "id": "dl-swarm",
+   "title": "Parallel Unit batches (swarm)",
+   "goal": "Know when Units can build in parallel and what judges success.",
    "claims": [
     {
-     "id": "dle1",
-     "text": "Progress is persisted to disk, so a later session can resume, redo, jump or start fresh.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "persists all progress to disk"
+     "id": "dls1",
+     "text": "Parallel batches need a stage-major walk with Construction Execution set to swarm; unit-major stays serial.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "explicitly choose stage-major and Construction Execution: swarm"
     },
     {
-     "id": "dle2",
-     "text": "Bare /aidlc with an existing state file carries on and re-asks any pending question in the same words.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "AI-DLC asks it again, in the same words"
+     "id": "dls2",
+     "text": "Units whose dependencies are done build together in one batch and share one batch checkpoint.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "build together in one batch, then share one batch checkpoint"
     },
     {
-     "id": "dle3",
-     "text": "/aidlc park pauses the work and /aidlc --resume brings it back.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "/aidlc --resume brings it back"
+     "id": "dls3",
+     "text": "Before parallel Units are prepared, approved application source (including an inline skeleton) must be committed and reproducible; the tool never commits it for you.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "be committed and reproducible"
     },
     {
-     "id": "dle4",
-     "text": "Resuming keeps artifacts, state and audit, but loses the earlier in-memory conversation.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "In-memory conversation context from the prior session"
+     "id": "dls4",
+     "text": "The parallel surface exists only for scopes where the units-generation stage runs.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "This parallel surface exists only for the scopes where units-generation"
     },
     {
-     "id": "dle5",
-     "text": "Interrupted Code Generation picks up at the first unticked step of the plan.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "picks up at the first unticked step"
+     "id": "dls5",
+     "text": "If the dependency edge block is absent, malformed or cyclic, the Unit dependency graph is left out.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "absent, malformed, or cyclic block omits the node entirely"
     },
     {
-     "id": "dle6",
-     "text": "Switching model inside a running chat is slow and uses many tokens because the new model rereads the conversation.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "slow and uses many tokens"
+     "id": "dls6",
+     "text": "A referee runs the project check: exit code 0 means converged, anything else does not.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "exit 0 means genuinely converged, any other exit means not yet"
     },
     {
-     "id": "dle7",
-     "text": "Start fresh creates a new intent beside the existing one, which stays resumable.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "the prior intent remains resumable"
+     "id": "dls7",
+     "text": "A designated test file can be compared with its git baseline: a changed protected file fails the Unit unless Guard Policy is relaxed or off, when it is only reported in change_notices.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "so a worker cannot quietly weaken"
     },
     {
-     "id": "dle8",
-     "text": "Session skills for cost, replay and outcomes are read-only views over a workflow.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md",
-     "evidence": "Read-only views over a workflow"
+     "id": "dls8",
+     "text": "Where the Dynamic Workflow driver is requested but unavailable, the conductor falls back and records SWARM_DEGRADED.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "the referee emits SWARM_DEGRADED"
     },
     {
-     "id": "dle9",
-     "text": "Session lifecycle events differ by harness; for example Kiro CLI emits only SESSION_STARTED.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "evidence": "only SESSION_STARTED"
+     "id": "dls9",
+     "text": "A failure always halts and goes to a human, whichever driver runs the swarm.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "a failure always halts and"
+    },
+    {
+     "id": "dls10",
+     "text": "The verification command is a single nonblank line of at most 1024 characters.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "evidence": "single line of at most 1024 characters"
     }
    ],
    "questions": [
     {
-     "id": "dl-session-q1",
-     "question": "A developer wants another model midway through a long workflow without paying to reread the chat. What should they do?",
+     "id": "dl-swarm-q1",
+     "question": "A team runs a swarm to build several Units in parallel. How does the referee decide that a Unit has converged?",
      "options": [
-      "Switch the model inside the current chat",
-      "Open a new chat with that model and resume",
-      "Delete the state file and start fresh"
-     ],
-     "answer": 1,
-     "hint": "The reread happens because the conversation travels with the switch.",
-     "claims": [
-      "dle6",
-      "dle3"
-     ],
-     "explanation": "A switch inside a chat makes the new model reread the conversation. A new chat with /aidlc --resume continues from disk."
-    },
-    {
-     "id": "dl-session-q2",
-     "question": "Code Generation was interrupted partway through its plan. Where does it continue when the workflow resumes?",
-     "options": [
-      "At the first step of the plan again",
-      "At the start of the Construction phase",
-      "At the first unticked step of the plan"
+      "The worker reports that it has finished",
+      "The reviewer agent returns a READY verdict",
+      "The project check command exits with code 0"
      ],
      "answer": 2,
-     "hint": "Progress through the plan is ticked off on disk.",
+     "hint": "Think about what can be verified without trusting the worker.",
      "claims": [
-      "dle5"
+      "dls6"
      ],
-     "explanation": "Interrupted Code Generation picks up at the first unticked step of its plan."
+     "explanation": "The referee runs the project check command, and only exit code 0 counts as converged."
     },
     {
-     "id": "dl-session-q3",
-     "question": "A user parks a workflow and resumes it in a new session. Which of these is not carried over?",
+     "id": "dl-swarm-q2",
+     "question": "A team expects independent Units to build in parallel during a unit-major walk, but they build serially. What should the team change?",
      "options": [
-      "The earlier in-memory conversation",
-      "The generated artifacts",
-      "The audit trail"
+      "Set the verification command to one line",
+      "Use a stage-major walk with swarm execution",
+      "Set AIDLC_USE_SWARM to 1 and stay unit-major"
      ],
-     "answer": 0,
-     "hint": "Only what is saved to disk survives.",
+     "answer": 1,
+     "hint": "Look at which walk order permits parallel batches.",
      "claims": [
-      "dle4"
+      "dls1"
      ],
-     "explanation": "Resuming keeps artifacts, state and the audit trail, but the earlier in-memory conversation is lost."
+     "explanation": "Parallel batches need a stage-major walk with Construction Execution set to swarm. A unit-major walk always stays serial."
+    },
+    {
+     "id": "dl-swarm-q3",
+     "question": "Guard Policy is off and a swarm worker changes the protected test file. What is the result of the git baseline comparison?",
+     "options": [
+      "The Unit fails and the run halts",
+      "The worker is blocked from writing the file",
+      "The change is only reported in change_notices"
+     ],
+     "answer": 2,
+     "hint": "Consider how a relaxed or off policy treats this check.",
+     "claims": [
+      "dls7"
+     ],
+     "explanation": "Under a relaxed or off Guard Policy, a changed protected file is only reported in change_notices and does not fail the Unit."
     }
    ],
    "lesson": {
     "sections": [
      [
-      "Resuming work",
+      "What a swarm is",
       [
-       "A workflow can span several sessions because AI-DLC saves all progress to disk. Running /aidlc with no arguments, where a state file exists, carries on from where the work stopped. A question that was still open is asked again in the same words.",
-       "/aidlc park pauses the work and /aidlc --resume brings it back. Artifacts, state and the audit trail are kept, but the in-memory conversation from the earlier session is not.",
-       "In Claude Code, long conversations are summarised automatically when the context window fills, which is called compaction. Files on disk are unaffected, so running /aidlc afterwards carries on from the saved state."
+       "A swarm builds several Units of work at the same time during Construction. Units whose dependencies are complete run together as one batch and share one batch checkpoint.",
+       "It needs a stage-major walk with Construction Execution set to swarm; a unit-major walk stays serial. It is available only where the units-generation stage runs, which means the enterprise, feature, mvp, classic and workshop scopes."
       ]
      ],
      [
-      "Redo, jump or start fresh",
+      "Preconditions",
       [
-       "Ask in your own words. Redo runs the current stage again from the start; when Construction runs one Unit at a time, it can redo just the active Unit's step. A jump moves to another stage, and a forward jump marks the stages in between as skipped. Start fresh creates a new intent beside the existing one, which you can still resume.",
-       "Code Generation that was interrupted continues at the first unticked step of its plan."
+       "The units-generation stage writes a block listing each Unit and what it depends on. If that block is missing, malformed or contains a cycle, the dependency graph is left out and there is nothing to run in parallel.",
+       "Every Unit needs a plan that a person has approved. The approved application source, including a skeleton built earlier in line, must also be committed and reproducible before parallel Units are prepared. AI-DLC never commits it for you."
       ]
      ],
      [
-      "Changing model",
+      "What decides success",
       [
-       "Switching model inside a running chat is slow and uses many tokens, because the new model reads the whole conversation again. It is cheaper to approve a stage, ask to stop, open a new chat with the model you want and run /aidlc --resume."
+       "A worker's own claim that it has finished is not accepted. A referee tool runs your project's check command: exit code 0 means the Unit has converged, and any other code means it has not. The verification command is a single non-blank line of no more than 1024 characters.",
+       "The referee can also compare a designated test file with its git baseline, so that a worker cannot weaken the test to make it pass. A changed protected file fails the Unit. Under a relaxed or off Guard Policy, the change is only reported in change_notices."
       ]
      ],
      [
-      "Session reports and harness differences",
+      "Drivers and failures",
       [
-       "/aidlc-session-cost, /aidlc-replay and /aidlc-outcomes-pack report on a workflow without advancing it. Only the outcomes pack writes a file, OUTCOMES.md.",
-       "Resume works on every harness, but session events differ. Claude Code records start, resume, end and compaction events, whereas Kiro CLI records only SESSION_STARTED."
+       "By default, the conductor starts one parallel subagent task per Unit. Setting AIDLC_USE_SWARM to 1 requests the Dynamic Workflow driver instead. If that tool is unavailable, the conductor falls back to the default and SWARM_DEGRADED is recorded.",
+       "Both drivers use the same project check. With either, a failure halts the run and returns to a person, even in autonomous mode."
+      ]
+     ],
+     [
+      "Other work that can run in parallel",
+      [
+       "Besides Units in Construction, two other things can overlap. In Per-Unit design passes on a stage-major walk, several Units can be designed side by side, even when one depends on another for implementation; their questions are asked first, one Unit after another. For People, in team mode (Unit Ownership: team), each person claims a Unit and builds it in their own checkout at the same time; a claim is refused until its dependencies and any required walking skeleton are complete."
       ]
      ]
     ],
     "recap": [
-     "Progress is on disk, so a new session can carry on",
-     "Park to pause; resume to continue",
-     "Change model in a new chat to save tokens"
+     "Stage-major plus swarm builds ready Units in parallel",
+     "Your check command decides: exit 0 means converged",
+     "Any failure halts the swarm and goes to a person"
     ],
     "links": {
-     "Resuming work": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "Redo, jump or start fresh": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "Changing model": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "Session reports and harness differences": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md"
+     "What a swarm is": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "Preconditions": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "What decides success": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "Drivers and failures": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md",
+     "Other work that can run in parallel": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
     },
     "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md"
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/harness-engineering/08-construction-and-swarm.md"
     ]
-   }
-  },
-  {
-   "id": "dl-harness",
-   "title": "Harnesses and how strongly they enforce",
-   "goal": "Pick a harness and know where enforcement is weaker.",
-   "claims": [
-    {
-     "id": "dlh1",
-     "text": "Supported harnesses are Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode and GitHub Copilot.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "runs natively in Claude Code, Kiro CLI, Kiro IDE, Codex CLI"
-    },
-    {
-     "id": "dlh2",
-     "text": "Codex CLI invokes the workflow with $aidlc instead of /aidlc.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "Codex CLI uses $aidlc instead of /aidlc"
-    },
-    {
-     "id": "dlh3",
-     "text": "Kiro IDE users first choose aidlc in the chat panel agent picker.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "In Kiro IDE, first choose aidlc"
-    },
-    {
-     "id": "dlh4",
-     "text": "Kiro IDE 1.1.70 or later, or Kiro CLI 2.24.1 or later (v3), use the kiro harness; Kiro CLI V2 uses kiro-v2.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "Kiro IDE >= 1.1.70 / Kiro CLI >= 2.24.1 (v3)"
-    },
-    {
-     "id": "dlh5",
-     "text": "Codex CLI must be 0.145.0 or later.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "Codex CLI >= 0.145.0"
-    },
-    {
-     "id": "dlh6",
-     "text": "Hosts give hooks different powers; a weaker one relies more on the agent following instructions.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "evidence": "A weaker row means the workflow relies more on the agent"
-    },
-    {
-     "id": "dlh7",
-     "text": "Kiro IDE can only partly refuse an agent action.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "evidence": "Partly: Plan Approval, review-freeze"
-    },
-    {
-     "id": "dlh8",
-     "text": "In headless agent -p runs, Cursor cannot pass approval gates.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "evidence": "Headless agent -p runs cannot pass approval gates"
-    },
-    {
-     "id": "dlh9",
-     "text": "On Claude Code, hooks run only if it started in the folder after setup and no setting or organisation policy disables them.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "evidence": "no \"disableAllHooks\": true setting or organization policy stops them"
-    },
-    {
-     "id": "dlh10",
-     "text": "The recommended model is currently Claude Opus 5.5, a point-in-time recommendation.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "The current recommended model is Claude Opus 5.5"
-    }
-   ],
-   "questions": [
-    {
-     "id": "dl-harness-q1",
-     "question": "A developer uses AI-DLC in a harness that starts the workflow with $aidlc instead of /aidlc. Which harness is it?",
-     "options": [
-      "Claude Code",
-      "Cursor",
-      "Codex CLI"
-     ],
-     "answer": 2,
-     "hint": "Only one supported tool uses a dollar prefix.",
-     "claims": [
-      "dlh2"
-     ],
-     "explanation": "Codex CLI invokes the workflow with $aidlc rather than /aidlc."
-    },
-    {
-     "id": "dl-harness-q2",
-     "question": "A CI job runs Cursor headless with agent -p and stalls at an approval gate. What explains this?",
-     "options": [
-      "Cursor does not support Construction stages",
-      "Headless runs in Cursor cannot pass approval gates",
-      "Cursor requires $aidlc to open approval gates"
-     ],
-     "answer": 1,
-     "hint": "Consider what a headless run cannot provide.",
-     "claims": [
-      "dlh8"
-     ],
-     "explanation": "In headless agent -p runs, Cursor cannot pass approval gates."
-    },
-    {
-     "id": "dl-harness-q3",
-     "question": "A team chooses a harness whose hooks have less power to refuse actions. What is the main consequence?",
-     "options": [
-      "It relies more on the agent following instructions",
-      "It plans fewer stages for each scope",
-      "It stops keeping an audit trail"
-     ],
-     "answer": 0,
-     "hint": "Hooks are what check and refuse actions.",
-     "claims": [
-      "dlh6"
-     ],
-     "explanation": "Weaker hooks leave more to the agent's own compliance, so problems can go unnoticed."
-    }
-   ],
-   "lesson": {
-    "sections": [
-     [
-      "Supported harnesses",
-      [
-       "A harness is the coding tool that AI-DLC runs inside. Supported tools are Claude Code, Kiro (CLI and IDE), Codex CLI, Cursor, opencode and GitHub Copilot. All share one core, and the method does not depend on one model provider.",
-       "Codex CLI uses $aidlc instead of /aidlc and must be version 0.145.0 or later. In Kiro IDE, choose aidlc in the chat panel's agent picker first. Kiro IDE 1.1.70 or later, and Kiro CLI 2.24.1 or later running v3, use the kiro setting. Kiro CLI V2 uses kiro-v2."
-      ]
-     ],
-     [
-      "Enforcement differs",
-      [
-       "AI-DLC relies on hooks, which are scripts the harness runs at set points, to check and refuse actions. Harnesses give hooks different powers. A harness with weaker hooks leaves more to the agent's own compliance, so problems can go unnoticed.",
-       "Kiro IDE can only partly refuse an agent's action. Headless agent -p runs in Cursor cannot pass approval gates."
-      ]
-     ],
-     [
-      "Making sure hooks run",
-      [
-       "On Claude Code, hooks run only if it was started in the project folder after setup and neither a setting nor an organisation policy disables them.",
-       "A new machine is ready only when it has run one real stage and aidlc doctor --verbose shows that the hooks fired, because a fresh install can pass the doctor before any hook has run."
-      ]
-     ],
-     [
-      "Recommended model",
-      [
-       "AI-DLC works best with capable reasoning models. The current recommendation is Claude Opus 5.5, which is a point-in-time choice and can change.",
-       "Choosing the model and provider is part of setting up the harness. Neither Kiro product asks you for a model provider, since Kiro supplies the models, and aidlc config providers can apply Amazon Bedrock settings on supported tools."
-      ]
-     ],
-     [
-      "Minimum versions for the other tools",
-      [
-       "Kiro CLI (V2) >= 2.6 is configured with aidlc config --harness kiro-v2 and opened with kiro-cli --v2, which needs Kiro CLI 2.21.4 or later. opencode >= 1.18.29 / OpenCode 2 uses --harness opencode. GitHub Copilot CLI >= 1.0.74 / VS Code >= 1.130 uses --harness copilot. On AI-DLC 2.11.3 and earlier, and the 2.11.4 previews of 2026-11-04 and 2026-11-05, the Kiro names differ: Kiro is --harness kiro-ide and Kiro CLI (V2) is --harness kiro."
-      ]
-     ]
-    ],
-    "recap": [
-     "Seven harnesses share one core",
-     "Weaker hooks mean more reliance on the agent",
-     "Run one stage to confirm that hooks fire"
-    ],
-    "links": {
-     "Supported harnesses": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "Enforcement differs": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "Making sure hooks run": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
-     "Recommended model": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "Minimum versions for the other tools": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
-    },
-    "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md"
-    ]
-   }
+   },
+   "part": 3
   },
   {
    "id": "dl-install",
@@ -2814,7 +2895,177 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/01-getting-started.md"
     ]
-   }
+   },
+   "part": 4
+  },
+  {
+   "id": "dl-harness",
+   "title": "Harnesses and how strongly they enforce",
+   "goal": "Pick a harness and know where enforcement is weaker.",
+   "claims": [
+    {
+     "id": "dlh1",
+     "text": "Supported harnesses are Claude Code, Kiro CLI, Kiro IDE, Codex CLI, Cursor, opencode and GitHub Copilot.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "runs natively in Claude Code, Kiro CLI, Kiro IDE, Codex CLI"
+    },
+    {
+     "id": "dlh2",
+     "text": "Codex CLI invokes the workflow with $aidlc instead of /aidlc.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "Codex CLI uses $aidlc instead of /aidlc"
+    },
+    {
+     "id": "dlh3",
+     "text": "Kiro IDE users first choose aidlc in the chat panel agent picker.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "In Kiro IDE, first choose aidlc"
+    },
+    {
+     "id": "dlh4",
+     "text": "Kiro IDE 1.1.70 or later, or Kiro CLI 2.24.1 or later (v3), use the kiro harness; Kiro CLI V2 uses kiro-v2.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "Kiro IDE >= 1.1.70 / Kiro CLI >= 2.24.1 (v3)"
+    },
+    {
+     "id": "dlh5",
+     "text": "Codex CLI must be 0.145.0 or later.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "Codex CLI >= 0.145.0"
+    },
+    {
+     "id": "dlh6",
+     "text": "Hosts give hooks different powers; a weaker one relies more on the agent following instructions.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
+     "evidence": "A weaker row means the workflow relies more on the agent"
+    },
+    {
+     "id": "dlh7",
+     "text": "Kiro IDE can only partly refuse an agent action.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
+     "evidence": "Partly: Plan Approval, review-freeze"
+    },
+    {
+     "id": "dlh8",
+     "text": "In headless agent -p runs, Cursor cannot pass approval gates.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
+     "evidence": "Headless agent -p runs cannot pass approval gates"
+    },
+    {
+     "id": "dlh9",
+     "text": "On Claude Code, hooks run only if it started in the folder after setup and no setting or organisation policy disables them.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
+     "evidence": "no \"disableAllHooks\": true setting or organization policy stops them"
+    },
+    {
+     "id": "dlh10",
+     "text": "The recommended model is currently Claude Opus 5.5, a point-in-time recommendation.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "The current recommended model is Claude Opus 5.5"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-harness-q1",
+     "question": "A developer uses AI-DLC in a harness that starts the workflow with $aidlc instead of /aidlc. Which harness is it?",
+     "options": [
+      "Claude Code",
+      "Cursor",
+      "Codex CLI"
+     ],
+     "answer": 2,
+     "hint": "Only one supported tool uses a dollar prefix.",
+     "claims": [
+      "dlh2"
+     ],
+     "explanation": "Codex CLI invokes the workflow with $aidlc rather than /aidlc."
+    },
+    {
+     "id": "dl-harness-q2",
+     "question": "A CI job runs Cursor headless with agent -p and stalls at an approval gate. What explains this?",
+     "options": [
+      "Cursor does not support Construction stages",
+      "Headless runs in Cursor cannot pass approval gates",
+      "Cursor requires $aidlc to open approval gates"
+     ],
+     "answer": 1,
+     "hint": "Consider what a headless run cannot provide.",
+     "claims": [
+      "dlh8"
+     ],
+     "explanation": "In headless agent -p runs, Cursor cannot pass approval gates."
+    },
+    {
+     "id": "dl-harness-q3",
+     "question": "A team chooses a harness whose hooks have less power to refuse actions. What is the main consequence?",
+     "options": [
+      "It relies more on the agent following instructions",
+      "It plans fewer stages for each scope",
+      "It stops keeping an audit trail"
+     ],
+     "answer": 0,
+     "hint": "Hooks are what check and refuse actions.",
+     "claims": [
+      "dlh6"
+     ],
+     "explanation": "Weaker hooks leave more to the agent's own compliance, so problems can go unnoticed."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Supported harnesses",
+      [
+       "A harness is the coding tool that AI-DLC runs inside. Supported tools are Claude Code, Kiro (CLI and IDE), Codex CLI, Cursor, opencode and GitHub Copilot. All share one core, and the method does not depend on one model provider.",
+       "Codex CLI uses $aidlc instead of /aidlc and must be version 0.145.0 or later. In Kiro IDE, choose aidlc in the chat panel's agent picker first. Kiro IDE 1.1.70 or later, and Kiro CLI 2.24.1 or later running v3, use the kiro setting. Kiro CLI V2 uses kiro-v2."
+      ]
+     ],
+     [
+      "Enforcement differs",
+      [
+       "AI-DLC relies on hooks, which are scripts the harness runs at set points, to check and refuse actions. Harnesses give hooks different powers. A harness with weaker hooks leaves more to the agent's own compliance, so problems can go unnoticed.",
+       "Kiro IDE can only partly refuse an agent's action. Headless agent -p runs in Cursor cannot pass approval gates."
+      ]
+     ],
+     [
+      "Making sure hooks run",
+      [
+       "On Claude Code, hooks run only if it was started in the project folder after setup and neither a setting nor an organisation policy disables them.",
+       "A new machine is ready only when it has run one real stage and aidlc doctor --verbose shows that the hooks fired, because a fresh install can pass the doctor before any hook has run."
+      ]
+     ],
+     [
+      "Recommended model",
+      [
+       "AI-DLC works best with capable reasoning models. The current recommendation is Claude Opus 5.5, which is a point-in-time choice and can change.",
+       "Choosing the model and provider is part of setting up the harness. Neither Kiro product asks you for a model provider, since Kiro supplies the models, and aidlc config providers can apply Amazon Bedrock settings on supported tools."
+      ]
+     ],
+     [
+      "Minimum versions for the other tools",
+      [
+       "Kiro CLI (V2) >= 2.6 is configured with aidlc config --harness kiro-v2 and opened with kiro-cli --v2, which needs Kiro CLI 2.21.4 or later. opencode >= 1.18.29 / OpenCode 2 uses --harness opencode. GitHub Copilot CLI >= 1.0.74 / VS Code >= 1.130 uses --harness copilot. On AI-DLC 2.11.3 and earlier, and the 2.11.4 previews of 2026-11-04 and 2026-11-05, the Kiro names differ: Kiro is --harness kiro-ide and Kiro CLI (V2) is --harness kiro."
+      ]
+     ]
+    ],
+    "recap": [
+     "Seven harnesses share one core",
+     "Weaker hooks mean more reliance on the agent",
+     "Run one stage to confirm that hooks fire"
+    ],
+    "links": {
+     "Supported harnesses": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "Enforcement differs": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
+     "Making sure hooks run": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md",
+     "Recommended model": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "Minimum versions for the other tools": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/facilitator-guide.md"
+    ]
+   },
+   "part": 4
   },
   {
    "id": "dl-cli",
@@ -2990,7 +3241,483 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md"
     ]
-   }
+   },
+   "part": 4
+  },
+  {
+   "id": "dl-session",
+   "title": "Sessions: resume, park and model changes",
+   "goal": "Pick work up again without losing it.",
+   "claims": [
+    {
+     "id": "dle1",
+     "text": "Progress is persisted to disk, so a later session can resume, redo, jump or start fresh.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "persists all progress to disk"
+    },
+    {
+     "id": "dle2",
+     "text": "Bare /aidlc with an existing state file carries on and re-asks any pending question in the same words.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "AI-DLC asks it again, in the same words"
+    },
+    {
+     "id": "dle3",
+     "text": "/aidlc park pauses the work and /aidlc --resume brings it back.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "/aidlc --resume brings it back"
+    },
+    {
+     "id": "dle4",
+     "text": "Resuming keeps artifacts, state and audit, but loses the earlier in-memory conversation.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "In-memory conversation context from the prior session"
+    },
+    {
+     "id": "dle5",
+     "text": "Interrupted Code Generation picks up at the first unticked step of the plan.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "picks up at the first unticked step"
+    },
+    {
+     "id": "dle6",
+     "text": "Switching model inside a running chat is slow and uses many tokens because the new model rereads the conversation.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "slow and uses many tokens"
+    },
+    {
+     "id": "dle7",
+     "text": "Start fresh creates a new intent beside the existing one, which stays resumable.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "the prior intent remains resumable"
+    },
+    {
+     "id": "dle8",
+     "text": "Session skills for cost, replay and outcomes are read-only views over a workflow.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md",
+     "evidence": "Read-only views over a workflow"
+    },
+    {
+     "id": "dle9",
+     "text": "Session lifecycle events differ by harness; for example Kiro CLI emits only SESSION_STARTED.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "evidence": "only SESSION_STARTED"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-session-q1",
+     "question": "A developer wants another model midway through a long workflow without paying to reread the chat. What should they do?",
+     "options": [
+      "Switch the model inside the current chat",
+      "Open a new chat with that model and resume",
+      "Delete the state file and start fresh"
+     ],
+     "answer": 1,
+     "hint": "The reread happens because the conversation travels with the switch.",
+     "claims": [
+      "dle6",
+      "dle3"
+     ],
+     "explanation": "A switch inside a chat makes the new model reread the conversation. A new chat with /aidlc --resume continues from disk."
+    },
+    {
+     "id": "dl-session-q2",
+     "question": "Code Generation was interrupted partway through its plan. Where does it continue when the workflow resumes?",
+     "options": [
+      "At the first step of the plan again",
+      "At the start of the Construction phase",
+      "At the first unticked step of the plan"
+     ],
+     "answer": 2,
+     "hint": "Progress through the plan is ticked off on disk.",
+     "claims": [
+      "dle5"
+     ],
+     "explanation": "Interrupted Code Generation picks up at the first unticked step of its plan."
+    },
+    {
+     "id": "dl-session-q3",
+     "question": "A user parks a workflow and resumes it in a new session. Which of these is not carried over?",
+     "options": [
+      "The earlier in-memory conversation",
+      "The generated artifacts",
+      "The audit trail"
+     ],
+     "answer": 0,
+     "hint": "Only what is saved to disk survives.",
+     "claims": [
+      "dle4"
+     ],
+     "explanation": "Resuming keeps artifacts, state and the audit trail, but the earlier in-memory conversation is lost."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Resuming work",
+      [
+       "A workflow can span several sessions because AI-DLC saves all progress to disk. Running /aidlc with no arguments, where a state file exists, carries on from where the work stopped. A question that was still open is asked again in the same words.",
+       "/aidlc park pauses the work and /aidlc --resume brings it back. Artifacts, state and the audit trail are kept, but the in-memory conversation from the earlier session is not.",
+       "In Claude Code, long conversations are summarised automatically when the context window fills, which is called compaction. Files on disk are unaffected, so running /aidlc afterwards carries on from the saved state."
+      ]
+     ],
+     [
+      "Redo, jump or start fresh",
+      [
+       "Ask in your own words. Redo runs the current stage again from the start; when Construction runs one Unit at a time, it can redo just the active Unit's step. A jump moves to another stage, and a forward jump marks the stages in between as skipped. Start fresh creates a new intent beside the existing one, which you can still resume.",
+       "Code Generation that was interrupted continues at the first unticked step of its plan."
+      ]
+     ],
+     [
+      "Changing model",
+      [
+       "Switching model inside a running chat is slow and uses many tokens, because the new model reads the whole conversation again. It is cheaper to approve a stage, ask to stop, open a new chat with the model you want and run /aidlc --resume."
+      ]
+     ],
+     [
+      "Session reports and harness differences",
+      [
+       "/aidlc-session-cost, /aidlc-replay and /aidlc-outcomes-pack report on a workflow without advancing it. Only the outcomes pack writes a file, OUTCOMES.md.",
+       "Resume works on every harness, but session events differ. Claude Code records start, resume, end and compaction events, whereas Kiro CLI records only SESSION_STARTED."
+      ]
+     ]
+    ],
+    "recap": [
+     "Progress is on disk, so a new session can carry on",
+     "Park to pause; resume to continue",
+     "Change model in a new chat to save tokens"
+    ],
+    "links": {
+     "Resuming work": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "Redo, jump or start fresh": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "Changing model": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "Session reports and harness differences": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/17-skills.md"
+    ]
+   },
+   "part": 4
+  },
+  {
+   "id": "dl-spaces",
+   "title": "Spaces and intents",
+   "goal": "Organise many pieces of work and know what is shared.",
+   "claims": [
+    {
+     "id": "dlx1",
+     "text": "An intent is one piece of work, one run of the lifecycle.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "an intent is one piece of work"
+    },
+    {
+     "id": "dlx2",
+     "text": "A space is one team's world of intents, knowledge and practices; most people use the one called default.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "a space is one team's world of intents, knowledge, and practices"
+    },
+    {
+     "id": "dlx3",
+     "text": "The aidlc/ tree is committed to git, but the active-space and active-intent cursors are per-user and ignored.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "They are per-user (gitignored)"
+    },
+    {
+     "id": "dlx4",
+     "text": "You need no special command to create an intent: describe the work and, after you confirm the proposed plan, AI-DLC creates it. With work already active, it asks before adding a second intent.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "Once you confirm the plan, AI-DLC creates the intent"
+    },
+    {
+     "id": "dlx5",
+     "text": "When unrelated work comes up mid-intent, choices include treating it as part of the active work, separate new work, or a reshape.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "Separate new piece of work"
+    },
+    {
+     "id": "dlx6",
+     "text": "Archiving retires work without deleting its record or audit trail, and unarchive brings it back.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "Archiving never deletes anything"
+    },
+    {
+     "id": "dlx7",
+     "text": "intent delete removes archived work and reports whether git can restore it.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "evidence": "Delete archived work: its files and its place in your list go"
+    },
+    {
+     "id": "dlx8",
+     "text": "space-create starts from the default space's org rules with empty team and project practices.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "evidence": "starts from the default space's org rules and empty team and project practices"
+    },
+    {
+     "id": "dlx9",
+     "text": "Code knowledge (codekb) is committed per repository within a space.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "evidence": "CODE KNOWLEDGE — what each repo is (committed, per-repo)"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-spaces-q1",
+     "question": "In AI-DLC, which term describes a single task run through the lifecycle, with its own state and audit trail?",
+     "options": [
+      "Space",
+      "Intent",
+      "Unit"
+     ],
+     "answer": 1,
+     "hint": "A team's space can collect many of these.",
+     "claims": [
+      "dlx1"
+     ],
+     "explanation": "An intent is one piece of work, meaning one run of the lifecycle."
+    },
+    {
+     "id": "dl-spaces-q2",
+     "question": "A team wants to retire a piece of work but keep its record and audit trail for later. Which command should it use?",
+     "options": [
+      "/aidlc intent delete",
+      "/aidlc intent archive",
+      "/aidlc park"
+     ],
+     "answer": 1,
+     "hint": "The command has a matching one that restores the work.",
+     "claims": [
+      "dlx6"
+     ],
+     "explanation": "Archiving retires work without deleting its record or audit trail, and unarchive restores it."
+    },
+    {
+     "id": "dl-spaces-q3",
+     "question": "Two teammates work on different intents in one repository. Why do their active-intent selections not conflict?",
+     "options": [
+      "The intents are stored outside the repository",
+      "The engine merges the cursors on each commit",
+      "The cursors are personal and ignored by git"
+     ],
+     "answer": 2,
+     "hint": "Consider which parts of the aidlc/ folder are committed.",
+     "claims": [
+      "dlx3"
+     ],
+     "explanation": "The aidlc/ tree is committed, but the active-space and active-intent cursors are per-user and ignored by git."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Intents and spaces",
+      [
+       "Each separate task you run through the lifecycle is called an intent, and it keeps its own state, audit trail and artifacts. A space is one team's collection of intents, knowledge and practices. Most people use only the space called default.",
+       "Everything lives in an aidlc/ folder that is committed to git. The cursors that record your active space and active intent are personal and ignored by git, so teammates can work on different intents at once. Code knowledge (codekb) is committed per repository within a space.",
+       "Each intent has a status in the space's registry: in-flight from creation, complete once the last gate in its scope closes, or archived."
+      ]
+     ],
+     [
+      "Creating an intent",
+      [
+       "No special command is needed. Describe the work, confirm the proposed plan, and AI-DLC creates the intent. If work is already active and your request looks unrelated, it asks first. You can treat the request as part of the active work, set it up as separate work, or reshape the remaining plan.",
+       "/aidlc intent lists the intents in a space, and adding a name switches to that one. It resumes where it stopped."
+      ]
+     ],
+     [
+      "Archiving and deleting",
+      [
+       "/aidlc intent archive <name> retires work without deleting its record, audit trail or Bolt worktrees, and unarchive restores it. /aidlc intent delete <name> removes archived work that you no longer want and reports whether git can still bring it back."
+      ]
+     ],
+     [
+      "New spaces",
+      [
+       "A space made with space-create starts with a copy of the default space's org.md, the framework's phase rules and empty team and project practice files. Its knowledge and codekb folders are empty too. Later changes to the default org.md do not reach the new space."
+      ]
+     ],
+     [
+      "What is shared and what is not",
+      [
+       "Within a space, intents share rules, learnings, documents and code knowledge. Between spaces, rules (org.md, team.md, project.md and phases/) do not flow, apart from a one-time copy of the default space's org.md and the framework's phase rules into a new space. Learnings you keep, your documents and code knowledge are not shared between spaces. Saved scopes (aidlc/scopes/), agents you add, the repo list (repos.json), model and flag policy and Kiro CLI's Workflows switch are shared across spaces, whereas output-format overrides (memory/templates/) are per space. Between separate projects nothing is shared automatically, apart from settings held on the machine or in the tool and the active release."
+      ]
+     ]
+    ],
+    "recap": [
+     "An intent is one piece of work; a space belongs to one team",
+     "AI-DLC asks before adding a second intent",
+     "Archive keeps the record; delete removes archived work"
+    ],
+    "links": {
+     "Intents and spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "Creating an intent": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "Archiving and deleting": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "New spaces": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "What is shared and what is not": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/03-spaces-and-intents.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+    ]
+   },
+   "part": 4
+  },
+  {
+   "id": "dl-compose",
+   "title": "Tailoring a plan with the composer",
+   "goal": "Know how a custom stage plan is proposed and applied.",
+   "claims": [
+    {
+     "id": "dlm1",
+     "text": "/aidlc compose asks the composer to propose a tailored plan of stages to execute or skip.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "evidence": "propose a tailored EXECUTE/SKIP plan for the task"
+    },
+    {
+     "id": "dlm2",
+     "text": "The composer estimates intent ambiguity, structural uncertainty, verification entropy, risk and unresolved assumptions.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "evidence": "estimates five implementation-entropy components"
+    },
+    {
+     "id": "dlm3",
+     "text": "It aims for the least sufficient set of stages that still produces every artifact the outcome needs.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "evidence": "the least sufficient EXECUTE/SKIP grid"
+    },
+    {
+     "id": "dlm4",
+     "text": "Nothing starts before you answer the proposal.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "evidence": "nothing starts before you answer"
+    },
+    {
+     "id": "dlm5",
+     "text": "--report composes a plan from a scan report, turning findings into a compact fix-and-ship run.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "evidence": "triage findings into a compact fix-and-ship run"
+    },
+    {
+     "id": "dlm6",
+     "text": "Mid-workflow, compose can reshape only the pending stages.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "evidence": "proposes re-shaping the PENDING stages of the running workflow"
+    },
+    {
+     "id": "dlm7",
+     "text": "CodeKB, an external MCP server for structural code analysis, is optional and not shipped.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "evidence": "AI-DLC does not ship or require it"
+    },
+    {
+     "id": "dlm8",
+     "text": "A plan you save as a scope is yours and is stored with your work, unlike stock scopes that are regenerated on each build.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "evidence": "A scope you save from a composed plan is yours"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-compose-q1",
+     "question": "The composer has proposed a custom stage plan for a task. What must happen before the workflow starts?",
+     "options": [
+      "A reviewer agent returns a READY verdict",
+      "The user explicitly approves the proposal",
+      "The plan is first saved as a reusable scope"
+     ],
+     "answer": 1,
+     "hint": "Think about who has the final say on the proposal.",
+     "claims": [
+      "dlm4"
+     ],
+     "explanation": "No workflow starts until you explicitly approve the composer's proposal."
+    },
+    {
+     "id": "dl-compose-q2",
+     "question": "Halfway through a workflow, a developer asks the composer to reshape the plan. Which stages can it change?",
+     "options": [
+      "Only the pending stages",
+      "Only the completed stages",
+      "Any stage, including the one in progress"
+     ],
+     "answer": 0,
+     "hint": "Consider which work has not yet started.",
+     "claims": [
+      "dlm6"
+     ],
+     "explanation": "Mid-workflow, compose can reshape only pending stages. Completed and in-progress stages are frozen."
+    },
+    {
+     "id": "dl-compose-q3",
+     "question": "A team has a scan report and wants a compact plan that fixes the findings and ships. Which option should it pass to /aidlc compose?",
+     "options": [
+      "--single",
+      "--report",
+      "--resume"
+     ],
+     "answer": 1,
+     "hint": "The option takes the path of the file that holds the findings.",
+     "claims": [
+      "dlm5"
+     ],
+     "explanation": "/aidlc compose --report builds a compact fix-and-ship plan from the findings in a scan report."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the composer does",
+      [
+       "The composer is an agent that builds a stage plan to fit one task when a ready-made scope does not. You can ask for it with /aidlc compose followed by the task, and AI-DLC also offers it when no stock plan fits.",
+       "It estimates five things: how ambiguous the intent is, how uncertain the codebase structure is, how hard the result is to verify, the risk, and the assumptions still unresolved. It then proposes the smallest set of stages to execute that still produces every artifact the outcome depends on."
+      ]
+     ],
+     [
+      "The proposal",
+      [
+       "You see a short description of the change, the suggested steps and the plan's name, stage count and approval questions, with settings you can alter. You approve, edit or reject it. No files are written and no workflow starts until you approve explicitly.",
+       "A custom plan applies to that piece of work. It is kept for reuse only if you save it as a scope. A saved scope is stored with your work under aidlc/scopes, whereas stock scopes are regenerated on each build."
+      ]
+     ],
+     [
+      "Reports and changes mid-workflow",
+      [
+       "/aidlc compose --report <path> builds a plan from a scan report, turning its findings into a compact run that fixes and ships.",
+       "During a workflow, compose can reshape only the pending stages. Completed and in-progress stages are frozen, as is the first Construction stage due to execute."
+      ]
+     ],
+     [
+      "Optional code analysis",
+      [
+       "CodeKB is an external MCP server that provides pre-computed structural analysis of a codebase, such as call graphs. It is optional and not shipped with AI-DLC. Without it, the composer relies on a bounded scan of the workspace. It is different from the codekb folder in your space, where Reverse Engineering writes its artifacts."
+      ]
+     ],
+     [
+      "Forcing a custom plan",
+      [
+       "/aidlc compose \"<task>\" forces the composer to propose a tailored EXECUTE/SKIP plan. /aidlc --new-scope '<task>' forces it to synthesise a custom plan even when a stock scope matches. With /aidlc [description] the agent proposes a plan and offers to compose one when none fits."
+      ]
+     ]
+    ],
+    "recap": [
+     "The composer proposes the smallest sufficient stage plan",
+     "Nothing starts until you approve the proposal",
+     "Mid-workflow it can reshape only pending stages"
+    ],
+    "links": {
+     "What the composer does": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "The proposal": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "Reports and changes mid-workflow": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "Optional code analysis": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md",
+     "Forcing a custom plan": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
+    ]
+   },
+   "part": 4
   },
   {
    "id": "dl-custom",
@@ -3162,7 +3889,8 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
     ]
-   }
+   },
+   "part": 4
   },
   {
    "id": "dl-plugin",
@@ -3326,169 +4054,8 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/12-cli-commands.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/README.md"
     ]
-   }
-  },
-  {
-   "id": "dl-trouble",
-   "title": "Troubleshooting",
-   "goal": "Diagnose common failures safely.",
-   "claims": [
-    {
-     "id": "dlf1",
-     "text": "Start with aidlc doctor from the project root.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "from the project root first"
-    },
-    {
-     "id": "dlf2",
-     "text": "A corrupted state file is checked with /aidlc --doctor against the state template.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "evidence": "compare against state template"
-    },
-    {
-     "id": "dlf3",
-     "text": "At a stuck approval gate, type your response, or jump past it with --stage, which marks intervening stages skipped.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "evidence": "Type your response; use /aidlc --stage <target> to jump past it"
-    },
-    {
-     "id": "dlf10",
-     "text": "Stages passed over by a jump are not run later on their own.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
-     "evidence": "they are not run later on their own"
-    },
-    {
-     "id": "dlf4",
-     "text": "If Codex hooks do not run, trust the project hooks.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "Trust the project hooks"
-    },
-    {
-     "id": "dlf5",
-     "text": "If Bedrock access fails, enable the configured models and check AWS credentials and Region.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "Enable the configured models and verify AWS credentials and region"
-    },
-    {
-     "id": "dlf6",
-     "text": "Managed allowManagedHooksOnly restrictions can only be lifted by the Claude Code administrator, not by project settings.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "evidence": "project settings cannot override it"
-    },
-    {
-     "id": "dlf7",
-     "text": "A large audit log is by design; leave it, because the engine reads it to know what was approved.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "evidence": "Leave it where it is"
-    },
-    {
-     "id": "dlf8",
-     "text": "Cloud-synced project folders can rewrite checked files and block approvals.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "evidence": "The sync client can rewrite files AI-DLC checks"
-    },
-    {
-     "id": "dlf9",
-     "text": "Newly refreshed skills need a new harness session to take effect.",
-     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "evidence": "Start a new harness session"
-    }
-   ],
-   "questions": [
-    {
-     "id": "dl-trouble-q1",
-     "question": "A project's AI-DLC audit log has grown very large. What should the team do?",
-     "options": [
-      "Leave the log in place",
-      "Truncate the older entries",
-      "Move the log out of the project"
-     ],
-     "answer": 0,
-     "hint": "Think about what the engine uses the log for.",
-     "claims": [
-      "dlf7"
-     ],
-     "explanation": "A long audit log is by design, and the engine reads it to know what was approved and finished."
-    },
-    {
-     "id": "dl-trouble-q2",
-     "question": "A project in a OneDrive folder has approvals blocked although nobody edited the checked files. What is the likely cause?",
-     "options": [
-      "The selected scope is too small",
-      "The sync client is rewriting the files",
-      "The model preset is set to minimal"
-     ],
-     "answer": 1,
-     "hint": "Consider what else writes to a synced folder.",
-     "claims": [
-      "dlf8"
-     ],
-     "explanation": "Cloud sync clients can rewrite checked files, which blocks approvals. Move the project or pause syncing."
-    },
-    {
-     "id": "dl-trouble-q3",
-     "question": "Claude Code hooks are restricted by the managed allowManagedHooksOnly setting. Who can lift the restriction?",
-     "options": [
-      "The organisation's administrator",
-      "Any user, through project settings",
-      "The developer, by running aidlc config"
-     ],
-     "answer": 0,
-     "hint": "The setting is managed above the project level.",
-     "claims": [
-      "dlf6"
-     ],
-     "explanation": "Only the administrator can lift a managed allowManagedHooksOnly restriction; project settings cannot."
-    }
-   ],
-   "lesson": {
-    "sections": [
-     [
-      "Start with the doctor",
-      [
-       "The first diagnostic step is aidlc doctor, run from the project root. If a workflow is stuck, /aidlc --doctor --export writes a redacted report to share."
-      ]
-     ],
-     [
-      "State and gates",
-      [
-       "If the state file looks corrupted, run /aidlc --doctor and fix what it reports, using the state template only to see which sections and fields are expected. Do not rebuild stage rows by hand. A record that cannot be repaired can be retired with /aidlc intent archive, which keeps its folder, and you can then start afresh with /aidlc.",
-       "At a stuck approval gate, type your response. You can also jump past it with --stage, but the stages in between are marked skipped and are not run later on their own.",
-       "A long audit log is by design. Leave it in place, because the engine reads it to know what you approved and finished."
-      ]
-     ],
-     [
-      "Hooks and access",
-      [
-       "If Codex hooks do not run, trust the project hooks. If Claude Code hooks are restricted by the managed allowManagedHooksOnly setting, only the administrator can lift it; project settings cannot.",
-       "If Amazon Bedrock access fails, enable the configured models and check your AWS credentials and Region."
-      ]
-     ],
-     [
-      "Files and refreshes",
-      [
-       "A project inside a synced folder such as OneDrive or Dropbox can have files rewritten by the sync client, which blocks approvals. Move the project or pause syncing. Refreshed skills take effect only in a new harness session, and if plugin stages disappear after a refresh, run /aidlc plugin sync.",
-       "If aidlc reports that the project and runtime versions differ, run aidlc config. After a long session is compacted, run /aidlc to resume from the last checkpoint."
-      ]
-     ]
-    ],
-    "recap": [
-     "Run aidlc doctor first",
-     "Skipped stages do not run later on their own",
-     "Leave the audit log where it is"
-    ],
-    "links": {
-     "Start with the doctor": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "State and gates": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "Hooks and access": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "Files and refreshes": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md"
-    },
-    "sources": [
-     "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
-     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
-    ]
-   }
+   },
+   "part": 4
   },
   {
    "id": "dl-security",
@@ -3664,7 +4231,8 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/07-interaction-modes.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/18-install-and-lifecycle.md"
     ]
-   }
+   },
+   "part": 4
   },
   {
    "id": "dl-cost",
@@ -3820,7 +4388,171 @@
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/13-customization.md",
      "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/11-session-management.md"
     ]
-   }
+   },
+   "part": 4
+  },
+  {
+   "id": "dl-trouble",
+   "title": "Troubleshooting",
+   "goal": "Diagnose common failures safely.",
+   "claims": [
+    {
+     "id": "dlf1",
+     "text": "Start with aidlc doctor from the project root.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "from the project root first"
+    },
+    {
+     "id": "dlf2",
+     "text": "A corrupted state file is checked with /aidlc --doctor against the state template.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "evidence": "compare against state template"
+    },
+    {
+     "id": "dlf3",
+     "text": "At a stuck approval gate, type your response, or jump past it with --stage, which marks intervening stages skipped.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "evidence": "Type your response; use /aidlc --stage <target> to jump past it"
+    },
+    {
+     "id": "dlf10",
+     "text": "Stages passed over by a jump are not run later on their own.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md",
+     "evidence": "they are not run later on their own"
+    },
+    {
+     "id": "dlf4",
+     "text": "If Codex hooks do not run, trust the project hooks.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "Trust the project hooks"
+    },
+    {
+     "id": "dlf5",
+     "text": "If Bedrock access fails, enable the configured models and check AWS credentials and Region.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "Enable the configured models and verify AWS credentials and region"
+    },
+    {
+     "id": "dlf6",
+     "text": "Managed allowManagedHooksOnly restrictions can only be lifted by the Claude Code administrator, not by project settings.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "evidence": "project settings cannot override it"
+    },
+    {
+     "id": "dlf7",
+     "text": "A large audit log is by design; leave it, because the engine reads it to know what was approved.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "evidence": "Leave it where it is"
+    },
+    {
+     "id": "dlf8",
+     "text": "Cloud-synced project folders can rewrite checked files and block approvals.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "evidence": "The sync client can rewrite files AI-DLC checks"
+    },
+    {
+     "id": "dlf9",
+     "text": "Newly refreshed skills need a new harness session to take effect.",
+     "source": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "evidence": "Start a new harness session"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dl-trouble-q1",
+     "question": "A project's AI-DLC audit log has grown very large. What should the team do?",
+     "options": [
+      "Leave the log in place",
+      "Truncate the older entries",
+      "Move the log out of the project"
+     ],
+     "answer": 0,
+     "hint": "Think about what the engine uses the log for.",
+     "claims": [
+      "dlf7"
+     ],
+     "explanation": "A long audit log is by design, and the engine reads it to know what was approved and finished."
+    },
+    {
+     "id": "dl-trouble-q2",
+     "question": "A project in a OneDrive folder has approvals blocked although nobody edited the checked files. What is the likely cause?",
+     "options": [
+      "The selected scope is too small",
+      "The sync client is rewriting the files",
+      "The model preset is set to minimal"
+     ],
+     "answer": 1,
+     "hint": "Consider what else writes to a synced folder.",
+     "claims": [
+      "dlf8"
+     ],
+     "explanation": "Cloud sync clients can rewrite checked files, which blocks approvals. Move the project or pause syncing."
+    },
+    {
+     "id": "dl-trouble-q3",
+     "question": "Claude Code hooks are restricted by the managed allowManagedHooksOnly setting. Who can lift the restriction?",
+     "options": [
+      "The organisation's administrator",
+      "Any user, through project settings",
+      "The developer, by running aidlc config"
+     ],
+     "answer": 0,
+     "hint": "The setting is managed above the project level.",
+     "claims": [
+      "dlf6"
+     ],
+     "explanation": "Only the administrator can lift a managed allowManagedHooksOnly restriction; project settings cannot."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Start with the doctor",
+      [
+       "The first diagnostic step is aidlc doctor, run from the project root. If a workflow is stuck, /aidlc --doctor --export writes a redacted report to share."
+      ]
+     ],
+     [
+      "State and gates",
+      [
+       "If the state file looks corrupted, run /aidlc --doctor and fix what it reports, using the state template only to see which sections and fields are expected. Do not rebuild stage rows by hand. A record that cannot be repaired can be retired with /aidlc intent archive, which keeps its folder, and you can then start afresh with /aidlc.",
+       "At a stuck approval gate, type your response. You can also jump past it with --stage, but the stages in between are marked skipped and are not run later on their own.",
+       "A long audit log is by design. Leave it in place, because the engine reads it to know what you approved and finished."
+      ]
+     ],
+     [
+      "Hooks and access",
+      [
+       "If Codex hooks do not run, trust the project hooks. If Claude Code hooks are restricted by the managed allowManagedHooksOnly setting, only the administrator can lift it; project settings cannot.",
+       "If Amazon Bedrock access fails, enable the configured models and check your AWS credentials and Region."
+      ]
+     ],
+     [
+      "Files and refreshes",
+      [
+       "A project inside a synced folder such as OneDrive or Dropbox can have files rewritten by the sync client, which blocks approvals. Move the project or pause syncing. Refreshed skills take effect only in a new harness session, and if plugin stages disappear after a refresh, run /aidlc plugin sync.",
+       "If aidlc reports that the project and runtime versions differ, run aidlc config. After a long session is compacted, run /aidlc to resume from the last checkpoint."
+      ]
+     ]
+    ],
+    "recap": [
+     "Run aidlc doctor first",
+     "Skipped stages do not run later on their own",
+     "Leave the audit log where it is"
+    ],
+    "links": {
+     "Start with the doctor": "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "State and gates": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "Hooks and access": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "Files and refreshes": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md"
+    },
+    "sources": [
+     "https://github.com/awslabs/aidlc-workflows/blob/main/README.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/15-troubleshooting.md",
+     "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/04-phases-and-stages.md"
+    ]
+   },
+   "part": 4
   }
  ]
 }
