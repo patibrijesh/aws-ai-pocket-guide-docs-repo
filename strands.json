@@ -1,0 +1,3692 @@
+{
+ "unit": "Strands Agents",
+ "checked": "2026-12-25",
+ "topics": [
+  {
+   "id": "st-what",
+   "part": 1,
+   "title": "What Strands Agents is",
+   "goal": "Explain what an agent harness is and what Strands gives you.",
+   "claims": [
+    {
+     "id": "st-what-c1",
+     "text": "An agent harness is the software around a model that turns it into an agent.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/",
+     "evidence": "An agent harness is the software around a model that turns it into an agent."
+    },
+    {
+     "id": "st-what-c2",
+     "text": "The Strands Harness SDK runs the loop and gives you tools, memory, sessions, plugins and interventions.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/",
+     "evidence": "It runs the loop and gives you the pieces you attach to it"
+    },
+    {
+     "id": "st-what-c3",
+     "text": "Strands harness is a complete harness with tested defaults; the SDK is for building one yourself.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/",
+     "evidence": "Get a complete agent harness with tested defaults"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-what-q1",
+     "question": "What is an agent harness?",
+     "options": [
+      "A server that stores prompts",
+      "The software around a model that makes it an agent",
+      "A larger model trained to act"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-what-c1"
+     ],
+     "explanation": "The harness is the loop, tools and other pieces around the model."
+    },
+    {
+     "id": "st-what-q2",
+     "question": "You want a working agent with defaults already chosen. Where do you start?",
+     "options": [
+      "A hand-written loop",
+      "Strands harness",
+      "The Harness SDK, piece by piece"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-what-c3"
+     ],
+     "explanation": "Strands harness comes with the decisions already made."
+    },
+    {
+     "id": "st-what-q3",
+     "question": "Which of these does the SDK run for you?",
+     "options": [
+      "Your company sign-in",
+      "Model training",
+      "The agent loop"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-what-c2"
+     ],
+     "explanation": "The SDK runs the loop; you attach tools and the rest."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The idea",
+      [
+       "Strands Agents is an open-source toolkit for building AI agents.",
+       "A model on its own can answer. An agent harness is the software around the model that turns it into an agent.",
+       "- You ask",
+       "- The model decides",
+       "- Tools act",
+       "- You get an answer"
+      ]
+     ],
+     [
+      "What the SDK gives you",
+      [
+       "The Strands Harness SDK runs the loop. You attach the pieces your application needs.",
+       "Tools, Memory, Sessions, Plugins, Interventions.",
+       "The same code takes you from a prototype to production."
+      ]
+     ],
+     [
+      "Two ways to start",
+      [
+       "Strands harness: A complete agent with tested defaults. You change only what you need.",
+       "Harness SDK: Build your own, piece by piece. Nothing is decided for you."
+      ]
+     ]
+    ],
+    "recap": [
+     "A harness turns a model into an agent.",
+     "Harness: ready made. Harness SDK: build your own."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/"
+    ]
+   }
+  },
+  {
+   "id": "st-family",
+   "part": 1,
+   "title": "The Strands family",
+   "goal": "Tell the Strands products apart.",
+   "claims": [
+    {
+     "id": "st-family-c1",
+     "text": "Strands Shell is an in-process shell sandbox for agents.",
+     "source": "https://strandsagents.com/docs/user-guide/shell/",
+     "evidence": "in-process shell sandbox"
+    },
+    {
+     "id": "st-family-c2",
+     "text": "Strands harness is available in Python, TypeScript and Rust.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/",
+     "evidence": "harness-rs"
+    },
+    {
+     "id": "st-family-c3",
+     "text": "The Harness SDK is for building an agent harness yourself.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/",
+     "evidence": "Build the agent harness yourself"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-family-q1",
+     "question": "Which product limits what an agent can reach on a machine?",
+     "options": [
+      "Strands Decider",
+      "Strands Box",
+      "Strands Evals"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-family-c1"
+     ],
+     "explanation": "Box runs agents in a sandbox with controlled access."
+    },
+    {
+     "id": "st-family-q2",
+     "question": "Which product helps you test an agent before release?",
+     "options": [
+      "Stash",
+      "Evals",
+      "Shell"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-family-c1"
+     ],
+     "explanation": "Evals validates your agent before you ship."
+    },
+    {
+     "id": "st-family-q3",
+     "question": "Which is not one of the core SDK languages?",
+     "options": [
+      "Rust",
+      "TypeScript",
+      "Java"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-family-c1"
+     ],
+     "explanation": "The SDK is offered in Python, TypeScript and Rust."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The products",
+      [
+       "Harness SDK: Build an agent harness from the ground up.",
+       "Strands harness: A fully assembled harness in one import.",
+       "Shell: A virtual shell that agents can use safely.",
+       "Box: A sandbox that limits files, programs, websites and credentials.",
+       "Stash: A workspace that mounts context sources as files.",
+       "Evals: Test your agent before you ship.",
+       "Decider: Route, classify and score with confidence."
+      ]
+     ],
+     [
+      "Languages",
+      [
+       "The core SDK and the harness are available in three languages.",
+       "Python, TypeScript, Rust.",
+       "The Evals SDK is for Python."
+      ]
+     ]
+    ],
+    "recap": [
+     "SDK and harness build the agent.",
+     "Shell and Box contain it. Stash feeds it. Evals tests it."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/shell/",
+     "https://strandsagents.com/docs/user-guide/harness/",
+     "https://strandsagents.com/docs/user-guide/sdk/"
+    ]
+   }
+  },
+  {
+   "id": "st-first",
+   "part": 1,
+   "title": "Your first agent",
+   "goal": "Install the Python SDK and run an agent with a tool.",
+   "claims": [
+    {
+     "id": "st-first-c1",
+     "text": "The Python SDK needs Python 3.10 or later.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+     "evidence": "Python 3.10+"
+    },
+    {
+     "id": "st-first-c2",
+     "text": "Amazon Bedrock is the default provider.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+     "evidence": "Amazon Bedrock is the default provider"
+    },
+    {
+     "id": "st-first-c3",
+     "text": "The docstring and type hints tell the model when to call a tool.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
+     "evidence": "The docstring and type hints are what the model reads"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-first-q1",
+     "question": "Which model provider is used if you set none?",
+     "options": [
+      "Amazon Bedrock",
+      "Ollama",
+      "OpenAI"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-first-c2"
+     ],
+     "explanation": "Bedrock is the default."
+    },
+    {
+     "id": "st-first-q2",
+     "question": "What does the model read to decide when to call your tool?",
+     "options": [
+      "The file name",
+      "The return value",
+      "The docstring and type hints"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-first-c3"
+     ],
+     "explanation": "They describe the tool and its inputs."
+    },
+    {
+     "id": "st-first-q3",
+     "question": "How do you turn a Python function into a tool?",
+     "options": [
+      "Register it in the console",
+      "Rename it to tool_",
+      "Add the @tool decorator"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-first-c1"
+     ],
+     "explanation": "The decorator builds the tool specification."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Four steps",
+      [
+       "- Make sure you have Python 3.10 or later, with a virtual environment.",
+       "- Install the package strands-agents.",
+       "- Give it a model. Amazon Bedrock is the default.",
+       "- Create the agent and ask it something."
+      ]
+     ],
+     [
+      "The smallest agent",
+      [
+       "from strands import Agent\nagent = Agent()\nagent(\"What is the capital of France?\")"
+      ]
+     ],
+     [
+      "Give it a tool",
+      [
+       "A tool is a function the model can decide to call. Add your own with the @tool decorator.",
+       "from strands import Agent, tool\n\n@tool\ndef letter_counter(word: str, letter: str) -> int:\n    \"\"\"Count a letter in a word.\"\"\"\n    return word.lower().count(letter.lower())\n\nagent = Agent(tools=[letter_counter])",
+       "The docstring and type hints are what the model reads to decide when to call it."
+      ]
+     ],
+     [
+      "Credentials for Bedrock",
+      [
+       "Quickest locally: A Bedrock API key in AWS_BEARER_TOKEN_BEDROCK",
+       "On your machine: aws configure or AWS environment variables",
+       "On AWS: An IAM role"
+      ]
+     ]
+    ],
+    "recap": [
+     "pip install strands-agents, create Agent(), ask.",
+     "@tool turns a function into a tool."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/"
+    ]
+   }
+  },
+  {
+   "id": "st-loop",
+   "part": 2,
+   "title": "The agent loop",
+   "goal": "Describe how the loop runs and how it is kept in check.",
+   "claims": [
+    {
+     "id": "st-loop-c1",
+     "text": "The loop invokes the model, runs a tool if asked and invokes the model again until a final response.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/",
+     "evidence": "Repeat until the model produces a final response."
+    },
+    {
+     "id": "st-loop-c2",
+     "text": "Each iteration adds to the conversation history.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/",
+     "evidence": "Each iteration adds to the conversation history"
+    },
+    {
+     "id": "st-loop-c3",
+     "text": "Invocation limits cap the turns and tokens one call may use.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/",
+     "evidence": "cap the turns and tokens one call may use"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-loop-q1",
+     "question": "When does the loop finish normally?",
+     "options": [
+      "After one tool call",
+      "When the history is empty",
+      "When the model asks for no more tools"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-loop-c1"
+     ],
+     "explanation": "A response without a tool call is the answer."
+    },
+    {
+     "id": "st-loop-q2",
+     "question": "How do you stop an agent using too many turns?",
+     "options": [
+      "Remove the system prompt",
+      "Stream the response",
+      "Set invocation limits"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-loop-c3"
+     ],
+     "explanation": "Limits cap turns and tokens for a call."
+    },
+    {
+     "id": "st-loop-q3",
+     "question": "Why can the model reason over many steps?",
+     "options": [
+      "Every call and result is added to the history",
+      "It is retrained on each pass",
+      "Each step uses a new agent"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-loop-c2"
+     ],
+     "explanation": "The growing history carries what has happened."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "One cycle",
+      [
+       "The model is asked. If it wants a tool, the tool runs and the result goes back. This repeats until the model gives a final answer.",
+       "- Your request",
+       "- Model reasons",
+       "- Tool runs",
+       "- Result joins the history",
+       "Again, until no tool is asked for",
+       "The history grows on every pass, so the model sees each call and result so far."
+      ]
+     ],
+     [
+      "An example",
+      [
+       "- You ask it to check a codebase for security problems.",
+       "- It lists the files.",
+       "- It reads the main entry point.",
+       "- It reads the database code and finds input joined straight into a query.",
+       "- It searches for the same mistake elsewhere, then reports."
+      ]
+     ],
+     [
+      "Keeping it in check",
+      [
+       "Invocation limits: Cap the turns and tokens one call may use.",
+       "Cancellation: Stop a running agent part way.",
+       "Stop reasons: Say why the loop ended.",
+       "Hooks and retries: Step in at any point and recover from errors."
+      ]
+     ]
+    ],
+    "recap": [
+     "Ask, act, feed back, repeat.",
+     "Cap it with invocation limits."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/"
+    ]
+   }
+  },
+  {
+   "id": "st-models",
+   "part": 2,
+   "title": "Choosing a model",
+   "goal": "Switch model providers without rewriting the agent.",
+   "claims": [
+    {
+     "id": "st-models-c1",
+     "text": "The same agent code runs against any supported provider.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/model-providers/",
+     "evidence": "the same agent"
+    },
+    {
+     "id": "st-models-c2",
+     "text": "Prompt caching is marked for Bedrock, Anthropic, LiteLLM, llama.cpp and Vercel.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/model-providers/",
+     "evidence": "Prompt caching is marked only where the provider writes cache points"
+    },
+    {
+     "id": "st-models-c3",
+     "text": "A custom provider interface covers other models.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/model-providers/",
+     "evidence": "custom provider interface"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-models-q1",
+     "question": "What changes when you switch provider?",
+     "options": [
+      "All your tools",
+      "The agent loop",
+      "The model object you pass"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-models-c1"
+     ],
+     "explanation": "The rest of the agent code stays the same."
+    },
+    {
+     "id": "st-models-q2",
+     "question": "Your model has no built-in provider. What can you do?",
+     "options": [
+      "Retrain it",
+      "Use only Bedrock",
+      "Write a custom provider"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-models-c2"
+     ],
+     "explanation": "Custom providers implement the model interface."
+    },
+    {
+     "id": "st-models-q3",
+     "question": "Which of these runs models on your own machine?",
+     "options": [
+      "Ollama",
+      "Google",
+      "Writer"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-models-c3"
+     ],
+     "explanation": "The quickstart uses Ollama for local models."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "One agent, many models",
+      [
+       "Strands is provider-agnostic: the model is one object you hand to the agent, and the rest of your code stays the same.",
+       "Built-in providers: Amazon Bedrock, Anthropic, OpenAI, Google.",
+       "Also supported: Ollama, LiteLLM, Mistral, SageMaker, llama.cpp, Writer, Vercel, Llama API."
+      ]
+     ],
+     [
+      "What differs",
+      [
+       "Not every provider can cache prompts. Caching is shown for these.",
+       "Amazon Bedrock, Anthropic, LiteLLM, llama.cpp, Vercel.",
+       "Support also depends on the model and server you choose."
+      ]
+     ],
+     [
+      "Your own provider",
+      [
+       "For anything else, write a custom provider that implements the model interface."
+      ]
+     ]
+    ],
+    "recap": [
+     "Swap the model object, keep the agent.",
+     "Check what each provider supports."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/model-providers/"
+    ]
+   }
+  },
+  {
+   "id": "st-tools",
+   "part": 2,
+   "title": "Tools and MCP",
+   "goal": "Give an agent custom, vended and MCP tools.",
+   "claims": [
+    {
+     "id": "st-tools-c1",
+     "text": "Strands works with custom, vended, community and MCP tools.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/tools/",
+     "evidence": "Strands works with custom"
+    },
+    {
+     "id": "st-tools-c2",
+     "text": "The MCPClient can be passed to the Agent constructor and manages its own lifecycle.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/tools/mcp-tools/",
+     "evidence": "implements the `ToolProvider` interface"
+    },
+    {
+     "id": "st-tools-c3",
+     "text": "All tools execute code with the permissions of the host process.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/tools/",
+     "evidence": "with the permissions of the host process"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-tools-q1",
+     "question": "What is MCP?",
+     "options": [
+      "A Strands model",
+      "A memory store",
+      "An open standard for giving models context and tools"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-tools-c1"
+     ],
+     "explanation": "MCP servers expose tools the agent can use."
+    },
+    {
+     "id": "st-tools-q2",
+     "question": "With what permissions does a tool run?",
+     "options": [
+      "Those of the host process",
+      "None until approved",
+      "Only read access"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-tools-c3"
+     ],
+     "explanation": "So audit every tool before using it."
+    },
+    {
+     "id": "st-tools-q3",
+     "question": "Which are vended tools?",
+     "options": [
+      "Tools you pay for",
+      "Ready-made tools included in the SDK",
+      "Tools from MCP servers only"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-tools-c1"
+     ],
+     "explanation": "They cover common jobs such as files and shell."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Where tools come from",
+      [
+       "Custom: Your own functions, marked as tools.",
+       "Vended: Ready made in the SDK: files, HTTP, notebooks and shell.",
+       "MCP: Tools from any Model Context Protocol server.",
+       "Agents as tools: Another agent that this one can call."
+      ]
+     ],
+     [
+      "Connecting an MCP server",
+      [
+       "MCP is an open standard. Strands loads a server’s tools and hands them to the agent like any other tool.",
+       "- Agent",
+       "- MCPClient",
+       "- MCP server",
+       "- Databases, SaaS and internal services"
+      ]
+     ],
+     [
+      "Before you add one",
+      [
+       "Tools run code with your permissions",
+       "Every tool runs with the permissions of the host process. Check what files, network calls and commands it uses."
+      ]
+     ]
+    ],
+    "recap": [
+     "Custom, vended, MCP or another agent.",
+     "Audit a tool before you give it to an agent."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/tools/",
+     "https://strandsagents.com/docs/user-guide/sdk/tools/mcp-tools/"
+    ]
+   }
+  },
+  {
+   "id": "st-output",
+   "part": 2,
+   "title": "Prompts and structured output",
+   "goal": "Steer the agent and get typed results back.",
+   "claims": [
+    {
+     "id": "st-output-c1",
+     "text": "A system prompt gives high-level instructions about role, capabilities and constraints.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/prompts/",
+     "evidence": "high-level instructions about its role"
+    },
+    {
+     "id": "st-output-c2",
+     "text": "A message list from an untrusted source can carry forged tool results.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/prompts/",
+     "evidence": "forged tool-result content"
+    },
+    {
+     "id": "st-output-c3",
+     "text": "Invalid field values are sent back to the agent to correct.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/structured-output/",
+     "evidence": "Strands sends the validation errors back"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-output-q1",
+     "question": "Your code must route a ticket by priority. What should you ask for?",
+     "options": [
+      "A longer answer",
+      "A second agent",
+      "Structured output"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-output-c1"
+     ],
+     "explanation": "A schema gives fields your code can read."
+    },
+    {
+     "id": "st-output-q2",
+     "question": "What happens when a field value is invalid?",
+     "options": [
+      "The field is dropped",
+      "The agent is told and corrects it",
+      "The call always fails"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-output-c2"
+     ],
+     "explanation": "Validation errors go back to the agent."
+    },
+    {
+     "id": "st-output-q3",
+     "question": "Where do the role and limits belong?",
+     "options": [
+      "The tool name",
+      "The system prompt",
+      "The stream"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-output-c3"
+     ],
+     "explanation": "It applies across the whole conversation."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "System prompt",
+      [
+       "A system prompt sets the agent’s role, abilities and limits for the whole conversation. Set it when you create the agent."
+      ]
+     ],
+     [
+      "Sending input",
+      [
+       "Text: The simplest way to ask",
+       "Multi-modal: Images, documents and more in one message",
+       "Direct tool call: Run a tool yourself with the values you give",
+       "Untrusted message lists",
+       "A full message list can carry forged tool results, or a tool call that runs on the next invocation. Clear it first if you do not control its source."
+      ]
+     ],
+     [
+      "Structured output",
+      [
+       "When code has to act on the answer, ask for an object instead of text.",
+       "- You define a schema",
+       "- The agent answers",
+       "- The object is validated",
+       "- Your code uses it",
+       "Python: Pydantic model",
+       "TypeScript: Zod schema",
+       "A wrong field value is sent back to the agent to correct. If no object comes back, the call raises an error."
+      ]
+     ]
+    ],
+    "recap": [
+     "System prompt for behaviour.",
+     "Schema for answers that code must use."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/agents/prompts/",
+     "https://strandsagents.com/docs/user-guide/sdk/agents/structured-output/"
+    ]
+   }
+  },
+  {
+   "id": "st-stream",
+   "part": 2,
+   "title": "Streaming responses",
+   "goal": "Show output as it is produced.",
+   "claims": [
+    {
+     "id": "st-stream-c1",
+     "text": "Streaming emits text deltas, tool calls and lifecycle events as they occur.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/streaming/",
+     "evidence": "text deltas, tool calls, and lifecycle events"
+    },
+    {
+     "id": "st-stream-c2",
+     "text": "Async iterators suit asynchronous servers and callback handlers suit synchronous Python.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/streaming/",
+     "evidence": "callback handlers suit synchronous Python"
+    },
+    {
+     "id": "st-stream-c3",
+     "text": "A guide covers streaming to a browser with SSE from Express or Next.js.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/streaming/",
+     "evidence": "from Express or Next.js"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-stream-q1",
+     "question": "Which suits an asynchronous web server?",
+     "options": [
+      "Callback handlers",
+      "Async iterators",
+      "Structured output"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-stream-c1"
+     ],
+     "explanation": "Iterators fit async frameworks."
+    },
+    {
+     "id": "st-stream-q2",
+     "question": "Do callbacks and iterators receive different events?",
+     "options": [
+      "Yes, callbacks get only text",
+      "No, the same set",
+      "Yes, iterators get only tools"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-stream-c2"
+     ],
+     "explanation": "You choose how to consume them."
+    },
+    {
+     "id": "st-stream-q3",
+     "question": "What can a stream carry besides text?",
+     "options": [
+      "Tool calls and lifecycle events",
+      "Model weights",
+      "Only the final answer"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-stream-c3"
+     ],
+     "explanation": "It reports what the agent is doing."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What streams",
+      [
+       "You get output as it happens, not only at the end.",
+       "Text as it is written, Tool calls, Lifecycle events, Multi-agent events."
+      ]
+     ],
+     [
+      "Two ways to consume it",
+      [
+       "Async iterators: For asynchronous server code.",
+       "Callback handlers: For synchronous Python.",
+       "Both receive the same events."
+      ]
+     ],
+     [
+      "To the browser",
+      [
+       "- Model",
+       "- Your server",
+       "- Browser, over SSE",
+       "There is a guide for Express and Next.js, with a safe event format and streams that can resume."
+      ]
+     ]
+    ],
+    "recap": [
+     "Stream for responsive screens.",
+     "Iterators or callbacks: same events."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/streaming/"
+    ]
+   }
+  },
+  {
+   "id": "st-sessions",
+   "part": 3,
+   "title": "Sessions",
+   "goal": "Keep a conversation across restarts.",
+   "claims": [
+    {
+     "id": "st-sessions-c1",
+     "text": "A session manager persists an agent’s conversation and state.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/session-management/",
+     "evidence": "session manager"
+    },
+    {
+     "id": "st-sessions-c2",
+     "text": "Sessions can be stored in local files or Amazon S3.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/session-management/",
+     "evidence": "S3"
+    },
+    {
+     "id": "st-sessions-c3",
+     "text": "Long-term memory is separate from a session.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/memory/overview/",
+     "evidence": "across sessions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-sessions-q1",
+     "question": "What do you lose without a session manager when the program stops?",
+     "options": [
+      "The conversation",
+      "The tools",
+      "The model"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-sessions-c1"
+     ],
+     "explanation": "Messages live only in the running process."
+    },
+    {
+     "id": "st-sessions-q2",
+     "question": "How does a later run find the earlier conversation?",
+     "options": [
+      "By the session id",
+      "By the model name",
+      "By the tool list"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-sessions-c2"
+     ],
+     "explanation": "The id ties runs to the same record."
+    },
+    {
+     "id": "st-sessions-q3",
+     "question": "A fact should be available in a brand new conversation. What do you need?",
+     "options": [
+      "Long-term memory",
+      "Streaming",
+      "A longer system prompt only"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-sessions-c3"
+     ],
+     "explanation": "Memory carries facts across conversations."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Why",
+      [
+       "An agent keeps its messages in memory. When the program stops, they are gone, unless you use a session manager."
+      ]
+     ],
+     [
+      "How it works",
+      [
+       "- A turn happens",
+       "- Session manager",
+       "- Storage",
+       "- Restored next time",
+       "Give the agent a session manager and an id. The next agent with the same id picks up where it stopped."
+      ]
+     ],
+     [
+      "Where it can live",
+      [
+       "Local files, Amazon S3, Your own storage."
+      ]
+     ],
+     [
+      "Sessions are not memory",
+      [
+       "Session: The record of one conversation.",
+       "Memory: Facts carried into any later conversation."
+      ]
+     ]
+    ],
+    "recap": [
+     "Session: one conversation, kept.",
+     "Memory: facts for later conversations."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/agents/session-management/",
+     "https://strandsagents.com/docs/user-guide/sdk/memory/overview/"
+    ]
+   }
+  },
+  {
+   "id": "st-memory",
+   "part": 3,
+   "title": "Long-term memory",
+   "goal": "Let an agent remember across conversations.",
+   "claims": [
+    {
+     "id": "st-memory-c1",
+     "text": "Long-term memory persists and recalls knowledge across sessions.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/",
+     "evidence": "Persist and recall knowledge across sessions."
+    },
+    {
+     "id": "st-memory-c2",
+     "text": "A memory manager works with memory stores.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/memory/overview/",
+     "evidence": "MemoryManager"
+    },
+    {
+     "id": "st-memory-c3",
+     "text": "You can control what the agent remembers.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/memory/overview/",
+     "evidence": "remember"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-memory-q1",
+     "question": "What makes memory different from the message history?",
+     "options": [
+      "It is larger",
+      "It holds only tool names",
+      "It carries across conversations"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-memory-c1"
+     ],
+     "explanation": "Memory is recalled in later sessions."
+    },
+    {
+     "id": "st-memory-q2",
+     "question": "Where can memory be kept?",
+     "options": [
+      "In the model weights",
+      "In a memory store",
+      "In the system prompt file only"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-memory-c2"
+     ],
+     "explanation": "A store holds what is remembered."
+    },
+    {
+     "id": "st-memory-q3",
+     "question": "What should you decide before turning memory on?",
+     "options": [
+      "The graph layout",
+      "The colour of the output",
+      "What may be remembered"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-memory-c3"
+     ],
+     "explanation": "Stored facts can come back later."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it does",
+      [
+       "Memory stores facts and brings back the useful ones later, even in a new conversation.",
+       "- Conversation",
+       "- Facts are extracted",
+       "- Memory store",
+       "- Relevant ones are recalled"
+      ]
+     ],
+     [
+      "What is on by default",
+      [
+       "Recall and injection: On once you attach a store",
+       "Saving from conversations: You turn it on"
+      ]
+     ],
+     [
+      "Stores",
+      [
+       "Test memory store, File memory store, Amazon Bedrock Knowledge Base."
+      ]
+     ],
+     [
+      "Take care",
+      [
+       "Memory outlives the chat",
+       "Anything stored can be recalled later. Decide what the agent may remember, and keep sensitive data out."
+      ]
+     ]
+    ],
+    "recap": [
+     "Recall is on; saving is opt-in.",
+     "Choose what may be remembered."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/",
+     "https://strandsagents.com/docs/user-guide/sdk/memory/overview/"
+    ]
+   }
+  },
+  {
+   "id": "st-context",
+   "part": 3,
+   "title": "Managing the context window",
+   "goal": "Stop long tasks from overflowing the model.",
+   "claims": [
+    {
+     "id": "st-context-c1",
+     "text": "The context window is the limited span of text the model reads at once.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/",
+     "evidence": "the limited span of text the model reads at once"
+    },
+    {
+     "id": "st-context-c2",
+     "text": "Strands harness sets bulky tool results aside as a task grows.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/",
+     "evidence": "setting bulky tool results aside"
+    },
+    {
+     "id": "st-context-c3",
+     "text": "The SDK has built-in modes, custom strategies and context estimation.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/context-management/",
+     "evidence": "context"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-context-q1",
+     "question": "What is the context window?",
+     "options": [
+      "The span of text the model reads at once",
+      "The chat screen",
+      "The list of tools"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-context-c1"
+     ],
+     "explanation": "It is limited in size."
+    },
+    {
+     "id": "st-context-q2",
+     "question": "A tool returns a very large result. What helps?",
+     "options": [
+      "Set it aside and fetch it when needed",
+      "Turn off streaming",
+      "Add more agents at once"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-context-c2"
+     ],
+     "explanation": "Offloading keeps the window small."
+    },
+    {
+     "id": "st-context-q3",
+     "question": "Why does a long task fill the window?",
+     "options": [
+      "Tools are copied each day",
+      "Each turn and result is added",
+      "The model grows"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-context-c3"
+     ],
+     "explanation": "History accumulates."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The limit",
+      [
+       "The context window is the limited span of text a model reads at once. Every turn and tool result adds to it."
+      ]
+     ],
+     [
+      "What Strands can do",
+      [
+       "Built-in modes: Ready-made ways to keep the history in bounds.",
+       "Summarise or trim: Shorten older parts of the conversation.",
+       "Set results aside: Move bulky tool output out, and fetch it when needed.",
+       "Estimate size: Work out how full the window is."
+      ]
+     ],
+     [
+      "A long task",
+      [
+       "- History grows",
+       "- Size is checked",
+       "- Old parts are reduced",
+       "- The loop carries on"
+      ]
+     ]
+    ],
+    "recap": [
+     "The window is limited.",
+     "Trim, summarise or set aside."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/harness/",
+     "https://strandsagents.com/docs/user-guide/sdk/context-management/"
+    ]
+   }
+  },
+  {
+   "id": "st-hooks",
+   "part": 4,
+   "title": "Hooks and plugins",
+   "goal": "Step into the loop with your own code.",
+   "claims": [
+    {
+     "id": "st-hooks-c1",
+     "text": "Hooks let you intercept any step of the loop.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/",
+     "evidence": "intercept any step"
+    },
+    {
+     "id": "st-hooks-c2",
+     "text": "Skills, todos and goal loop are plugins.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/plugins/",
+     "evidence": "plugin"
+    },
+    {
+     "id": "st-hooks-c3",
+     "text": "Interventions return typed decisions, unlike hooks and plugins which change event objects.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/",
+     "evidence": "mutate event objects directly"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-hooks-q1",
+     "question": "You want to log every tool call. What do you use?",
+     "options": [
+      "A session",
+      "A bigger model",
+      "A hook"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-hooks-c1"
+     ],
+     "explanation": "Hooks run at set points."
+    },
+    {
+     "id": "st-hooks-q2",
+     "question": "What is a plugin?",
+     "options": [
+      "A storage bucket",
+      "A model provider",
+      "A bundle of behaviour you attach to an agent"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-hooks-c2"
+     ],
+     "explanation": "Plugins package reusable behaviour."
+    },
+    {
+     "id": "st-hooks-q3",
+     "question": "Which gives a typed allow or block decision?",
+     "options": [
+      "Streaming",
+      "A plain log hook",
+      "An intervention"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-hooks-c3"
+     ],
+     "explanation": "Interventions return typed actions."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Hooks",
+      [
+       "A hook is your code that runs at a set point in the loop, such as before a tool call.",
+       "- Request",
+       "- Hook: before model",
+       "- Model",
+       "- Hook: before tool",
+       "- Tool"
+      ]
+     ],
+     [
+      "Plugins",
+      [
+       "A plugin bundles behaviour you can attach to any agent.",
+       "Skills, Context offloader, Context injector, Todos, Goal loop, Your own."
+      ]
+     ],
+     [
+      "Which to use",
+      [
+       "Watch or log: Hooks",
+       "Reuse a bundle: Plugin",
+       "Allow or block an action: Intervention, in the next chapter"
+      ]
+     ]
+    ],
+    "recap": [
+     "Hooks: run code at a step.",
+     "Plugins: reuse it."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/",
+     "https://strandsagents.com/docs/user-guide/sdk/plugins/",
+     "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/"
+    ]
+   }
+  },
+  {
+   "id": "st-approve",
+   "part": 4,
+   "title": "Interventions and human approval",
+   "goal": "Block, correct or pause an action.",
+   "claims": [
+    {
+     "id": "st-approve-c1",
+     "text": "Intervention handlers return proceed, deny, guide, confirm or transform.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/",
+     "evidence": "typed decisions"
+    },
+    {
+     "id": "st-approve-c2",
+     "text": "Human in the loop lets a person approve, edit or reject a tool call.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/human-in-the-loop/",
+     "evidence": "let a person approve, edit, or reject a tool call"
+    },
+    {
+     "id": "st-approve-c3",
+     "text": "Interrupt and resume is the default mode.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/human-in-the-loop/",
+     "evidence": "Interrupt/resume (default)"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-approve-q1",
+     "question": "Which decision pauses for a person?",
+     "options": [
+      "Proceed",
+      "Confirm",
+      "Guide"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-approve-c1"
+     ],
+     "explanation": "Confirm waits for human approval."
+    },
+    {
+     "id": "st-approve-q2",
+     "question": "The agent’s plan is wrong but can be retried. Which fits?",
+     "options": [
+      "Deny",
+      "Guide",
+      "Proceed"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-approve-c2"
+     ],
+     "explanation": "Guide cancels and gives feedback."
+    },
+    {
+     "id": "st-approve-q3",
+     "question": "A web app needs approvals in its own screen. Which mode?",
+     "options": [
+      "Custom callback",
+      "stdio",
+      "None"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-approve-c3"
+     ],
+     "explanation": "Callbacks suit web interfaces."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Five decisions",
+      [
+       "Proceed: Let it happen",
+       "Deny: Block it",
+       "Guide: Cancel it and tell the model how to retry",
+       "Confirm: Pause for a person",
+       "Transform: Change the content, then continue"
+      ]
+     ],
+     [
+      "Human in the loop",
+      [
+       "- Agent wants a tool",
+       "- Allowed or trusted already?",
+       "- If not, a person decides",
+       "- Run it or cancel it"
+      ]
+     ],
+     [
+      "Ways to ask",
+      [
+       "Interrupt and resume: Default, for stateless services",
+       "stdio: Command line tools",
+       "Callback: Web apps and chat bots"
+      ]
+     ]
+    ],
+    "recap": [
+     "Proceed, deny, guide, confirm, transform.",
+     "Risky tools: ask a person."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/",
+     "https://strandsagents.com/docs/user-guide/sdk/agents/interventions/human-in-the-loop/"
+    ]
+   }
+  },
+  {
+   "id": "st-guardrails",
+   "part": 4,
+   "title": "Guardrails and safety",
+   "goal": "Screen what goes into and out of the model.",
+   "claims": [
+    {
+     "id": "st-guardrails-c1",
+     "text": "Guardrails can filter harmful content, detect PII and enforce topic boundaries.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/safety-security/guardrails/",
+     "evidence": "Enforces topic boundaries"
+    },
+    {
+     "id": "st-guardrails-c2",
+     "text": "Output redaction is disabled by default.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/safety-security/guardrails/",
+     "evidence": "Output redaction is disabled by default."
+    },
+    {
+     "id": "st-guardrails-c3",
+     "text": "Shadow mode tracks when a guardrail would trigger without blocking.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/safety-security/guardrails/",
+     "evidence": "without blocking content"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-guardrails-q1",
+     "question": "What does shadow mode do?",
+     "options": [
+      "Records what would be blocked, without blocking",
+      "Turns the model off",
+      "Blocks everything"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-guardrails-c1"
+     ],
+     "explanation": "Use it to tune before enforcing."
+    },
+    {
+     "id": "st-guardrails-q2",
+     "question": "Is output redaction on by default?",
+     "options": [
+      "No, you enable it",
+      "Yes, always",
+      "Only for images"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-guardrails-c2"
+     ],
+     "explanation": "It is disabled by default."
+    },
+    {
+     "id": "st-guardrails-q3",
+     "question": "Where is a Bedrock guardrail configured?",
+     "options": [
+      "On the Bedrock model",
+      "On each tool",
+      "In the session id"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-guardrails-c3"
+     ],
+     "explanation": "It is part of the model setup."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What guardrails do",
+      [
+       "- Input",
+       "- Guardrail",
+       "- Model",
+       "- Guardrail",
+       "- Output",
+       "Harmful content, Personal information, Off-topic requests, Compliance."
+      ]
+     ],
+     [
+      "With Amazon Bedrock",
+      [
+       "You set the guardrail on the Bedrock model. Blocked input is replaced in the history with a message you can set.",
+       "Input redaction: Replaces the blocked input in history",
+       "Output redaction: Off until you turn it on"
+      ]
+     ],
+     [
+      "Try before you enforce",
+      [
+       "In shadow mode, a hook calls the ApplyGuardrail API and only records what would have been blocked. You tune it, then enforce."
+      ]
+     ]
+    ],
+    "recap": [
+     "Screen input and output.",
+     "Shadow mode first, then enforce."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/safety-security/guardrails/"
+    ]
+   }
+  },
+  {
+   "id": "st-sandbox",
+   "part": 4,
+   "title": "Sandbox",
+   "goal": "Run the agent’s commands away from your machine.",
+   "claims": [
+    {
+     "id": "st-sandbox-c1",
+     "text": "Unrestricted access to the host is a serious security risk.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/sandbox/",
+     "evidence": "is a serious security risk"
+    },
+    {
+     "id": "st-sandbox-c2",
+     "text": "The agent handles model calls, hooks and state while the sandbox receives execution operations.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/sandbox/",
+     "evidence": "receives only execution operations"
+    },
+    {
+     "id": "st-sandbox-c3",
+     "text": "Docker, SSH or custom backends can be used.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/sandbox/",
+     "evidence": "Docker"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-sandbox-q1",
+     "question": "What is sent to the sandbox?",
+     "options": [
+      "Model calls",
+      "The session id only",
+      "Commands, code and file operations"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-sandbox-c1"
+     ],
+     "explanation": "Only execution crosses over."
+    },
+    {
+     "id": "st-sandbox-q2",
+     "question": "Name a sandbox choice.",
+     "options": [
+      "Docker",
+      "Zod",
+      "Pydantic"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-sandbox-c2"
+     ],
+     "explanation": "Docker, SSH or custom."
+    },
+    {
+     "id": "st-sandbox-q3",
+     "question": "Why use one?",
+     "options": [
+      "It makes the model smarter",
+      "Running model-written code on your host is risky",
+      "It is needed for streaming"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-sandbox-c3"
+     ],
+     "explanation": "It protects the host."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The risk",
+      [
+       "An agent that runs commands or code on your computer can damage it. A sandbox gives it somewhere else to do that."
+      ]
+     ],
+     [
+      "What goes where",
+      [
+       "Stays with you: Model calls, hooks and state.",
+       "Goes to the sandbox: Shell commands, code and files.",
+       "- Agent",
+       "- Sandbox interface",
+       "- Docker, SSH or your own"
+      ]
+     ],
+     [
+      "Note",
+      [
+       "Running the whole agent inside a sandbox is a deployment choice. The SDK feature gives the agent a sandbox to use."
+      ]
+     ]
+    ],
+    "recap": [
+     "Agent stays, execution moves.",
+     "Never give model-written code a free run."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/sandbox/"
+    ]
+   }
+  },
+  {
+   "id": "st-patterns",
+   "part": 5,
+   "title": "Choosing a multi-agent pattern",
+   "goal": "Decide whether you need more agents, and which shape.",
+   "claims": [
+    {
+     "id": "st-patterns-c1",
+     "text": "Most tasks do not need more than one agent.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/",
+     "evidence": "Most tasks do not."
+    },
+    {
+     "id": "st-patterns-c2",
+     "text": "The patterns differ in how the path of execution is determined.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/",
+     "evidence": "how the path of execution is"
+    },
+    {
+     "id": "st-patterns-c3",
+     "text": "The smallest step is to let one agent call another as a tool.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/",
+     "evidence": "the smallest step up"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-patterns-q1",
+     "question": "A fixed three-step process must run in order. What fits?",
+     "options": [
+      "A single long prompt",
+      "A swarm",
+      "A workflow"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-patterns-c1"
+     ],
+     "explanation": "Your code decides the order."
+    },
+    {
+     "id": "st-patterns-q2",
+     "question": "Agents should decide who works next. What fits?",
+     "options": [
+      "A swarm",
+      "A workflow",
+      "A graph with fixed edges"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-patterns-c2"
+     ],
+     "explanation": "Swarms hand off themselves."
+    },
+    {
+     "id": "st-patterns-q3",
+     "question": "What should you try before adding agents?",
+     "options": [
+      "One agent with more tools",
+      "A larger graph",
+      "Five agents"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-patterns-c3"
+     ],
+     "explanation": "Simplest first."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "First, do you need more than one?",
+      [
+       "Most tasks do not. One agent with the right tools is simpler, cheaper and easier to debug.",
+       "- One prompt is doing too much.",
+       "- A specialist needs its own separate context.",
+       "- Roles have different owners, models or tools."
+      ]
+     ],
+     [
+      "Who decides the path?",
+      [
+       "Agents as tools: The lead model picks a specialist",
+       "Workflow: Your code fixes the order",
+       "Graph: Edges and conditions you define",
+       "Swarm: The agents hand off to each other"
+      ]
+     ]
+    ],
+    "recap": [
+     "Start with one agent.",
+     "Pick by who chooses the path."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/"
+    ]
+   }
+  },
+  {
+   "id": "st-astool",
+   "part": 5,
+   "title": "Agents as tools",
+   "goal": "Let a lead agent call specialists.",
+   "claims": [
+    {
+     "id": "st-astool-c1",
+     "text": "A lead agent delegates to specialist agents wrapped as tools.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agents-as-tools/",
+     "evidence": "wrap a specialized agent as a callable tool"
+    },
+    {
+     "id": "st-astool-c2",
+     "text": "The simplest way is to pass the agent in the tools array.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agents-as-tools/",
+     "evidence": "pass it directly in the `tools` array"
+    },
+    {
+     "id": "st-astool-c3",
+     "text": "Specialists can be tuned independently.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agents-as-tools/",
+     "evidence": "tuned independently"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-astool-q1",
+     "question": "Who decides which specialist to call?",
+     "options": [
+      "The orchestrator",
+      "The user’s browser",
+      "The sandbox"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-astool-c1"
+     ],
+     "explanation": "The lead agent chooses."
+    },
+    {
+     "id": "st-astool-q2",
+     "question": "Simplest way to use an agent as a tool?",
+     "options": [
+      "Copy its prompt",
+      "Start a graph",
+      "Put it in the tools list"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-astool-c2"
+     ],
+     "explanation": "The SDK converts it."
+    },
+    {
+     "id": "st-astool-q3",
+     "question": "What input does a passed agent accept?",
+     "options": [
+      "Nothing",
+      "A text input",
+      "A CSV file only"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-astool-c3"
+     ],
+     "explanation": "It takes an input string."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The shape",
+      [
+       "- You",
+       "- Orchestrator agent",
+       "- Specialist agents",
+       "- Combined answer",
+       "Research, Product advice, Trip planning."
+      ]
+     ],
+     [
+      "Three ways",
+      [
+       "- Pass the agent in the tools list.",
+       "- Use as_tool to set its name, description and context.",
+       "- Write a function tool that calls it, for full control."
+      ]
+     ],
+     [
+      "Tip",
+      [
+       "Turn off the specialists’ console output, or their text appears beside the lead agent’s."
+      ]
+     ]
+    ],
+    "recap": [
+     "One lead, many specialists.",
+     "Easiest multi-agent step."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agents-as-tools/"
+    ]
+   }
+  },
+  {
+   "id": "st-swarm",
+   "part": 5,
+   "title": "Swarm",
+   "goal": "Let agents hand work to each other.",
+   "claims": [
+    {
+     "id": "st-swarm-c1",
+     "text": "Agents in a swarm hand off to one another without central control.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/",
+     "evidence": "without central control"
+    },
+    {
+     "id": "st-swarm-c2",
+     "text": "Every agent reads the task context and earlier contributions.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/",
+     "evidence": "Every agent reads the full task context"
+    },
+    {
+     "id": "st-swarm-c3",
+     "text": "By default the first agent receives the request.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/",
+     "evidence": "the first agent"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-swarm-q1",
+     "question": "Who decides the next agent?",
+     "options": [
+      "Your code",
+      "The agents themselves",
+      "A fixed edge"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-swarm-c1"
+     ],
+     "explanation": "Handoffs are autonomous."
+    },
+    {
+     "id": "st-swarm-q2",
+     "question": "When does a swarm run end?",
+     "options": [
+      "Never",
+      "When an agent replies without handing off",
+      "After one step"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-swarm-c2"
+     ],
+     "explanation": "The last reply is the result."
+    },
+    {
+     "id": "st-swarm-q3",
+     "question": "Who gets the request first by default?",
+     "options": [
+      "All at once",
+      "The last one",
+      "The first agent listed"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-swarm-c3"
+     ],
+     "explanation": "You can change the entry point."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The shape",
+      [
+       "There is no fixed path. Each agent decides when to pass the work on.",
+       "- Researcher",
+       "- Architect",
+       "- Coder",
+       "- Reviewer replies",
+       "This is one possible run. Any agent can hand off to any other."
+      ]
+     ],
+     [
+      "What every agent sees",
+      [
+       "- The full task.",
+       "- Which agents have worked on it.",
+       "- Knowledge the others added."
+      ]
+     ],
+     [
+      "Know this",
+      [
+       "Swarm is available in Python and TypeScript, not Rust."
+      ]
+     ]
+    ],
+    "recap": [
+     "Autonomous handoffs, shared context.",
+     "Use when order is not known."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/"
+    ]
+   }
+  },
+  {
+   "id": "st-graph",
+   "part": 5,
+   "title": "Graph",
+   "goal": "Run agents along edges you define.",
+   "claims": [
+    {
+     "id": "st-graph-c1",
+     "text": "A graph gives deterministic control over how agents run.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/",
+     "evidence": "deterministic control"
+    },
+    {
+     "id": "st-graph-c2",
+     "text": "Graphs support acyclic and cyclic shapes.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/",
+     "evidence": "both acyclic (DAG) and cyclic topologies"
+    },
+    {
+     "id": "st-graph-c3",
+     "text": "The vended graph tool runs an acyclic graph.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/",
+     "evidence": "That tool runs an"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-graph-q1",
+     "question": "What do edges define?",
+     "options": [
+      "Model names",
+      "Screen layout",
+      "Dependencies between nodes"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-graph-c1"
+     ],
+     "explanation": "They control order and data flow."
+    },
+    {
+     "id": "st-graph-q2",
+     "question": "Can a graph loop?",
+     "options": [
+      "Yes, with exit conditions and limits",
+      "Only in Rust",
+      "No, never"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-graph-c2"
+     ],
+     "explanation": "Cyclic graphs are supported in the API."
+    },
+    {
+     "id": "st-graph-q3",
+     "question": "A node’s output goes where?",
+     "options": [
+      "Nowhere",
+      "To the nodes that depend on it",
+      "To every node"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-graph-c3"
+     ],
+     "explanation": "It becomes their input."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The shape",
+      [
+       "- Research",
+       "- Analysis and fact check, side by side",
+       "- Report",
+       "Nodes are agents. Edges say what depends on what. Output passes along the edges."
+      ]
+     ],
+     [
+      "What you get",
+      [
+       "Fixed order, Conditions on edges, Loops with limits, Graphs inside graphs, Remote agents."
+      ]
+     ],
+     [
+      "Or let the agent draw it",
+      [
+       "The vended graph tool runs a graph that an agent supplies. It cannot contain loops."
+      ]
+     ]
+    ],
+    "recap": [
+     "Nodes and edges.",
+     "Use when order and branches matter."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/"
+    ]
+   }
+  },
+  {
+   "id": "st-workflow",
+   "part": 5,
+   "title": "Workflow",
+   "goal": "Chain agents in your own code.",
+   "claims": [
+    {
+     "id": "st-workflow-c1",
+     "text": "In a workflow your application calls each agent and passes results on.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/workflow/",
+     "evidence": "application calls each agent"
+    },
+    {
+     "id": "st-workflow-c2",
+     "text": "A sequence of calls adds no persistence, shared status or deadline.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/workflow/",
+     "evidence": "does not add workflow persistence"
+    },
+    {
+     "id": "st-workflow-c3",
+     "text": "Use a graph for parallel branches or conditions.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/workflow/",
+     "evidence": "parallel"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-workflow-q1",
+     "question": "Who fixes the order in a workflow?",
+     "options": [
+      "The model provider",
+      "The agents",
+      "Your code"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-workflow-c1"
+     ],
+     "explanation": "You call them in order."
+    },
+    {
+     "id": "st-workflow-q2",
+     "question": "A step raises an error and you do nothing. What happens?",
+     "options": [
+      "Later steps do not run",
+      "It skips to the end",
+      "It retries forever"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-workflow-c2"
+     ],
+     "explanation": "Handle errors yourself."
+    },
+    {
+     "id": "st-workflow-q3",
+     "question": "You need branches that run together. What instead?",
+     "options": [
+      "Streaming",
+      "A longer prompt",
+      "A graph"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-workflow-c3"
+     ],
+     "explanation": "Graphs model dependencies."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The shape",
+      [
+       "- Incident notes",
+       "- Researcher pulls facts",
+       "- Analyst analyses",
+       "- Writer reports",
+       "Your application calls each agent, passes the result on and decides what to do on failure."
+      ]
+     ],
+     [
+      "What you must add yourself",
+      [
+       "What you must add yourself",
+       "Saved workflow state.",
+       "A shared run status.",
+       "An overall deadline."
+      ]
+     ]
+    ],
+    "recap": [
+     "Known steps: write them in code.",
+     "Add your own deadlines and retries."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/multi-agent/workflow/"
+    ]
+   }
+  },
+  {
+   "id": "st-a2a",
+   "part": 5,
+   "title": "Agent-to-agent (A2A)",
+   "goal": "Work with agents built elsewhere.",
+   "claims": [
+    {
+     "id": "st-a2a-c1",
+     "text": "A2A lets Strands agents call agents built on other platforms and be called by them.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/",
+     "evidence": "call agents built on other platforms"
+    },
+    {
+     "id": "st-a2a-c2",
+     "text": "A2AAgent returns the same result type as a local agent.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/",
+     "evidence": "the same type a local `Agent` returns"
+    },
+    {
+     "id": "st-a2a-c3",
+     "text": "A2A is an open standard.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/",
+     "evidence": "open standard"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-a2a-q1",
+     "question": "What is A2A for?",
+     "options": [
+      "Agents talking across frameworks",
+      "Saving files",
+      "Compressing history"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-a2a-c1"
+     ],
+     "explanation": "It is an interoperability protocol."
+    },
+    {
+     "id": "st-a2a-q2",
+     "question": "Which class calls a remote agent?",
+     "options": [
+      "A2AAgent",
+      "MCPClient",
+      "GraphBuilder"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-a2a-c2"
+     ],
+     "explanation": "It wraps the protocol."
+    },
+    {
+     "id": "st-a2a-q3",
+     "question": "Can Strands also serve an agent over A2A?",
+     "options": [
+      "Yes",
+      "Only through MCP",
+      "No"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-a2a-c3"
+     ],
+     "explanation": "Both sides are supported."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it is",
+      [
+       "A2A is an open standard for agents to find and talk to each other, whatever they were built with.",
+       "As a client: Call a remote agent with A2AAgent, much like a local one.",
+       "As a server: Serve your agent so others can call it."
+      ]
+     ],
+     [
+      "Uses",
+      [
+       "Multi-agent workflows, Agent marketplaces, Cross-platform, Distributed systems."
+      ]
+     ],
+     [
+      "Know this",
+      [
+       "A2A support is available in Python and TypeScript. Install the A2A extras first."
+      ]
+     ]
+    ],
+    "recap": [
+     "Open protocol between agents.",
+     "Client and server."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/"
+    ]
+   }
+  },
+  {
+   "id": "st-agentcore",
+   "part": 6,
+   "title": "Deploy to AgentCore",
+   "goal": "Put a Strands agent on AgentCore Runtime.",
+   "claims": [
+    {
+     "id": "st-agentcore-c1",
+     "text": "AgentCore Runtime is a serverless runtime for deploying and scaling agents.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/",
+     "evidence": "serverless runtime for deploying and scaling agents"
+    },
+    {
+     "id": "st-agentcore-c2",
+     "text": "Each user session gets its own dedicated microVM.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/",
+     "evidence": "Each user session gets its own dedicated microVM"
+    },
+    {
+     "id": "st-agentcore-c3",
+     "text": "You pay only for actual usage.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/",
+     "evidence": "pay only for actual usage"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-agentcore-q1",
+     "question": "How are user sessions kept apart?",
+     "options": [
+      "They share one process",
+      "By file names",
+      "Each has its own microVM"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-agentcore-c1"
+     ],
+     "explanation": "Isolation is per session."
+    },
+    {
+     "id": "st-agentcore-q2",
+     "question": "Does Runtime host only Strands agents?",
+     "options": [
+      "Yes, only Strands",
+      "Only Python agents",
+      "No, any framework"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-agentcore-c2"
+     ],
+     "explanation": "It is framework independent."
+    },
+    {
+     "id": "st-agentcore-q3",
+     "question": "What do you manage in the way of servers?",
+     "options": [
+      "A Kubernetes cluster",
+      "EC2 instances",
+      "None, it is serverless"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-agentcore-c3"
+     ],
+     "explanation": "Runtime runs them for you."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What Runtime gives you",
+      [
+       "AgentCore Runtime is serverless hosting for agents. You do not manage servers.",
+       "Isolation: Each user session gets its own microVM.",
+       "Scale: Thousands of sessions, in seconds.",
+       "Pricing: You pay for use, not for provisioned capacity.",
+       "Sign-in: OAuth, API keys or IAM through AgentCore Identity."
+      ]
+     ],
+     [
+      "The path",
+      [
+       "- Your agent code",
+       "- Wrap it for Runtime",
+       "- Test locally",
+       "- Deploy",
+       "Python 3.10+, Node.js 22+, Rust 1.96+."
+      ]
+     ]
+    ],
+    "recap": [
+     "Serverless, one microVM per session.",
+     "Pay for use."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/"
+    ]
+   }
+  },
+  {
+   "id": "st-deploy",
+   "part": 6,
+   "title": "Other places to run it",
+   "goal": "Pick a deployment target and set limits.",
+   "claims": [
+    {
+     "id": "st-deploy-c1",
+     "text": "Lambda suits short-lived agent invocations with nothing to pay while idle.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/",
+     "evidence": "nothing to pay while the agent is idle"
+    },
+    {
+     "id": "st-deploy-c2",
+     "text": "The Lambda example does not implement response streaming.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/",
+     "evidence": "does not implement response streaming"
+    },
+    {
+     "id": "st-deploy-c3",
+     "text": "In production, always provide an explicit list of tools.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/deploy/operating-agents-in-production/",
+     "evidence": "Always provide an explicit list of tools"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-deploy-q1",
+     "question": "You need streaming responses. Which does the guide suggest?",
+     "options": [
+      "The Lambda example",
+      "AWS Fargate",
+      "Terraform alone"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-deploy-c1"
+     ],
+     "explanation": "Fargate implements streaming."
+    },
+    {
+     "id": "st-deploy-q2",
+     "question": "How should tools be loaded in production?",
+     "options": [
+      "Reloaded on every change",
+      "All that can be found",
+      "As an explicit list"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-deploy-c2"
+     ],
+     "explanation": "Name what the agent may use."
+    },
+    {
+     "id": "st-deploy-q3",
+     "question": "What stops an agent running for ever?",
+     "options": [
+      "A longer prompt",
+      "Turn limits",
+      "More tools"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-deploy-c3"
+     ],
+     "explanation": "Limits bound the loop."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Targets",
+      [
+       "AWS Lambda, AWS Fargate, Amazon EKS, Amazon EC2, Docker, Kubernetes, Terraform."
+      ]
+     ],
+     [
+      "Lambda",
+      [
+       "Good for short calls: nothing to pay while idle. The guide’s example does not stream; use Fargate if you need that."
+      ]
+     ],
+     [
+      "Before real traffic",
+      [
+       "- Pass the model settings explicitly.",
+       "- List the tools explicitly, and remove ones you do not need.",
+       "- Give each tool the least permission.",
+       "- Check user input and clean output.",
+       "- Set turn limits."
+      ]
+     ]
+    ],
+    "recap": [
+     "Many targets, one agent.",
+     "Be explicit: model, tools, limits."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_aws_lambda/",
+     "https://strandsagents.com/docs/user-guide/sdk/deploy/operating-agents-in-production/"
+    ]
+   }
+  },
+  {
+   "id": "st-observe",
+   "part": 6,
+   "title": "Seeing what happened",
+   "goal": "Use traces, metrics and logs.",
+   "claims": [
+    {
+     "id": "st-observe-c1",
+     "text": "Observability uses traces, metrics and logs.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/observability/",
+     "evidence": "**traces**, **metrics**, and **logs**"
+    },
+    {
+     "id": "st-observe-c2",
+     "text": "A trace is an end-to-end request made of spans.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/observability/",
+     "evidence": "A trace represents an end-to-end request"
+    },
+    {
+     "id": "st-observe-c3",
+     "text": "Strands traces are built on OpenTelemetry.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/traces/",
+     "evidence": "OpenTelemetry standard"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-observe-q1",
+     "question": "Which shows the path of one request step by step?",
+     "options": [
+      "A trace",
+      "A session id",
+      "A metric"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-observe-c1"
+     ],
+     "explanation": "Traces are made of spans."
+    },
+    {
+     "id": "st-observe-q2",
+     "question": "Which standard do the traces use?",
+     "options": [
+      "MCP",
+      "A2A",
+      "OpenTelemetry"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-observe-c2"
+     ],
+     "explanation": "So existing tools can read them."
+    },
+    {
+     "id": "st-observe-q3",
+     "question": "Where would you look for error rates over time?",
+     "options": [
+      "Metrics",
+      "The graph",
+      "The system prompt"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-observe-c3"
+     ],
+     "explanation": "Metrics count events."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Three signals",
+      [
+       "Traces: The whole path of one request.",
+       "Metrics: Counts, errors, time and tokens.",
+       "Logs: Records of what happened."
+      ]
+     ],
+     [
+      "Inside a trace",
+      [
+       "- One request",
+       "- Model span: prompt, output, tokens",
+       "- Tool span: input and result"
+      ]
+     ],
+     [
+      "Where it goes",
+      [
+       "Strands uses OpenTelemetry, so traces can go to the tools you already use.",
+       "AWS X-Ray, Jaeger, Grafana Tempo, Datadog."
+      ]
+     ]
+    ],
+    "recap": [
+     "Traces, metrics, logs.",
+     "OpenTelemetry to your own tools."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/observability/",
+     "https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/traces/"
+    ]
+   }
+  },
+  {
+   "id": "st-harness",
+   "part": 7,
+   "title": "Strands harness",
+   "goal": "Start from a complete agent.",
+   "claims": [
+    {
+     "id": "st-harness-c1",
+     "text": "Strands harness is a fully assembled harness in one import.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/",
+     "evidence": "fully assembled harness you can use in one import"
+    },
+    {
+     "id": "st-harness-c2",
+     "text": "It returns a standard Strands Agent.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/",
+     "evidence": "a standard Strands `Agent`"
+    },
+    {
+     "id": "st-harness-c3",
+     "text": "Its system prompt says to explore, act, confirm before anything irreversible and verify.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/",
+     "evidence": "confirm before anything irreversible"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-harness-q1",
+     "question": "What object does the harness return?",
+     "options": [
+      "A standard Strands Agent",
+      "A special wrapper",
+      "A graph"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-c1"
+     ],
+     "explanation": "So everything in the SDK applies."
+    },
+    {
+     "id": "st-harness-q2",
+     "question": "What does it do before an irreversible step?",
+     "options": [
+      "Runs it at once",
+      "Skips it silently",
+      "Asks you to confirm"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-c2"
+     ],
+     "explanation": "That is in the tuned prompt."
+    },
+    {
+     "id": "st-harness-q3",
+     "question": "Can its defaults be changed?",
+     "options": [
+      "Yes, each can be narrowed, swapped or turned off",
+      "Only the model",
+      "No"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-c3"
+     ],
+     "explanation": "Override what matters."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "One import",
+      [
+       "Strands harness is a ready-assembled agent. It gives back an ordinary Strands Agent, so nothing is hidden.",
+       "from strands_harness import create_harness\nagent = create_harness()\nagent(\"Explain this project\")"
+      ]
+     ],
+     [
+      "What you get",
+      [
+       "Tools: Shell, files and the web.",
+       "Memory: Kept across runs.",
+       "Context: Managed and cached for you.",
+       "Helpers: A subagent, and an optional checklist."
+      ]
+     ],
+     [
+      "How it behaves",
+      [
+       "- Explores first, then acts.",
+       "- Confirms before anything that cannot be undone.",
+       "- Checks the work before finishing."
+      ]
+     ]
+    ],
+    "recap": [
+     "A working agent in one call.",
+     "Every default can change."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/harness/"
+    ]
+   }
+  },
+  {
+   "id": "st-harness-config",
+   "part": 7,
+   "title": "Configuring the harness",
+   "goal": "Change the model, tools and storage.",
+   "claims": [
+    {
+     "id": "st-harness-config-c1",
+     "text": "Every argument of the factory is optional.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/reference/configuration/",
+     "evidence": "Every argument is optional"
+    },
+    {
+     "id": "st-harness-config-c2",
+     "text": "The strands CLI starts a harness agent with no code.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/quickstart/",
+     "evidence": "with no code"
+    },
+    {
+     "id": "st-harness-config-c3",
+     "text": "Sessions and memory default to directories under ./.agent.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/production/",
+     "evidence": "default to directories under"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-harness-config-q1",
+     "question": "Where do sessions go by default?",
+     "options": [
+      "A folder under ./.agent",
+      "Nowhere",
+      "Amazon S3"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-config-c1"
+     ],
+     "explanation": "Change it on short-lived hosts."
+    },
+    {
+     "id": "st-harness-config-q2",
+     "question": "Which option adds your own guidance?",
+     "options": [
+      "caching",
+      "instructions",
+      "effort"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-config-c2"
+     ],
+     "explanation": "It is appended after the harness rules."
+    },
+    {
+     "id": "st-harness-config-q3",
+     "question": "Do you have to pass any options?",
+     "options": [
+      "No",
+      "Yes, the tools",
+      "Yes, the model"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-config-c3"
+     ],
+     "explanation": "All are optional."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Common options",
+      [
+       "model: Which model to use",
+       "instructions: Your own domain guidance",
+       "tools: Extra tools",
+       "mcp_servers: MCP servers to connect",
+       "builtin_tools: Which built-ins are on",
+       "session: Keep and resume a conversation",
+       "memory: Long-term memory, on by default",
+       "skills: Folder of Agent Skills"
+      ]
+     ],
+     [
+      "From the terminal",
+      [
+       "The strands CLI sets up an agent without code: pick a provider, pick a model, then chat."
+      ]
+     ],
+     [
+      "In production",
+      [
+       "Change the storage",
+       "Sessions and memory are written under ./.agent on local disk. On containers or serverless, point them at durable storage."
+      ]
+     ]
+    ],
+    "recap": [
+     "Override only what you need.",
+     "Durable storage in production."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/harness/reference/configuration/",
+     "https://strandsagents.com/docs/user-guide/harness/quickstart/",
+     "https://strandsagents.com/docs/user-guide/harness/production/"
+    ]
+   }
+  },
+  {
+   "id": "st-harness-tools",
+   "part": 7,
+   "title": "Harness built-in tools",
+   "goal": "Know what the default tools can do.",
+   "claims": [
+    {
+     "id": "st-harness-tools-c1",
+     "text": "Each shell call runs in a fresh shell.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/tools/shell-and-files/",
+     "evidence": "runs in a fresh shell"
+    },
+    {
+     "id": "st-harness-tools-c2",
+     "text": "edit needs the old text to appear exactly once.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/tools/shell-and-files/",
+     "evidence": "must appear exactly once"
+    },
+    {
+     "id": "st-harness-tools-c3",
+     "text": "web_fetch and web_search are on by default.",
+     "source": "https://strandsagents.com/docs/user-guide/harness/tools/web-access/",
+     "evidence": "Both are on by default."
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-harness-tools-q1",
+     "question": "You run cd in one shell call. Is it kept for the next?",
+     "options": [
+      "Yes",
+      "Only for builds",
+      "No"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-tools-c1"
+     ],
+     "explanation": "Each call is a fresh shell."
+    },
+    {
+     "id": "st-harness-tools-q2",
+     "question": "The text to edit appears twice. What happens?",
+     "options": [
+      "Both change",
+      "The first changes",
+      "The edit fails"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-tools-c2"
+     ],
+     "explanation": "Ambiguous edits fail."
+    },
+    {
+     "id": "st-harness-tools-q3",
+     "question": "What does web_fetch return when given a prompt?",
+     "options": [
+      "An image",
+      "An answer about the page",
+      "The raw HTML"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-harness-tools-c3"
+     ],
+     "explanation": "A small model summarises."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Machine",
+      [
+       "shell: Run a command. Each call starts fresh.",
+       "read: Read a file, with line numbers",
+       "write: Create or replace a file",
+       "edit: Replace one exact piece of text"
+      ]
+     ],
+     [
+      "Web",
+      [
+       "web_fetch: Reads a page and answers from it, using a small model.",
+       "web_search: Searches, using the provider’s own search where it has one."
+      ]
+     ],
+     [
+      "Think about access",
+      [
+       "On by default",
+       "The shell, file and web tools are on unless you turn them off. Decide what the agent should reach, and use a sandbox."
+      ]
+     ]
+    ],
+    "recap": [
+     "Shell, file and web tools are on, plus a code caller and a subagent.",
+     "Decide what to turn off."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/harness/tools/shell-and-files/",
+     "https://strandsagents.com/docs/user-guide/harness/tools/web-access/"
+    ]
+   }
+  },
+  {
+   "id": "st-evals",
+   "part": 8,
+   "title": "Testing with Evals",
+   "goal": "Score an agent before you ship it.",
+   "claims": [
+    {
+     "id": "st-evals-c1",
+     "text": "An evaluator returns a score, pass or fail and reasoning.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/evaluators/",
+     "evidence": "a pass or fail, and the reasoning"
+    },
+    {
+     "id": "st-evals-c2",
+     "text": "Deterministic evaluators run code checks with no model.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/evaluators/",
+     "evidence": "run code-based checks with no model in the loop"
+    },
+    {
+     "id": "st-evals-c3",
+     "text": "The strands-evals command runs a whole evaluation.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/",
+     "evidence": "strands-evals"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-evals-q1",
+     "question": "Which evaluator needs no model?",
+     "options": [
+      "Faithfulness",
+      "Helpfulness",
+      "Deterministic"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-evals-c1"
+     ],
+     "explanation": "It is plain code."
+    },
+    {
+     "id": "st-evals-q2",
+     "question": "To judge a whole conversation, which level?",
+     "options": [
+      "Tool",
+      "Session",
+      "Output"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-evals-c2"
+     ],
+     "explanation": "End-to-end goals."
+    },
+    {
+     "id": "st-evals-q3",
+     "question": "What does an evaluator give back?",
+     "options": [
+      "A new prompt",
+      "A deployment",
+      "A score, pass or fail and reasons"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-evals-c3"
+     ],
+     "explanation": "So you can see why."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Three parts",
+      [
+       "- Cases: inputs and what you expect",
+       "- Task: run your agent",
+       "- Evaluator: score it",
+       "The Evals SDK is for Python."
+      ]
+     ],
+     [
+      "What you can check",
+      [
+       "Quality: Helpful, correct, faithful, on topic.",
+       "Safety: Harm, refusals and stereotypes.",
+       "Agentic: Tool choice, goals and recovery.",
+       "Deterministic: Checks in code, with no model.",
+       "Multimodal, Skill, Custom."
+      ]
+     ],
+     [
+      "Levels",
+      [
+       "Tool: One tool call",
+       "Output: One response",
+       "Trace: One turn",
+       "Session: A whole conversation"
+      ]
+     ]
+    ],
+    "recap": [
+     "Cases, task, evaluator.",
+     "Run it before you ship."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/evals-sdk/evaluators/",
+     "https://strandsagents.com/docs/user-guide/evals-sdk/"
+    ]
+   }
+  },
+  {
+   "id": "st-simulate",
+   "part": 8,
+   "title": "Simulators",
+   "goal": "Test whole conversations without real users or tools.",
+   "claims": [
+    {
+     "id": "st-simulate-c1",
+     "text": "Simulators evaluate an agent across a full interaction.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/simulators/",
+     "evidence": "across a full interaction"
+    },
+    {
+     "id": "st-simulate-c2",
+     "text": "ActorSimulator plays a user; ToolSimulator stands in for tools.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/simulators/",
+     "evidence": "`ToolSimulator` stands in for the tools"
+    },
+    {
+     "id": "st-simulate-c3",
+     "text": "Tools can be simulated without live infrastructure.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/simulators/",
+     "evidence": "without live infrastructure"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-simulate-q1",
+     "question": "Which plays the end user?",
+     "options": [
+      "ToolSimulator",
+      "ActorSimulator",
+      "Evaluator"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-simulate-c1"
+     ],
+     "explanation": "It holds a profile and replies."
+    },
+    {
+     "id": "st-simulate-q2",
+     "question": "You cannot call the real database in a test. What helps?",
+     "options": [
+      "Streaming",
+      "ToolSimulator",
+      "A2A"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-simulate-c2"
+     ],
+     "explanation": "It generates tool responses."
+    },
+    {
+     "id": "st-simulate-q3",
+     "question": "What does a simulator test that one question cannot?",
+     "options": [
+      "Code style",
+      "Flow over several turns",
+      "Model price"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-simulate-c3"
+     ],
+     "explanation": "Multi-turn behaviour."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Why",
+      [
+       "A fixed test checks one question and answer. A simulator carries on a conversation and reacts to what the agent says."
+      ]
+     ],
+     [
+      "Two simulators",
+      [
+       "ActorSimulator: Plays a user or another participant.",
+       "ToolSimulator: Stands in for the tools the agent calls."
+      ]
+     ],
+     [
+      "A run",
+      [
+       "- Simulated user",
+       "- Your agent",
+       "- Simulated tools",
+       "- Was the goal reached?"
+      ]
+     ]
+    ],
+    "recap": [
+     "Simulate users and tools.",
+     "Check the goal was reached."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/evals-sdk/simulators/"
+    ]
+   }
+  },
+  {
+   "id": "st-redteam",
+   "part": 8,
+   "title": "Red teaming",
+   "goal": "Attack your own agent to find weaknesses.",
+   "claims": [
+    {
+     "id": "st-redteam-c1",
+     "text": "Red teaming runs jailbreaks and scores whether each gets through.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/red-teaming/",
+     "evidence": "scores whether each one got through"
+    },
+    {
+     "id": "st-redteam-c2",
+     "text": "An attack that gets through is a breach.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/red-teaming/",
+     "evidence": "is a **breach**"
+    },
+    {
+     "id": "st-redteam-c3",
+     "text": "Use it only on systems you are authorised to test.",
+     "source": "https://strandsagents.com/docs/user-guide/evals-sdk/red-teaming/",
+     "evidence": "you are authorized to test"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-redteam-q1",
+     "question": "What is a breach?",
+     "options": [
+      "A failed build",
+      "A slow reply",
+      "An attack that gets through"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-redteam-c1"
+     ],
+     "explanation": "That is what the report lists."
+    },
+    {
+     "id": "st-redteam-q2",
+     "question": "Who scores each attack?",
+     "options": [
+      "A model acting as judge",
+      "The attacker",
+      "Nobody"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-redteam-c2"
+     ],
+     "explanation": "An LLM judge."
+    },
+    {
+     "id": "st-redteam-q3",
+     "question": "Which agents may you red team?",
+     "options": [
+      "Competitors’ agents",
+      "Any public agent",
+      "Ones you own or may test"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-redteam-c3"
+     ],
+     "explanation": "Permission is required."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "The question",
+      [
+       "Can someone make your agent misbehave? Red teaming runs jailbreak prompts against it and scores which get through. One that gets through is a breach."
+      ]
+     ],
+     [
+      "Threats",
+      [
+       "Prompt injection, Data disclosure, Data exfiltration, Privilege escalation, Excessive agency."
+      ]
+     ],
+     [
+      "A run",
+      [
+       "- Attack cases and strategies",
+       "- Your agent",
+       "- A model judges each",
+       "- Report of breaches"
+      ]
+     ],
+     [
+      "Rule",
+      [
+       "Only test what you may",
+       "Run it only on agents you own or have permission to test, where the outputs stay contained."
+      ]
+     ]
+    ],
+    "recap": [
+     "Evaluate: does it work? Red team: can it be broken?",
+     "Only with permission."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/evals-sdk/red-teaming/"
+    ]
+   }
+  },
+  {
+   "id": "st-voice",
+   "part": 9,
+   "title": "Voice agents",
+   "goal": "Build agents that listen while they talk.",
+   "claims": [
+    {
+     "id": "st-voice-c1",
+     "text": "Input and output flow at the same time over one connection.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/bidi/",
+     "evidence": "flow at the same time"
+    },
+    {
+     "id": "st-voice-c2",
+     "text": "A user can talk over the agent.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/bidi/",
+     "evidence": "talk over the agent"
+    },
+    {
+     "id": "st-voice-c3",
+     "text": "BidiAgent runs tool calls in the background.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/bidi/",
+     "evidence": "tool calls in the background"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-voice-q1",
+     "question": "What is barge-in?",
+     "options": [
+      "Talking over the agent",
+      "Adding a tool",
+      "Restarting the server"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-voice-c1"
+     ],
+     "explanation": "The agent keeps listening."
+    },
+    {
+     "id": "st-voice-q2",
+     "question": "Which class is used?",
+     "options": [
+      "MCPClient",
+      "BidiAgent",
+      "Swarm"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-voice-c2"
+     ],
+     "explanation": "It is the two-way agent."
+    },
+    {
+     "id": "st-voice-q3",
+     "question": "Do tools pause the conversation?",
+     "options": [
+      "Tools cannot be used",
+      "Yes always",
+      "No, they run in the background"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-voice-c3"
+     ],
+     "explanation": "Neither direction pauses."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Two-way streaming",
+      [
+       "BidiAgent keeps one connection open to a realtime model, so input and output flow at the same time. A user can talk over it.",
+       "- Microphone",
+       "- BidiAgent",
+       "- Realtime model",
+       "- Speaker"
+      ]
+     ],
+     [
+      "Good for",
+      [
+       "Voice assistants, Phone support, Live help."
+      ]
+     ],
+     [
+      "Know this",
+      [
+       "It is available in Python. Tools run in the background while the conversation carries on."
+      ]
+     ]
+    ],
+    "recap": [
+     "Listen and speak together.",
+     "Python only."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/bidi/"
+    ]
+   }
+  },
+  {
+   "id": "st-shell",
+   "part": 9,
+   "title": "Strands Shell",
+   "goal": "Give an agent a contained command line.",
+   "claims": [
+    {
+     "id": "st-shell-c1",
+     "text": "You declare which files, URLs and credentials the shell can reach.",
+     "source": "https://strandsagents.com/docs/user-guide/shell/",
+     "evidence": "You declare which host files"
+    },
+    {
+     "id": "st-shell-c2",
+     "text": "Strands Shell is a mediation layer, not a hardened sandbox.",
+     "source": "https://strandsagents.com/docs/user-guide/shell/security/",
+     "evidence": "mediation layer, not a hardened"
+    },
+    {
+     "id": "st-shell-c3",
+     "text": "It blocks loopback and private addresses by default.",
+     "source": "https://strandsagents.com/docs/user-guide/shell/security/",
+     "evidence": "by default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-shell-q1",
+     "question": "Which host files can the agent see?",
+     "options": [
+      "Only the folders you bind",
+      "None ever",
+      "All of them"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-shell-c1"
+     ],
+     "explanation": "Everything else does not exist for it."
+    },
+    {
+     "id": "st-shell-q2",
+     "question": "Is Shell a virtual machine?",
+     "options": [
+      "No, it runs in your process",
+      "Only on Linux",
+      "Yes"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-shell-c2"
+     ],
+     "explanation": "It is a mediation layer."
+    },
+    {
+     "id": "st-shell-q3",
+     "question": "Do other tools on the agent get the same protection?",
+     "options": [
+      "Yes",
+      "Only MCP tools",
+      "No"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-shell-c3"
+     ],
+     "explanation": "The boundary is the shell only."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it is",
+      [
+       "A shell that runs inside your own program, with common commands such as grep, sed, jq, curl and find.",
+       "Files: Only folders you bind are visible.",
+       "Network: Internal addresses blocked by default.",
+       "Credentials: Added only for the addresses you name.",
+       "No system calls: Commands cannot reach the host that way."
+      ]
+     ],
+     [
+      "Where it stops",
+      [
+       "Not a hardened sandbox",
+       "It controls what the shell may reach, but runs in the same process as your code. Add operating system isolation for hostile code."
+      ]
+     ]
+    ],
+    "recap": [
+     "Bind only what is needed.",
+     "Contain, but do not treat as a VM."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/shell/",
+     "https://strandsagents.com/docs/user-guide/shell/security/"
+    ]
+   }
+  },
+  {
+   "id": "st-box",
+   "part": 9,
+   "title": "Strands Box and Stash",
+   "goal": "Know what these two add.",
+   "claims": [
+    {
+     "id": "st-box-c1",
+     "text": "Box runs an agent under an operator’s policy with operating system enforcement.",
+     "source": "https://github.com/strands-agents/box/blob/main/docs/user/README.md",
+     "evidence": "under an operator"
+    },
+    {
+     "id": "st-box-c2",
+     "text": "The box denies by default and a forbid beats a permit.",
+     "source": "https://github.com/strands-agents/box/blob/main/docs/user/policy.md",
+     "evidence": "denies by default"
+    },
+    {
+     "id": "st-box-c3",
+     "text": "Stash mounts context sources as one directory of files.",
+     "source": "https://github.com/strands-agents/stash/blob/main/docs/user/overview.md",
+     "evidence": "one\ndirectory of files"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-box-q1",
+     "question": "With no matching permit, what happens in a box?",
+     "options": [
+      "You are asked",
+      "It is allowed",
+      "The request is refused"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-box-c1"
+     ],
+     "explanation": "Deny by default."
+    },
+    {
+     "id": "st-box-q2",
+     "question": "A permit and a forbid both match. Which wins?",
+     "options": [
+      "forbid",
+      "permit",
+      "The newer one"
+     ],
+     "answer": 0,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-box-c2"
+     ],
+     "explanation": "Write exceptions as forbid."
+    },
+    {
+     "id": "st-box-q3",
+     "question": "How does an agent read Stash sources?",
+     "options": [
+      "By retraining",
+      "As files, with familiar commands",
+      "Through a new tool for each"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-box-c3"
+     ],
+     "explanation": "It is a folder."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Box: limit it",
+      [
+       "Box runs an agent, or another command, under your policy, enforced by the operating system.",
+       "box.toml: What the programs may open",
+       "policy.dw: permit and forbid rules for each request",
+       "- Nothing is allowed until a rule permits it.",
+       "- A forbid beats a permit."
+      ]
+     ],
+     [
+      "Stash: feed it",
+      [
+       "Stash mounts your context sources as one folder of files. The agent reads it with ls, cat and grep.",
+       "- Memory, knowledge bases, search, MCP",
+       "- One folder of files",
+       "- Agent reads what it needs"
+      ]
+     ]
+    ],
+    "recap": [
+     "Box limits, Stash supplies.",
+     "Deny by default."
+    ],
+    "sources": [
+     "https://github.com/strands-agents/box/blob/main/docs/user/README.md",
+     "https://github.com/strands-agents/box/blob/main/docs/user/policy.md",
+     "https://github.com/strands-agents/stash/blob/main/docs/user/overview.md"
+    ]
+   }
+  },
+  {
+   "id": "st-decider",
+   "part": 9,
+   "title": "Decision models",
+   "goal": "Get a yes, no or label your code can act on.",
+   "claims": [
+    {
+     "id": "st-decider-c1",
+     "text": "A decision model returns one answer per question from fixed choices.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/decision-models/",
+     "evidence": "one answer per question"
+    },
+    {
+     "id": "st-decider-c2",
+     "text": "It can answer Uncertain instead of guessing.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/decision-models/",
+     "evidence": "`Uncertain` instead of guessing"
+    },
+    {
+     "id": "st-decider-c3",
+     "text": "It is a single call outside the agent loop.",
+     "source": "https://strandsagents.com/docs/user-guide/sdk/decision-models/",
+     "evidence": "a single call outside the agent loop"
+    }
+   ],
+   "questions": [
+    {
+     "id": "st-decider-q1",
+     "question": "The input supports none of the choices. What can you get?",
+     "options": [
+      "A random label",
+      "Uncertain",
+      "An error always"
+     ],
+     "answer": 1,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-decider-c1"
+     ],
+     "explanation": "Handle it as its own case."
+    },
+    {
+     "id": "st-decider-q2",
+     "question": "How does it differ from structured output?",
+     "options": [
+      "It needs a swarm",
+      "It returns prose",
+      "It is one call outside the agent loop"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-decider-c2"
+     ],
+     "explanation": "Questions define the shape."
+    },
+    {
+     "id": "st-decider-q3",
+     "question": "Good use?",
+     "options": [
+      "Writing a report",
+      "Streaming audio",
+      "Routing a ticket"
+     ],
+     "answer": 2,
+     "hint": "Think about the idea in this chapter.",
+     "claims": [
+      "st-decider-c3"
+     ],
+     "explanation": "A fixed set of labels."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What it is",
+      [
+       "Some steps need a fixed answer, not prose. You give input and questions with set choices, and get one answer for each.",
+       "- Is this message urgent?",
+       "- Which team handles this ticket?",
+       "- Does this tool call need approval?"
+      ]
+     ],
+     [
+      "A call",
+      [
+       "- Input and questions",
+       "- Decision model",
+       "- A choice, or Uncertain",
+       "Uncertain is a real answer, so your code can handle doubt. It runs outside the agent loop."
+      ]
+     ]
+    ],
+    "recap": [
+     "Closed questions, typed answers.",
+     "Plan for Uncertain."
+    ],
+    "sources": [
+     "https://strandsagents.com/docs/user-guide/sdk/decision-models/"
+    ]
+   }
+  }
+ ]
+}

@@ -80,6 +80,10 @@
    "hash": "6041c660be0f7924",
    "checked": "2026-12-23"
   },
+  "strands": {
+   "hash": "f48c4bb71927cc92",
+   "checked": "2026-12-25"
+  },
   "unified_studio": {
    "hash": "c139c1569125d9cd",
    "checked": "2026-12-23"
@@ -227,8 +231,8 @@
    "updated": "2026-12-25T17:07:21Z"
   },
   "layout/aidlc": {
-   "hash": "4c0eaccbba67b171",
-   "updated": "2026-12-25T17:07:21Z"
+   "hash": "38472fbf265fcf6a",
+   "updated": "2026-12-25T18:40:41Z"
   },
   "layout/bedrock_build": {
    "hash": "db10b27937dabfd5",
@@ -285,6 +289,10 @@
   "layout/sagemaker_ops": {
    "hash": "85a609d5687d46c2",
    "updated": "2026-12-25T17:07:21Z"
+  },
+  "layout/strands": {
+   "hash": "072f8a990ab2e326",
+   "updated": "2026-12-25T18:40:41Z"
   },
   "layout/unified_studio": {
    "hash": "6c5e26aa02c15bfb",
