@@ -2,91 +2,113 @@
  "units": {
   "agentcore": {
    "hash": "3df7c84ca9497e9b",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 167868
   },
   "agentcore_more": {
    "hash": "c2999f93b9b2a4ad",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 774014
   },
   "agentcore_ops": {
    "hash": "0958122824da32a8",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 378280
   },
   "agentic_apps": {
    "hash": "f3d2d790257776b9",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 356136
   },
   "ai_services": {
    "hash": "547d66f1b7874066",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 297560
   },
   "aidlc": {
    "hash": "5211aa2fd9d4db2e",
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "size": 214383
   },
   "bedrock_build": {
    "hash": "51fc9d2cce26ddd0",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 313476
   },
   "bedrock_knowledge": {
    "hash": "fa9f13e6a50735a3",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 163810
   },
   "bedrock_models": {
    "hash": "0315a859dfec54c9",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 275235
   },
   "bedrock_more": {
    "hash": "b14ab5992e8cc89a",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 286778
   },
   "bedrock_ops": {
    "hash": "f00a484a11fd106d",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 414007
   },
   "connect": {
    "hash": "04e7d1b00d441196",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 613610
   },
   "data_services": {
    "hash": "16e6c821489e52a3",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 464233
   },
   "duckdb": {
    "hash": "9ba6bbecbe516092",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 40414
   },
   "guardrails": {
    "hash": "fcc5f9332873633a",
-   "checked": "2026-12-22"
+   "checked": "2026-12-22",
+   "size": 56711
   },
   "infrastructure": {
    "hash": "ff9a70ec6b6b18b9",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 229188
   },
   "kiro": {
    "hash": "f4bb73fe3f29ef3a",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 213172
   },
   "sagemaker_ai": {
    "hash": "3a5c99d601e1a0be",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 556059
   },
   "sagemaker_more": {
    "hash": "c32caea6492f6d67",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 259667
   },
   "sagemaker_ops": {
    "hash": "6041c660be0f7924",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 185497
   },
   "strands": {
    "hash": "f48c4bb71927cc92",
-   "checked": "2026-12-25"
+   "checked": "2026-12-25",
+   "size": 102749
   },
   "unified_studio": {
    "hash": "c139c1569125d9cd",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "size": 317103
   }
  },
  "packs": {
@@ -364,6 +386,11 @@
    "hash": "9640833636e7f726",
    "updated": "2026-12-25T19:09:13Z",
    "size": 10591741
+  },
+  "strings/nl": {
+   "hash": "d4be8e90026ffdde",
+   "updated": "2026-12-25T20:13:28Z",
+   "size": 7761279
   },
   "strings/or": {
    "hash": "7f6baa3819a21075",
