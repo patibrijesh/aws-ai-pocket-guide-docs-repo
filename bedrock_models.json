@@ -203,18 +203,6 @@
      "evidence": "only required the first time a model is being used in an account"
     },
     {
-     "id": "ma6",
-     "text": "Anthropic models earlier than Claude Opus 4.7 need a First Time Use form before use, once per account or once at the organization's management account.",
-     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
-     "evidence": "once per account or once at the organization's management account"
-    },
-    {
-     "id": "ma7",
-     "text": "That form is not required for Anthropic models used through the bedrock-mantle endpoint.",
-     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
-     "evidence": "does not apply to Anthropic models accessed through the bedrock-mantle endpoint"
-    },
-    {
      "id": "ma8",
      "text": "Invoking a third-party model for the first time means you agree to its end user license agreement.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
@@ -260,7 +248,7 @@
    "questions": [
     {
      "id": "m-access-q1",
-     "question": "A role lacks AWS Marketplace permissions and first invokes an Anthropic model new to the account, with the use case form done. What follows?",
+     "question": "A role lacks AWS Marketplace permissions and first invokes an Anthropic model new to the account. What follows?",
      "options": [
       "The call is held until an administrator approves it",
       "The subscription fails, and later calls are denied",
@@ -291,22 +279,6 @@
       "ma16"
      ],
      "explanation": "Denying Subscribe does not block the model; denying bedrock:* on its ARN covers every invoke action on bedrock-runtime, including batch inference."
-    },
-    {
-     "id": "m-access-q3",
-     "question": "Which first use of a model requires the Anthropic First Time Use form?",
-     "options": [
-      "Claude Haiku 4.5 on bedrock-mantle",
-      "An Amazon Nova model on bedrock-runtime",
-      "Claude Haiku 4.5 on bedrock-runtime"
-     ],
-     "answer": 2,
-     "hint": "Consider both the provider and the endpoint.",
-     "claims": [
-      "ma6",
-      "ma7"
-     ],
-     "explanation": "Anthropic models earlier than Claude Opus 4.7 need the form, except when used through the bedrock-mantle endpoint."
     }
    ],
    "lesson": {
@@ -326,9 +298,9 @@
       ]
      ],
      [
-      "Provider requirements",
+      "Licence agreement",
       [
-       "Anthropic models earlier than Claude Opus 4.7 require a First Time Use form that describes your use case. You submit it once per account, or once at the organisation's management account, although opt-in Regions need the form again. It does not apply to Anthropic models used through bedrock-mantle. Using a third-party model for the first time also means that you agree to its end user licence agreement."
+       "Using a third-party model for the first time also means that you agree to its end user licence agreement."
       ]
      ],
      [
@@ -353,7 +325,6 @@
     ],
     "recap": [
      "First use of a Marketplace model starts its subscription",
-     "Older Anthropic models need a use case form on bedrock-runtime",
      "Block a model by denying its invoke actions on each endpoint"
     ],
     "links": {
