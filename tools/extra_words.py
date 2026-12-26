@@ -18,8 +18,8 @@ key = lambda t: hashlib.sha1(t.encode()).hexdigest()[:12]
 
 def strings(value):
     if isinstance(value, str):
-        # Lines starting "- " are drawn as steps, without the dash.
-        text = value[2:] if value.startswith('- ') else value
+        # "- " lines are drawn as steps and "> " lines as quotes, without the mark.
+        text = value[2:] if value.startswith(('- ', '> ')) else value
         if re.search(r'[A-Za-z]', text) and not text.startswith('https://'):
             yield text
     elif isinstance(value, list):
