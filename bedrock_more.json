@@ -1,6 +1,6 @@
 {
  "unit": "Amazon Bedrock: more features",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "bm-gateway",
@@ -574,7 +574,7 @@
     },
     {
      "id": "ma9",
-     "text": "BMA is listed in Mumbai, N. Virginia, Ohio and Oregon.",
+     "text": "BMA is available in Mumbai, N. Virginia, Ohio and Oregon.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html",
      "evidence": "Asia Pacific (Mumbai)"
     },
@@ -960,58 +960,97 @@
      [
       "What the service does",
       [
-       "Claude Managed Agents for Amazon Bedrock runs stateful agents on Claude models. You define an agent, create a session and send it events. The service runs the agent loop, while tools such as bash and file operations run in your AWS account or on your own machine. It is in preview, and its API, IAM action names and endpoints can change.",
-       "The tool runner runs each bash command under the same operating-system user as itself, with no sandbox around the command."
+       "> Claude Managed Agents for Amazon Bedrock helps you build applications that run stateful agents with Claude models.",
+       "An **agent** is a model that works towards a goal by calling tools, looking at the results and deciding what to do next. That repeated cycle is the **agent loop**. **Stateful** means the conversation is remembered across messages. Without a managed service you would write the loop and store the history yourself; here the service runs both, and you supply the place where the tools run.",
+       "Say you want an agent to investigate a failing build. The work takes three moves:",
+       "- Define an agent: model, system prompt, tools and IAM role",
+       "- Create a session for one conversation with it",
+       "- Send the session events, such as your message",
+       "The service runs the loop and calls the model. Tools such as bash (a command shell) and file operations run in an **environment** in your own AWS account, using an AgentCore Runtime, or on a machine you control. A small program there, the **tool runner**, carries out each call and returns the result.",
+       "No sandbox around bash. The tool runner runs each bash command under the same operating-system user as itself, with no sandbox around the command. A command the model runs can therefore read the tool runner's files, reach its network and use its credentials.",
+       "The service is in preview, and its API, IAM action names and endpoints can change before general availability."
       ]
      ],
      [
-      "Why a turn stopped",
+      "Creating a session",
       [
-       "A turn ends with a session.status_idle event, whose stop_reason gives the cause. end_turn means the agent is waiting for the next message. requires_action means a tool call needs your answer. retries_exhausted means a model request or S3 setup failed, and the next event tries again.",
-       "A refusal also ends with end_turn, and appears in stop_details. A terminated session accepts no more events."
+       "> Creating a session is not idempotent. Each request makes a new session.",
+       "**Idempotent** means that sending a request twice has the same effect as sending it once. These creates are not: if the answer is lost to a timeout and you simply resend, you get a second session. List what exists first. The same holds for creating an agent.",
+       "A create request needs two fields, and the rest are optional:",
+       "- **agent**: Required. The agent ID.",
+       "- **environment_id**: Required. Where the tools run: an AgentCore Runtime ARN, one of its endpoint ARNs or your project's self-hosted ID. An ARN is the unique name AWS gives a resource.",
+       "- **working_directory**: Optional; default /mnt/workspace.",
+       "- **title**: Optional; up to 500 characters.",
+       "- **metadata**: Optional; up to 16 string pairs.",
+       "- **resources**: Optional, such as memory stores and S3 files.",
+       "- **initial_events**: Optional; up to 50 user.message events as the session's first input, so you need no separate send."
       ]
      ],
      [
-      "Creating sessions and retrying",
+      "Events and why a turn stopped",
       [
-       "A create request can include up to 50 user.message events as the first input. Creating an agent or session is not idempotent. If the response is lost, list what exists before sending the request again."
+       "> When the model refuses to answer, the turn still ends with end_turn.",
+       "You drive a session by sending **events** to it with POST /sessions/{id}/events. A **turn** is one stretch of the agent working.",
+       "- **user.message**: Starts a turn.",
+       "- **user.interrupt**: Stops the current turn.",
+       "- **user.tool_confirmation**: Allows or denies a tool call that is waiting for permission.",
+       "- **user.custom_tool_result**: Returns the result of a custom tool, one your own application runs.",
+       "A request body can be at most 2 MiB. The send returns once the events are stored, not when the turn ends.",
+       "A turn ends with a **session.status_idle** event. Its stop_reason says why, so read it before doing anything else:",
+       "- **end_turn**: The agent finished and is waiting for the next message.",
+       "- **requires_action**: A tool call needs an answer from you.",
+       "- **retries_exhausted**: A model request or S3 setup failed; the next event you send tries again.",
+       "end_turn is not proof of success. A refusal also ends with end_turn and is reported in stop_details, which is null on every other turn. A terminated session, ended by an archive or a failure, accepts no more events."
       ]
      ],
      [
-      "Preview limits",
+      "What the preview lacks",
       [
-       "Session budgets, the Files API, the skills API, vaults, webhooks, web search and web fetch tools are not available. MCP servers are supported only through AgentCore Gateways."
+       "> A field the API accepts is not a promise that its feature works in the preview.",
+       "The API follows Anthropic's Managed Agents API, so it is easy to assume that everything there works here. It does not, and code moved across needs checking.",
+       "Not available:",
+       "- Session budgets",
+       "- Files API",
+       "- Skills API",
+       "- Vaults",
+       "- Webhooks",
+       "- Web search and web fetch tools",
+       "- Environments API",
+       "- MCP servers by URL",
+       "- File and GitHub repository session resources",
+       "- Scheduled deployments",
+       "- Outcomes",
+       "- Anthropic's newer multi-agent types",
+       "**MCP** (Model Context Protocol) is a standard way of giving an agent more tools. MCP servers are supported only through AgentCore Gateways. The coordinator type of multi-agent session, where an agent calls subagents, is supported.",
+       "- To run sessions on a schedule, use Amazon EventBridge Scheduler.",
+       "- Name models by inference profile ID, such as us.anthropic.claude-sonnet-5-5. Plain Claude model names are refused and inference_geo cannot be set.",
+       "- JWT (JSON Web Token) and on-behalf-of identity are available only in a private preview.",
+       "- There are no customer audit rights until general availability.",
+       "Test anything beyond the supported workflows before you rely on it."
       ]
      ],
      [
       "Regions and charges",
       [
-       "The preview is offered in Regions across North America, South America, Europe and Asia Pacific, including Europe (London). It has no additional service charge. You pay for Claude model usage and AWS resources. Amazon ECR image storage and CloudWatch Logs storage are billed even when no session is running, until you delete them."
-      ]
-     ],
-     [
-      "Events you send and what a session takes",
-      [
-       "A session create needs agent and environment_id, which says where the tools run: an AgentCore Runtime ARN, one of its endpoint ARNs or your project's self-hosted ID. Optional fields are working_directory (default /mnt/workspace), title (up to 500 characters), metadata (up to 16 string pairs), resources and initial_events. You send events with POST /sessions/{id}/events: user.message starts a turn, user.interrupt stops the current turn, user.tool_confirmation allows or denies a tool call waiting for permission, and user.custom_tool_result returns the result of a custom tool. A request body can be at most 2 MiB. The send returns once the events are stored, not when the turn ends."
-      ]
-     ],
-     [
-      "Other differences from Anthropic's API",
-      [
-       "Also missing from the preview are the environments API, MCP servers by URL, file and GitHub repository session resources, scheduled deployments, outcomes and Anthropic's newer multi-agent types; the coordinator type, where an agent calls subagents, is supported. To schedule sessions, use Amazon EventBridge Scheduler. Name models by inference profile ID, such as us.anthropic.claude-sonnet-5-5, because Claude model names are refused and inference_geo cannot be set. JWT and on-behalf-of identity are available only in a private preview. There are no customer audit rights until general availability. A field the API accepts is not a promise that its feature works."
+       "> During preview, there's no additional charge for Claude Managed Agents for Amazon Bedrock.",
+       "No service fee does not mean no bill. You pay for Claude model usage at Amazon Bedrock prices and for the AWS resources the agents create or use.",
+       "The preview is offered in Regions across North America, South America, Europe and Asia Pacific, including Europe (London).",
+       "Storage keeps billing. Amazon ECR storage for the tool runner image and Amazon CloudWatch Logs storage for its logs are charged even when no session is running, until you delete them."
       ]
      ]
     ],
     "recap": [
-     "Read stop_reason on session.status_idle",
+     "The service runs the agent loop; tools run in your environment",
+     "Read stop_reason on session.status_idle, and check stop_details for refusals",
      "Creates are not idempotent, so list before retrying",
      "No budgets, Files API, vaults or webhooks in preview"
     ],
     "links": {
-     "Why a turn stopped": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html",
-     "Preview limits": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html",
-     "Events you send and what a session takes": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html",
-     "Other differences from Anthropic's API": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html"
+     "What the service does": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html",
+     "Creating a session": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html",
+     "Events and why a turn stopped": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-sessions.html",
+     "What the preview lacks": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html",
+     "Regions and charges": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html",
@@ -1205,7 +1244,7 @@
     },
     {
      "id": "tu14",
-     "text": "Automatic tool call clearing is a beta that clears old tool results as you near token limits, on listed Claude models only.",
+     "text": "Automatic tool call clearing is a beta that clears old tool results as you near token limits, on certain Claude models only.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-tool-use.html",
      "evidence": "Claude can automatically clear old tool use results"
     },
@@ -1294,7 +1333,7 @@
       "Claude tool limits",
       [
        "Claude Opus 5.6 and 5.5, Sonnet 5.6 and 5.5, Fable 5.2 and 5.1, and Mythos 5.2 and 5.1 do not support forced tool use. Setting tool_choice to any or tool returns a 400 error in InvokeModel, including streaming, CountTokens and Converse.",
-       "Automatic tool call clearing is a beta that removes old tool results as a conversation nears token limits. Its supported list names Claude Sonnet 4 and 4.5, Haiku 4.5, and Opus 4, 4.1 and 4.5, with separate notes on different behaviour in Claude Opus 5.6 and Sonnet 5.6. It invalidates the prompt cache if cached prefixes contain your tools.",
+       "Automatic tool call clearing is a beta that removes old tool results as a conversation nears token limits. It is supported on Claude Sonnet 4 and 4.5, Haiku 4.5, and Opus 4, 4.1 and 4.5. Claude Opus 5.6 and Sonnet 5.6 behave differently: for example, the model is not warned shortly before tool results are cleared. It invalidates the prompt cache if cached prefixes contain your tools.",
        "Anthropic's web_search_20250305 server tool is not supported on Amazon Bedrock. Structured outputs can be combined with tool use."
       ]
      ]
@@ -1925,7 +1964,7 @@
      [
       "The Web Search tool",
       [
-       "Web Search is a built-in Amazon Bedrock tool that lets supported models fetch current information during a request and cite their sources. It has two operations: Search returns titles, URLs and snippets from an Amazon web index, and Fetch retrieves page content. It is used through the Responses API with OpenAI GPT-5.4 and later frontier models and Amazon Ergo-1.0 in commercial US Regions (N. Virginia, Ohio and Oregon). AWS GovCloud (US-West) supports certain GPT models.",
+       "Web Search is a built-in Amazon Bedrock tool that lets supported models fetch current information during a request and cite their sources. It has two operations: Search returns titles, URLs and snippets from an Amazon web index, and Fetch retrieves page content. It is used through the Responses API with OpenAI GPT-5.4 and later frontier models, Amazon Ergo-1.0, Moonshot AI Kimi K3.1 Pro - Highspeed and Z.AI GLM 5.4 in commercial US Regions (N. Virginia, Ohio and Oregon). The OpenAI models support it on both the bedrock-mantle and bedrock-runtime endpoints. Ergo-1.0, Kimi K3.1 Pro - Highspeed and GLM 5.4 support it on bedrock-runtime, through cross-Region inference. AWS GovCloud (US-West) supports certain GPT models.",
        "The model decides whether a request needs current information, and can reformulate a query and search again within the same turn. The search_context_size setting (low, medium or high) controls how much content each search returns, and larger values can raise input token cost."
       ]
      ],
@@ -2725,7 +2764,7 @@
     },
     {
      "id": "gt4",
-     "text": "AWS documentation differs: once messages contain a guardContent block, Converse evaluates only guardContent content, or this depends on the policy (in a contextual grounding example, a word filter still evaluates unwrapped text).",
+     "text": "Once messages contain a guardContent block, Converse generally evaluates only guardContent content, though this can depend on the policy (in a contextual grounding example, a word filter still evaluates unwrapped text).",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html",
      "evidence": "evaluates only the content within guardContent blocks"
     },
@@ -3045,6 +3084,18 @@
      "text": "Plain text in Converse or untagged InvokeModel input skips the checks without any error.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
      "evidence": "does not produce an error"
+    },
+    {
+     "id": "ar11",
+     "text": "A rewriting loop should have a hard limit, typically 2 to 5 rounds.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "typically 2"
+    },
+    {
+     "id": "ar12",
+     "text": "Record the guardrail and policy versions so that a validation result can be reproduced.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "ensures you can reproduce the validation"
     }
    ],
    "questions": [
@@ -3127,7 +3178,34 @@
      [
       "Premises and claims",
       [
-       "The checks turn what you submit into an if-then statement. Premises are the conditions and scenario facts that set the context, and they are optional. Claims are the assertions checked against your policy rules, typically the main statements in the model's response. The checks decide which is which during translation; through the API you control only whether content enters as user-side input (the query qualifier) or agent-side input (guardContent or untagged text). groundingSource is ignored. On Converse and InvokeModel the model's response is added as a claim automatically, so an input tagged only with query is still checked. ApplyGuardrail does not add a response, so at least one block must be agent-side."
+       "The checks turn what you submit into an if-then statement. Premises are the conditions and scenario facts that set the context, and they are optional. Claims are the assertions checked against your policy rules, typically the main statements in the model's response. The checks decide which is which during translation; through the API you control only whether content enters as user-side input (the query qualifier) or agent-side input (the guard_content qualifier, or a block with no qualifier). groundingSource is ignored. On Converse and InvokeModel the model's response is added as a claim automatically, so an input tagged only with query is still checked. ApplyGuardrail does not add a response, so at least one block must be agent-side."
+      ]
+     ],
+     [
+      "Rewriting loop and clarifying questions",
+      [
+       "> The rewritten response is validated again, and the loop continues until the response is valid or a maximum number of iterations is reached.",
+       "Detecting a wrong answer is only half the job. In a rewriting loop, an invalid or satisfiable response goes back to the model with the findings, and the new text is validated again.",
+       "- Generate a response",
+       "- Validate with ApplyGuardrail",
+       "- Prompt the model with the original response, the finding and its rules",
+       "- Validate the rewrite",
+       "Cap the loop, typically at 2 to 5 rounds. If the answer is still not valid, return the best response with a warning or a default message.",
+       "Sometimes the model cannot fix an answer because a fact is missing. For translationAmbiguous, use options and differenceScenarios to form a question; for satisfiable, ask about the conditions in claimsFalseScenario; for impossible, ask the user to resolve the contradiction."
+      ]
+     ],
+     [
+      "Keeping an audit trail",
+      [
+       "> Automated Reasoning findings provide mathematically verifiable proof of validity.",
+       "In a regulated setting you may have to show later why an answer was given. For each validation request, record:",
+       "- the time and a request ID",
+       "- the user question and the response that were checked",
+       "- the finding type, premises, claims and rules",
+       "- what the application did: served, rewrote, asked or blocked",
+       "- each rewrite round",
+       "- the guardrail version and policy version, so that the result can be reproduced",
+       "Keep these records in durable, tamper-evident storage, such as Amazon CloudWatch Logs or Amazon S3 with Object Lock."
       ]
      ]
     ],
@@ -3140,7 +3218,9 @@
      "Deploying a fixed version": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-automated-reasoning-policy.html",
      "Acting on findings": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
      "Tagging content at run time": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
-     "Premises and claims": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
+     "Premises and claims": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "Rewriting loop and clarifying questions": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "Keeping an audit trail": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-policy-best-practices.html",
@@ -4003,7 +4083,7 @@
      [
       "Creating a job",
       [
-       "In the request body, endpoint must be v1/chat/completions (the request examples write it as /v1/chat/completions). The input_file_id field takes the S3 URI of your JSONL file rather than the ID of an uploaded file.",
+       "In the request body, endpoint must be v1/chat/completions (request bodies can also write it as /v1/chat/completions). The input_file_id field takes the S3 URI of your JSONL file rather than the ID of an uploaded file.",
        "Two headers are required: X-Amzn-Bedrock-RoleArn names the batch service role and X-Amzn-Bedrock-ModelId names the foundation model. Optional headers can name a KMS key for the output files and add tags. The identity that submits the request also needs permission for the batch inference API operations."
       ]
      ],
@@ -4234,7 +4314,7 @@
     },
     {
      "id": "lb7",
-     "text": "The library is offered in a listed set of Regions, including London and Ireland.",
+     "text": "The library is offered in certain Regions, including London and Ireland.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-library.html",
      "evidence": "Data Automation Library is available in the following AWS Regions"
     },
@@ -5311,13 +5391,13 @@
     },
     {
      "id": "ek5",
-     "text": "AWS documentation differs: keys for existing content move onto your key in the background, but content stored before you had your own key also stays under the service key, without re-encryption by a switch.",
+     "text": "Keys for existing content move onto your key in the background, but content stored before you had your own key can stay under the service key, without re-encryption by a switch.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-encryption.html",
      "evidence": "moves your content's keys onto yours in the background"
     },
     {
      "id": "ek11",
-     "text": "The same page also says content stored before you had your own key stays under the service key and is not re-encrypted by a switch.",
+     "text": "Content stored before you had your own key stays under the service key and is not re-encrypted by a switch.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-encryption.html",
      "evidence": "That stays under the service's key, and a switch doesn't re-encrypt it"
     },
@@ -5418,7 +5498,7 @@
       "Coverage",
       [
        "The key protects saved agents, session configuration and session items such as messages and tool results. Resource IDs, status, timestamps and resource tags are not under it. Files that tools write stay where they were written, under that storage's own encryption.",
-       "For existing content, the service moves your content's keys onto your key in the background. However, content stored before you had your own key is also documented as staying under the service key, without re-encryption by a switch."
+       "For existing content, the service moves your content's keys onto your key in the background. Do not rely on that for older data: content stored before you had your own key can stay under the service key, because a switch does not re-encrypt it."
       ]
      ],
      [
@@ -5585,7 +5665,7 @@
      [
       "Availability",
       [
-       "You need to be on the allowlist to use the preview, which runs in two Regions, US East (N. Virginia) and US West (Oregon). To request it, contact your AWS account team or use the request link in the announcement."
+       "You need to be on the allowlist to use the preview, which runs in two Regions, US East (N. Virginia) and US West (Oregon). To request it, contact your AWS account team or use the preview request form."
       ]
      ]
     ],

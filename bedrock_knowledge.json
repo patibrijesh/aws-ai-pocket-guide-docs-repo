@@ -1,6 +1,6 @@
 {
  "unit": "Amazon Bedrock Knowledge Bases",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "k-how",
@@ -218,7 +218,7 @@
     },
     {
      "id": "ty8",
-     "text": "Third-party connectors, document-level permissions and native AgentCore Gateway integration are listed as Managed-only.",
+     "text": "Third-party connectors, document-level permissions and native AgentCore Gateway integration are available only with Managed Knowledge Bases.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
      "evidence": "native AgentCore Gateway integration are only available for Managed Knowledge"
     }
@@ -268,7 +268,7 @@
      "claims": [
       "ty8"
      ],
-     "explanation": "Document-level permissions, third-party connectors and native AgentCore Gateway integration are listed only for Managed Knowledge Bases."
+     "explanation": "Document-level permissions, third-party connectors and native AgentCore Gateway integration are available only with Managed Knowledge Bases."
     }
    ],
    "lesson": {
@@ -289,7 +289,7 @@
       "Customer-managed Knowledge Base",
       [
        "You set up and run your own RAG pipeline, including a vector store such as OpenSearch Serverless, Amazon Aurora or Amazon Neptune. In return you control ingestion, parsing, indexing and storage, and you manage the related infrastructure and configuration.",
-       "Third-party connectors, document-level permissions and native integration with AgentCore Gateway are listed as available only for Managed Knowledge Bases. Parsing of multimodal content is also yours to configure."
+       "Third-party connectors, document-level permissions and native integration with AgentCore Gateway are available only with Managed Knowledge Bases. Parsing of multimodal content is also yours to configure."
       ]
      ],
      [
@@ -356,7 +356,7 @@
     },
     {
      "id": "mk12",
-     "text": "A third option is a custom multimodal embedding model: only TwelveLabs Marengo Embed 3.0 is listed, and it needs a multimodal storage destination.",
+     "text": "A third option is a custom multimodal embedding model: only TwelveLabs Marengo Embed 3.0 is supported, and it needs a multimodal storage destination.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
      "evidence": "is the only supported multimodal embedding model"
     },
@@ -395,6 +395,24 @@
      "text": "You query it with Retrieve using managedSearchConfiguration, not vectorSearchConfiguration.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
      "evidence": "field applies only to custom knowledge bases"
+    },
+    {
+     "id": "mkq13",
+     "text": "An account can hold 10,000 managed knowledge bases per Region, and this cannot be raised.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "evidence": "Maximum managed knowledge bases per account, per Region | 10,000 | No"
+    },
+    {
+     "id": "mkq14",
+     "text": "Each managed knowledge base can run 50 ingestion jobs at once.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "evidence": "Maximum concurrent ingestion jobs per knowledge base | 50 | No"
+    },
+    {
+     "id": "mkq15",
+     "text": "An account can run 200 concurrent managed ingestion jobs, or 10 in Asia Pacific (Sydney).",
+     "source": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html",
+     "evidence": "ap-southeast-2: 10"
     }
    ],
    "questions": [
@@ -469,15 +487,18 @@
      [
       "Service quotas",
       [
+       "> Your AWS account has default quotas, formerly referred to as limits, for managed Amazon Bedrock knowledge bases.",
        "The default quota is 200 data sources per knowledge base, and it can be increased. Retrieve requests are limited by default to 600 per minute for each knowledge base, with bursts of 25 per second; this limit is also adjustable.",
        "The query for a Retrieve or AgenticRetrieveStream request can contain up to 10,000 characters of English text, and that quota cannot be changed.",
-       "Each knowledge base can also hold up to 10 TB of raw data by default, which can be raised."
+       "Each knowledge base can also hold up to 10 TB of raw data by default, which can be raised.",
+       "Before you design for one knowledge base per team or per customer, check the ceilings. An account can hold 10,000 managed knowledge bases per Region, which cannot be raised. Each knowledge base can run 50 ingestion jobs at once, also fixed. Across the whole account the limit is 200 concurrent ingestion jobs, or 10 in Asia Pacific (Sydney), so four knowledge bases each running 50 jobs would already reach it in most Regions.",
+       "AgenticRetrieveStream has an adjustable limit on requests per minute for the account. The published defaults disagree: the Amazon Bedrock user guide gives 300 and the AWS General Reference gives 60. Plan on the lower figure until Service Quotas shows the value for your account."
       ]
      ],
      [
       "Managed compared with customer-managed",
       [
-       "Only the managed type supports Agentic retrieval, AgentCore Gateway integration, a built-in managed embedding model and Managed Reranking, and it can be associated natively as a knowledge base within Amazon Quick. Both allow Customized Reranking with Bedrock models. Managed has 7 native connectors and built-in Data parsing for multimodal files; customer-managed has S3 and Custom connectors and a choice of default, foundation model or Bedrock Data Automation parsing. Infrastructure management: none for managed, whereas you provision and maintain the vector database yourself in the other. Best for: end-to-end managed RAG, against custom vector database configurations."
+       "Only the managed type supports Agentic retrieval, AgentCore Gateway integration, a built-in managed embedding model and Managed Reranking, and it can be associated natively as a knowledge base within Amazon Quick. Both allow Customized Reranking with Bedrock models. Managed has a wider set of native connectors and built-in Data parsing for multimodal files; customer-managed has S3 and Custom connectors and a choice of default, foundation model or Bedrock Data Automation parsing. Infrastructure management: none for managed, whereas you provision and maintain the vector database yourself in the other. Best for: end-to-end managed RAG, against custom vector database configurations."
       ]
      ],
      [
@@ -510,7 +531,8 @@
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
-     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+     "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
     ]
    }
   },
@@ -545,7 +567,7 @@
     },
     {
      "id": "ds5",
-     "text": "The S3 connector page for customer-managed knowledge bases supports only general purpose buckets.",
+     "text": "The Amazon S3 connector for customer-managed knowledge bases supports only general purpose buckets.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
      "evidence": "only General Purpose S3 buckets are supported"
     },
@@ -563,7 +585,7 @@
     },
     {
      "id": "ds8",
-     "text": "The data prerequisites page caps each source file at 50 MB, and JPEG or PNG images at 3.75 MB.",
+     "text": "Each source file is capped at 50 MB, and JPEG or PNG images at 3.75 MB.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ds.html",
      "evidence": "Each file size doesn't exceed the quota of 50 MB"
     },
@@ -575,7 +597,7 @@
     },
     {
      "id": "ds10",
-     "text": "The S3 connector page warns that synced content is open to anyone with bedrock:Retrieve permission, including data the source restricted.",
+     "text": "Content synced from Amazon S3 is open to anyone with bedrock:Retrieve permission, including data the source restricted.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html",
      "evidence": "becomes available to anyone with"
     }
@@ -1090,7 +1112,7 @@
     },
     {
      "id": "ch14",
-     "text": "For managed knowledge bases, the create page offers three text chunking choices: default, fixed-size and no chunking.",
+     "text": "For managed knowledge bases, the console offers three text chunking choices: default, fixed-size and no chunking.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-create.html",
      "evidence": "No chunking: For pre-processed or pre-split documents"
     },
@@ -1397,7 +1419,7 @@
     },
     {
      "id": "em7",
-     "text": "Amazon Nova Multimodal Embeddings is listed with floating-point vectors of 1024 dimensions.",
+     "text": "Amazon Nova Multimodal Embeddings produces floating-point vectors of 1024 dimensions.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html",
      "evidence": "Amazon Nova Multimodal Embeddings | Floating-point | 1024"
     },
@@ -1541,7 +1563,7 @@
     },
     {
      "id": "mm5",
-     "text": "In a customer-managed knowledge base, the multimodal guide says that with Nova embeddings, generation and rerank work on text content only.",
+     "text": "In a customer-managed knowledge base with Nova embeddings, generation and rerank work on text content only.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
      "evidence": "functionality limited to text content only"
     },
@@ -1571,7 +1593,7 @@
     },
     {
      "id": "mm10",
-     "text": "In a customer-managed knowledge base, Nova multimodal processing is listed for US East (N. Virginia) only.",
+     "text": "In a customer-managed knowledge base, Nova multimodal processing is available in US East (N. Virginia) only.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html",
      "evidence": "US East (N. Virginia) only"
     },
@@ -1692,7 +1714,7 @@
    "claims": [
     {
      "id": "vs1",
-     "text": "Listed stores include OpenSearch Serverless, OpenSearch managed clusters, Neptune, Aurora, Pinecone, Redis Enterprise Cloud, MongoDB Atlas and S3 Vectors.",
+     "text": "Supported stores include OpenSearch Serverless, OpenSearch managed clusters, Neptune, Aurora, Pinecone, Redis Enterprise Cloud, MongoDB Atlas and S3 Vectors.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
      "evidence": "Redis Enterprise Cloud"
     },
@@ -1985,7 +2007,7 @@
      [
       "Request fields and image queries",
       [
-       "knowledgeBaseId and retrievalQuery are required fields. guardrailsConfiguration applies a guardrail to the request, nextToken returns the next batch of results and retrievalConfiguration customises the vector search. With a multimodal embedding model, retrievalQuery can carry an image in multimodalInputList: one image per query, only with Titan G1 or Cohere Embed v3, and a text-only embedding model returns a 4xx error. Multimodal results add a Source URI (the original in S3), a Supplemental URI (the copy in the multimodal storage bucket) and Timestamp metadata for video and audio chunks."
+       "knowledgeBaseId and retrievalQuery are required fields. guardrailsConfiguration applies a guardrail to the request, nextToken returns the next batch of results and retrievalConfiguration customises the vector search. With a multimodal embedding model, retrievalQuery can carry an image in multimodalInputList: one image per query. Image queries work with Titan G1, Cohere Embed v3 and Amazon Nova Multimodal Embeddings, and a text-only embedding model returns a 4xx error. Multimodal results add a Source URI (the original in S3), a Supplemental URI (the copy in the multimodal storage bucket) and Timestamp metadata for video and audio chunks."
       ]
      ]
     ],
@@ -2006,7 +2028,8 @@
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
-     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html"
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-generate-query.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-choose-approach.html"
     ]
    }
   },
@@ -2185,6 +2208,157 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
+    ]
+   }
+  },
+  {
+   "id": "k-instr",
+   "title": "Retrieval instructions",
+   "goal": "Steer how agentic retrieval searches and answers, and release changes safely.",
+   "claims": [
+    {
+     "id": "kin1",
+     "text": "A retrieval instruction is a reusable resource that steers how agentic retrieval searches and answers.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "evidence": "A retrieval instruction is a reusable resource that steers agentic retrieval."
+    },
+    {
+     "id": "kin2",
+     "text": "It has four fields, retrievalGuidance, persona, answerFormat and answerPolicy, and at least one must be set.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "evidence": "A retrieval instruction has four fields."
+    },
+    {
+     "id": "kin3",
+     "text": "persona, answerFormat and answerPolicy apply only when a response is generated; retrievalGuidance always applies.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "evidence": "They apply only when"
+    },
+    {
+     "id": "kin4",
+     "text": "DRAFT changes with each approved update, while a numbered version never changes.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "evidence": "save the current content as a"
+    },
+    {
+     "id": "kin5",
+     "text": "A request naming an instruction that is not ACTIVE, or a missing version, fails with a ValidationException.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "evidence": "the request fails with"
+    },
+    {
+     "id": "kin6",
+     "text": "An update replaces the whole instruction, so omitted fields are removed.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "evidence": "An update replaces the whole"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-instr-q1",
+     "question": "An application must keep answering in the same style while a colleague edits its retrieval instruction. What should its requests do?",
+     "options": [
+      "Name a numbered version of the instruction",
+      "Leave out the version field",
+      "Name DRAFT explicitly"
+     ],
+     "answer": 0,
+     "hint": "One form of the content never changes.",
+     "claims": [
+      "kin4"
+     ],
+     "explanation": "DRAFT moves each time an update passes review; a numbered version stays as it was."
+    },
+    {
+     "id": "k-instr-q2",
+     "question": "A request sets generateResponse to false. Which instruction field still has an effect?",
+     "options": [
+      "answerFormat",
+      "retrievalGuidance",
+      "persona"
+     ],
+     "answer": 1,
+     "hint": "Think about which field acts before any answer is written.",
+     "claims": [
+      "kin3"
+     ],
+     "explanation": "retrievalGuidance steers the search; the other three shape a generated answer."
+    },
+    {
+     "id": "k-instr-q3",
+     "question": "An update to an instruction sends only the answerPolicy field. What is the result once it passes review?",
+     "options": [
+      "The other fields keep their previous text",
+      "The update creates a new numbered version",
+      "The fields that were left out are removed"
+     ],
+     "answer": 2,
+     "hint": "An update is not a patch.",
+     "claims": [
+      "kin6"
+     ],
+     "explanation": "An update replaces the whole instruction, so every field you want to keep must be sent again."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What an instruction is",
+      [
+       "> A retrieval instruction is a reusable resource that steers agentic retrieval. It sets how the agent searches your knowledge bases, who the assistant is, how the assistant formats answers, and when it declines to answer.",
+       "Agentic retrieval lets a model plan the searches and write the answer. Without further direction it does both in its own way, so the tone and layout can differ from one request to the next. A retrieval instruction puts your direction in one place: you write it once, Amazon Bedrock reviews it, and each AgenticRetrieveStream request refers to it by ID. It is optional; a request without one gets the default behaviour.",
+       "An instruction belongs to your account and Region, not to a knowledge base, so the same one can serve requests against any of your knowledge bases there. It is not a guardrail, and it does not limit which documents can be retrieved. To keep one customer's documents from another, use metadata filters or separate knowledge bases."
+      ]
+     ],
+     [
+      "The four fields",
+      [
+       "> A retrieval instruction has four fields. Set at least one.",
+       "Write each field as orders addressed to the assistant, and put each kind of guidance in the field that controls it. retrievalGuidance shapes how the question is interpreted, split into sub-queries and searched. persona says who the assistant is, including tone and language. answerFormat sets the structure and the way sources are cited. answerPolicy says whether and how to answer, including questions that are out of scope.",
+       "The last three shape the generated answer, so they apply only when generateResponse is true, which is the default. retrievalGuidance applies either way. A support team might write all four like this:",
+       "`{\n  \"name\": \"support-assistant\",\n  \"description\": \"Instruction for the customer support assistant\",\n  \"instruction\": {\n    \"retrievalGuidance\": \"Prefer the product manuals over the release notes. Treat model numbers such as X200 as exact-match terms.\",\n    \"persona\": \"You are the support assistant for Example Corp. Use a friendly, concise tone. Reply in the language of the question.\",\n    \"answerFormat\": \"Start with a one-sentence answer, then list numbered steps. Cite the manual section after each step.\",\n    \"answerPolicy\": \"Answer only from the retrieved documents. If they don't cover the question, say so and suggest contacting support.\"\n  }\n}`"
+      ]
+     ],
+     [
+      "Create and review",
+      [
+       "> When you create or update an instruction, Amazon Bedrock stores the new content and reviews it asynchronously. The call returns before the review finishes.",
+       "Because the call returns early, you poll GetRetrievalInstruction until lastTransitionStatus is no longer CREATING or UPDATING. CREATE_SUCCESSFUL means the instruction is ACTIVE and can be applied. CREATE_FAILED leaves it INACTIVE, and lastTransitionStatusReasons says why. For CONTENT_REJECTED the entry names the offending field.",
+       "You repair a failed instruction with UpdateRetrievalInstruction; there is no need to delete it. An update replaces the whole instruction, so send every field again, together with the description, or whatever you leave out is removed. Until the new text passes review, the previous text keeps serving. A second update while a review is running fails with a ConflictException."
+      ]
+     ],
+     [
+      "Versions and rollback",
+      [
+       "> DRAFT always refers to the current content, so it changes each time an update passes review. To keep the behavior of an application stable, save the current content as a numbered version, which never changes.",
+       "Treat a version like a released build. To roll out a change: update, wait for UPDATE_SUCCESSFUL, test with requests that use DRAFT, create a version, then point the application at the new number. To roll back, point it at the earlier number. A request that names no version gets DRAFT, so production traffic should always name one.",
+       "A version can be created only once the instruction is ACTIVE and no update is under review. Before deleting a version, move applications off it. To delete the instruction itself, delete every version first; deletion is permanent."
+      ]
+     ],
+     [
+      "Apply it to a request",
+      [
+       "> To apply one, supply the retrievalInstructionConfiguration field with the retrievalInstructionId of an ACTIVE instruction in your account and Region.",
+       "Add the block to an AgenticRetrieveStream request. If the instruction is missing, not ACTIVE, or the version does not exist, the request fails with a ValidationException before any event is streamed. The first Planning trace event carries appliedInstruction, with the ID and version used, which is how you can trace an answer back to its wording.",
+       "`\"retrievalInstructionConfiguration\": {\n  \"retrievalInstructionId\": \"abcde12345\",\n  \"version\": \"3\"\n}`",
+       "The caller needs bedrock:GetRetrievalInstruction on the instruction's ARN. Versions have no ARN of their own, so the same permission covers them. Defaults allow 50 instructions per account and Region, 50 versions per instruction and 24,000 characters across the fields, and all three can be raised. An instruction can be encrypted with your own KMS key, chosen at creation and fixed from then on; the key permissions are in the chapter on knowledge base encryption."
+      ]
+     ]
+    ],
+    "recap": [
+     "Four fields: retrievalGuidance, persona, answerFormat, answerPolicy",
+     "Pin a numbered version in production",
+     "An instruction is not access control"
+    ],
+    "links": {
+     "What an instruction is": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "Apply it to a request": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve-instruction.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-quotas.html",
+     "https://aws.amazon.com/blogs/machine-learning/customize-answers-per-tenant-in-amazon-bedrock-managed-knowledge-base/"
     ]
    }
   },
@@ -2558,7 +2732,7 @@
     },
     {
      "id": "rr6",
-     "text": "The listed reranker models are Amazon Rerank 1.0 and Cohere Rerank 3.5.",
+     "text": "The reranker models are Amazon Rerank 1.0 and Cohere Rerank 3.5.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-supported.html",
      "evidence": "Rerank 3.5"
     },
@@ -3073,9 +3247,15 @@
     },
     {
      "id": "kd8",
-     "text": "AWS still recommends Managed Knowledge Base on this page.",
+     "text": "Managed Knowledge Base is the recommended choice for retrieval accuracy and a managed experience.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
      "evidence": "we recommend Amazon Bedrock Managed Knowledge Base"
+    },
+    {
+     "id": "kd10",
+     "text": "Amazon Kendra is in maintenance mode and, since July 30, 2026, not open to new customers.",
+     "source": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+     "evidence": "the service is no longer open to new customers"
     }
    ],
    "questions": [
@@ -3132,7 +3312,8 @@
       "What it is",
       [
        "You can build an Amazon Bedrock knowledge base from an Amazon Kendra GenAI index. This pairs the generative AI features of Amazon Bedrock with information retrieval from Amazon Kendra. Content that is already indexed can be reused across several Bedrock applications without rebuilding indexes or ingesting the data again.",
-       "For optimised retrieval accuracy and a managed experience, the recommended choice is nevertheless Amazon Bedrock Managed Knowledge Base. You can customise how your assistant behaves with Amazon Bedrock tools while keeping the semantic accuracy of the Kendra index."
+       "For optimised retrieval accuracy and a managed experience, the recommended choice is nevertheless Amazon Bedrock Managed Knowledge Base. You can customise how your assistant behaves with Amazon Bedrock tools while keeping the semantic accuracy of the Kendra index.",
+       "Amazon Kendra itself has been in maintenance mode since June 30, 2026, with no new features, and has not been open to new customers since July 30, 2026. Existing customers remain fully supported, with bug fixes and security updates. For Kendra applications and any new search application, the recommended destination is Amazon Bedrock Managed Knowledge Base."
       ]
      ],
      [
@@ -3152,7 +3333,8 @@
     "recap": [
      "Reuses Kendra GenAI index content across Bedrock applications",
      "With the API, the Kendra index must already exist",
-     "Create data sources in the console or with the Kendra API"
+     "Create data sources in the console or with the Kendra API",
+     "Amazon Kendra has been closed to new customers since July 30, 2026"
     ],
     "links": {
      "What it is": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
@@ -3161,7 +3343,8 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html",
-     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html"
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-kendra-genai-index-create.html",
+     "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
     ]
    }
   },
@@ -3285,7 +3468,7 @@
      [
       "Real-time verification",
       [
-       "Many connectors, including SharePoint, Google Drive, Confluence and Salesforce, also check current access with the source at query time. This catches permission changes made since the last sync. ServiceNow requires a verifier endpoint installed in your instance; without a working one, no documents are returned from that source. Without it, group memberships are only as current as that sync. Amazon S3 and custom sources filter but have no real-time check, and ACL awareness cannot be enabled for Web Crawler."
+       "Many connectors, including SharePoint, Google Drive, Confluence and Salesforce, also check current access with the source at query time. This catches permission changes made since the last sync. ServiceNow requires a verifier endpoint installed in your instance; without a working one, no documents are returned from that source. Without a real-time check, group memberships are only as current as the last sync. Amazon S3 and custom sources filter but have no real-time check, and ACL awareness cannot be enabled for Web Crawler."
       ]
      ],
      [
@@ -3315,6 +3498,420 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html"
+    ]
+   }
+  },
+  {
+   "id": "k-policy",
+   "title": "Resource policies for managed knowledge bases",
+   "goal": "Share a managed knowledge base across accounts and control who can search it.",
+   "claims": [
+    {
+     "id": "kpl1",
+     "text": "Resource-based policies are supported only on knowledge bases of type MANAGED.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html",
+     "evidence": "Resource-based policies are supported only for managed knowledge bases"
+    },
+    {
+     "id": "kpl2",
+     "text": "The policy can name Retrieve, GetDocumentContent and CheckIngestedDocumentAcl; control-plane operations cannot be used.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html",
+     "evidence": "cannot be used in resource policies"
+    },
+    {
+     "id": "kpl3",
+     "text": "Cross-account access needs both the owner's resource policy and the caller's identity-based policy.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html",
+     "evidence": "both of the following conditions must be met"
+    },
+    {
+     "id": "kpl4",
+     "text": "Passing the policy revision ID on update fails the call if someone else changed the policy.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html",
+     "evidence": "the call fails with a conflict error"
+    },
+    {
+     "id": "kpl5",
+     "text": "A Deny on Retrieve also blocks the searches made by AgenticRetrieveStream.",
+     "source": "https://aws.amazon.com/blogs/machine-learning/fine-grained-access-control-for-amazon-bedrock-managed-knowledge-base-tools/",
+     "evidence": "the deny in this policy also blocks searches through"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-policy-q1",
+     "question": "A role in account B gets AccessDenied on a knowledge base in account A. Account A's resource policy already allows the role. What is missing?",
+     "options": [
+      "A second knowledge base in account B",
+      "An identity-based policy in account B allowing the actions",
+      "A VPC configuration in account A"
+     ],
+     "answer": 1,
+     "hint": "Two sides must agree.",
+     "claims": [
+      "kpl3"
+     ],
+     "explanation": "Cross-account calls need the owner's resource policy and the caller's identity-based policy."
+    },
+    {
+     "id": "k-policy-q2",
+     "question": "Which action can appear in a knowledge base resource policy?",
+     "options": [
+      "bedrock:UpdateKnowledgeBase",
+      "bedrock:DeleteKnowledgeBase",
+      "bedrock:GetDocumentContent"
+     ],
+     "answer": 2,
+     "hint": "Only data-plane operations are allowed.",
+     "claims": [
+      "kpl2"
+     ],
+     "explanation": "Retrieve, GetDocumentContent and CheckIngestedDocumentAcl are the supported actions."
+    },
+    {
+     "id": "k-policy-q3",
+     "question": "A policy denies bedrock:Retrieve to every principal except one role. Another role calls AgenticRetrieveStream on the knowledge base. What happens to its search?",
+     "options": [
+      "It is blocked, because the searches are authorised as Retrieve",
+      "It runs, because the policy does not name AgenticRetrieveStream",
+      "It runs, but no answer is generated"
+     ],
+     "answer": 0,
+     "hint": "Look at what the agentic call does underneath.",
+     "claims": [
+      "kpl5"
+     ],
+     "explanation": "Each search inside AgenticRetrieveStream authorises bedrock:Retrieve for the caller, so the Deny applies."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the policy controls",
+      [
+       "> A resource-based policy is a JSON document that you attach directly to a managed knowledge base. It controls which IAM principals can perform actions on the knowledge base, enabling use cases such as cross-account access.",
+       "Permissions usually hang on the caller: an identity-based policy says what a role may do. A resource-based policy sits on the thing being called and says who may use it. You need one when, say, a central data team owns the knowledge base and an application team in another account wants to search it. Only knowledge bases of type MANAGED accept one; attaching a policy to a VECTOR knowledge base returns an error.",
+       "Three data-plane actions can appear in the policy: bedrock:Retrieve, bedrock:GetDocumentContent and bedrock:CheckIngestedDocumentAcl. Operations such as UpdateKnowledgeBase, DeleteKnowledgeBase and data source management stay with principals in the owning account. Resource and Action take no wildcards, NotAction and NotPrincipal are not supported, and the document can be up to 20,480 characters."
+      ]
+     ],
+     [
+      "Cross-account access",
+      [
+       "> For cross-account access to work, both of the following conditions must be met:",
+       "The owner of the knowledge base attaches a resource policy that grants the calling principal, and that principal also has an identity-based policy, in its own account, allowing the same actions on the knowledge base ARN. Either one alone is not enough. This statement lets one role in the consumer account search:",
+       "`{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Sid\": \"AllowCrossAccountRetrieve\",\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"AWS\": \"arn:aws:iam::CONSUMER_ACCOUNT_ID:role/service-role-name\"},\n    \"Action\": [\"bedrock:Retrieve\", \"bedrock:GetDocumentContent\", \"bedrock:CheckIngestedDocumentAcl\"],\n    \"Resource\": \"arn:aws:bedrock:REGION:OWNER_ACCOUNT_ID:knowledge-base/KB_ID\"\n  }]\n}`",
+       "Principal.AWS can be an array of role ARNs, or the consumer account's root to admit every principal there. An explicit Deny in the resource policy overrides any Allow in an identity-based policy, including one in your own account."
+      ]
+     ],
+     [
+      "Attach and update",
+      [
+       "> When you call PutResourcePolicy, the API returns a policyRevisionId that represents the current version of the policy.",
+       "The owner needs bedrock:PutResourcePolicy, bedrock:GetResourcePolicy and bedrock:DeleteResourcePolicy on the knowledge base ARN. With the AWS CLI, save the policy to a file and attach it:",
+       "`aws bedrock-agent put-resource-policy --resource-arn arn:aws:bedrock:REGION:OWNER_ACCOUNT_ID:knowledge-base/KB_ID --policy file://policy.json`",
+       "Passing the revision ID back on the next update gives optimistic locking: the write succeeds only if nobody else has changed the policy since you read it, and otherwise fails with a conflict. In the CLI the option is --expected-revision-id. Leave it out and the policy is replaced whatever happened in between, which is risky when a pipeline and an administrator both edit it."
+      ]
+     ],
+     [
+      "Restrict who can search",
+      [
+       "> A resource-based policy limits which IAM principals can search the knowledge base.",
+       "It can also close side doors. Suppose your knowledge base is meant to be reached only through one AgentCore Gateway that enforces extra rules. A direct Retrieve call would bypass them. A Deny on bedrock:Retrieve and bedrock:GetDocumentContent for Principal \"*\", with an ArnNotEquals condition on aws:PrincipalArn naming the gateway execution role, shuts that path to everyone else, administrators and the console test window included.",
+       "bedrock:AgenticRetrieveStream cannot be listed in the policy. The searches it runs are authorised as bedrock:Retrieve on each knowledge base, so the same Deny blocks them too. Protect the role itself: restrict who can pass it and who can change or delete the policy.",
+       "Where users sign in with their own identity, a Deny can use condition keys to admit only named sources: aws:IdentityStoreArn for IAM Identity Center, aws:FederatedProvider for an OIDC provider, and aws:PrincipalArn for SAML and ordinary roles."
+      ]
+     ]
+    ],
+    "recap": [
+     "Managed knowledge bases only",
+     "Cross-account needs a policy on both sides",
+     "Explicit Deny wins, and also covers agentic searches"
+    ],
+    "links": {
+     "What the policy controls": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html",
+     "Restrict who can search": "https://aws.amazon.com/blogs/machine-learning/fine-grained-access-control-for-amazon-bedrock-managed-knowledge-base-tools/"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-cross-account.html",
+     "https://aws.amazon.com/blogs/machine-learning/fine-grained-access-control-for-amazon-bedrock-managed-knowledge-base-tools/",
+     "https://docs.aws.amazon.com/cli/latest/reference/bedrock-agent/put-resource-policy.html"
+    ]
+   }
+  },
+  {
+   "id": "k-context",
+   "title": "AWS Context integration",
+   "goal": "Feed a managed knowledge base into an Agent Context with the right roles and permissions.",
+   "claims": [
+    {
+     "id": "cx1",
+     "text": "A managed knowledge base can be connected to AWS Context to bring documents and application content into an Agent Context.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html",
+     "evidence": "to bring your unstructured"
+    },
+    {
+     "id": "cx2",
+     "text": "Ingestion always uses a separate ingestion role that Amazon Bedrock assumes.",
+     "source": "https://docs.aws.amazon.com/context/latest/userguide/unstructured-connect-kb.html",
+     "evidence": "For this, you always create an"
+    },
+    {
+     "id": "cx3",
+     "text": "Queries use the caller's credentials by default, or a data access role.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html",
+     "evidence": "The caller's credentials (default)."
+    },
+    {
+     "id": "cx4",
+     "text": "AWS Context does not schedule syncs; the data source's schedule or a manual sync controls them.",
+     "source": "https://docs.aws.amazon.com/context/latest/userguide/unstructured-connect-kb.html",
+     "evidence": "AWS Context doesn’t schedule the sync."
+    },
+    {
+     "id": "cx5",
+     "text": "Documents from a source that does not crawl ACLs are treated as public.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html",
+     "evidence": "its documents are sent as public"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-context-q1",
+     "question": "Documents in a connected knowledge base have changed, but the Agent Context still shows the old content. What controls when new content flows?",
+     "options": [
+      "A schedule set on the AWS Context connection",
+      "The data source sync schedule or a manual sync",
+      "The curation policy refresh interval"
+     ],
+     "answer": 1,
+     "hint": "AWS Context has no timer for this.",
+     "claims": [
+      "cx4"
+     ],
+     "explanation": "Content is sent on each data source sync, which you schedule or start in Amazon Bedrock."
+    },
+    {
+     "id": "k-context-q2",
+     "question": "A data source without ACL crawling is connected. Who can receive content extracted from its documents?",
+     "options": [
+      "Only the knowledge base owner",
+      "Only users whose email appears in the source",
+      "Every caller that can query the Agent Context"
+     ],
+     "answer": 2,
+     "hint": "No list means no restriction.",
+     "claims": [
+      "cx5"
+     ],
+     "explanation": "Its documents are sent as public."
+    },
+    {
+     "id": "k-context-q3",
+     "question": "Which arrangement is used at query time if the connection has no accessConfig?",
+     "options": [
+      "The caller's own credentials",
+      "The ingestion role",
+      "A role created automatically by AWS Context"
+     ],
+     "answer": 0,
+     "hint": "This is the default.",
+     "claims": [
+      "cx3",
+      "cx2"
+     ],
+     "explanation": "Without a data access role, AWS Context reads with the caller's credentials. The ingestion role is only for sending content."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the connection does",
+      [
+       "> You can connect a managed Amazon Bedrock knowledge base to AWS Context to bring your unstructured documents and application content into an Agent Context.",
+       "AWS Context gives agents a governed graph of your data, business definitions and rules, called an Agent Context, which they reach through MCP tools and APIs. Structured data arrives through catalogues; documents arrive through a managed knowledge base. Picture an engineering team whose manuals are already in a knowledge base: connecting it lets an agent relate what a manual says to the tables that hold the asset records, without building a second ingestion pipeline.",
+       "Once the connection is bound, the knowledge base sends content across each time a data source syncs. AWS Context extracts from it, guided by an ontology, and copies each document's access control list (ACL) onto the graph nodes it builds. At query time it reads the knowledge base to return content and to confirm that the user can still read each document."
+      ]
+     ],
+     [
+      "Set up the permissions",
+      [
+       "> The two roles have different trust and permissions policies. Don’t combine them into one role.",
+       "There are two jobs to permit. For ingestion you always create an ingestion role that Amazon Bedrock assumes; it needs context:IngestAgentContext, limited to this knowledge base by the context:SourceArn condition, and bedrock:SendKnowledgeBaseEntities on the knowledge base.",
+       "For queries you choose. By default the knowledge base is read with the credentials of whoever calls the Agent Context, so you attach the read permissions to their roles. Alternatively, create a data access role that context.amazonaws.com assumes, and every caller then reads with that role's permissions. Either way the permissions are bedrock:Retrieve, bedrock:GetDocumentContent and bedrock:GetKnowledgeBase. Whoever creates the connection needs iam:PassRole for the roles it names."
+      ]
+     ],
+     [
+      "Create and bind the connection",
+      [
+       "> After you bind the connection, the knowledge base sends content to AWS Context each time one of its data sources syncs. AWS Context doesn’t schedule the sync.",
+       "Create the connection with CreateConnection, then bind it to the Agent Context through connectionMappings once it is ACTIVE. Leave out accessConfig to read with the caller's credentials. With a data access role the request body looks like this:",
+       "`{\n  \"name\": \"support-documents\",\n  \"dataSource\": {\n    \"type\": \"BEDROCK_KNOWLEDGE_BASE\",\n    \"location\": {\"arn\": \"arn:aws:bedrock:us-east-1:111122223333:knowledge-base/KB12345678\"}\n  },\n  \"accessConfig\": {\"iamRole\": {\"roleArn\": \"arn:aws:iam::111122223333:role/ContextDataAccessRole\"}},\n  \"ingestionConfig\": {\"roleArn\": \"arn:aws:iam::111122223333:role/ContextIngestionRole\"}\n}`",
+       "If the knowledge base uses a customer managed KMS key, add CUSTOMER_MANAGED_KEY to acknowledgements, which confirms that AWS Context stores the ingested content under AWS owned keys. Without it, CreateConnection returns a ValidationException. To control freshness, set a sync schedule on each data source or sync by hand."
+      ]
+     ],
+     [
+      "Permissions on documents",
+      [
+       "> If a data source doesn't crawl ACLs, its documents are sent as public, and every caller that can query the Agent Context can receive content extracted from them.",
+       "Turn ACLs on for every data source where results should differ by user. When a request carries the user's identity, only documents that user can read come back; users are matched by email address, with no alias resolution.",
+       "The knowledge base and Agent Context must be in the same Region, and by default in the same account. Across accounts, the owner adds statements to the knowledge base's resource policy for both the ingestion role and the identity that reads it. The chapters on AWS Context cover how the graph is curated and queried; its retrieval instructions are a separate feature from the Bedrock ones."
+      ]
+     ]
+    ],
+    "recap": [
+     "Content flows on each data source sync",
+     "Ingestion and query permissions are kept apart",
+     "Turn on ACLs, or documents are public"
+    ],
+    "links": {
+     "What the connection does": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html",
+     "Set up the permissions": "https://docs.aws.amazon.com/context/latest/userguide/unstructured-connect-kb.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html",
+     "https://docs.aws.amazon.com/context/latest/userguide/unstructured-connect-kb.html"
+    ]
+   }
+  },
+  {
+   "id": "k-quick",
+   "title": "Amazon Quick integration",
+   "goal": "Let business users in Amazon Quick search a managed knowledge base you already run.",
+   "claims": [
+    {
+     "id": "qk1",
+     "text": "Amazon Quick can use a managed Amazon Bedrock knowledge base as a knowledge source.",
+     "source": "https://docs.aws.amazon.com/quick/latest/userguide/quick-byo-bedrock-kb.html",
+     "evidence": "can connect Amazon Bedrock managed knowledge bases as knowledge sources"
+    },
+    {
+     "id": "qk2",
+     "text": "A Quick instance can connect up to 2 managed knowledge bases, in the same Region.",
+     "source": "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-limitations.html",
+     "evidence": "You can connect up to 2 managed knowledge bases per AWS Quick instance."
+    },
+    {
+     "id": "qk3",
+     "text": "The Quick service role needs bedrock:Retrieve and bedrock:GetDocumentContent.",
+     "source": "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-permissions.html",
+     "evidence": "The service role requires the following actions on the knowledge"
+    },
+    {
+     "id": "qk4",
+     "text": "Quick passes the user's identity, so ACL-enabled sources return only permitted documents.",
+     "source": "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-acl.html",
+     "evidence": "automatically passes the user's identity"
+    },
+    {
+     "id": "qk5",
+     "text": "The knowledge base owner pays the Amazon Bedrock usage costs.",
+     "source": "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-billing.html",
+     "evidence": "The knowledge base owner is charged for Amazon Bedrock usage costs"
+    }
+   ],
+   "questions": [
+    {
+     "id": "k-quick-q1",
+     "question": "A company wants three managed knowledge bases in one Quick instance. What applies?",
+     "options": [
+      "All three can be connected",
+      "A limit of 2 per instance applies",
+      "The third must be in another Region"
+     ],
+     "answer": 1,
+     "hint": "There is a small fixed number.",
+     "claims": [
+      "qk2"
+     ],
+     "explanation": "A Quick instance connects at most 2 managed knowledge bases, in its own Region."
+    },
+    {
+     "id": "k-quick-q2",
+     "question": "A knowledge base in the data team's account is used from another team's Quick instance. Who pays for retrieval requests?",
+     "options": [
+      "The knowledge base owner",
+      "The team that owns the Quick instance",
+      "Amazon Quick includes them in the subscription"
+     ],
+     "answer": 0,
+     "hint": "Cost follows the resource.",
+     "claims": [
+      "qk5"
+     ],
+     "explanation": "Amazon Bedrock usage, including retrieval and ingestion, is charged to the knowledge base owner."
+    },
+    {
+     "id": "k-quick-q3",
+     "question": "Which two actions must the Quick service role hold on the knowledge base?",
+     "options": [
+      "bedrock:RetrieveAndGenerate and bedrock:StartIngestionJob",
+      "bedrock:GetKnowledgeBase and bedrock:UpdateKnowledgeBase",
+      "bedrock:Retrieve and bedrock:GetDocumentContent"
+     ],
+     "answer": 2,
+     "hint": "Quick only reads.",
+     "claims": [
+      "qk3"
+     ],
+     "explanation": "Quick retrieves passages and fetches document content."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Why connect Quick",
+      [
+       "> AWS Quick can connect Amazon Bedrock managed knowledge bases as knowledge sources. After connection, a managed knowledge base is treated like any other knowledge base in AWS Quick.",
+       "Amazon Quick is the assistant workspace that business users chat in. If a data team has already built a managed knowledge base, say of maintenance procedures, Quick can search it where it is, so nobody ingests the documents twice. You add it to a space and it is queried automatically during chat; it can also be added to agents and automations.",
+       "You can connect up to 2 managed knowledge bases per Quick instance, in the same Region as the instance, and in the same or another account. Customer-managed knowledge bases are not supported. The feature is available in US East (N. Virginia), US West (Oregon), Europe (Ireland) and Asia Pacific (Sydney)."
+      ]
+     ],
+     [
+      "Permissions and setup",
+      [
+       "> The service role requires the following actions on the knowledge base:",
+       "Quick calls Amazon Bedrock with its service role, which needs bedrock:Retrieve and bedrock:GetDocumentContent on the knowledge base. An administrator adds the knowledge base ARN under the AWS resources settings, and Quick attaches a policy scoped to that ARN. Then create the knowledge base in Quick, choosing Amazon Bedrock managed knowledge base as the source type, and add it to a space.",
+       "Within one account no resource policy is needed. Across accounts, the owner first attaches one that allows the Quick service role those two actions:",
+       "`{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"AWS\": \"arn:aws:iam::QUICK_ACCOUNT_ID:role/service-role/aws-quicksight-service-role-v0\"},\n    \"Action\": [\"bedrock:Retrieve\", \"bedrock:GetDocumentContent\"],\n    \"Resource\": \"arn:aws:bedrock:REGION:KB_OWNER_ACCOUNT_ID:knowledge-base/KB_ID\"\n  }]\n}`",
+       "The published examples disagree on the role: the Amazon Quick user guide shows service-role/aws-quicksight-service-role-v0, while the Amazon Bedrock user guide shows the placeholder quick-service-role. Check which service role your own instance uses before writing the policy. Menu names also differ between the two guides, so follow what your console shows."
+      ]
+     ],
+     [
+      "Document permissions",
+      [
+       "> When a user queries the knowledge base, AWS Quick automatically passes the user's identity to Amazon Bedrock.",
+       "For data sources with ACLs, users therefore see only documents they may open in the original system, with nothing to configure in Quick. The identity travels twice: as an identity-enhanced session through IAM Identity Center trusted identity propagation, and as an email address in userContext. The knowledge base setting userContextModeForRetrieval decides which it uses, and the default, API_INPUT_ONLY, uses the email.",
+       "To use the propagated identity, an administrator must turn on the simplified experience for trusted identity propagation in IAM Identity Center. With that off and the mode set to IDENTITY_ENHANCED_SESSION, users see results only from sources without ACLs. If the identity store is in another account, add its ARN to trustedIdentitySources."
+      ]
+     ],
+     [
+      "Costs and troubleshooting",
+      [
+       "> The knowledge base owner is charged for Amazon Bedrock usage costs, including retrieval requests and data ingestion.",
+       "Quick subscriptions are billed separately, and connecting adds no Quick charge. In a cross-account set-up this means the data team pays for the questions that another team's users ask.",
+       "For the message Insufficient permissions to access this knowledge base, check in order: the service role actions; the resource policy, if across accounts; kms:Decrypt and kms:DescribeKey, if the knowledge base uses a customer managed key; the ARN entered in Quick; and IAM policy assignments, which are intersected with the service role and explain a failure that affects only some users."
+      ]
+     ]
+    ],
+    "recap": [
+     "Up to 2 managed knowledge bases per Quick instance, same Region",
+     "The service role needs Retrieve and GetDocumentContent",
+     "The knowledge base owner pays Bedrock usage"
+    ],
+    "links": {
+     "Why connect Quick": "https://docs.aws.amazon.com/quick/latest/userguide/quick-byo-bedrock-kb.html",
+     "Permissions and setup": "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-permissions.html",
+     "Document permissions": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-byo-fmkb.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/quick/latest/userguide/quick-byo-bedrock-kb.html",
+     "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-creating.html",
+     "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-permissions.html",
+     "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-acl.html",
+     "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-limitations.html",
+     "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-billing.html",
+     "https://docs.aws.amazon.com/quick/latest/userguide/byo-bedrock-kb-troubleshooting.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-byo-fmkb.html"
     ]
    }
   }

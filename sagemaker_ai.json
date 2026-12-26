@@ -1,6 +1,6 @@
 {
  "unit": "Amazon SageMaker AI",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "s-overview",
@@ -2679,7 +2679,7 @@
     },
     {
      "id": "optimizer-8",
-     "text": "It is listed for US East (N. Virginia) and US West (Oregon).",
+     "text": "It is available in US East (N. Virginia) and US West (Oregon).",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
      "evidence": "US East (N. Virginia) and US West (Oregon)"
     }
@@ -2737,38 +2737,59 @@
      [
       "SageMaker AI optimizer",
       [
-       "SageMaker AI optimizer is an experience in which an agent guides you to a model that meets your quality, latency and cost criteria, by finding one or building one, and then keeps checking it in production. It joins data preparation, evaluation, customisation, deployment and monitoring into one workflow that runs in your AWS account."
+       "> SageMaker AI optimizer is an agent-guided experience in SageMaker AI. It helps you find or build a model that meets your criteria for quality, latency, and cost, and then keeps checking that model in production.",
+       "**Agent-guided** means that an AI agent leads you through the work. The optimizer exists because choosing a model is a trade-off. The most capable one may be too slow (**latency** is the time to answer) or too expensive, and proving that a cheaper one is good enough takes many separate tools.",
+       "The agent joins these SageMaker AI capabilities into one workflow, and all of it runs in your own AWS account:",
+       "- Data preparation",
+       "- Evaluation",
+       "- Model customisation",
+       "- Deployment",
+       "- Monitoring"
       ]
      ],
      [
       "Evaluation and improvement",
       [
-       "You describe the use case and share example data. The agent drafts evaluation criteria and a dataset, you set each threshold, and candidate models, including your current one, are ranked on a leaderboard. If none qualifies, the agent suggests the cheapest remedy first: prompt improvements come before Retrieval Augmented Generation (RAG), and fine-tuning comes last."
+       "> When no model meets your criteria, the agent recommends the lowest-cost fix first: a better prompt, then Retrieval Augmented Generation (RAG), then fine-tuning.",
+       "Take a support assistant that answers customers from your knowledge base. You describe the use case and share example data, such as that knowledge base or traces (records of real requests) from production.",
+       "- Describe the use case and share example data",
+       "- The agent drafts criteria and an evaluation dataset",
+       "- You set each threshold",
+       "- Candidates, including your current model, are ranked on a leaderboard",
+       "If none qualifies, the fixes are tried from cheapest to dearest:",
+       "- **A better prompt**: change the instructions you give the model.",
+       "- **Retrieval Augmented Generation (RAG)**: fetch relevant documents and give them to the model with the question.",
+       "- **Fine-tuning**: train the model further on your own examples.",
+       "With your approval, the agent prepares training data, runs the training jobs and ranks each result."
       ]
      ],
      [
       "Deployment and monitoring limits",
       [
-       "The winning model can be deployed to a SageMaker AI endpoint, and a candidate can be shadow tested on a copy of live traffic before you switch. Shadow testing works only for SageMaker AI endpoints, not Amazon Bedrock models.",
-       "In production, a sample of live traffic to your SageMaker AI endpoints is scored against your criteria. CloudWatch alarms for quality drops are created by you, or by the agent if you ask. The agent does not enable monitoring for Bedrock models."
+       "> Shadow testing is available only for models on SageMaker AI endpoints, not for models on Amazon Bedrock.",
+       "An **endpoint** is a hosted address that serves a model. The model that wins on the leaderboard can be deployed to a SageMaker AI endpoint. **Shadow testing** sends a copy of live traffic to a candidate so you can judge it before you switch, while users are still served by the current one.",
+       "In production, SageMaker AI scores a sample of live traffic to your SageMaker AI endpoints against your criteria. To be told when quality drops, ask the agent to create Amazon CloudWatch alarms or create them yourself. Failing requests can be saved as a new dataset.",
+       "Bedrock models. No shadow testing for models on Amazon Bedrock. The agent does not enable monitoring for models on Amazon Bedrock."
       ]
      ],
      [
       "Ways to work and control",
       [
-       "You can open the optimizer in SageMaker Studio or work from your own coding agent, for example Kiro, Claude or Codex, after adding the SageMaker Agent Skills to it. The agent's work is saved as code in the project's Git repository, which you can edit and run yourself.",
-       "The agent proposes each step and asks before creating resources or starting jobs that cost money. Datasets, models, traces and evaluation results do not leave your account and Region. You control the IAM roles that jobs use."
-      ]
-     ],
-     [
-      "Availability and pricing",
-      [
-       "SageMaker AI optimizer is available in US East (N. Virginia) and US West (Oregon). Charges are on the Amazon SageMaker AI pricing page."
+       "> It asks before it creates resources or starts jobs that cost money, such as training or deployment.",
+       "The agent proposes each step and you can change course at any point. There are two ways to work with it:",
+       "- **SageMaker Studio**: Open the optimizer from Applications. Each project has views for the leaderboard, datasets, experiments and monitoring, with the agent chat beside them.",
+       "- **Your coding agent**: Load SageMaker Agent Skills into an agent such as Kiro, Claude or Codex. The skills call the SageMaker Python SDK, giving the same capabilities as Studio.",
+       "Everything the agent does is saved as code in the project's Git repository, which you can open in JupyterLab, edit and run yourself. Training jobs, models and endpoints it creates also appear in Studio.",
+       "- Datasets, models, traces and evaluation results stay in your AWS account and Region.",
+       "- Jobs run under IAM roles that you control.",
+       "Before you plan work around it, check the Region: SageMaker AI optimizer is available in US East (N. Virginia) and US West (Oregon).",
+       "Charges are on the Amazon SageMaker AI pricing page."
       ]
      ]
     ],
     "recap": [
      "An agent helps meet quality, latency and cost targets",
+     "Fixes run cheapest first: prompt, then RAG, then fine-tuning",
      "It asks before creating resources or starting paid jobs",
      "US East (N. Virginia) and US West (Oregon)"
     ],
@@ -2776,8 +2797,7 @@
      "SageMaker AI optimizer": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
      "Evaluation and improvement": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
      "Deployment and monitoring limits": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
-     "Ways to work and control": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html",
-     "Availability and pricing": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html"
+     "Ways to work and control": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html"
@@ -5957,33 +5977,53 @@
      [
       "What recipes are",
       [
-       "SageMaker HyperPod recipes are training stacks configured in advance by AWS for getting started quickly with training and fine-tuning publicly available foundation models. The model families covered include Llama, Mistral, Mixtral and DeepSeek. Recipes remove much of the complexity of training large models, which helps users without deep machine learning expertise."
+       "> Amazon SageMaker HyperPod recipes are pre-configured training stacks provided by AWS to help you quickly start training and fine-tuning publicly available foundation models (FMs) from various model families such as Llama, Mistral, Mixtral, or DeepSeek.",
+       "A **foundation model** is a large model trained on broad data that you can adapt to your own task. **Training** builds a model from data; **fine-tuning** continues training an existing one on your examples. A **training stack** is everything that job needs, set up to work together. A **recipe** is such a stack prepared in advance, so you start from a working configuration instead of a blank page.",
+       "Model families include:",
+       "- Llama",
+       "- Mistral",
+       "- Mixtral",
+       "- DeepSeek",
+       "Recipes remove much of the complexity of training large models, which particularly helps people without deep machine learning expertise."
       ]
      ],
      [
       "What a recipe automates",
       [
-       "A recipe runs the training loop from end to end. It loads the dataset, applies distributed training techniques and manages checkpoints, so that recovery from faults is faster. This saves you from assembling these parts of a large training run yourself."
+       "> Recipes automate the end-to-end training loop, including loading datasets, applying distributed training techniques, and managing checkpoints for faster recovery from faults.",
+       "Imagine fine-tuning a Llama model on your company's support transcripts. The job is too big for one processor and may run for a long time, so three chores matter:",
+       "- **Loading the dataset**: Feeding your transcripts to the training process.",
+       "- **Distributed training**: Splitting the work across many processors.",
+       "- **Checkpoints**: Saving progress at intervals, so that after a fault the run resumes from a saved point instead of starting again.",
+       "This saves you from assembling these parts of a large training run yourself."
       ]
      ],
      [
       "Where recipes run",
       [
-       "Recipes run on SageMaker HyperPod clusters or as SageMaker training jobs. On HyperPod, a training adapter runs the recipe on your cluster. Its foundations are NVIDIA NeMo, a training framework, and the package Neuronx Distributed Training, so anyone familiar with NeMo will recognise the process."
+       "> You can run recipes within SageMaker HyperPod or as SageMaker training jobs.",
+       "**SageMaker HyperPod** gives you a cluster of machines for large-scale model work. A **SageMaker training job** is a run that SageMaker carries out for you without your keeping a cluster. You can therefore use a recipe even if you have no HyperPod cluster.",
+       "On HyperPod, the automation comes from joining recipes to a **training adapter**, the component that runs the recipe on your cluster. The adapter is built on:",
+       "- **NVIDIA NeMo**: A framework from NVIDIA for training large models.",
+       "- **Neuronx Distributed Training**: A package for spreading training across processors.",
+       "If you are familiar with NeMo, using the training adapter follows the same process."
       ]
      ],
      [
       "Supported models and custom recipes",
       [
-       "The lists of supported models, recipes, launch scripts and instance types change over time. The current versions are kept in separate pre-training and fine-tuning tables in the SageMaker HyperPod GitHub repository, so check there before planning a run for a particular model or instance type.",
-       "You are not limited to the supplied recipes. You can define your own custom recipe to train your own model."
+       "> You can also train your own model by defining your own custom recipe.",
+       "So the supplied recipes are a starting point, not a limit.",
+       "The lists of supported models, recipes, launch scripts and instance types change over time. The current versions are kept in separate pre-training and fine-tuning tables in the SageMaker HyperPod GitHub repository.",
+       "Check those tables before planning a run for a particular model or instance type (the kind of machine it runs on)."
       ]
      ]
     ],
     "recap": [
      "Preconfigured stacks to train and fine-tune public models",
+     "Recipes handle data loading, distributed training and checkpoints",
      "Run on HyperPod or as SageMaker training jobs",
-     "Current model and instance lists are in the HyperPod GitHub repo"
+     "Current model and instance lists are in the HyperPod GitHub repository"
     ],
     "links": {
      "What recipes are": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-recipes.html",
@@ -10372,46 +10412,85 @@
      [
       "SageMaker Pipelines",
       [
-       "An Amazon SageMaker AI pipeline is a set of connected steps arranged as a directed acyclic graph (DAG), used to automate a machine learning workflow. You define it with the drag-and-drop UI, the Pipelines SDK or a pipeline definition in JSON.",
-       "For example, a pipeline can preprocess data, train a model and evaluate it, then register the model and run a batch transform if it meets the criteria."
+       "> An Amazon SageMaker AI pipeline is a series of interconnected steps in directed acyclic graph (DAG) that are defined using the drag-and-drop UI or Pipelines SDK.",
+       "Building a model takes several jobs in a fixed order. Run by hand, steps get skipped and nobody can repeat the result. A **pipeline** automates the sequence. A **directed acyclic graph (DAG)** is a set of steps joined by one-way arrows that never loop back, so there is always a valid order to run them in.",
+       "Define it with:",
+       "- The drag-and-drop UI",
+       "- The Pipelines SDK (Python)",
+       "- A pipeline definition in JSON",
+       "A typical example builds a model from abalone (shellfish) data:",
+       "- Preprocess the data and split it",
+       "- Train a model",
+       "- Evaluate it on the test data",
+       "- Check the error, then register the model, create it and run a batch transform",
+       "A batch transform produces predictions for a whole dataset in one go. Registering puts a versioned copy of the model in the SageMaker Model Registry."
       ]
      ],
      [
       "Data and custom dependencies",
       [
-       "The shape of the graph comes from dependencies between steps. You create a data dependency by passing a property of one step's output as input to another, and the receiving step does not start until the first has finished.",
-       "If a step reads an earlier step's data without going through Pipelines, you can add a custom dependency with DependsOn to control the order. A dependency that would create a cycle causes a validation error."
+       "> To create data dependencies between steps, pass the properties of one step as the input to another step in the pipeline. The step receiving the input isn't started until after the step providing the input finishes running.",
+       "These dependencies give the graph its shape: you never list the order separately. A step's **properties** are placeholders for its outputs, filled in at run time. Here the training step takes the S3 location written by the preprocessing step:",
+       "`step_process.properties.ProcessingOutputConfig.Outputs[\"train_data\"].S3Output.S3Uri`",
+       "- **Data dependency**: Created by passing a property of one step's output into another. The receiver waits for the provider to finish.",
+       "- **Custom dependency**: For a step that reads an earlier step's data without going through Pipelines. Set DependsOn to control the order; no data is passed.",
+       "`training_step.add_depends_on([processing_step])`",
+       "No cycles. A dependency that would create a cycle causes a validation error."
       ]
      ],
      [
-      "Conditions",
+      "Conditions and run conditions",
       [
-       "A condition step tests a result, such as whether the mean squared error of an evaluation is below a limit, and can stop the run if the model does not meet it.",
-       "By default, a step runs only after all the steps it depends on have succeeded. Run conditions can instead trigger a step when an upstream step fails, stops or reaches any final state, for example to send a notification. They need SageMaker Python SDK v3.26.0 or later and do not work in local mode."
+       "> By default, a step runs only after all of the steps it depends on have completed successfully.",
+       "A **condition step** adds a test to the graph. In the abalone example it checks that the mean squared error of the evaluation (a measure of how far predictions are from the truth) is below a limit; if the model misses it, the run stops and nothing is registered.",
+       "**Run conditions** change the default for a dependency, so a step can react to failure, for instance to send a notification or clean up:",
+       "- **COMPLETED**: The default: runs only if the upstream step succeeded.",
+       "- **FAILED**: Runs when the upstream step failed.",
+       "- **STOPPED**: Runs when the upstream step stopped.",
+       "- **ANY**: Runs on any final state: succeeded, failed or stopped.",
+       "- Run conditions need SageMaker Python SDK v3.26.0 or later.",
+       "- They do not work in local mode."
       ]
      ],
      [
       "Parallel steps",
       [
-       "Steps with no dependencies run as soon as the execution starts. Running many at once can quickly exhaust available resources, so you can use ParallelismConfiguration to limit how many steps of an execution run concurrently."
+       "> When a step does not depend on any other step, it runs immediately upon pipeline execution. However, executing too many pipeline steps in parallel can quickly exhaust available resources.",
+       "An **execution** is one run of the pipeline. If you have twenty independent training steps, all of them start at once. Use **ParallelismConfiguration** to cap how many run concurrently; this sets the limit to five:",
+       "`pipeline.create(parallelism_config=ParallelismConfiguration(5))`"
       ]
      ],
      [
       "Conditional step arguments",
       [
-       "With If, ElseIf and Omit (SageMaker Python SDK v3.30.0 or later) you can choose a step argument's value, or leave it out, at run time from pipeline parameters, without a separate condition step. condition, then and else_ are required and else_if is optional. Omit() is valid only as a complete then or else_ value, cannot remove a required member, and If expressions can be nested at most two levels deep. Some members do not accept conditional arguments, in Processing, AutoML, EMR, EMR Serverless, Lineage and Cleanup steps; the SageMaker pipeline steps documentation lists them."
+       "> Optional conditional arguments let you choose a step argument's value, or leave the argument out, at run time based on pipeline parameters.",
+       "A **pipeline parameter** is a value you supply when you start a run, such as the environment name. With **If**, **ElseIf** and **Omit** (SageMaker Python SDK v3.30.0 or later) you need no separate condition step or copy of the step for each combination. This gives release in prod, preview in beta and dev otherwise:",
+       "`stage = If(ConditionEquals(left=env, right=\"prod\"), then=\"release\", else_if=[ElseIf(ConditionEquals(left=env, right=\"beta\"), then=\"preview\")], else_=\"dev\")`",
+       "- **condition, then, else_**: Required.",
+       "- **else_if**: Optional.",
+       "- Omit() is valid only as a complete then or else_ value.",
+       "- Omit() cannot remove a required member or take a list or map below its required minimum length.",
+       "- If expressions can be nested at most two levels deep.",
+       "Some members do not accept conditional arguments:",
+       "- **Processing**: ProcessingOutputConfig, its Outputs and their OutputName.",
+       "- **AutoML**: AutoMLJobConfig and its Mode.",
+       "- **EMR**: ClusterConfig, ClusterConfig.Instances and ExecutionRoleArn.",
+       "- **EMR Serverless**: ExecutionRoleArn.",
+       "- **Lineage**: Actions, Artifacts, Contexts and Associations.",
+       "- **Cleanup**: Resources.S3, Resources.S3.StepName and Resources.S3.S3Uris."
       ]
      ]
     ],
     "recap": [
      "Steps form a directed acyclic graph",
      "Passing outputs between steps sets the order",
+     "A condition step can stop a run; run conditions react to failure",
      "Limit concurrency with ParallelismConfiguration"
     ],
     "links": {
      "SageMaker Pipelines": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html",
      "Data and custom dependencies": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
-     "Conditions": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
+     "Conditions and run conditions": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
      "Parallel steps": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html",
      "Conditional step arguments": "https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html"
     },
@@ -11069,41 +11148,67 @@
    "lesson": {
     "sections": [
      [
-      "SageMaker Projects",
+      "What a project is",
       [
-       "SageMaker Projects give an organisation a standard way to set up the environments that data scientists work in and the CI/CD systems that MLOps engineers run. They also help with dependency management, code repositories, reproducible builds and artefact sharing.",
-       "You do not need a project to use SageMaker Pipelines, which you can run directly from a notebook. Projects add a layer for organising code and adopting production practices."
+       "> SageMaker Projects help organizations set up and standardize developer environments for data scientists and CI/CD systems for MLOps engineers.",
+       "A SageMaker AI Project is a ready-made, consistent starting point for a piece of machine learning work. It exists because a notebook is good for experiments but a poor place for a team to share code: once several data scientists and ML engineers work on the same model, they need consistent code and strict version control.",
+       "Two groups benefit. Data scientists get a standard environment to work in. MLOps engineers, who look after the path from model code to production, get a standard CI/CD system. CI/CD means continuous integration and continuous delivery: automation that builds, tests and releases code each time it changes.",
+       "Projects also help with four supporting jobs:",
+       "- Dependency management: controlling which libraries, and which versions, the code relies on",
+       "- Code repository management: looking after the Git repositories that hold the code",
+       "- Build reproducibility: getting the same result when you build again",
+       "- Artefact sharing: passing models and other outputs between people",
+       "You do not need a project to use SageMaker Pipelines. A pipeline is a standalone entity, like a training job or a processing job, and you can create, update and run one directly from a notebook with the SageMaker Python SDK. A project adds a layer on top that organises your code and brings in the operational practices a production-quality system needs."
       ]
      ],
      [
       "Templates",
       [
-       "You provision a project from a template, which can be a custom template in Amazon S3, or one from AWS Service Catalog or SageMaker AI. Organisations define custom templates with CloudFormation, which lets them control resources such as IAM roles, tags and encryption.",
-       "Storing custom templates in S3 is recommended over Service Catalog: you can create a bucket in supported Regions, keep versions and roll back, without managing Service Catalog."
+       "> You can provision SageMaker Projects using custom templates that are stored in Amazon S3 buckets, or by using templates from the AWS Service Catalog or SageMaker AI.",
+       "A template is the blueprint a project is created from: it lists what should be set up for you. MLOps engineers and organisation administrators can write their own, or use the ones SageMaker AI provides, and a data scientist then picks one to bootstrap an ML workflow.",
+       "- SageMaker AI templates: Provided by SageMaker AI. They start the workflow with source version control, automated ML pipelines and code you can iterate on. They can use AWS services for CI/CD, such as CodeBuild and CodePipeline, or third-party tools such as Jenkins and GitHub.",
+       "- Custom templates in Amazon S3: Your organisation's own templates, kept in an S3 bucket.",
+       "- Service Catalog products: Custom templates created as products in AWS Service Catalog, a service for managing catalogues of approved products. You provision them under Organization Templates in Studio or Studio Classic.",
+       "Custom templates are written in CloudFormation, the AWS language for describing infrastructure as code. That gives the organisation tight control over what is created, including IAM roles and policies, resource tags, encryption and the separation of resources across accounts.",
+       "For custom templates, Amazon S3 is recommended over Service Catalog. You can create the bucket in any supported Region where SageMaker AI is available, S3 versioning lets you keep several versions of a template and roll back if necessary, and you avoid the complexity of managing Service Catalog."
       ]
      ],
      [
       "What a project contains",
       [
-       "A project built from a SageMaker AI template might include code repositories with working sample code, a SageMaker AI pipeline for data preparation, training, evaluation and deployment, a CodePipeline or Jenkins pipeline that runs it when new code is checked in, and a model group that holds model versions.",
-       "Each project has a unique name and ID, applied as tags to the SageMaker AI and AWS resources created in it, so you can view everything associated with the project.",
-       "The sample code is a working example that you own and can modify. You are free to choose the resources that suit your use case."
+       "> SageMaker AI provides a set of first-party templates for organizations that want to quickly get started with ML workflows and CI/CD.",
+       "Say your team has to train a model and deploy it. A project from a SageMaker AI template might give you these pieces:",
+       "- One or more code repositories with working sample code to build and deploy ML solutions",
+       "- A SageMaker AI pipeline that defines the steps for data preparation, training, model evaluation and model deployment",
+       "- A CodePipeline or Jenkins pipeline that runs the SageMaker AI pipeline every time you check in a new version of the code",
+       "- A model group that holds the model versions",
+       "Follow one change through. You edit the training code and check it in:",
+       "- Check in new code",
+       "- CodePipeline or Jenkins starts",
+       "- SageMaker AI pipeline prepares, trains and evaluates",
+       "- You approve the model version",
+       "- Deploy to a SageMaker AI endpoint",
+       "The sample code is yours. You own it, can change it for your needs and can set up the project with whatever resources suit your use case.",
+       "Each project has a unique name and ID, applied as tags to all the SageMaker AI and AWS resources created in it. That lets you see everything belonging to one project: pipelines, registered models, deployed models (endpoints), datasets, Service Catalog products, CodePipeline and Jenkins pipelines, and CodeCommit and third-party Git repositories."
       ]
      ],
      [
       "CodeCommit templates",
       [
-       "Since September 9, 2024, project templates that use an AWS CodeCommit repository are no longer supported. For new projects, choose a template that uses a third-party Git repository."
+       "> Effective September 9, 2024, project templates that use the AWS CodeCommit repository are no longer supported.",
+       "CodeCommit is the AWS source control service that hosts Git repositories. Some SageMaker AI templates were built around it, so you may still see it mentioned alongside CodeBuild and CodePipeline.",
+       "Choose a third-party Git template. Since September 9, 2024, project templates that use an AWS CodeCommit repository are no longer supported. For a new project, select a template that uses a third-party Git repository."
       ]
      ]
     ],
     "recap": [
-     "Templates standardise MLOps environments",
-     "Custom templates: S3 recommended over Service Catalog",
-     "CodeCommit templates unsupported since September 2024"
+     "A project gives data scientists and MLOps engineers a standard starting point",
+     "Templates come from S3, Service Catalog or SageMaker AI",
+     "Custom templates use CloudFormation; S3 is recommended over Service Catalog",
+     "CodeCommit templates unsupported since September 9, 2024"
     ],
     "links": {
-     "SageMaker Projects": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html",
+     "What a project is": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html",
      "Templates": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html",
      "What a project contains": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html",
      "CodeCommit templates": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-whatis.html"

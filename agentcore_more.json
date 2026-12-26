@@ -1,6 +1,6 @@
 {
  "unit": "AgentCore: in more depth",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "am-long",
@@ -829,13 +829,13 @@
     },
     {
      "id": "ws5",
-     "text": "The quotas page gives a maximum WebSocket frame size of 64 KB, not adjustable, so split larger messages into chunks.",
+     "text": "The maximum WebSocket frame size quota is 64 KB and is not adjustable, so split larger messages into chunks.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
      "evidence": "| WebSocket frame size | 64 KB | No |"
     },
     {
      "id": "ws11",
-     "text": "The getting started page instead says to stay below a 32KB frame size, so chunks under 32 KB satisfy both pages.",
+     "text": "Chunks under 32 KB also stay within the stricter 32 KB frame size figure, and so satisfy both frame limits.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "evidence": "stay below the 32KB frame size limit"
     },
@@ -865,7 +865,7 @@
     },
     {
      "id": "ws10",
-     "text": "AWS suggests WebSocket for two way, interruptible exchanges such as live voice, and HTTP where request and response is enough.",
+     "text": "WebSocket suits two way, interruptible exchanges such as live voice; HTTP is enough for request and response.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "evidence": "HTTP for request-response patterns without bidirectional streaming needs"
     }
@@ -916,54 +916,92 @@
       "ws5",
       "ws11"
      ],
-     "explanation": "Code 1009 means a message was too big, and chunks under 32 KB stay within the documented frame limits."
+     "explanation": "Code 1009 means a message was too big, and chunks under 32 KB stay within both frame size limits."
     }
    ],
    "lesson": {
     "sections": [
      [
-      "WebSocket streaming",
+      "What WebSocket streaming is",
       [
-       "AgentCore Runtime supports persistent WebSocket connections so that a client and an agent can stream messages in both directions with low latency. It suits interruptible exchanges such as live voice. Where request and response is enough, use HTTP.",
-       "Your container serves the connection on port 8080 at the /ws path. Clients authenticate with SigV4 headers, a SigV4 pre-signed URL or OAuth 2.0, and all connections are encrypted with WSS. Browser clients, which cannot set custom headers on the handshake, can pass an OAuth token in the Sec-WebSocket-Protocol header."
+       "> AgentCore Runtime’s WebSocket support enables persistent, bidirectional streaming connections between clients and agents.",
+       "An ordinary HTTP call is one question and one answer, after which the exchange is over. A WebSocket is a connection that stays open so that either side can send a message at any moment. That is what a voice agent needs: the user speaks while the agent is still talking and interrupts it, with low delay. Where request and response is enough, use HTTP.",
+       "Your container serves the connection on port 8080 at the /ws path. With the bedrock-agentcore Python SDK, a decorator does this for you. A minimal echo agent accepts the connection, reads a message and sends it back:",
+       "Echo agent. You send: {\"inputText\": \"Hello WebSocket!\"}",
+       "You get: {\"echo\": {\"inputText\": \"Hello WebSocket!\"}}",
+       "Deployed clients connect with a secure WebSocket address:",
+       "`wss://bedrock-agentcore.<region>.amazonaws.com/runtimes/<agentRuntimeArn>/ws`",
+       "All connections are encrypted with WSS. Clients authenticate in one of three ways. SigV4 is the AWS request signing method, and a pre-signed URL carries that signature in the address itself:",
+       "- SigV4 headers",
+       "- SigV4 pre-signed URL",
+       "- OAuth 2.0",
+       "A browser cannot set custom headers on the opening handshake, so AgentCore Runtime also accepts the OAuth token in the Sec-WebSocket-Protocol header."
       ]
      ],
      [
       "Sessions",
       [
-       "A session ID, passed as a header or query parameter, routes the connection to an isolated runtime session. It must be at least 33 characters long. Any message traffic, including ping and pong frames, resets the idle timeout. Reusing a session ID lets the agent keep the context of a conversation, while different IDs give isolated contexts."
+       "> Different session IDs access separate isolated contexts, ensuring complete isolation between users or conversations.",
+       "A session is a private execution environment for one conversation. You pass the session ID as the X-Amzn-Bedrock-AgentCore-Runtime-Session-Id header or as a URL query parameter, and it decides which environment your connection reaches.",
+       "- Length: At least 33 characters, so a UUID works well.",
+       "- Same ID: The agent keeps the conversation's context across connections.",
+       "- Different ID: A separate, isolated context.",
+       "- Idle timeout: Reset by any message traffic, including ping and pong frames.",
+       "Ping and pong are tiny keep-alive messages. Because they count as activity, a voice call with a long pause stays alive as long as messages keep flowing."
       ]
      ],
      [
       "Frame and duration limits",
       [
-       "The maximum WebSocket frame size is listed as a fixed quota of 64 KB, but the getting started guide says to stay below 32 KB. Splitting larger messages into chunks under 32 KB satisfies both. The frame rate limit is 250 frames per second for each connection, and a streaming connection lasts at most 60 minutes."
+       "> When working with AgentCore Runtime, you need to be aware of the service limits that apply to your account.",
+       "A frame is one packet of a WebSocket message. Audio or large documents must be cut into frames that fit:",
+       "- Frame size quota: 64 KB, not adjustable.",
+       "- Size to stay below: 32 KB, the figure given for chunking.",
+       "- Frame rate: 250 frames per second on each connection.",
+       "- Streaming connection: At most 60 minutes.",
+       "The two size figures do not match. Splitting larger messages into chunks under 32 KB satisfies both, so a 100 KB transcript goes out as at least four chunks. A call that could run past an hour must reconnect, reusing the session ID to keep its context."
       ]
      ],
      [
-      "Errors",
+      "Errors before and after the upgrade",
       [
-       "Before the upgrade, errors are HTTP responses. RetryableConflictException means the session is being set up or torn down, so retry with backoff. A 424 RuntimeClientError means your container returned an error, so check the CloudWatch logs.",
-       "After the upgrade, errors arrive as WebSocket close codes. Code 1008 signals a policy limit, 1009 a message that is too big and 1011 a server error."
+       "> Once the WebSocket is established, errors are communicated with standard WebSocket close codes rather than HTTP status codes.",
+       "A WebSocket begins life as an HTTP request that is then upgraded. So where you look for an error depends on when it happened. Before the upgrade, you get an HTTP status and an exception name:",
+       "- RetryableConflictException (409): The session is being set up or torn down, so retry with short exponential backoff.",
+       "- 424 RuntimeClientError: Your container returned an error, so check the CloudWatch logs.",
+       "Exponential backoff means waiting a little longer before each new attempt. After the upgrade, the connection closes with a code instead:",
+       "- 1008: A policy limit was exceeded.",
+       "- 1009: A message was too big.",
+       "- 1011: A server error."
       ]
      ],
      [
       "Connections and sizes per session",
       [
-       "On platform version V2 a session allows 150 concurrent connections plus 50 per vCPU, counting concurrent requests, WebSocket connections and SSE streams; without a resource configuration, a 2 vCPU session supports up to 250. Synchronous requests time out after 15 minutes, request and response payloads are limited to 100 MB and streaming chunks to 10 MB. These three size and time limits are not adjustable."
+       "> These limits help ensure service stability and availability for all users.",
+       "One session can hold many connections at once. On platform version V2 the limit is 150 concurrent connections plus 50 per vCPU (virtual processor), and it counts all of these together:",
+       "- Concurrent requests",
+       "- WebSocket connections",
+       "- Server-sent event (SSE) streams",
+       "Without a resource configuration, a 2 vCPU session supports up to 250. Other size and time limits for Runtime are:",
+       "- Synchronous requests: Time out after 15 minutes.",
+       "- Request and response payloads: Up to 100 MB.",
+       "- Streaming chunks: Up to 10 MB.",
+       "These three size and time limits are not adjustable."
       ]
      ]
     ],
     "recap": [
      "Serve WebSocket connections on port 8080 at /ws",
-     "Chunk large messages; a connection lasts at most 60 minutes",
+     "Session IDs have at least 33 characters; any message resets the idle timeout",
+     "Chunk large messages under 32 KB; a connection lasts at most 60 minutes",
      "Close code 1008 is a policy limit, 1009 an oversized message"
     ],
     "links": {
-     "WebSocket streaming": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
+     "What WebSocket streaming is": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "Sessions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "Frame and duration limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
-     "Errors": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
+     "Errors before and after the upgrade": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-websocket.html",
      "Connections and sizes per session": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
     },
     "sources": [
@@ -2643,42 +2681,67 @@
    "lesson": {
     "sections": [
      [
-      "Skills",
+      "What a skill is",
       [
-       "A skill is a bundle of markdown and scripts, described by a SKILL.md file, that gives a harness agent domain knowledge when it needs it. At first only the skill metadata goes into the system prompt. The agent loads the full instructions through a tool call, which keeps the context window clear."
+       "> Agent Skills are bundles of markdown and scripts that give the agent domain knowledge on demand.",
+       "A model knows a lot in general but little about how your team does a particular job, such as laying out a report in the company style. A skill packages that know-how so a harness agent (an agent that AgentCore runs from your configuration) can pick it up when a task calls for it. Each skill follows the open AgentSkills.io standard: a SKILL.md file with a name and description at the top and instructions below, plus optional scripts, references and assets folders.",
+       "Loading every instruction at once would fill the context window, which is the limited amount of text the model can consider. So skills use progressive disclosure. Only the metadata, about 100 tokens, goes into the system prompt at first. When the agent decides a skill is relevant, it loads the full instructions through a tool call:",
+       "- Metadata in system prompt",
+       "- Agent makes a tool call",
+       "- Full instructions load"
       ]
      ],
      [
-      "Sources",
+      "Where skills come from",
       [
-       "Skills come from AWS Skills, a Git repository over HTTPS, Amazon S3 or a path on the harness filesystem. Set defaults on the harness or pass skills per invocation. Invocation skills are added to the harness ones and win when names clash.",
-       "Skills are fetched on the first invocation of a session and again in a new session. Filesystem path skills can be built into a container image, or installed at session start with InvokeAgentRuntimeCommand. AWS Skills are selected with glob patterns such as core-skills/*."
+       "> Skills are fetched once per session on the first invocation. Within a session, skills persist on disk across multiple invocations.",
+       "- AWS Skills: Ready-made AWS expertise, selected with glob patterns (wildcards) such as core-skills/*.",
+       "- Git over HTTPS: A public or private repository, optionally one subdirectory of it.",
+       "- Amazon S3: A bucket you own, for control over versions, encryption and access.",
+       "- Filesystem path: Already on the harness, built into the container image or installed at session start with InvokeAgentRuntimeCommand.",
+       "A single request can combine all four. This list adds the AWS CDK skill, a document skill from Git, a house style from S3 and a spreadsheet skill from disk:",
+       "`skills=[{\"awsSkills\": {\"paths\": [\"core-skills/aws-cdk\"]}}, {\"git\": {\"url\": \"https://github.com/anthropics/skills\", \"path\": \"skills/docx\"}}, {\"s3\": {\"uri\": \"s3://my-bucket/skills/company-style/\"}}, {\"path\": \".agents/skills/xlsx\"}]`",
+       "Set defaults on the harness with CreateHarness or UpdateHarness, or pass skills per invocation. Invocation skills are added after the harness ones, and if two share a name the invocation version wins.",
+       "Skills are fetched on the first invocation of a session and stay on disk for later invocations. A new session fetches them again, so it gets fresh copies."
       ]
      ],
      [
-      "Source requirements",
+      "Requirements for S3 and Git",
       [
-       "Each S3 skill must be 1 GB or smaller, and the execution role needs s3:GetObject and s3:ListBucket. S3 sources work through S3 VPC endpoints without a NAT gateway.",
-       "A private Git repository needs a personal access token held in AgentCore Identity. A Git fetch must finish within 60 seconds, and a repository reached over the internet needs a NAT gateway in your VPC."
+       "> Fetch a skill from a customer-owned S3 bucket. Uses the harness execution role credentials.",
+       "The execution role is the IAM role the harness acts as, so it decides which buckets the harness can read.",
+       "- S3 skill size: Each must be 1 GB or smaller.",
+       "- Execution role: Needs s3:GetObject and s3:ListBucket on the bucket.",
+       "- S3 in a VPC: Works through S3 VPC endpoints with no NAT gateway.",
+       "A VPC endpoint is a private route from your network to an AWS service, and a NAT gateway is the usual route out to the internet. Git has its own conditions:",
+       "- Private repository: Needs a personal access token held in AgentCore Identity, referenced by its credential ARN.",
+       "- Fetch time: Must finish within 60 seconds.",
+       "- Internet access: A repository reached over the internet needs a NAT gateway in your VPC."
       ]
      ],
      [
       "Containers and failures",
       [
-       "With a custom container image and Git, S3 or AWS skills, include tar in the image and give the container user write access to /tmp.",
-       "A skill that cannot be fetched fails the invocation with a descriptive error; it is never skipped silently. An AWS skill pattern that matches nothing also fails."
+       "> All fetch failures fail the invocation with a descriptive error. Skills are never silently skipped.",
+       "An agent that quietly ran without its house style or safety instructions would be hard to debug, so you find out immediately. For example, an S3 access denial returns a message that tells you to check the s3:GetObject permission.",
+       "These also fail the invocation.",
+       "- An AWS skill pattern that matches nothing.",
+       "- A Git clone that runs past 60 seconds.",
+       "- A skill over the 1 GB limit, or a path that tries to escape with ..",
+       "If you bring a custom container image and use Git, S3 or AWS skills, include tar in the image and give the container user write access to /tmp."
       ]
      ]
     ],
     "recap": [
      "Only metadata loads first, with instructions fetched on demand",
+     "Four sources: AWS Skills, Git, Amazon S3 and a filesystem path",
      "Invocation skills win over harness skills with the same name",
      "A skill that cannot be fetched fails the invocation"
     ],
     "links": {
-     "Skills": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html",
-     "Sources": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html",
-     "Source requirements": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html",
+     "What a skill is": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html",
+     "Where skills come from": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html",
+     "Requirements for S3 and Git": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html",
      "Containers and failures": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html"
     },
     "sources": [
@@ -3720,6 +3783,149 @@
    }
   },
   {
+   "id": "am-nskeys",
+   "title": "Flexible memory namespaces",
+   "goal": "Scope memories by tenant or team with custom variables.",
+   "claims": [
+    {
+     "id": "nsk1",
+     "text": "Custom namespace variables represent dimensions such as organisation, team or environment.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "evidence": "you can define custom namespace variables to represent your application’s unique organizational dimensions"
+    },
+    {
+     "id": "nsk2",
+     "text": "A memory resource can define up to 5 namespace keys.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "evidence": "You can define up to 5 namespace keys per memory resource"
+    },
+    {
+     "id": "nsk3",
+     "text": "A missing custom variable stops long-term extraction for the strategy.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "evidence": "long-term memory extraction is not initiated for that strategy"
+    },
+    {
+     "id": "nsk4",
+     "text": "CreateEvent still succeeds when a variable is missing.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "evidence": "The `CreateEvent` operation still succeeds"
+    },
+    {
+     "id": "nsk5",
+     "text": "Updating namespaceKeys replaces the existing set.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "evidence": "the `namespaceKeys` value fully replaces the existing set"
+    }
+   ],
+   "questions": [
+    {
+     "id": "am-nskeys-q1",
+     "question": "Events save and the call succeeds, but no long-term records appear for a strategy using {orgname}. What should you check first?",
+     "options": [
+      "That orgname is sent in extractionConfig.namespaceVariables",
+      "That the event expiry is long enough",
+      "That the actor ID is uppercase"
+     ],
+     "answer": 0,
+     "hint": "The failure is silent.",
+     "claims": [
+      "nsk3",
+      "nsk4"
+     ],
+     "explanation": "Without the value, extraction is not started for that strategy."
+    },
+    {
+     "id": "am-nskeys-q2",
+     "question": "How many custom namespace keys can one memory resource have?",
+     "options": [
+      "3",
+      "5",
+      "10"
+     ],
+     "answer": 1,
+     "hint": "It matches the limit per template.",
+     "claims": [
+      "nsk2"
+     ],
+     "explanation": "Up to 5 keys per memory resource."
+    },
+    {
+     "id": "am-nskeys-q3",
+     "question": "You send UpdateMemory with only a new key in namespaceKeys. What is the effect?",
+     "options": [
+      "The key is appended",
+      "Nothing changes",
+      "The list is treated as the complete new set"
+     ],
+     "answer": 2,
+     "hint": "Replace or merge?",
+     "claims": [
+      "nsk5"
+     ],
+     "explanation": "Send every key, old and new; dropping one that is in use raises ValidationException."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Namespaces and built-in variables",
+      [
+       "> When you create an AgentCore Memory, use a namespace to specify where the long-term memories for a memory strategy are logically grouped.",
+       "A namespace is a path, like a folder, under which extracted records are stored. It keeps one user’s memories apart from another’s and lets you retrieve or restrict a whole branch at once.",
+       "You write it as a **template**. Three variables are built in: actorId (whose memory it is), sessionId (which conversation) and memoryStrategyId (which strategy produced it). The service fills them in when it stores a record.",
+       "`/strategy/{memoryStrategyId}/actor/{actorId}/session/{sessionId}/`",
+       "Leaving parts out widens the scope: stop at the actor to share memories across that person’s sessions, or at the strategy to share across actors. Begin and end with a slash, as in /actors/alice/."
+      ]
+     ],
+     [
+      "Custom variables",
+      [
+       "> In addition to the built-in variables (actorId, sessionId, memoryStrategyId), you can define custom namespace variables to represent your application’s unique organizational dimensions, such as company, organization, team, or environment.",
+       "The built-in three describe only the conversation. A service used by several companies also needs to separate them. Without custom variables you would have to create a strategy per tenant or cram the tenant into the actor ID.",
+       "`/org/{orgname}/team/{teamname}/actor/{actorId}/session/{sessionId}/`",
+       "You declare each custom variable on the memory with namespaceKeys, optionally with rules on the values: allowedValues, a list of up to 10, or regexPattern, up to 64 characters. With both, a value must pass both.",
+       "- A key uses only lowercase letters and digits, is at most 32 characters and is not a built-in name.",
+       "- A memory can have up to 5 keys, and one template up to 5 custom variables.",
+       "- All custom keys and values must be lowercase.",
+       "`--namespace-keys '[\n  {\"key\": \"orgname\", \"validation\": {\"allowedValues\": [\"acme\", \"globex\", \"initech\"]}},\n  {\"key\": \"teamname\", \"validation\": {\"regexPattern\": \"^[a-z][a-z0-9-]*$\"}}\n]'`"
+      ]
+     ],
+     [
+      "Supplying values with each event",
+      [
+       "> The service substitutes these values into the namespace templates during long-term memory extraction.",
+       "Your application passes the values on CreateEvent, in extractionConfig.namespaceVariables, because it knows which organisation and team the request belongs to.",
+       "`aws bedrock-agentcore create-event \\\n  --memory-id \"MultiTenantAgentMemory-n29sh5ka8r\" \\\n  --actor-id \"user123\" --session-id \"session67\" \\\n  --event-timestamp \"$(date -u +\"%Y-%m-%dT%H:%M:%S.%3NZ\")\" \\\n  --payload '[{\"conversational\": {\"content\": {\"text\": \"I need help debugging my application.\"}, \"role\": \"USER\"}}]' \\\n  --extraction-config '{\"namespaceVariables\": {\"orgname\": \"acme\", \"teamname\": \"engineering\"}}'`",
+       "Forgetting a value fails quietly. The call succeeds and the event is kept in short-term memory, but no long-term extraction starts for a strategy whose template needs the missing variable. Turn on vended logs and watch the NamespaceResolutionFailure metric."
+      ]
+     ],
+     [
+      "Changing keys and writing IAM rules",
+      [
+       "> When you update namespace keys with the UpdateMemory operation, the namespaceKeys value fully replaces the existing set.",
+       "To add a key, read the current list with GetMemory and send all of it back with the new one. A key that a strategy template still uses cannot be removed until you take it out of the template.",
+       "IAM conditions on bedrock-agentcore:namespace must use the same form that your application sends, with both slashes; a value missing one does not match. The key is also absent when a request names no namespace, so a Deny with StringLike does not apply to such a request. To insist on a namespace, deny requests where the Null condition for the key is true."
+      ]
+     ]
+    ],
+    "recap": [
+     "Templates combine actorId, sessionId, memoryStrategyId and your own keys.",
+     "Custom values arrive on CreateEvent; a missing one skips extraction silently.",
+     "Updating namespaceKeys replaces the whole set."
+    ],
+    "links": {
+     "Namespaces and built-in variables": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "Custom variables": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "Supplying values with each event": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html",
+     "Changing keys and writing IAM rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/specify-long-term-memory-organization.html"
+    ]
+   }
+  },
+  {
    "id": "am-stream",
    "title": "Memory record streaming",
    "goal": "React to memory record changes through Kinesis.",
@@ -3931,6 +4137,12 @@
      "text": "Per actor and session, IngestData allows 5 requests per second when they include conversational payloads and 10 when they do not.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
      "evidence": "per session, including conversational payloads | 5 |"
+    },
+    {
+     "id": "ingest11",
+     "text": "IngestData accepts conversational and JSON payloads.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html",
+     "evidence": "`IngestData` supports two payload types"
     }
    ],
    "questions": [
@@ -4010,6 +4222,15 @@
        "One request accepts up to 100 payload items, and their combined size cannot exceed 100 KB. Each account can make 10 IngestData requests per second in a Region.",
        "For a single actor and session, the limit is 5 requests per second when they include conversational payloads and 10 when they do not. None of these limits can be adjusted."
       ]
+     ],
+     [
+      "A request with messages and JSON",
+      [
+       "> The following example ingests both conversational and non-conversational content.",
+       "One request can carry both. In this example of a travel assistant, two conversation turns go in together with a JSON profile, so extraction can read the stated preference alongside the customer’s account data.",
+       "`import boto3\nfrom datetime import datetime\n\ndata_client = boto3.client('bedrock-agentcore', region_name='us-west-2')\n\nresponse = data_client.ingest_data(\n    memoryId='mem-12345abcdef',\n    actorId='customer-123',\n    sessionId='session-456',\n    contentTimestamp=datetime.now(),\n    source={'inline': {'payload': [\n        {'conversational': {'content': {'text': 'I prefer window seats on flights.'}, 'role': 'USER'}},\n        {'conversational': {'content': {'text': \"Noted — I'll remember your window seat preference.\"}, 'role': 'ASSISTANT'}},\n        {'json': {'content': {'customer_tier': 'gold', 'preferences': {'seat': 'window', 'meal': 'vegetarian'}, 'loyalty_points': 48200}}}\n    ]}}\n)`",
+       "The call is asynchronous and returns the session ID. To confirm that extraction worked, look for the new records with ListMemoryRecords or RetrieveMemoryRecords. You can also attach metadata to the content to enrich the records."
+      ]
      ]
     ],
     "recap": [
@@ -4017,10 +4238,168 @@
      "Success means accepted; records appear after processing",
      "At most 100 items and 100 KB per request, not adjustable"
     ],
-    "links": {},
+    "links": {
+     "A request with messages and JSON": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-ingest-data.html",
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
+    ]
+   }
+  },
+  {
+   "id": "am-memttl",
+   "title": "Memory record expiry",
+   "goal": "Set a time-to-live on long-term records and control who may.",
+   "claims": [
+    {
+     "id": "ttl1",
+     "text": "Long-term memory records do not expire by default.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "evidence": "By default, long-term memory records do not expire."
+    },
+    {
+     "id": "ttl2",
+     "text": "The minimum time-to-live is 31 days.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "evidence": "The number of days (minimum 31) after which records expire."
+    },
+    {
+     "id": "ttl3",
+     "text": "A TTL change affects only records created after it.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "evidence": "Changing or removing a TTL affects only records that are created after the change."
+    },
+    {
+     "id": "ttl4",
+     "text": "Expired records can still be returned until the background deletion completes.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "evidence": "an expired record can still be returned by read operations"
+    },
+    {
+     "id": "ttl5",
+     "text": "Batch writes take their TTL only from the request.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "evidence": "comes only from the `recordExpirySpecification` on the request"
+    },
+    {
+     "id": "ttl6",
+     "text": "Configuring or removing a TTL needs UpdateMemoryRecordExpirySpecification.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "evidence": "requires the `bedrock-agentcore:UpdateMemoryRecordExpirySpecification` permission"
+    }
+   ],
+   "questions": [
+    {
+     "id": "am-memttl-q1",
+     "question": "You shorten a strategy TTL from 60 to 45 days. What happens to records that already exist?",
+     "options": [
+      "They move to 45 days",
+      "They are deleted at once",
+      "They keep their original expiry"
+     ],
+     "answer": 2,
+     "hint": "When is a TTL applied?",
+     "claims": [
+      "ttl3"
+     ],
+     "explanation": "The TTL is applied when a record is generated."
+    },
+    {
+     "id": "am-memttl-q2",
+     "question": "A record must be unreadable today. What do you do?",
+     "options": [
+      "Delete it explicitly",
+      "Set its TTL to 31 days",
+      "Lower the event expiry"
+     ],
+     "answer": 0,
+     "hint": "TTL deletion is not immediate.",
+     "claims": [
+      "ttl4"
+     ],
+     "explanation": "Use DeleteMemoryRecord or BatchDeleteMemoryRecords."
+    },
+    {
+     "id": "am-memttl-q3",
+     "question": "A strategy has a 60 day TTL. You write a record to it with BatchCreateMemoryRecords and no specification. What TTL does it get?",
+     "options": [
+      "60 days",
+      "None",
+      "31 days"
+     ],
+     "answer": 1,
+     "hint": "Where do batch TTLs come from?",
+     "claims": [
+      "ttl5"
+     ],
+     "explanation": "Strategy settings do not apply to batch writes."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Why records need an expiry",
+      [
+       "> By default, long-term memory records do not expire.",
+       "Long-term records are the facts, preferences and summaries that AgentCore Memory extracts from conversations. Left alone they accumulate. A **time-to-live (TTL)** is a retention period after which a record is deleted automatically.",
+       "You would set one to meet a data retention rule, to control storage growth, or to stop stale information being treated as true. As an example, a support team might keep facts about a case for 60 days after they are extracted.",
+       "This is separate from event expiry, which controls how long the raw short-term events are kept."
+      ]
+     ],
+     [
+      "Where you set it",
+      [
+       "> You configure a TTL with a recordExpirySpecification, which you can provide in two ways:",
+       "- On a strategy, through CreateMemory or UpdateMemory. It covers the records that the strategy generates, for built-in strategies and built-in with overrides alike.",
+       "- On a request, through BatchCreateMemoryRecords or BatchUpdateMemoryRecords. It covers every record in that batch.",
+       "The specification holds one of two fields: recordExpiryDurationDays, at least 31, or action set to REMOVE to clear an earlier TTL.",
+       "`aws bedrock-agentcore-control create-memory \\\n  --name \"SupportAgentFactMemory\" \\\n  --event-expiry-duration 90 \\\n  --memory-strategies '[\n    {\n      \"semanticMemoryStrategy\": {\n        \"name\": \"FactExtractor\",\n        \"namespaceTemplates\": [\"/support_cases/{sessionId}/facts/\"],\n        \"recordExpirySpecification\": {\"recordExpiryDurationDays\": 60}\n      }\n    }\n  ]'`",
+       "Strategies in one memory must agree within their group: semantic with user preference, and summary with episodic, including overrides of those types. Self-managed strategies take no TTL of their own, so set it on their batch writes."
+      ]
+     ],
+     [
+      "When it takes effect",
+      [
+       "> The service applies a TTL to each record at the time the record is generated.",
+       "Changing or removing a TTL therefore affects only records created afterwards. Older records keep their original expiry, and an expired record cannot be recovered.",
+       "Deletion is a background process and typically takes a few days after the TTL elapses. In that window RetrieveMemoryRecords, GetMemoryRecord and ListMemoryRecords can still return the record. If something must disappear now, use DeleteMemoryRecord or BatchDeleteMemoryRecords."
+      ]
+     ],
+     [
+      "Batch writes",
+      [
+       "> On the batch APIs, a record’s TTL comes only from the recordExpirySpecification on the request.",
+       "A strategy TTL is never applied to records written through the batch APIs, even for records that belong to that strategy.",
+       "- If an update includes a specification, it wins: it replaces the old TTL or sets a new one.",
+       "- If it includes none and the record has a TTL, the TTL restarts with its last known duration.",
+       "- If it includes none and the record has no TTL, the record stays without one.",
+       "`aws bedrock-agentcore batch-create-memory-records \\\n  --memory-id \"your-memory-id\" \\\n  --records '[{\"requestIdentifier\": \"1\", \"namespaces\": [\"/actor/Jane/\"],\n    \"content\": {\"text\": \"Customer prefers window seats\"}, \"timestamp\": 1705312800}]' \\\n  --record-expiry-specification '{\"recordExpiryDurationDays\": 31}'`"
+      ]
+     ],
+     [
+      "A separate permission",
+      [
+       "> Any request that configures or removes a recordExpirySpecification — whether it provides recordExpiryDurationDays or sets action to REMOVE — requires the bedrock-agentcore:UpdateMemoryRecordExpirySpecification permission.",
+       "A TTL is a delayed deletion. Without its own permission, anyone who could update a memory could destroy records by setting a short TTL, even with no right to delete them, or keep data that should have gone by removing one.",
+       "Grant it in addition to the permission for the operation itself. Without it the request is denied with AccessDeniedException. Requests that carry no specification are unaffected."
+      ]
+     ]
+    ],
+    "recap": [
+     "Long-term records do not expire unless you set a TTL of at least 31 days.",
+     "A TTL is fixed when the record is generated; deletion can take a few days.",
+     "Setting or removing a TTL needs its own IAM permission."
+    ],
+    "links": {
+     "Why records need an expiry": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "Where you set it": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "When it takes effect": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "Batch writes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html",
+     "A separate permission": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-record-ttl.html"
     ]
    }
   },
@@ -5797,6 +6176,166 @@
    }
   },
   {
+   "id": "am-mktconn",
+   "title": "Gateway target: AWS Marketplace connector",
+   "goal": "Let an agent find payable products at run time.",
+   "claims": [
+    {
+     "id": "mkt1",
+     "text": "The connector exposes three read-only operations.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "evidence": "The connector exposes three read-only operations"
+    },
+    {
+     "id": "mkt2",
+     "text": "SearchListings returns only x402-enabled listings.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "evidence": "returns only x402-enabled AWS Marketplace listings"
+    },
+    {
+     "id": "mkt3",
+     "text": "The target uses the connector ID aws-marketplace.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "evidence": "`connectorId: \"aws-marketplace\"`"
+    },
+    {
+     "id": "mkt4",
+     "text": "A missing permission on the gateway role makes the tool call fail.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "evidence": "If the role is missing a permission, the tool call fails"
+    },
+    {
+     "id": "mkt5",
+     "text": "AgentCore Payments is available in fewer Regions than the connector, so the agent code must set the payment manager’s Region explicitly.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "evidence": "set that Region explicitly in your agent code"
+    },
+    {
+     "id": "mkt6",
+     "text": "ListFulfillmentOptions returns the endpoint URL to call for a product, with its payment details.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "evidence": "including the callable endpoint URL and its payment protocol details"
+    }
+   ],
+   "questions": [
+    {
+     "id": "am-mktconn-q1",
+     "question": "Which tool gives the agent the URL to call for a chosen product?",
+     "options": [
+      "ListFulfillmentOptions",
+      "SearchListings",
+      "GetListing"
+     ],
+     "answer": 0,
+     "hint": "Think about fulfilment.",
+     "claims": [
+      "mkt6"
+     ],
+     "explanation": "ListFulfillmentOptions returns the endpoint and payment details."
+    },
+    {
+     "id": "am-mktconn-q2",
+     "question": "Which listings can SearchListings return?",
+     "options": [
+      "Every Marketplace listing",
+      "Only x402-enabled listings",
+      "Only free listings"
+     ],
+     "answer": 1,
+     "hint": "The agent must be able to pay per request.",
+     "claims": [
+      "mkt2"
+     ],
+     "explanation": "Search is limited to x402-enabled listings."
+    },
+    {
+     "id": "am-mktconn-q3",
+     "question": "The agent finds a product but the payment fails; its Region differs from the payment manager’s. What fixes it?",
+     "options": [
+      "Recreate the gateway target",
+      "Add aws-marketplace:GetListing",
+      "Set the payment manager’s Region explicitly in the agent code"
+     ],
+     "answer": 2,
+     "hint": "The SDK has a default Region.",
+     "claims": [
+      "mkt5"
+     ],
+     "explanation": "Without an explicit Region the SDK uses the agent’s default Region."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Why a Marketplace connector",
+      [
+       "> Amazon Bedrock AgentCore Gateway includes a built-in AWS Marketplace connector for agentic commerce.",
+       "AWS Marketplace is a catalogue of software, data and services from third-party sellers, including APIs and agents that other agents can call and pay for. Normally a developer picks such a service in advance and writes the integration. With this connector an agent can look one up while it is running.",
+       "The products it finds can be paid for with **x402**, a protocol in which the service answers a call with HTTP status 402, Payment Required, and the caller pays before getting the result.",
+       "A connector means the gateway supplies the tool schemas and signs in to AWS Marketplace with its own service role. You write no Lambda function or MCP server. It is available in all commercial Regions where AgentCore Gateway is."
+      ]
+     ],
+     [
+      "Three read-only tools",
+      [
+       "> The connector exposes three read-only operations:",
+       "- SearchListings searches AWS Marketplace and returns ranked x402-enabled listings, each with a listingId and a productId.",
+       "- GetListing returns detail about one listing, such as its description, categories, pricing summaries and reviews.",
+       "- ListFulfillmentOptions returns the endpoint URL to call for a product, with its payment details.",
+       "Suppose an agent needs a translation service for one task. The whole journey looks like this.",
+       "- It calls SearchListings with a plain description of what it needs.",
+       "- It may call GetListing to compare a candidate.",
+       "- It calls ListFulfillmentOptions with the chosen productId.",
+       "- It calls that endpoint, receives the 402 payment challenge and pays with AgentCore Payments.",
+       "The connector itself buys nothing. Paying is a separate step, with its own limits, handled by AgentCore Payments."
+      ]
+     ],
+     [
+      "Setting up the target",
+      [
+       "> In configurations, list each operation you want to expose as a tool: SearchListings, GetListing, and ListFulfillmentOptions.",
+       "Each entry needs a parameterValues object, left empty because the connector has nothing to pin. GetListing is optional. You may pin a connector version; without one the target follows the current default.",
+       "`gateway_client.create_gateway_target(\n    name=\"marketplace\",\n    gatewayIdentifier=\"<GATEWAY_ID>\",\n    targetConfiguration={\n        \"mcp\": {\n            \"connector\": {\n                \"source\": {\"connectorId\": \"aws-marketplace\", \"version\": \"1.0.0\"},\n                \"configurations\": [\n                    {\"name\": \"SearchListings\", \"parameterValues\": {}},\n                    {\"name\": \"GetListing\", \"parameterValues\": {}},\n                    {\"name\": \"ListFulfillmentOptions\", \"parameterValues\": {}},\n                ],\n            }\n        }\n    },\n    credentialProviderConfigurations=[{\"credentialProviderType\": \"GATEWAY_IAM_ROLE\"}],\n)`",
+       "Once the target is READY, the tools appear under the target name, for example marketplace___SearchListings."
+      ]
+     ],
+     [
+      "Permissions",
+      [
+       "> The Gateway needs a service role that allows the AgentCore service to call AWS Marketplace on your behalf.",
+       "The role needs one action for each operation you expose, on catalogue ARNs, which contain no Region or account ID.",
+       "`{\n  \"Sid\": \"AwsMarketplaceDiscovery\",\n  \"Effect\": \"Allow\",\n  \"Action\": [\n    \"aws-marketplace:SearchListings\",\n    \"aws-marketplace:GetListing\",\n    \"aws-marketplace:ListFulfillmentOptions\"\n  ],\n  \"Resource\": [\n    \"arn:aws:aws-marketplace:::catalog/AWSMarketplace/listing/*\",\n    \"arn:aws:aws-marketplace:::catalog/AWSMarketplace/product/*\"\n  ]\n}`",
+       "Remove the actions for operations you leave out. A missing permission makes the tool call fail with an Access denied message naming the actions. The role also needs the usual trust policy for bedrock-agentcore.amazonaws.com."
+      ]
+     ],
+     [
+      "Arguments and Regions",
+      [
+       "> The AWS Marketplace connector is available in all commercial AWS Regions where Amazon Bedrock AgentCore Gateway is available.",
+       "SearchListings takes searchText of 1 to 512 characters and maxResults from 1 to 100, 25 by default. ListFulfillmentOptions takes a productId and a maxResults of 1 to 50. The agent sees only the default fields; you can expose sortBy and sortOrder for searches through parameterOverrides.",
+       "AgentCore Payments is available in fewer Regions than the connector. Point your payment calls at the Region where your payment manager lives and set it explicitly, or the SDK uses the agent’s own Region and the payment fails."
+      ]
+     ]
+    ],
+    "recap": [
+     "Three read-only tools: SearchListings, GetListing and ListFulfillmentOptions.",
+     "Search returns only x402-enabled listings; paying is done with AgentCore Payments.",
+     "The gateway service role controls which operations work."
+    ],
+    "links": {
+     "Why a Marketplace connector": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "Three read-only tools": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "Setting up the target": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "Permissions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "Arguments and Regions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-aws-marketplace.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html"
+    ]
+   }
+  },
+  {
    "id": "am-gwelicit",
    "title": "Gateway elicitation",
    "goal": "Know what elicitation needs on each MCP version.",
@@ -5995,6 +6534,12 @@
      "text": "If a JWT lacks subject or issuer, the binding falls back to the client ID, so users of one app client share tasks.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html",
      "evidence": "all callers that use the same app client share tasks"
+    },
+    {
+     "id": "gwtasks10",
+     "text": "Follow-up task requests set the Mcp-Name header to the task ID.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html",
+     "evidence": "set the `Mcp-Name` header to the same task ID"
     }
    ],
    "questions": [
@@ -6067,6 +6612,18 @@
        "With JWT or IAM inbound authorization, each task belongs to the caller that created it, identified by the JWT subject and issuer or by the IAM principal ARN (for an assumed role, the role ARN). If a JWT lacks a subject or issuer, the client ID is used instead, so all users of one app client share tasks. Changing the gateway's inbound authorization type while a task runs can make its ID unusable.",
        "Gateways set to AUTHENTICATE_ONLY or NONE do not bind tasks to a caller. A task ID then works as a bearer token for anyone who holds it."
       ]
+     ],
+     [
+      "A task from call to result",
+      [
+       "> The client sends tools/call with the tasks extension declared in _meta. The gateway forwards the declaration to the target.",
+       "Imagine a tool that compiles an annual audit and takes well over an hour. The client calls it as usual, adding the declaration.",
+       "`{\"jsonrpc\": \"2.0\", \"id\": \"tool-call-1\", \"method\": \"tools/call\",\n \"params\": {\"name\": \"compile_annual_audit\", \"arguments\": {\"fiscalYear\": 2026},\n   \"_meta\": {\"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n     \"io.modelcontextprotocol/clientCapabilities\":\n       {\"extensions\": {\"io.modelcontextprotocol/tasks\": {}}}}}}`",
+       "The reply is a task instead of a result, with status working, a ttlMs saying how long the target keeps it and a pollIntervalMs saying how often to ask.",
+       "`{\"resultType\": \"task\", \"taskId\": \"EXAMPLE-OPAQUE-GATEWAY-TASK-ID\",\n \"status\": \"working\", \"ttlMs\": 7200000, \"pollIntervalMs\": 5000}`",
+       "The client then sends tasks/get with that ID in params.taskId, repeating the declaration, until the status is completed. On every follow-up it also sets the Mcp-Name header to the task ID, and URL-encodes the ID if it goes into a URL.",
+       "An ID that is unknown, altered or issued by another gateway gets JSON-RPC error -32602. If you write the target, return a task only when the extension is declared, keep your IDs to 1,024 bytes or fewer, and clean up finished tasks yourself."
+      ]
      ]
     ],
     "recap": [
@@ -6077,7 +6634,8 @@
     "links": {
      "MCP Tasks": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html",
      "Task processing": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html",
-     "Caller binding": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html"
+     "Caller binding": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html",
+     "A task from call to result": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-tasks.html"
@@ -6303,6 +6861,12 @@
      "text": "With sessions enabled you cannot also propagate Mcp-Session-Id in target header settings.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
      "evidence": "you cannot include `Mcp-Session-Id` in the `metadataConfiguration`"
+    },
+    {
+     "id": "gwsess10",
+     "text": "Elicitation and sampling also need response streaming enabled.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
+     "evidence": "you must additionally enable response streaming"
     }
    ],
    "questions": [
@@ -6382,6 +6946,17 @@
       [
        "With sessions enabled, the gateway manages session IDs itself. You cannot list Mcp-Session-Id in the header propagation settings (metadataConfiguration) of a target, and trying to returns HTTP 400 Bad Request."
       ]
+     ],
+     [
+      "Opening and reusing a session",
+      [
+       "> The client includes the Mcp-Session-Id header in all subsequent requests.",
+       "The exchange has two steps. The client sends initialize, and the gateway answers with a new ID in the Mcp-Session-Id response header. Every later call carries that header.",
+       "`curl -X POST https://mygateway-abcdefghij.gateway.bedrock-agentcore.us-west-2.amazonaws.com/mcp \\\n  -H \"Content-Type: application/json\" -H \"Accept: application/json\" \\\n  -H \"Authorization: Bearer YOUR_ACCESS_TOKEN\" \\\n  -H \"Mcp-Session-Id: session-abc123def456\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":\"call-tool-request\",\"method\":\"tools/call\",\n       \"params\":{\"name\":\"searchProducts\",\"arguments\":{\"query\":\"wireless headphones\"}}}'`",
+       "On protocol version 2025-11-25 and earlier, elicitation and sampling need more than sessions: you must also turn on response streaming with streamingConfiguration.enableResponseStreaming set to true.",
+       "- A missing session header returns 400 Bad Request.",
+       "- An invalid or expired ID, or another user’s ID, returns 404 Not Found."
+      ]
      ]
     ],
     "recap": [
@@ -6392,7 +6967,8 @@
     "links": {
      "Session timeout": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
      "Identity scoping": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
-     "Header propagation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html"
+     "Header propagation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
+     "Opening and reusing a session": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-sessions.html",
@@ -8978,6 +9554,18 @@
      "text": "when guardrails and unless guardrails test the output of one or more guardrails.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html",
      "evidence": "`when guardrails { … }`"
+    },
+    {
+     "id": "polcond9",
+     "text": "originIdentity lets a policy match the user or workload a request came from.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-scope.html",
+     "evidence": "The origin identity is the user or workload that the request originates from."
+    },
+    {
+     "id": "polcond10",
+     "text": "A comparison with WORKLOAD in capitals never matches.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-scope.html",
+     "evidence": "a comparison with `\"WORKLOAD\"` never matches"
     }
    ],
    "questions": [
@@ -9057,6 +9645,19 @@
       [
        "Conditions can be combined with && for AND, || for OR and ! for NOT. A single policy can then require that a tag exists, that it holds a particular value and that an amount is small enough."
       ]
+     ],
+     [
+      "Matching an agent’s identity (Preview)",
+      [
+       "> An IAM principal has an originIdentity attribute when the caller’s IAM session carries an origin identity.",
+       "Agents can share one IAM role, and then matching the role ARN cannot tell them apart. The **origin identity** names the user or workload that a request started from. With agent and workload identity in IAM for agents, in preview and subject to change, you can allow one agent and not its neighbours.",
+       "- subject is the user or workload, such as spiffe://example.com/agents/refunds/refund-agent.",
+       "- subjectType is user or workload, in lowercase.",
+       "- issuer is who issued the identity, such as an IAM workload identity provider ARN.",
+       "The next policy lets only refund agents from one issuer process refunds.",
+       "`permit(\n  principal is AgentCore::IamEntity,\n  action == AgentCore::Action::\"RefundTool___process_refund\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-west-2:123456789012:gateway/refund-gateway\"\n)\nwhen {\n  principal has originIdentity &&\n  principal.originIdentity.subjectType == \"workload\" &&\n  principal.originIdentity.issuer == \"arn:aws:iam::123456789012:workload-identity-provider/example\" &&\n  principal.originIdentity.subject like \"spiffe://example.com/agents/refunds/*\"\n};`",
+       "Test with has first, because OAuth callers and many IAM sessions have no such attribute. Match issuer and subject together, since a subject is unique only within its issuer. Comparisons are case sensitive with no normalising, so \"WORKLOAD\" never matches."
+      ]
      ]
     ],
     "recap": [
@@ -9065,10 +9666,12 @@
      "IAM principals have no tags; match principal.id instead"
     ],
     "links": {
-     "Principal attributes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html"
+     "Principal attributes": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html",
+     "Matching an agent’s identity (Preview)": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-scope.html"
     },
     "sources": [
-     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html"
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-conditions.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-scope.html"
     ]
    }
   },
@@ -9283,6 +9886,12 @@
      "text": "A streamed response is held to at most 200,000 events or 100 MiB at a time.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html",
      "evidence": "at most 200,000 events or 100 MiB"
+    },
+    {
+     "id": "polstream12",
+     "text": "Guardrail policies do not authorise requests; a permit policy is also needed.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html",
+     "evidence": "Guardrail policies don’t authorize requests"
     }
    ],
    "questions": [
@@ -9347,7 +9956,7 @@
       "Output effects",
       [
        "On a streamed response, interruptOutput ends the response with an error event. You keep what already arrived, and the HTTP status is still 200. redactOutput replaces each finding with a label such as {EMAIL} and lets the response continue. It needs a check that reports where each finding is.",
-       "suppressOutput holds the whole stream and checks once at the end. Combining it with redactOutput on one action, even in LOG_ONLY mode, causes a response with a finding to be denied instead of masked."
+       "suppressOutput holds the whole stream and checks once at the end. A suppressOutput policy on the same action, even one in LOG_ONLY mode, makes an active redactOutput policy deny a response with a finding instead of masking it."
       ]
      ],
      [
@@ -9363,6 +9972,18 @@
        "Exceeding a limit ends the response. The ceiling for each streamed SSE event is 10 MiB, or 24 MiB for an InvokeModelWithResponseStream event. A response that does not stream can be at most 10 MiB. For a stream, the gateway holds at most 200,000 events or 100 MiB at a time.",
        "No keep-alive events are sent while inference text is held, so set your client read timeout to allow for the delay."
       ]
+     ],
+     [
+      "Writing the output policies",
+      [
+       "> Guardrail policies don’t authorize requests, so a permit policy makes the action reachable:",
+       "Take a claims assistant that streams its answers. It should stop an abusive answer at once, but only mask an email address, since the rest of that answer is still useful. First permit the action, then write one policy for each effect.",
+       "`permit(\n  principal,\n  action == AgentCore::Action::\"ClaimsChat___POST:/v1/chat/completions\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5\"\n);`",
+       "`interruptOutput(\n  principal,\n  action == AgentCore::Action::\"ClaimsChat___POST:/v1/chat/completions\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5\"\n)\nwhen guardrails {\n  BedrockGuardrails::ContentFilter([\"INSULTS\", \"MISCONDUCT\"], [\"$.choices[*].message.content\"])\n    .maxConfidenceScore().greaterThan(decimal(\"0.6\"))\n};`",
+       "`redactOutput(\n  principal,\n  action == AgentCore::Action::\"ClaimsChat___POST:/v1/chat/completions\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5\"\n)\nwhen guardrails {\n  BedrockGuardrails::SensitiveInformation([\"EMAIL\"], [\"$.choices[*].message.content\"]).count() > 0\n};`",
+       "Do not add suppressOutput to the same action: the gateway would hold every answer until it was complete and deny any answer with an email address instead of masking it.",
+       "interruptOutput can use any guardrail check. redactOutput and redactInput need one that reports where each finding is, such as BedrockGuardrails::SensitiveInformation."
+      ]
      ]
     ],
     "recap": [
@@ -9371,7 +9992,8 @@
      "HTTP targets support only suppressOutput"
     ],
     "links": {
-     "Limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html"
+     "Limits": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html",
+     "Writing the output policies": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html"
@@ -9436,6 +10058,12 @@
      "text": "A client that keeps the original message in history sends it again unmasked in later turns.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-redact-input.html",
      "evidence": "sends the original value again in an earlier message"
+    },
+    {
+     "id": "polredact10",
+     "text": "A redactInput policy needs a permit policy for the same action.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-redact-input.html",
+     "evidence": "a `redactInput` policy needs a `permit`"
     }
    ],
    "questions": [
@@ -9511,8 +10139,18 @@
      [
       "When a request cannot be masked",
       [
-       "Each data path must resolve to a single string. If a finding sits in several values, in a non-string value or inside JSON held as a string, the gateway denies the request and does not forward it. The reason given is that no policy applies, without naming the redactInput policy.",
+       "Each data path must resolve to a single string. If the path resolves to several values, to a value that is not a string or to a string that holds JSON, and the check finds something sensitive there, the gateway denies the request and does not forward it. The reason given is that no policy applies, without naming the redactInput policy.",
        "In LOG_ONLY mode nothing is masked; the original request is forwarded and results appear in traces and metrics."
+      ]
+     ],
+     [
+      "Writing the policy",
+      [
+       "> A redactInput policy doesn’t authorize a request. Without a permit policy for the same action, the gateway denies the request.",
+       "Suppose a support agent opens tickets with a create_ticket tool and the ticket system must not store email addresses. The effect name redactInput replaces permit or forbid, the when guardrails clause names the check, and the data path $.description says which argument to read.",
+       "`redactInput(\n  principal,\n  action == AgentCore::Action::\"CustomerTools___create_ticket\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/insurance-gw-a1b2c3d4e5\"\n)\nwhen guardrails {\n  BedrockGuardrails::SensitiveInformation([\"EMAIL\"], [\"$.description\"]).count() > 0\n};`",
+       "A description of \"The customer jane.doe@example.com reports a failed payment.\" reaches the tool as \"The customer {EMAIL} reports a failed payment.\"",
+       "The gateway also rewrites a masked body as compact JSON, so spacing, the order of fields and the writing of numbers such as 1.50 can change."
       ]
      ]
     ],
@@ -9522,7 +10160,8 @@
      "If a finding cannot be masked, the request is denied"
     ],
     "links": {
-     "Policy rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-redact-input.html"
+     "Policy rules": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-redact-input.html",
+     "Writing the policy": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-redact-input.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-redact-input.html"
@@ -9581,6 +10220,30 @@
      "text": "All three options share one dataset schema and ground truth format.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html",
      "evidence": "use the same dataset schema and ground truth format"
+    },
+    {
+     "id": "datasets9",
+     "text": "An AgentCore-run dataset evaluation is one StartBatchEvaluation request with a dataset version and a Runtime endpoint.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html",
+     "evidence": "in a single `StartBatchEvaluation` request"
+    },
+    {
+     "id": "datasets10",
+     "text": "Each turn of an AgentCore-run evaluation must finish within 15 minutes.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html",
+     "evidence": "Your agent must respond to each turn within 15 minutes."
+    },
+    {
+     "id": "datasets11",
+     "text": "AgentCore-run dataset evaluation is in public preview.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "This feature is in public preview. One managed batch evaluation job runs every scenario"
+    },
+    {
+     "id": "datasets12",
+     "text": "The caller of an AgentCore-run evaluation needs GetAgentRuntime, GetAgentRuntimeEndpoint and InvokeAgentRuntime on both the Runtime and endpoint ARNs.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html",
+     "evidence": "Grant all three actions on both the Runtime ARN and the endpoint ARN."
     }
    ],
    "questions": [
@@ -9642,7 +10305,7 @@
      [
       "AgentCore-run evaluation",
       [
-       "AgentCore invokes your AgentCore Runtime endpoint itself and then evaluates the sessions in a batch evaluation job, so no client process has to keep running.",
+       "AgentCore invokes your AgentCore Runtime endpoint itself and then evaluates the sessions in a batch evaluation job, so no client process has to keep running. This option is in public preview.",
        "The endpoint must use the HTTP server protocol with IAM (SigV4) inbound authorisation. Requests are built from a requestTemplate, and any simulated user runs on a model that AgentCore manages.",
        "Results are aggregated, with detail for each session in CloudWatch Logs. This option is aimed at managed regression runs against an IAM-authorised HTTP Runtime."
       ]
@@ -9656,18 +10319,35 @@
        "Both runners need Python 3.10 or later, the AgentCore SDK, AWS credentials and an agent built with a supported framework and instrumentation library, with observability configured.",
        "The agent does not have to run on AgentCore Runtime for the SDK options, provided your invoker can call it. For the batch runner it must also send telemetry to CloudWatch Logs. A model that you choose in SimulationConfig plays any simulated user."
       ]
+     ],
+     [
+      "Starting an AgentCore-run job",
+      [
+       "> You provide a published dataset version and an Amazon Bedrock AgentCore Runtime endpoint in a single StartBatchEvaluation request.",
+       "This option is in public preview. Because the service does the invoking, you name the dataset, the endpoint and the log group that the endpoint writes to, and then wait. Each scenario runs in its own Runtime session, turns in order, scenarios in parallel.",
+       "`import boto3\n\nclient = boto3.client(\"bedrock-agentcore\", region_name=\"us-west-2\")\n\nresponse = client.start_batch_evaluation(\n    batchEvaluationName=\"regression_run_1\",\n    evaluators=[{\"evaluatorId\": \"Builtin.GoalSuccessRate\"}],\n    dataSourceConfig={\"cloudWatchLogs\": {\n        \"serviceNames\": [\"MyAgent.DEFAULT\"],\n        \"logGroupNames\": [\"/aws/bedrock-agentcore/runtimes/MyAgent-abc123XYZ0-DEFAULT\"]}},\n    datasetExecutionConfig={\n        \"dataset\": {\"datasetId\": \"my-dataset-id\", \"datasetVersion\": \"3\"},\n        \"agentInvocation\": {\"agentCoreRuntime\": {\n            \"agentRuntimeEndpointArn\": \"arn:aws:bedrock-agentcore:us-west-2:111122223333:runtime/MyAgent-abc123XYZ0/runtime-endpoint/DEFAULT\",\n            \"requestTemplate\": '{\"prompt\":\"{{turn.input}}\"}'}}},\n)`",
+       "The requestTemplate shapes what your agent receives. It is a JSON object containing {{turn.input}} exactly once as a whole string value, and it defaults to a prompt field.",
+       "- The dataset needs a published version with 1 to 1,000 scenarios; drafts cannot be run.",
+       "- Up to 10 evaluators, and at least one.",
+       "- Each turn must be answered within 15 minutes.",
+       "- The caller’s own credentials invoke the Runtime, so grant GetAgentRuntime, GetAgentRuntimeEndpoint and InvokeAgentRuntime on both the Runtime ARN and the endpoint ARN, and StartBatchEvaluation on the dataset.",
+       "- CloudWatch Transaction Search must be turned on for the account and Region.",
+       "The results record the dataset version and the Runtime version that was serving when the job started. Do not move the endpoint while a job runs, or later turns reach the new version."
+      ]
      ]
     ],
     "recap": [
      "Scenarios run against your agent and are evaluated automatically",
-     "AgentCore-run needs an HTTP Runtime endpoint with IAM",
+     "AgentCore-run (public preview) needs an HTTP Runtime endpoint with IAM",
      "SDK runners work on demand or in batch with Python 3.10+"
     ],
     "links": {
-     "AgentCore-run evaluation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html"
+     "AgentCore-run evaluation": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html",
+     "Starting an AgentCore-run job": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html"
     },
     "sources": [
-     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html"
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html"
     ]
    }
   },
@@ -9875,6 +10555,12 @@
      "text": "AgentCore-run dataset evaluation also simulates users, with an AgentCore-managed model.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html",
      "evidence": "| Simulated user | AgentCore-managed model |"
+    },
+    {
+     "id": "sim10",
+     "text": "In an AgentCore-run evaluation, max_turns must be from 1 to 30.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html",
+     "evidence": "its `max_turns` isn’t from 1 to 30"
     }
    ],
    "questions": [
@@ -9930,7 +10616,7 @@
       "What user simulation is",
       [
        "User simulation tests multi-turn behaviour by having a large language model act as the end user. You give this actor a profile and a goal, and it converses with your agent until the goal is met or a turn limit is reached. It suits open-ended dialogue such as support or tutoring, because wording and follow-up questions vary between runs.",
-       "In the SDK it works with both the on-demand and batch dataset runners. AgentCore-run dataset evaluation also simulates users, with an AgentCore-managed model."
+       "In the SDK it works with both the on-demand and batch dataset runners. AgentCore-run dataset evaluation, which is in public preview, also simulates users, with an AgentCore-managed model."
       ]
      ],
      [
@@ -9959,6 +10645,15 @@
       [
        "Each scenario needs a scenario_id, a unique identifier, and at least one of input or actor_profile. scenario_description is optional metadata, max_turns and assertions are also optional, and expected_trajectory lists the expected tool names. A scenario with input or actor_profile and no turns field is loaded as a simulated scenario."
       ]
+     ],
+     [
+      "A scenario written as data",
+      [
+       "> A dynamic scenario uses actor_profile and input instead of turns:",
+       "This example tests a geography tutor. The actor is told who it is and what would satisfy it, opens with the input, and then improvises for at most five turns. The assertions state what a good conversation contains.",
+       "`{\n  \"scenarios\": [\n    {\n      \"scenario_id\": \"geography-student\",\n      \"actor_profile\": {\n        \"traits\": {\"expertise\": \"novice\", \"tone\": \"curious\"},\n        \"context\": \"A student studying world geography who wants to learn about capitals\",\n        \"goal\": \"Find out the capital cities of at least two different countries\"\n      },\n      \"input\": \"Hi! I'm studying geography. Can you help me learn about world capitals?\",\n      \"max_turns\": 5,\n      \"assertions\": [\"Agent provides accurate capital city information\"]\n    }\n  ]\n}`",
+       "When AgentCore itself runs the evaluation (in public preview), you cannot choose the simulating model, max_turns must be from 1 to 30, and a conversation also ends if the agent hands off or the actor lacks the information to continue. The results do not record which condition ended it."
+      ]
      ]
     ],
     "recap": [
@@ -9968,11 +10663,13 @@
     ],
     "links": {
      "Conversation loop": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html",
-     "Fields of a simulated scenario": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html"
+     "Fields of a simulated scenario": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html",
+     "A scenario written as data": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/user-simulation.html",
-     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html"
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-evaluations.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-dataset.html"
     ]
    }
   },
@@ -10632,9 +11329,9 @@
     },
     {
      "id": "regpublic5",
-     "text": "A record is public only when APPROVED and PUBLIC_ASSOCIATION_APPROVED.",
-     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-discovery.html",
-     "evidence": "`PUBLIC_ASSOCIATION_APPROVED`"
+     "text": "A record is public only when the record is APPROVED and its publisher association has been approved as well.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-promote-to-public.html",
+     "evidence": "A record is publicly discoverable only when both of the following are true:"
     },
     {
      "id": "regpublic6",
@@ -10653,6 +11350,36 @@
      "text": "Access can be extended to other accounts with AWS RAM.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-discovery.html",
      "evidence": "AWS Resource Access Manager (RAM)"
+    },
+    {
+     "id": "regpublic9",
+     "text": "Domain control is proved with an ACME DNS-01 challenge.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-publishers.html",
+     "evidence": "through an ACME DNS-01 challenge"
+    },
+    {
+     "id": "regpublic10",
+     "text": "AssociatePublisher starts promotion of an approved record.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-promote-to-public.html",
+     "evidence": "associate the approved record with the verified Publisher by calling `AssociatePublisher`"
+    },
+    {
+     "id": "regpublic11",
+     "text": "Disassociation removes a record from public search immediately.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-promote-to-public.html",
+     "evidence": "Disassociation removes the record from public search immediately."
+    },
+    {
+     "id": "regpublic12",
+     "text": "Public search requires AWS credentials and is not anonymous.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-search.html",
+     "evidence": "Public search is not anonymous"
+    },
+    {
+     "id": "regpublic13",
+     "text": "A new publisher association starts in PENDING_APPROVAL until a curator approves or rejects it.",
+     "source": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_AssociatePublisher.html",
+     "evidence": "The new association starts in `PENDING_APPROVAL`."
     }
    ],
    "questions": [
@@ -10724,7 +11451,7 @@
       "Two approval gates",
       [
        "Record approval and publisher association approval are independent. The first governs internal discovery and the second governs public discovery.",
-       "A record is public only when its status is APPROVED and its association status is PUBLIC_ASSOCIATION_APPROVED. An approved record with no Publisher association stays internal."
+       "A record is public only when its status is APPROVED and its publisher association is approved too. An approved record with no Publisher association stays internal."
       ]
      ],
      [
@@ -10732,18 +11459,58 @@
       [
        "The registry publishes metadata that helps others find an agent or resource. Hosting the agent, routing its traffic and proxying requests are outside its role. You still deploy the agent, serve its metadata at its endpoint and run the runtime that answers. A verified Publisher proves control of a domain and does not change where or how the agent runs."
       ]
+     ],
+     [
+      "Proving you own the domain",
+      [
+       "> Your organization proves that it controls the domain by using the ACME DNS-01 challenge.",
+       "A Publisher is what lets a stranger trust the name on a record. Without proof, anyone could publish under your company’s domain. ACME DNS-01 is a standard test of control: only someone who can edit a domain’s DNS zone can add the record that is asked for.",
+       "- An administrator calls CreatePublisher with a domain such as example.com. The Publisher starts in ACTION_REQUIRED and returns a TXT record name, based on _acme-challenge, and a value.",
+       "- The administrator adds that TXT record at the DNS provider.",
+       "- The registry polls DNS, and the Publisher becomes ACTIVE when it finds the value. ValidatePublisher checks at once.",
+       "`aws agent-registry-control create-publisher \\\n  --value '{\"domain\":\"example.com\"}' \\\n  --region us-east-1`",
+       "A Publisher can also report FAILED, when verification did not succeed; SUSPENDED, when it cannot be used until restored; and DELETING. Note that the word publisher also names the person who creates records, which is a different thing."
+      ]
+     ],
+     [
+      "Promoting a record",
+      [
+       "> To start promotion, associate the approved record with the verified Publisher by calling AssociatePublisher.",
+       "The record must be APPROVED, the Publisher ACTIVE and the agent deployed and serving its metadata. Before you associate it, read the metadata: once the association is approved, every AWS-authenticated caller can retrieve it, and encrypting the registry with your own key protects data at rest only.",
+       "`aws agent-registry-control associate-publisher \\\n  --record-arn \"<recordArn>\" \\\n  --publisher-arn \"<publisherArn>\" \\\n  --region us-east-1`",
+       "The association starts as PENDING_APPROVAL. A curator then records APPROVED or REJECTED, unless the registry is set to approve public associations automatically. Older examples pass --record-id and a status of PUBLIC_ASSOCIATION_APPROVED; the current API takes the record ARN and APPROVED.",
+       "`aws agent-registry-control update-publisher-association-approval-status \\\n  --record-arn \"<recordArn>\" \\\n  --publisher-arn \"<publisherArn>\" \\\n  --approval-status APPROVED \\\n  --approval-status-reason \"Reviewed and approved for public discovery\" \\\n  --region us-east-1`",
+       "Editing a public record creates a new draft while the approved revision stays visible, and an approved edit keeps the association. DisassociatePublisher removes the record from public search immediately and leaves internal discovery unchanged."
+      ]
+     ],
+     [
+      "Searching public records",
+      [
+       "> Public search is AWS-authenticated.",
+       "Any caller with valid AWS credentials can search, but there is no anonymous access. It combines semantic search with keyword search and returns one ranked list.",
+       "It has its own endpoint, agent-discovery.<region>.api.aws, separate from the registry data plane. At general availability the Regions are us-east-1, eu-west-1 and ap-northeast-1.",
+       "`aws agent-discovery search-public-records \\\n  --search-query \"travel booking agent\" \\\n  --max-results 10 \\\n  --region us-east-1`",
+       "Publishers and promotion use the agent-registry-control commands; public search is called through agent-discovery, a separate service client in the AWS CLI and SDKs."
+      ]
      ]
     ],
     "recap": [
      "Public search is open to any AWS-authenticated caller",
      "Needs record approval and publisher association approval",
-     "The registry publishes metadata; it does not host or route"
+     "The registry publishes metadata; it does not host or route",
+     "Verify a domain with a DNS TXT record, associate the approved record, then have the association approved."
     ],
     "links": {
-     "Two approval gates": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-discovery.html"
+     "Two approval gates": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-discovery.html",
+     "Proving you own the domain": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-publishers.html",
+     "Promoting a record": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-promote-to-public.html",
+     "Searching public records": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-search.html"
     },
     "sources": [
-     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-discovery.html"
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-discovery.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-publishers.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-promote-to-public.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-public-search.html"
     ]
    }
   },
@@ -12513,7 +13280,7 @@
     },
     {
      "id": "il6",
-     "text": "The Runtime guide says later calls to other services show only the execution role session, while the IAM guide says session calls carry the identity; if the field is missing, match the access key ID to the AssumeRole event.",
+     "text": "Calls made with a workload's session normally carry its identity, but in AgentCore Runtime later calls can show only the execution role session; if the field is missing, match the access key ID to the AssumeRole event.",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
      "evidence": "show the execution role’s session, not the identity"
     },
@@ -12582,48 +13349,79 @@
    "lesson": {
     "sections": [
      [
-      "CloudTrail records",
+      "CloudTrail is the record",
       [
-       "AWS CloudTrail is the audit source for agent and workload identity. The AssumeRole event that creates a workload's role session records the identifier, provider and template in userIdentity.onBehalfOf. Identities are not stored as records, so IAM cannot list them; you find them in CloudTrail."
+       "> AWS CloudTrail records every agent and workload identity API call, and the role session that carries each workload's identity.",
+       "Agent and workload identity is an IAM feature, in preview, that gives an agent its own identity even when it shares an IAM role with others. AWS CloudTrail is the log of API calls in your account, and it is where you answer the question: which agent did this?",
+       "To act on AWS, a workload gets a role session, which is a set of temporary credentials obtained with an AssumeRole call. That event records the workload in userIdentity.onBehalfOf, including these three fields:",
+       "- subject: The workload's identifier.",
+       "- issuer: The identity provider that vouched for it.",
+       "- workloadIdentityTemplateArn: The template that defines how its identifier is built.",
+       "Identities are not stored as records, so you cannot list them in IAM. CloudTrail is how you find them."
       ]
      ],
      [
       "Trace an agent's calls",
       [
-       "The two guides differ about later calls made with the session: the IAM User Guide says that they carry the same field, and the AgentCore Runtime guide that they show only the execution role session. If the field is missing, take the access key ID from the AssumeRole event and search for it.",
-       "Each session refresh creates a new AssumeRole event and key. Event history covers 90 days of management events in one Region and excludes data events such as S3 GetObject. Trace data events with a trail that logs them.",
-       "Several instances can share one identity; on Amazon EKS, the role session ARN on each event includes the pod name. A search over all accounts needs an organization trail delivered to CloudWatch Logs, where Logs Insights can query it."
+       "> CloudTrail Event history shows the management events from the last 90 days in the current Region, and needs no setup.",
+       "Calls that a workload makes with its session normally carry the same onBehalfOf field. In AgentCore Runtime, however, later calls to other AWS services can show only the execution role session. Either way, you can follow the session's access key ID:",
+       "- Find the AssumeRole event whose onBehalfOf.subject is your agent.",
+       "- Copy the access key ID from responseElements.credentials.accessKeyId.",
+       "- Look up that access key ID, from the AssumeRole time to the session's expiry.",
+       "- Repeat in each Region the agent calls, and for each refreshed session.",
+       "The service running the workload refreshes the session regularly, and each refresh creates a new AssumeRole event and a new key. Management events are actions on resources. Data events, such as reading an S3 object with GetObject, are not in Event history. To trace those, create a trail (a continuous delivery of events) that logs them.",
+       "Several instances can share one identity. On Amazon EKS, the role session ARN on each event includes the pod name, which tells them apart. To search every account at once, send an organization trail to CloudWatch Logs and query it with Logs Insights."
       ]
      ],
      [
-      "Failed issuance",
+      "When issuance fails",
       [
-       "A failed IssueWorkloadIdentityContext event is recorded only in the account of the attesting service, not in yours. Your account also has no record of later failures, for example when the trust policy denies the role. Check the errors reported by the action that requested the identity, such as invoking an agent runtime.",
-       "A signed identity context is valid for 60–300 seconds after issuance. In IssueWorkloadIdentityContext events, the attestation document is not redacted, so you can see what was checked; it holds no secrets."
+       "> CloudTrail records the failed IssueWorkloadIdentityContext event only in the account of the service that attested the workload, not in your account.",
+       "Attestation is the service that runs your workload vouching for what and where it is. IssueWorkloadIdentityContext is the call where that happens, and it returns a signed identity context.",
+       "Failures may not show in your account.",
+       "- A failed attestation is logged only in the attesting service's account.",
+       "- Later failures, such as a trust policy that denies the role, are not recorded in your account either.",
+       "So look at the errors reported by the action that requested the identity, such as invoking an agent runtime. A signed context is valid for 60–300 seconds after issuance, after which the service must request a new one.",
+       "In IssueWorkloadIdentityContext events, the attestation document is not redacted, so you can see what was checked. It holds no secrets."
       ]
      ],
      [
-      "Monitoring",
+      "Alerting on changes",
       [
-       "IAM publishes no CloudWatch metrics for this feature. To be alerted to configuration changes, use an Amazon EventBridge rule on the CloudTrail events. Create it in US East (N. Virginia), because IAM is a global service."
+       "> IAM doesn't publish CloudWatch metrics for agent and workload identity.",
+       "There is therefore no graph or threshold alarm to set up from IAM. To hear about configuration changes, such as someone editing a provider, template, policy or signer, create an Amazon EventBridge rule that matches those CloudTrail events. EventBridge routes events to a target that you choose.",
+       "- Someone changes the setup",
+       "- CloudTrail records it",
+       "- EventBridge rule matches",
+       "IAM is a global service, so create the rule in US East (N. Virginia), where IAM events are delivered."
       ]
      ],
      [
       "Other events to look for",
       [
-       "CloudTrail also records GetWebIdentityToken when a workload requests a JWT-SVID, and GetCertificate when it requests an X.509-SVID, showing the identifier, serial number, requested duration and NotAfter. AWS Private CA records its own IssueCertificate and GetCertificate events too. Setup changes are logged, including CreateWorkloadIdentityProvider, DeleteWorkloadIdentityProvider, EnableOrganizationLevelResources and DisableOrganizationLevelResources."
+       "> Use CloudTrail to audit configuration changes, to trace what a specific workload did, and to investigate failed issuance.",
+       "A SPIFFE Verifiable Identity Document (SVID) is a standard proof of workload identity, issued as a JSON Web Token or an X.509 certificate. Requests for them are logged:",
+       "- GetWebIdentityToken: A workload requests a JWT-SVID; the event shows the calling session and the request.",
+       "- GetCertificate: A workload requests an X.509-SVID; the event shows the identifier, serial number, requested duration and NotAfter (the expiry).",
+       "AWS Private CA records its own IssueCertificate and GetCertificate events too. Setup changes are logged as well, including:",
+       "- CreateWorkloadIdentityProvider",
+       "- DeleteWorkloadIdentityProvider",
+       "- EnableOrganizationLevelResources",
+       "- DisableOrganizationLevelResources"
       ]
      ]
     ],
     "recap": [
      "onBehalfOf on AssumeRole names the agent",
+     "Follow the access key ID when later events lack the identity",
      "Failed attestation is not logged in your account",
-     "No CloudWatch metrics; use CloudTrail, EventBridge"
+     "No CloudWatch metrics; use CloudTrail and EventBridge"
     ],
     "links": {
-     "CloudTrail records": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
-     "Failed issuance": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
-     "Monitoring": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
+     "CloudTrail is the record": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
+     "Trace an agent's calls": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
+     "When issuance fails": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
+     "Alerting on changes": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html",
      "Other events to look for": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html"
     },
     "sources": [

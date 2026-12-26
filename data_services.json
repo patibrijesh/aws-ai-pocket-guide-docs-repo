@@ -1,6 +1,6 @@
 {
  "unit": "AI data services: S3, Glue, Lake Formation, OpenSearch",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "d-s3-basics",
@@ -7526,33 +7526,58 @@
      [
       "Encryption at rest",
       [
-       "Encryption at rest is optional for domains. It uses AWS Key Management Service (AWS KMS) with AES-256 and covers indexes, OpenSearch logs, swap files and automated snapshots. Only symmetric KMS keys are supported.",
-       "It does not cover manual snapshots, which you protect by encrypting the S3 repository bucket. Nor does it cover slow and error logs published to CloudWatch Logs; encrypt that log group separately.",
-       "If the key is disabled or deleted, the domain becomes inaccessible. Once enabled, encryption at rest cannot be disabled. To move off it, take a manual snapshot and migrate the data to a new domain. Automatic key rotation does not affect access to the data, but encrypted domains do not support manual key rotation."
+       "> OpenSearch Service domains offer encryption of data at rest, a security feature that helps prevent unauthorized access to your data.",
+       "A **domain** is an OpenSearch Service cluster: the nodes and storage that hold and search your data. **Data at rest** is data written to disk, as opposed to data travelling over a network. Encrypting it means that whoever obtains the stored files cannot read them without the key. It is optional for domains, and uses AWS Key Management Service (AWS KMS), which stores and manages keys, with AES-256, the Advanced Encryption Standard with 256-bit keys. Only symmetric KMS keys (one key both encrypts and decrypts) are supported.",
+       "It covers:",
+       "- Indexes, including those in UltraWarm storage",
+       "- OpenSearch logs",
+       "- Swap files (memory written temporarily to disk)",
+       "- All other data in the application directory",
+       "- Automated snapshots",
+       "- Manual snapshots: protect them by encrypting the S3 bucket you use as the snapshot repository.",
+       "- Slow and error logs published to CloudWatch Logs: encrypt that log group separately, for instance with the same KMS key.",
+       "Keys and lock-in. If the key is disabled or deleted, the domain becomes inaccessible. Once enabled, encryption at rest cannot be disabled. To move off it, take a manual snapshot, migrate the data to a new domain and delete the old one. Automatic key rotation does not affect access to the data, but encrypted domains do not support manual key rotation.",
+       "Think of a domain holding meter readings: an administrator who disables its key to tidy up unused keys takes the whole search service offline until the key is enabled again."
       ]
      ],
      [
       "Node-to-node encryption",
       [
-       "Each domain sits in its own dedicated VPC, but traffic between nodes is unencrypted by default. Node-to-node encryption adds TLS 1.2 to it, and is required for fine-grained access control. It cannot be disabled once enabled. You can separately require all traffic to the domain to arrive over HTTPS."
+       "> Node-to-node encryption provides an additional layer of security on top of the default features of Amazon OpenSearch Service.",
+       "A domain is made of several **nodes** (servers) that constantly copy data between one another. Each domain sits in its own dedicated **VPC** (virtual private cloud, an isolated network), but traffic inside it is **unencrypted by default**.",
+       "- Node-to-node encryption adds **TLS 1.2**, the protocol that also protects HTTPS, to that traffic.",
+       "- It is required if you enable fine-grained access control, which restricts access down to individual indexes and documents.",
+       "- It cannot be disabled once enabled.",
+       "This protects traffic between nodes. You can separately require all traffic to the domain to arrive over HTTPS; data that arrives over plain HTTP is encrypted only after it reaches the cluster."
       ]
      ],
      [
       "VPC or public endpoint",
       [
-       "You choose a VPC or a public endpoint when you create a domain, and cannot switch later; changing means creating a new domain and migrating the data. A VPC domain is reached from within the VPC, for example through a VPN, transit gateway or proxy."
+       "> You can either launch your domain within a VPC or use a public endpoint, but you can't do both. You must choose one or the other when you create your domain.",
+       "An **endpoint** is the address clients use to reach the domain. Decide this before you create anything, because it cannot be switched later.",
+       "- **Public endpoint**: Reachable from any internet-connected device, so you must control access to it.",
+       "- **VPC domain**: Reached from within the VPC, for example through a VPN, transit gateway or proxy. Security groups add a layer of protection.",
+       "Changing your mind means creating a new domain and migrating the data, for example with snapshots, or reindexing by hand."
       ]
      ],
      [
       "VPC limitations",
       [
-       "The VPC must use default tenancy. A domain cannot move to a different VPC, although its subnets and security groups can change. Plan subnet capacity too. Each subnet needs IP addresses for 3 times the data nodes in an Availability Zone, after rounding that node count up."
+       "> After you place a domain within a VPC, you can't move it to a different VPC, but you can change the subnets and security group settings.",
+       "**Tenancy** says whether a VPC's servers run on shared or dedicated hardware. You cannot launch a domain in a VPC with dedicated tenancy: it must be set to default.",
+       "A **subnet** is a slice of the VPC's IP address range. In each subnet the service reserves three times the number of data nodes per Availability Zone, after rounding that number up. Some addresses are used by the domain and the rest are held for blue/green deployments, where replacement nodes run alongside the old ones.",
+       "`IP addresses per subnet = ceil(data_nodes / number_of_AZs) × 3`",
+       "- **9 data nodes, 3 zones**: ceil(9/3) × 3 = 9 addresses per subnet.",
+       "- **8 data nodes, 2 zones**: ceil(8/2) × 3 = 12 addresses per subnet.",
+       "- **6 data nodes, 1 zone**: ceil(6/1) × 3 = 18 addresses per subnet."
       ]
      ]
     ],
     "recap": [
      "Encryption at rest is optional, but cannot be turned off later",
      "Manual snapshots and published logs need separate encryption",
+     "Node-to-node encryption adds TLS 1.2 and cannot be disabled",
      "Choose VPC or public at creation; you cannot switch later"
     ],
     "links": {

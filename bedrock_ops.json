@@ -1,6 +1,6 @@
 {
  "unit": "Bedrock: limits, cost and security",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "bo-quotas",
@@ -1225,7 +1225,7 @@
    "claims": [
     {
      "id": "at1",
-     "text": "For per-user or per-team amounts on the bill, AWS points to IAM principal attribution.",
+     "text": "For per-user or per-team amounts on the bill, use IAM principal attribution.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
      "evidence": "Per-user or per-team dollars on your bill"
     },
@@ -1261,15 +1261,15 @@
     },
     {
      "id": "at7",
-     "text": "For per-application amounts, AWS points to application inference profiles on bedrock-runtime, or Projects and Workspaces on bedrock-mantle.",
+     "text": "For per-application amounts, use application inference profiles on bedrock-runtime, or Projects and Workspaces on bedrock-mantle.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
      "evidence": "Application inference profiles (bedrock-runtime), or Projects and Workspaces (bedrock-mantle)"
     },
     {
      "id": "at8",
-     "text": "These native methods give aggregated billed amounts, at best per usage type per day, never one row per request.",
-     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
-     "evidence": "they do not produce a per-request row"
+     "text": "These native methods give aggregated billed amounts, by usage type over an hour or a day, never one row per request.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-faq.html",
+     "evidence": "aggregate cost by usage type over an hour or a day"
     },
     {
      "id": "at9",
@@ -1307,7 +1307,7 @@
      "claims": [
       "at8"
      ],
-     "explanation": "These native methods deliver aggregated billed amounts, at best one day of one usage type."
+     "explanation": "These native methods deliver aggregated billed amounts by usage type over an hour or a day, never one row per request."
     },
     {
      "id": "bo-attribution-q3",
@@ -1333,7 +1333,7 @@
       [
        "Cost attribution shows which users, teams or applications are responsible for Amazon Bedrock inference usage and spend. Choose the mechanism by what you need to attribute, which APIs you call and how fine the detail must be. You can combine several.",
        "For amounts per user or team on the bill, use IAM principal attribution. For amounts per application or workload, use application inference profiles on bedrock-runtime, or Projects and Workspaces on bedrock-mantle.",
-       "These native methods deliver aggregated billed amounts to AWS Cost Explorer and Cost and Usage Reports (CUR 2.0). At their most detailed they show one day of one usage type, so no row represents a single request. For per-request token counts on direct calls, use model invocation logs."
+       "These native methods deliver aggregated billed amounts to AWS Cost Explorer and Cost and Usage Reports (CUR 2.0). At their most detailed they show one usage type over an hour or a day, so no row represents a single request. For per-request token counts on direct calls, use model invocation logs."
       ]
      ],
      [
@@ -1355,23 +1355,33 @@
      [
       "Attribution through Amazon Bedrock Gateway",
       [
-       "For billed inference cost by caller through one gateway, see AWS's guidance on tracking gateway usage and costs; with IAM principal attribution, CUR 2.0 can filter by gateway ARN. With OAuth 2.0 identity claims, a verified token claim is mapped to a user or team label. This gives token usage and, when a dollar limit applies, the spend counted against it, for each request, in gateway request logs in Amazon S3 or an OpenTelemetry destination. It covers the Messages, Chat Completions and Responses APIs."
+       "If your applications call models through Amazon Bedrock Gateway, its own usage and cost tracking reports billed inference cost by caller for that one gateway. With IAM principal attribution, CUR 2.0 can also filter by gateway ARN. With OAuth 2.0 identity claims, a verified token claim is mapped to a user or team label. This gives token usage and, when a dollar limit applies, the spend counted against it, for each request, in gateway request logs in Amazon S3 or an OpenTelemetry destination. It covers the Messages, Chat Completions and Responses APIs."
+      ]
+     ],
+     [
+      "Hourly or daily rows",
+      [
+       "> Both classic CUR and CUR 2.0 aggregate cost by usage type over an hour or a day, and neither carries a per-request identifier on its line items.",
+       "A Cost and Usage Report can therefore be finer than one day: an export with hourly granularity sums each usage type over an hour. Choose hourly when you need to see when in the day spend happened, such as a batch job that runs overnight. AWS pages differ here, and one gives per day as the finest grain, so check what your own export shows.",
+       "Neither setting gives a row for one prompt. Keep using model invocation logs for that, and treat the join between logs and the report at model and usage-type level as a reconciliation."
       ]
      ]
     ],
     "recap": [
      "Per user or team: IAM principal attribution in CUR 2.0",
-     "Billed amounts are aggregated, at best per usage type per day",
+     "Billed amounts are aggregated, at finest by usage type over an hour or a day",
      "A shared proxy role hides users unless sessions identify them"
     ],
     "links": {
      "Self-managed proxies": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
      "IAM principal attribution": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html",
-     "Attribution through Amazon Bedrock Gateway": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html"
+     "Attribution through Amazon Bedrock Gateway": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
+     "Hourly or daily rows": "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-faq.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html",
-     "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html"
+     "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/iam-principal-cost-allocation.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-faq.html"
     ]
    }
   },
@@ -1850,7 +1860,7 @@
   {
    "id": "bo-gr-enforce",
    "title": "Enforcing guardrails across accounts",
-   "goal": "Apply a guardrail to all inference in an account or organization.",
+   "goal": "Apply a guardrail to all inference in an account or organisation.",
    "claims": [
     {
      "id": "en1",
@@ -1917,6 +1927,18 @@
      "text": "Callers who lack permission on an enforced guardrail have their Invoke and Converse calls fail with AccessDenied.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html",
      "evidence": "will start seeing their calls fail with an AccessDenied exception"
+    },
+    {
+     "id": "en12",
+     "text": "With cross-Region inference, each guardrail profile policy must also grant ApplyGuardrail to the organisation.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html",
+     "evidence": "the resource-based policy of each guardrail profile must also include this grant"
+    },
+    {
+     "id": "en13",
+     "text": "Profile policies must be attached through the source Region endpoint.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html",
+     "evidence": "must be given its policy through the"
     }
    ],
    "questions": [
@@ -1977,7 +1999,7 @@
       ]
      ],
      [
-      "Organization-level enforcement",
+      "Organisation-level enforcement",
       [
        "The guardrail is created in the management account and shared through a resource-based policy. Member account roles need bedrock:ApplyGuardrail on it.",
        "Amazon Bedrock policies are declarative, unlike SCPs: attachments are resolved into one effective policy for each account rather than stacked. An invalid effective policy is not applied. The account keeps the last valid one, or has no organisation guardrail if there never was one."
@@ -1994,6 +2016,20 @@
       [
        "When organisation, account and request guardrails all apply, all are enforced and the most restrictive control takes precedence. Callers without permission on an enforced guardrail have their Invoke and Converse calls fail with AccessDenied, so test ApplyGuardrail from those identities first. By default, DeleteGuardrail will not delete a guardrail used in an enforcement configuration."
       ]
+     ],
+     [
+      "Cross-Region guardrail profiles",
+      [
+       "> If the guardrail has Cross-Region Inference (CRIS) enabled, the caller must also have ApplyGuardrail permission on all destination-region guardrail-owner-account profile objects associated with that profile, and RBPs must be attached to the profiles in turn.",
+       "A guardrail with cross-Region inference can be evaluated in other Regions through a guardrail profile. A profile is a separate resource with its own policy, so sharing the guardrail alone is not enough.",
+       "- The caller needs ApplyGuardrail on the profile in every destination Region, in the account that owns the guardrail.",
+       "- Each of those profiles needs a resource-based policy. Profile policies accept only bedrock:ApplyGuardrail.",
+       "- Attach every profile policy through the endpoint of the guardrail’s source Region, even though the ARN names another Region.",
+       "For a guardrail whose source Region is eu-central-1, the command for the profile in eu-west-1 still uses the source Region:",
+       "`aws bedrock put-resource-policy --region eu-central-1 --resource-arn arn:aws:bedrock:eu-west-1:111122223333:guardrail-profile/eu.guardrail.v1:0 --policy file://profile-policy.json`",
+       "- Calling PutResourcePolicy on the destination Region’s own endpoint succeeds but has no effect.",
+       "- A cross-account ApplyGuardrail call then fails with AccessDeniedException although GetGuardrail succeeds."
+      ]
      ]
     ],
     "recap": [
@@ -2002,8 +2038,9 @@
      "All applicable guardrails run; the strictest control wins"
     ],
     "links": {
-     "Organization-level enforcement": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html",
-     "Models and content in scope": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html"
+     "Organisation-level enforcement": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html",
+     "Models and content in scope": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html",
+     "Cross-Region guardrail profiles": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-resource-based-policies.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html",
@@ -3405,6 +3442,12 @@
      "text": "Access to a model or to Bedrock may be suspended if you do not comply or do not respond.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
      "evidence": "AWS may suspend your access"
+    },
+    {
+     "id": "ab11",
+     "text": "An SCP that denies both the aws_review and legacy provider_data_share retention modes permits AWS retention but not human review.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+     "evidence": "cannot permit human review of its content"
     }
    ],
    "questions": [
@@ -3475,7 +3518,7 @@
      [
       "Human review",
       [
-       "For that Claude group, flagged traffic can be reviewed by people. AWS reviewers handle the cases unless the account is enrolled in Enterprise Frontier Safeguards (EFS) or Enterprise Data Controls (EDC). Enrolled accounts review their own cases and are expected to respond before the review window ends. To prevent human review across an organisation, use a service control policy that denies setting the retention mode to aws_review; models that require review then become unavailable."
+       "For that Claude group, flagged traffic can be reviewed by people. AWS reviewers handle the cases unless the account is enrolled in Enterprise Frontier Safeguards (EFS) or Enterprise Data Controls (EDC). Enrolled accounts review their own cases and are expected to respond before the review window ends. To prevent human review across an organisation, use a service control policy that denies setting the retention mode to aws_review or the legacy provider_data_share; models that require review then become unavailable."
       ]
      ],
      [
@@ -3688,9 +3731,9 @@
     },
     {
      "id": "ct2",
-     "text": "InvokeModelWithBidirectionalStream and the async invoke status and start calls are data events.",
+     "text": "InvokeModelWithBidirectionalStream, GetAsyncInvoke and StartAsyncInvoke are data events.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
-     "evidence": "such as InvokeModelWithBidirectionalStream"
+     "evidence": "such as `InvokeModelWithBidirectionalStream`"
     },
     {
      "id": "ct3",
@@ -3739,6 +3782,18 @@
      "text": "Without a trail you can still view recent events in Event history.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
      "evidence": "view the most recent events in the CloudTrail console"
+    },
+    {
+     "id": "ct11",
+     "text": "A second event, of type AwsServiceEvent, is logged after a response stream finishes and carries the token counts.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+     "evidence": "records an additional CloudTrail event after the response stream"
+    },
+    {
+     "id": "ct12",
+     "text": "Listing asynchronous invocations (ListAsyncInvokes) is a management event.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+     "evidence": "ListAsyncInvokes"
     }
    ],
    "questions": [
@@ -3804,7 +3859,7 @@
      [
       "Events on bedrock-runtime",
       [
-       "InvokeModel, InvokeModelWithResponseStream, Converse and ConverseStream are management events. InvokeModelWithBidirectionalStream and the calls that start or check asynchronous invocations are data events.",
+       "InvokeModel, InvokeModelWithResponseStream, Converse, ConverseStream and ListAsyncInvokes are management events. InvokeModelWithBidirectionalStream and the calls that start or check one asynchronous invocation (StartAsyncInvoke and GetAsyncInvoke) are data events.",
        "Retrieve and RetrieveAndGenerate appear only if you select data events for knowledge base resources. ApplyGuardrail, including guardrail evaluations made during model invocation, needs data events for guardrail resources."
       ]
      ],
@@ -3822,6 +3877,20 @@
        "Amazon Bedrock API keys are bearer tokens that can be used in place of AWS credentials. Calls made with them are logged in CloudTrail, but the key itself travels in the authorization header and is not logged.",
        "Short-term keys last up to 12 hours, or for the session if that is shorter. Long-term keys last until the expiry date that is set and are recommended only for exploration. The bedrock:CallWithBearerToken and bedrock-mantle:CallWithBearerToken actions control whether a key can be used on each endpoint."
       ]
+     ],
+     [
+      "Stream-completion events",
+      [
+       "> When you call InvokeModelWithResponseStream or ConverseStream, Amazon Bedrock records an additional CloudTrail event after the response stream finishes.",
+       "A streamed answer arrives piece by piece, so the token counts are not known when the call is first logged. The second event exists to carry them.",
+       "- eventType: AwsServiceEvent, where the API call itself is AwsApiCall",
+       "- Same as the call: eventName, eventSource, userIdentity, sourceIPAddress and userAgent",
+       "- serviceEventDetails.parentRequestId: the requestID of the call, for joining the two",
+       "- AdditionalEventData: inferenceRegion, inputTokens and outputTokens",
+       "- Filter on eventType = AwsApiCall when you count invocations or check whether a policy blocked a request. Counting both events overstates call volume.",
+       "- The completion event is not an API call: it is not authorised and IAM policies and SCPs do not evaluate it.",
+       "For example, a trail that records only management events receives two events for one ConverseStream call. A trail that also records Amazon Bedrock data events receives a data event copy of each."
+      ]
      ]
     ],
     "recap": [
@@ -3833,7 +3902,8 @@
      "CloudTrail and Amazon Bedrock": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
      "Events on bedrock-runtime": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
      "Events on bedrock-mantle": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html",
-     "API keys": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+     "API keys": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html",
+     "Stream-completion events": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
@@ -4353,6 +4423,12 @@
      "text": "The agent pre-processing prompt can be customized, and you can add your own response parser in a Lambda function.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html",
      "evidence": "author your own foundation model response"
+    },
+    {
+     "id": "pi12",
+     "text": "Amazon Bedrock Agents is now Amazon Bedrock Agents Classic, not open to new customers from 30 July 2026; AgentCore offers similar capabilities.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "will no longer be open to new customers starting on July 30, 2026"
     }
    ],
    "questions": [
@@ -4431,7 +4507,8 @@
       [
        "For an agent, one measure is to associate a guardrail with it.",
        "Another is to enable the default pre-processing prompt through advanced prompts. This lightweight prompt uses a foundation model to judge whether user input is safe to process. You can keep its default behaviour or customise it with further classification categories, and you can write your own response parser in an AWS Lambda function to apply custom rules.",
-       "If the agent uses a system prompt, state clearly what the agent can and cannot do. The model provider's documentation may give further guidance for that model, and not every model supports system prompts."
+       "If the agent uses a system prompt, state clearly what the agent can and cannot do. The model provider's documentation may give further guidance for that model, and not every model supports system prompts.",
+       "These steps apply to what is now called Amazon Bedrock Agents Classic, which from 30 July 2026 is no longer open to new customers. For similar capabilities, look at Amazon Bedrock AgentCore."
       ]
      ]
     ],
@@ -7147,6 +7224,318 @@
    }
   },
   {
+   "id": "bo-continuum-agents",
+   "title": "Continuum from a coding agent",
+   "goal": "Install the plugin, set up a repository and fix issues with approval at each step.",
+   "claims": [
+    {
+     "id": "cag1",
+     "text": "The plugin supports Claude Code and Codex.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "evidence": "The plugin supports"
+    },
+    {
+     "id": "cag2",
+     "text": "It needs AWS CLI 2.38.5 or later.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "evidence": "AWS CLI version 2.38.5 or later"
+    },
+    {
+     "id": "cag3",
+     "text": "Setup creates only the resources you approve.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "evidence": "creates only the resources that you approved"
+    },
+    {
+     "id": "cag4",
+     "text": "Creating an environment starts a first scan that typically takes 20 to 60 minutes.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "evidence": "This initial scan typically takes 20"
+    },
+    {
+     "id": "cag5",
+     "text": "The rules are not enforced by a separate service.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "evidence": "No separate service"
+    },
+    {
+     "id": "cag6",
+     "text": "Pull requests are created only on request and only as drafts.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "evidence": "Create pull requests only when you ask, and only as drafts"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bo-continuum-agents-q1",
+     "question": "What stops the coding agent from merging a fix on its own?",
+     "options": [
+      "A service that blocks the merge call",
+      "Instructions in the plugin, with your review as the check",
+      "An SCP that the plugin attaches"
+     ],
+     "answer": 1,
+     "hint": "Ask whether anything enforces the rules.",
+     "claims": [
+      "cag5"
+     ],
+     "explanation": "The plugin instructs the agent; no separate service enforces the rules."
+    },
+    {
+     "id": "bo-continuum-agents-q2",
+     "question": "You ask the agent to fix issues. What happens to pull requests by default?",
+     "options": [
+      "Descriptions are drafted locally and no pull request is opened",
+      "Pull requests are opened and merged automatically",
+      "Ready-for-review pull requests are opened for each issue"
+     ],
+     "answer": 0,
+     "hint": "Think about what needs your approval.",
+     "claims": [
+      "cag6"
+     ],
+     "explanation": "A pull request is created only when you ask, and only as a draft."
+    },
+    {
+     "id": "bo-continuum-agents-q3",
+     "question": "Which pair of coding agents does the plugin support?",
+     "options": [
+      "Kiro and Cursor",
+      "Cline and Copilot",
+      "Claude Code and Codex"
+     ],
+     "answer": 2,
+     "hint": "There are two.",
+     "claims": [
+      "cag1"
+     ],
+     "explanation": "The plugin supports Claude Code and Codex."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the plugin is",
+      [
+       "> The AWS Continuum plugin adds skills and commands to your coding agent.",
+       "A coding agent is an assistant that reads and edits your code, such as Claude Code or Codex. Developers already work there, so the plugin brings scan results and fixes to them instead of sending them to a console. It calls the public API through aws continuum commands in the AWS CLI, with your own credentials, and it is open source in the agent-toolkit-for-aws repository.",
+       "Two words recur. An integration is the connection to a code source such as GitHub or an Amazon S3 bucket. An environment is the group of repositories that are scanned together. By default it can hold up to 10 repositories, and the agent checks that quota before it uploads code.",
+       "Before you start you need:",
+       "- Git",
+       "- Claude Code or Codex",
+       "- Node.js 20 or later",
+       "- AWS CLI 2.38.5 or later",
+       "- an AWS CLI profile with permission to use AWS Continuum"
+      ]
+     ],
+     [
+      "Installing it",
+      [
+       "> The plugin supports Claude Code and Codex.",
+       "In Claude Code, install the plugin and reload:",
+       "`/plugin install aws-continuum`",
+       "`/reload-plugins`",
+       "In Codex, add the marketplace and then the plugin from your terminal:",
+       "`codex plugin marketplace add aws/agent-toolkit-for-aws`",
+       "`codex plugin add aws-continuum@agent-toolkit-for-aws`"
+      ]
+     ],
+     [
+      "Setting up a repository",
+      [
+       "> Waits for your approval, and then creates only the resources that you approved.",
+       "Run /aws-continuum:setup, or ask in your own words to set up Continuum for this repo. The agent then works through these steps:",
+       "- Shows the account, Region and IAM identity and asks you to confirm them",
+       "- Reuses an integration and environment that already cover the repository",
+       "- Learns how the application runs, such as ports and sign-in methods",
+       "- Proposes the resources to create, with exact commands and how to roll each back",
+       "- Creates only what you approve",
+       "The plugin does not estimate cost, so check the resources and scan frequency before you approve. The first scan starts automatically and typically takes 20 to 60 minutes."
+      ]
+     ],
+     [
+      "Results and fixes",
+      [
+       "> The plugin instructs your coding agent to follow certain rules. No separate service enforces these rules, so review each command and change before you approve it.",
+       "/aws-continuum:status summarises attack paths, assets at risk and proposed fixes, and writes a report to .continuum/reports/security-report.md, which Git ignores. /aws-continuum:fix groups related issues, discusses each fix, makes each group on its own local branch and runs your tests.",
+       "Take a repository where the scan confirms an injection flaw in two handlers that share one query builder (an illustration). The agent would treat them as one group, explain the change before editing, and test each issue and then all fixes combined on one more branch. By default it writes a pull request description to .continuum/pr-drafts/ and stops there.",
+       "Checking status changes nothing in AWS. If you have edited the code that an issue points to, the agent marks the issue as needing review instead of calling it fixed. These local fixes are separate from the patches that Continuum generates itself.",
+       "- Show every AWS change and wait for approval.",
+       "- Never merge or turn on automatic merging.",
+       "- Create pull requests only when asked, and only as drafts.",
+       "- Do not start scans or create background watchers.",
+       "Tests run on your computer with your network access and credentials and are not isolated, so read the test commands first."
+      ]
+     ]
+    ],
+    "recap": [
+     "The plugin supports Claude Code and Codex",
+     "Setup creates only approved resources",
+     "Its rules are instructions, not enforcement"
+    ],
+    "links": {
+     "What the plugin is": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "Installing it": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "Setting up a repository": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html",
+     "Results and fixes": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/continuum/latest/userguide/cv-coding-agent-plugin.html"
+    ]
+   }
+  },
+  {
+   "id": "bo-continuum-context",
+   "title": "Continuum collectors and Amazon EKS",
+   "goal": "Give Continuum read-only context from your account and clusters.",
+   "claims": [
+    {
+     "id": "cek1",
+     "text": "A collector is created in the account and Region where the code runs.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-adding-context.html",
+     "evidence": "create an AWS Continuum Collector in the account and AWS Region"
+    },
+    {
+     "id": "cek2",
+     "text": "Reachability is a prioritisation signal, not a formal proof.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-adding-context.html",
+     "evidence": "treat reachability as a prioritization signal"
+    },
+    {
+     "id": "cek3",
+     "text": "EKS collection needs no public endpoint, peering or agent.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html",
+     "evidence": "no VPC peering, and no agent to"
+    },
+    {
+     "id": "cek4",
+     "text": "The reader role grants no AWS permissions of its own.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html",
+     "evidence": "grants no AWS permissions of its own"
+    },
+    {
+     "id": "cek5",
+     "text": "The collector does not read Secrets and writes nothing.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html",
+     "evidence": "does not read Secrets and performs no write operations"
+    },
+    {
+     "id": "cek6",
+     "text": "The access entry maps the role to the group continuum:readers.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html",
+     "evidence": "continuum:readers"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bo-continuum-context-q1",
+     "question": "What must be installed in an EKS cluster for Continuum to collect from it?",
+     "options": [
+      "No agent; an access entry and read-only RBAC are enough",
+      "A DaemonSet that streams cluster state",
+      "A sidecar in each application pod"
+     ],
+     "answer": 0,
+     "hint": "Think about how the service reaches the cluster.",
+     "claims": [
+      "cek3"
+     ],
+     "explanation": "Continuum reads through the EKS cluster communication service with no agent."
+    },
+    {
+     "id": "bo-continuum-context-q2",
+     "question": "Which can the collector never do?",
+     "options": [
+      "List deployments",
+      "Read named routing ConfigMaps",
+      "Read Kubernetes Secrets"
+     ],
+     "answer": 2,
+     "hint": "One object type is excluded on purpose.",
+     "claims": [
+      "cek5"
+     ],
+     "explanation": "Secrets are never read and nothing is written."
+    },
+    {
+     "id": "bo-continuum-context-q3",
+     "question": "Continuum reports that a vulnerable service is reachable from the network. How should you treat this?",
+     "options": [
+      "As a mathematical proof of a network path",
+      "As a signal for prioritising the work",
+      "As confirmation from a live network probe"
+     ],
+     "answer": 1,
+     "hint": "It reasons over configuration.",
+     "claims": [
+      "cek2"
+     ],
+     "explanation": "Reachability comes from reasoning over configuration and is not a formal proof."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Why context matters",
+      [
+       "> AWS Continuum uses context about your code, infrastructure, and application business to calibrate the severity of the vulnerabilities that it detects.",
+       "The same flaw matters far more in a service open to the internet than in an unused tool. A collector is the part that gathers that context. It reads AWS Config resources, AWS Lambda function data, Amazon EKS objects and Amazon ECR container images.",
+       "The collected context answers practical questions: is the flaw reachable over the network, is it deployed, where does the code run, what could an attacker reach from there, and could credentials be escalated?",
+       "Reachability is worked out by reasoning over configuration such as security groups and routing. It is a signal for ranking, not a formal proof that a path exists or does not."
+      ]
+     ],
+     [
+      "Creating a collector",
+      [
+       "> To collect AWS context, you create an AWS Continuum Collector in the account and AWS Region where your code runs.",
+       "- In the console, choose Collectors, select the AWS collector and choose Enable; wait for Active",
+       "- In the environment account, create an IAM role that Continuum can assume to reach the collector data",
+       "- For a different account, add a resource policy on the collector that grants the environment account",
+       "- Associate the collector with the environment and pass the role ARN, even within one account",
+       "The role trusts the service principal continuum.amazonaws.com and is allowed continuum:GetCollectorDataAccessAuthorization on the collector. Repeat for each account whose context you want.",
+       "As an illustration, a security team might keep the application in one account and the Continuum environment in another. The application account creates the collector and grants access on it; the security account creates the role and makes the association."
+      ]
+     ],
+     [
+      "How EKS access works",
+      [
+       "> There is no public endpoint, no VPC peering, and no agent to install.",
+       "Continuum reads Kubernetes state through the Amazon EKS cluster communication service. You control it with three things, and deleting the role or the access entry revokes it:",
+       "- Reader IAM role: Trust-only; grants no AWS permissions of its own",
+       "- Access entry: Maps the role to a Kubernetes group",
+       "- Read-only RBAC: Lets that group read; never writes and never reads Secrets",
+       "RBAC is the Kubernetes system of roles and bindings. Here it covers objects that show what runs and what can reach it, such as namespaces, nodes, pods, services, workloads, ingresses, network policies and admission webhooks."
+      ]
+     ],
+     [
+      "Setting up a cluster",
+      [
+       "> This task requires Amazon EKS administrator permissions and kubectl cluster-admin access.",
+       "First, in the console choose Set up Kubernetes collection, turn it on and create the default role, named ContinuumKubernetesReader-collector-id. The cluster must use the API or API_AND_CONFIG_MAP authentication mode. Then map the role to the group continuum:readers:",
+       "`aws eks create-access-entry --region region --cluster-name cluster --principal-arn arn:aws:iam::account-id:role/ContinuumKubernetesReader-collector-id --kubernetes-groups continuum:readers --type STANDARD`",
+       "Finally apply the RBAC manifests with kubectl: a ClusterRole named continuum-reader bound to that group, plus Roles that allow get on a few named ConfigMaps that control traffic routing. Onboarding takes about 10 minutes for each cluster.",
+       "The Envoy Gateway settings file is kept in full, so do not put credentials in it as literal values."
+      ]
+     ]
+    ],
+    "recap": [
+     "A collector gathers configuration context for ranking",
+     "EKS access uses a trust-only role, an access entry and read-only RBAC",
+     "Secrets are never read"
+    ],
+    "links": {
+     "Why context matters": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-adding-context.html",
+     "Creating a collector": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-adding-context.html",
+     "How EKS access works": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html",
+     "Setting up a cluster": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/continuum/latest/userguide/cv-adding-context.html",
+     "https://docs.aws.amazon.com/continuum/latest/userguide/cv-onboard-eks-cluster.html"
+    ]
+   }
+  },
+  {
    "id": "bo-continuum-focus",
    "title": "Continuum: focus mode and issue budget",
    "goal": "Use focus mode and an issue budget to control how much work Continuum does.",
@@ -7308,6 +7697,300 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/continuum/latest/userguide/cv-focus-mode-issue-budget.html"
+    ]
+   }
+  },
+  {
+   "id": "bo-continuum-findings",
+   "title": "Continuum: submitting your own findings",
+   "goal": "Send findings from other tools to Continuum and follow what happens to them.",
+   "claims": [
+    {
+     "id": "cfd1",
+     "text": "Continuum can validate and remediate findings from other sources.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "evidence": "can validate and remediate"
+    },
+    {
+     "id": "cfd2",
+     "text": "A custom finding is an OCSF 1.9.0 document.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "evidence": "Cybersecurity Schema Framework (OCSF) 1.9.0 document"
+    },
+    {
+     "id": "cfd3",
+     "text": "The document must be at most 256 KiB.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "evidence": "262,144 UTF-8 bytes"
+    },
+    {
+     "id": "cfd4",
+     "text": "The client token makes the request idempotent.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "evidence": "The client token makes the request idempotent"
+    },
+    {
+     "id": "cfd5",
+     "text": "The issue budget does not apply to custom findings.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "evidence": "The issue budget"
+    },
+    {
+     "id": "cfd6",
+     "text": "An unmatched repository leads to SOURCE_REPO_NOT_FOUND.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "evidence": "SOURCE_REPO_NOT_FOUND"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bo-continuum-findings-q1",
+     "question": "A script retries a submission with the same client token and the same document. What happens?",
+     "options": [
+      "A second finding is created",
+      "No second finding is created",
+      "The first finding is deleted"
+     ],
+     "answer": 1,
+     "hint": "Think about idempotency.",
+     "claims": [
+      "cfd4"
+     ],
+     "explanation": "The same token does not create another finding."
+    },
+    {
+     "id": "bo-continuum-findings-q2",
+     "question": "Which limit on new issues does not apply to findings you submit?",
+     "options": [
+      "Focus mode",
+      "The 256 KiB size limit",
+      "The issue budget"
+     ],
+     "answer": 2,
+     "hint": "One of the two environment settings is skipped.",
+     "claims": [
+      "cfd5"
+     ],
+     "explanation": "Focus mode applies, but the issue budget does not."
+    },
+    {
+     "id": "bo-continuum-findings-q3",
+     "question": "A finding names a repository that no successful build ever contains. What is the outcome?",
+     "options": [
+      "It is discarded with SOURCE_REPO_NOT_FOUND",
+      "It becomes an issue with Low severity",
+      "It is converted to a penetration test"
+     ],
+     "answer": 0,
+     "hint": "Continuum has to match the file to a build.",
+     "claims": [
+      "cfd6"
+     ],
+     "explanation": "After the next build also lacks the repository, the finding is discarded with that reason."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Custom findings",
+      [
+       "> In addition to the findings from its own scans, AWS Continuum can validate and remediate security findings that you bring from other sources.",
+       "Most teams already run static analysis tools, other scanners and code reviews, and hold a backlog of results. You can hand those to Continuum, which checks each against your source and context. A confirmed one gets an issue and a remediation, like a finding from its own scan.",
+       "You need an environment with a code source, a successful build that contains the repository, and permission to submit. Each request carries one finding, in the console form or through the CreateCodeFinding API."
+      ]
+     ],
+     [
+      "The document format",
+      [
+       "> A custom finding is an Open Cybersecurity Schema Framework (OCSF) 1.9.0 document.",
+       "OCSF is a shared vocabulary for security events, so that different tools can describe a problem in the same fields. Two classes are accepted: Vulnerability Finding (class_uid 2002) and Application Security Posture Finding (2007). A CWE names a kind of weakness, such as CWE-89 for SQL injection; a CVE names one published vulnerability.",
+       "`\"vulnerabilities\": [{\"cwe\": {\"uid\": \"CWE-89\"}, \"affected_code\": [{\"file\": {\"name\": \"db.ts\", \"path\": \"payments/src/db.ts\", \"type_id\": 1}, \"start_line\": 42, \"end_line\": 44}]}]`",
+       "- Both need activity_id, category_uid, class_uid, finding_info, metadata, severity_id, time and type_uid; class 2002 also needs vulnerabilities",
+       "- Each vulnerability has exactly one of cwe, cve or advisory",
+       "- The first affected_code file needs a name and type_id (1 for a regular file)",
+       "- The compact document must be 256 KiB or smaller",
+       "Paths use forward slashes. With several repositories in a build, start the path with the repository name, such as payments/src/db.ts."
+      ]
+     ],
+     [
+      "Submitting with the CLI",
+      [
+       "> The client token makes the request idempotent.",
+       "`aws continuum create-code-finding --environment-id environment-id --ocsf-document file://finding.json --client-token client-token`",
+       "Idempotent means that repeating the request has no extra effect: the same token creates no second finding, and the same token with a different document returns ConflictException. To send a finding again, use a new token. Submit a small set first and review the results."
+      ]
+     ],
+     [
+      "What happens next",
+      [
+       "> Confirmed, Not actionable, and Not pursued are final.",
+       "- SUBMITTED: accepted, not yet processed; waits for a build that holds the repository",
+       "- VALIDATING: being processed",
+       "- CONFIRMED: linked to an issue, which tracks remediation",
+       "- DISCARDED: shown as Not actionable; call GetCodeFinding for discardReason",
+       "- NOT_PURSUED: below focus mode in a Focused environment",
+       "Focus mode applies to your findings but the issue budget does not. Continuum sets the issue severity itself, so it can differ from the severity you reported.",
+       "If two custom findings describe the same vulnerability, the second joins the open issue and appears under its contributing findings, so you do not get duplicate work.",
+       "For many findings, call the API once for each. A script that reads one document per line and uses finding_info.uid as the client token can safely be run again after a failure. Continuum does not use that field itself to detect repeats."
+      ]
+     ]
+    ],
+    "recap": [
+     "Send OCSF 1.9.0 documents, one per request",
+     "Use a client token for safe retries",
+     "Confirmed findings become issues"
+    ],
+    "links": {
+     "Custom findings": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "The document format": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "Submitting with the CLI": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html",
+     "What happens next": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/continuum/latest/userguide/cv-submitting-findings.html"
+    ]
+   }
+  },
+  {
+   "id": "bo-continuum-review",
+   "title": "Continuum: reviewing issues and patches",
+   "goal": "Read an issue, check its proof and follow its patch to closure.",
+   "claims": [
+    {
+     "id": "crv1",
+     "text": "Issues are reviewed on the Issues tab of an environment.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-issues.html",
+     "evidence": "You can review issues for an environment on the"
+    },
+    {
+     "id": "crv2",
+     "text": "A unit test or executable proof might not be available.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-issues.html",
+     "evidence": "A unit test or executable proof might not be available"
+    },
+    {
+     "id": "crv3",
+     "text": "Amazon S3 patches go under continuum-patches/.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html",
+     "evidence": "continuum-patches/"
+    },
+    {
+     "id": "crv4",
+     "text": "A request closed without merging does not show the flaw was fixed.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html",
+     "evidence": "This state alone"
+    },
+    {
+     "id": "crv5",
+     "text": "All requests of the latest run must merge into their target branches before closure.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html",
+     "evidence": "all those requests merged into their original target branches"
+    },
+    {
+     "id": "crv6",
+     "text": "A patch can be downloaded even if delivery fails.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html",
+     "evidence": "even if delivery to your code source"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bo-continuum-review-q1",
+     "question": "An issue shows COMPLETED and its pull request is still open. What is true?",
+     "options": [
+      "Continuum finished processing but the fix is not merged",
+      "The vulnerability has been removed from the branch",
+      "The issue is closed to new findings"
+     ],
+     "answer": 0,
+     "hint": "Processing status describes Continuum, not your repository.",
+     "claims": [
+      "crv5"
+     ],
+     "explanation": "Closure needs confirmed merges; COMPLETED describes processing."
+    },
+    {
+     "id": "bo-continuum-review-q2",
+     "question": "A fix spans two repositories and one pull request is merged. Does the issue close?",
+     "options": [
+      "Yes, on the first merge",
+      "No, every request must be merged",
+      "Only if the other is closed unmerged"
+     ],
+     "answer": 1,
+     "hint": "Think of all the requests from the latest run.",
+     "claims": [
+      "crv5"
+     ],
+     "explanation": "All requests from the latest remediation run must merge."
+    },
+    {
+     "id": "bo-continuum-review-q3",
+     "question": "Delivery to GitHub failed. What can you still do?",
+     "options": [
+      "Nothing until the next scan",
+      "Re-create the environment to get the patch",
+      "Download the patch from the console"
+     ],
+     "answer": 2,
+     "hint": "The patch exists even if delivery did not happen.",
+     "claims": [
+      "crv6"
+     ],
+     "explanation": "An available patch can be downloaded even when delivery fails."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Reading an issue",
+      [
+       "> You can review issues for an environment on the Issues tab in the AWS Continuum console.",
+       "An issue is a confirmed problem that needs work. Open the environment, choose Issues, search or filter by Critical, High, Medium or Low, and open a title. Depending on progress you see:",
+       "- severity and processing status",
+       "- synopsis and risk assessment",
+       "- validation evidence under Proof",
+       "- remediation summary and patch details",
+       "- contributing findings",
+       "Check what the proof actually is. It might be source analysis, and a unit test or executable proof is not always available.",
+       "The synopsis tells you what is wrong, the risk assessment explains the severity rating and the contributing findings show which reports led to the issue. The list shows only what the console has loaded, so choose Load more before concluding that an issue is absent. If it is empty after you clear the filters, a scan may still be processing."
+      ]
+     ],
+     [
+      "Patches and delivery",
+      [
+       "> Review generated patches to understand the proposed code changes before you apply them.",
+       "Choose View patch to read it, or download it as a .patch file. If automatic delivery is on, Continuum delivers it by source type:",
+       "- GitHub: a pull request",
+       "- GitLab: a merge request",
+       "- Amazon S3: patch files under continuum-patches/ in your bucket",
+       "The Patch delivery status shows failures. You can still download a patch from the console when delivery fails."
+      ]
+     ],
+     [
+      "When an issue closes",
+      [
+       "> AWS Continuum closes the issue to new findings only after it confirms that all those requests merged into their original target branches.",
+       "Delivery success means only that a request was created. Its later state is OPEN, MERGED or CLOSED, and CLOSED does not show that the flaw was fixed. States refresh when a scan is queued, so queue one after merging.",
+       "For example, a fix that spans two repositories closes the issue only when both requests are merged. COMPLETED as a processing status means that Continuum finished its work, not that you merged the fix. Patches delivered to Amazon S3 do not support merge-based closure.",
+       "Closure also waits when a request was closed unmerged, was merged into a different branch from its original target, or when a current patch has no request at all. A merged request from an earlier remediation run does not close the issue for a newer one.",
+       "If you revert a merged fix, the old issue stays closed; a later finding can open a new one."
+      ]
+     ]
+    ],
+    "recap": [
+     "Read the proof before trusting a fix",
+     "Patches arrive as pull requests, merge requests or S3 files",
+     "Closure needs every request of the latest run merged"
+    ],
+    "links": {
+     "Reading an issue": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-issues.html",
+     "Patches and delivery": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html",
+     "When an issue closes": "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-issues.html",
+     "https://docs.aws.amazon.com/continuum/latest/userguide/cv-viewing-patches.html"
     ]
    }
   },
@@ -7824,6 +8507,165 @@
      "https://docs.aws.amazon.com/continuum/latest/userguide/sc-concepts.html",
      "https://docs.aws.amazon.com/continuum/latest/userguide/sc-policies.html",
      "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/"
+    ]
+   }
+  },
+  {
+   "id": "bo-continuum-cli",
+   "title": "Continuum supply chain CLI (preview)",
+   "goal": "Check packages at install time on a workstation or in a pipeline.",
+   "claims": [
+    {
+     "id": "cli1",
+     "text": "cscf requests a decision for each package as it is downloaded.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "evidence": "the CLI requests a package"
+    },
+    {
+     "id": "cli2",
+     "text": "By default the CLI fails open.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "evidence": "By default, the CLI fails open"
+    },
+    {
+     "id": "cli3",
+     "text": "Exit code 3 means an install succeeded with at least one package undecided.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "evidence": "get a decision for at least one package"
+    },
+    {
+     "id": "cli4",
+     "text": "Authentication failures always block.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "evidence": "Authentication failures always block"
+    },
+    {
+     "id": "cli5",
+     "text": "Packages in a local cache are not checked.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "evidence": "Packages already in a local cache"
+    },
+    {
+     "id": "cli6",
+     "text": "An audit-mode rule reports without blocking.",
+     "source": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-getting-started.html",
+     "evidence": "would be denied by policy"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bo-continuum-cli-q1",
+     "question": "A pipeline must fail when a package gets no decision. What do you set?",
+     "options": [
+      "CSCF_FAIL_CLOSED=1",
+      "Every rule to AUDIT mode",
+      "HTTPS_PROXY to an empty value"
+     ],
+     "answer": 0,
+     "hint": "The default lets it through.",
+     "claims": [
+      "cli2"
+     ],
+     "explanation": "The CLI fails open unless it is told to fail closed."
+    },
+    {
+     "id": "bo-continuum-cli-q2",
+     "question": "An install ends with exit code 3. What happened?",
+     "options": [
+      "A package was blocked",
+      "The package manager crashed",
+      "It installed but a package got no decision"
+     ],
+     "answer": 2,
+     "hint": "This is neither a block nor a clean pass.",
+     "claims": [
+      "cli3"
+     ],
+     "explanation": "Exit code 3 means success with at least one undecided package."
+    },
+    {
+     "id": "bo-continuum-cli-q3",
+     "question": "Why does the tutorial clear the npm cache between runs?",
+     "options": [
+      "To reset the policy",
+      "Cached packages are not downloaded, so they are not checked",
+      "To refresh AWS credentials"
+     ],
+     "answer": 1,
+     "hint": "The check happens at download.",
+     "claims": [
+      "cli5"
+     ],
+     "explanation": "Only downloaded packages pass through the CLI."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What cscf does",
+      [
+       "> You put the cscf command before a package manager command, and the CLI requests a package decision for each package as the package manager downloads it.",
+       "AWS Continuum for software supply chain is in preview release and is subject to change.",
+       "A bad package does its damage when it is installed, so the check sits there. The CLI runs your package manager with the arguments unchanged and stops any package that is denied. At the end it lists blocked packages, unverified ones and those an audit rule would block.",
+       "A package is denied if it matches the service’s list of known malicious packages or an enforced rule of yours. Dependencies are checked too, because each one is a download. The CLI uses the same credentials as the AWS CLI.",
+       "Install it from npm or PyPI:",
+       "`npm install --global @aws-continuum/continuum-supply-chain-firewall`",
+       "`pip install aws-continuum-supply-chain-firewall`",
+       "It supports Cargo, Go modules, Maven, npm, NuGet (Linux only), pip and RubyGems, on x86_64 and arm64."
+      ]
+     ],
+     [
+      "Trying a rule",
+      [
+       "> When you're confident that a rule denies only what you expect, switch it to enforce mode.",
+       "A rule has two modes, so you can watch its effect before it breaks anyone’s build. Take one package, lodash 4.17.21, and install it three times: with no rule, with a rule in audit mode and with the rule enforced.",
+       "`cscf npm install lodash@4.17.21`",
+       "- No rule: allowed, exit code 0",
+       "- AUDIT: installed, and reported as would be blocked, exit code 0",
+       "- ENFORCE: blocked, exit code 1",
+       "Remove the package and run npm cache clean --force between runs, because only downloaded packages are checked. You need the continuum:CreatePackageDecision permission."
+      ]
+     ],
+     [
+      "In a pipeline",
+      [
+       "> By default, the CLI fails open.",
+       "Failing open means that a package which gets no decision is installed anyway. A build usually wants the opposite:",
+       "`CSCF_FAIL_CLOSED=1 cscf npm ci`",
+       "- 0: installed and every package checked",
+       "- 1: a package was blocked, or inspection could not start or failed",
+       "- 3: installed, but at least one package got no decision",
+       "- 130, 143: stopped by Ctrl-C or SIGTERM",
+       "- Other: the package manager failed",
+       "Missing, expired or rejected AWS credentials always block, even with fail-open."
+      ]
+     ],
+     [
+      "What it does not check",
+      [
+       "> It is not a sandbox. It doesn't contain or isolate the package manager or the packages that it installs.",
+       "- Installs not run through cscf",
+       "- Packages already in a local cache, and vendored or local path dependencies",
+       "- npm, pip and Cargo dependencies taken from a Git repository",
+       "- Some private registry layouts, which install unchecked with exit code 3",
+       "A proxy set in the package manager’s own configuration stops the run; use HTTPS_PROXY and NO_PROXY."
+      ]
+     ]
+    ],
+    "recap": [
+     "Prefix the install command with cscf",
+     "It fails open by default; set CSCF_FAIL_CLOSED=1 in CI",
+     "Cached and Git dependencies are not checked"
+    ],
+    "links": {
+     "What cscf does": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "Trying a rule": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-getting-started.html",
+     "In a pipeline": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "What it does not check": "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli.html",
+     "https://docs.aws.amazon.com/continuum/latest/userguide/sc-getting-started.html"
     ]
    }
   },

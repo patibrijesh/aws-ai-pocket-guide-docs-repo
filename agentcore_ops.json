@@ -1,6 +1,6 @@
 {
  "unit": "AgentCore: limits, cost and security",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "ao-security",
@@ -4225,49 +4225,94 @@
    "lesson": {
     "sections": [
      [
-      "AWS Agent Registry quotas",
+      "What the registry is, and its quotas",
       [
-       "AWS Agent Registry is a catalogue of records describing resources such as MCP servers, agents and skills. Its quotas and encryption choices are worth planning before you create a registry.",
-       "The default is 10 registries per account per Region, which is adjustable. A hybrid or semantic search returns at most 20 results, while a keyword search can return up to 1,000 across pages. A skill package can be up to 5 MiB compressed and 50 MiB uncompressed."
+       "> Your AWS account has default quotas, formerly referred to as limits, for each AWS service. Unless otherwise noted, each quota is Region-specific.",
+       "AWS Agent Registry is a catalogue of records describing resources such as MCP servers (tool servers that speak the Model Context Protocol), agents and skills. It exists so that teams can find what has already been built. Its quotas and encryption choices are worth planning before you create a registry.",
+       "- Registries: 10 per account per Region by default; adjustable.",
+       "- Hybrid or semantic search: At most 20 results.",
+       "- Keyword search: Up to 1,000 across pages.",
+       "- Skill package: Up to 5 MiB compressed and 50 MiB uncompressed.",
+       "Keyword search matches the words you type, semantic search matches their meaning, and hybrid combines the two. If a semantic search over a large catalogue seems to miss records, the cap of 20 is the first thing to check. A skill package is the ZIP file of a skill record."
       ]
      ],
      [
       "Encryption at rest",
       [
-       "Registry data is encrypted with an AWS owned key by default. A customer managed key can encrypt record descriptors, skill packages, custom metadata and the search index, but you can specify it only when you create the registry. Changing keys means creating a new registry and migrating the records. AWS KMS charges apply.",
-       "Registry names and descriptions, and record names and descriptions, stay under the AWS owned key, so keep sensitive details out of them. The key must be symmetric and in the registry's Region. Multi-Region and asymmetric keys are not supported."
+       "> You can only specify a customer managed key at registry creation. You cannot add, change, or remove encryption configuration after the registry is created.",
+       "Encryption at rest protects stored data. By default the registry uses an AWS owned key, at no extra charge, which you cannot view or audit. A customer managed key is one you create in AWS KMS, so you control its policy, rotation and audit trail. It can encrypt:",
+       "- Record descriptors",
+       "- Skill packages",
+       "- Custom metadata",
+       "- Search index",
+       "A descriptor is the detailed configuration that says what a resource is and how to use it, such as an MCP server's tool definitions.",
+       "Decide before you create the registry.",
+       "- Changing keys means creating a new registry and migrating the records.",
+       "- The key must be symmetric and in the registry's Region.",
+       "- Multi-Region and asymmetric keys are not supported.",
+       "Registry names and descriptions, and record names and descriptions, stay under the AWS owned key, so keep sensitive details out of them. AWS KMS charges apply to a customer managed key."
       ]
      ],
      [
-      "Validating what records reference",
+      "Validate what records point to",
       [
-       "Publishers supply package identifiers, repository URLs and endpoint URLs. The registry checks them only against the record's schema and does not verify the packages, repositories or endpoints themselves. Validating them before an agent installs or connects to anything is your responsibility.",
-       "Likewise, accepting a skill package checks the archive structure and SKILL.md format, not what its scripts do. Review the files, verify the sha256 value and run scripts with least privilege."
+       "> Publishers provide record metadata, including package identifiers, repository URLs, and remote endpoint URLs. AWS Agent Registry checks this metadata only against the schema for the record’s descriptor.",
+       "A schema check confirms that the fields have the right shape. It says nothing about whether a URL is safe. The registry does not verify the packages, repositories or endpoints a record references, so validating them before an agent installs or connects to anything is your responsibility.",
+       "- Install packages only from an allowlist or a repository you control, such as AWS CodeArtifact, with pinned versions.",
+       "- Download source code only from hosts and owners you allow.",
+       "- Connect only to MCP endpoints whose URL scheme and domain you allow.",
+       "Skill packages need the same care. Acceptance checks the archive structure and the SKILL.md format, not what the scripts do:",
+       "- Verify the sha256 checksum",
+       "- Review scripts and files",
+       "- Run with least privilege"
       ]
      ],
      [
-      "Cross-Region inference and custom metadata",
+      "Cross-Region inference",
       [
-       "The registry generates embeddings for hybrid and semantic search using geographic cross-Region inference, so processing can happen in another Region of the same geography while stored data stays where it was. Requests from EU Regions are not processed in Europe (London), although requests from London might be processed in EU Regions.",
-       "You can add your own record fields with a custom metadata schema. Fields are Text, Enum, URL or Boolean and cannot be nested. Once added, a field cannot be renamed or removed, apart from moving a record type field into the common attributes."
+       "> Your data remains stored only in the AWS Region where it originally resides. Your input prompts and output results can move to another AWS Region within the same geography for processing.",
+       "To support semantic matching, the registry turns records into embeddings: lists of numbers that capture meaning. It generates them with geographic cross-Region inference, which borrows capacity from other Regions in the same geography, such as the US or the EU. There is no extra cost, and CloudWatch and CloudTrail logs do not show which Region did the work.",
+       "Requests from EU Regions are not processed in Europe (London), although requests from London might be processed in EU Regions."
+      ]
+     ],
+     [
+      "Custom metadata",
+      [
+       "> Use custom metadata to add your own fields to records in a registry, such as an owning team, a review status, or a data classification.",
+       "You define the fields once on the registry and fill them in on each record. Common attributes apply to every record, and record type fields apply to one type only. For example, every record can require an owner, while agent records also require a model family. Each field has one of four types and cannot be nested:",
+       "- Text",
+       "- Enum",
+       "- URL",
+       "- Boolean",
+       "Enum means a fixed list of allowed values, such as public, internal and confidential. Choose fields carefully: once added, a field cannot be renamed or removed, apart from moving a record type field into the common attributes."
       ]
      ],
      [
       "What your key does not cover",
       [
-       "These stay under the AWS owned key even with a customer managed key: registry name and description; record name, description, protocol and external version; registry and record identifiers (IDs, ARNs); quarantine status and quarantine reason; the SHA-256 checksum of a skill package; and the record visibility configuration document. Do not put sensitive information in the conditions of that document."
+       "> Because your customer managed key doesn’t protect the record visibility configuration document, don’t put sensitive information in its conditions.",
+       "A record visibility configuration decides which approved records each caller can discover. It is one of several items that stay under the AWS owned key even when you supply your own:",
+       "- Registry name and description",
+       "- Record name, description, protocol and external version",
+       "- Registry and record identifiers (IDs, ARNs)",
+       "- Quarantine status and quarantine reason",
+       "- The SHA-256 checksum of a skill package",
+       "- The record visibility configuration document"
       ]
      ]
     ],
     "recap": [
      "Set a customer key when you create the registry, or not at all",
      "The registry does not verify what records point to",
-     "Search embeddings can be processed in another Region"
+     "Hybrid and semantic search return at most 20 results",
+     "Search embeddings can be processed in another Region of the same geography"
     ],
     "links": {
-     "AWS Agent Registry quotas": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
+     "What the registry is, and its quotas": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html",
      "Encryption at rest": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-encryption.html",
-     "Validating what records reference": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-protection.html",
+     "Validate what records point to": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-protection.html",
+     "Cross-Region inference": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cross-region-inference.html",
+     "Custom metadata": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-custom-metadata-schema.html",
      "What your key does not cover": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-data-encryption.html"
     },
     "sources": [

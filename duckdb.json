@@ -1,6 +1,6 @@
 {
  "unit": "duckdb",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "d-duck-overview",
@@ -256,39 +256,72 @@
      [
       "What it does",
       [
-       "The Athena extension for DuckDB lets a local DuckDB session work with an Athena workgroup. You attach the workgroup with ATTACH, then query Data Catalog tables alongside local files. The extension is open source under the Apache License 2.0.",
-       "This gives one place to prototype: work on a laptop, notebook or IDE with local data, and send the larger part of a query to serverless Athena compute when it needs more than your machine offers."
+       "> Use the Athena extension for DuckDB to connect to Athena with DuckDB's ATTACH operation and work with your data in a local DuckDB session.",
+       "**DuckDB** is an analytical database that runs inside your own process, on a laptop, in a notebook or in an IDE. **Amazon Athena** is a serverless query service over data in your AWS data lake: there are no servers for you to run. An **extension** is an add-on that gives DuckDB a new ability.",
+       "This gives you one place to prototype. You work with local data on your machine and hand the heavy part of a query to Athena compute when your machine is not enough. You connect to an Athena **workgroup**, the container for query settings, then query Data Catalog and S3 Tables tables alongside local files, or create local tables from the results.",
+       "The extension is open source under the Apache License, Version 2.0."
+      ]
+     ],
+     [
+      "Connecting",
+      [
+       "> The extension refuses a workgroup that is not configured for the DuckDB engine when you run ATTACH.",
+       "So the first thing to prepare is a workgroup that uses the DuckDB engine. Then start DuckDB locally and register the AWS extension repository (once only), and install and load the extension:",
+       "`CREATE EXTENSION REPOSITORY aws.amazon.com;`",
+       "`INSTALL athena FROM aws.amazon.com;`",
+       "`LOAD athena FROM aws.amazon.com;`",
+       "Next create a **secret**, which is where DuckDB holds the AWS credentials used to sign requests. This one takes them from the default credential chain and refreshes them:",
+       "`CREATE SECRET athena_creds (TYPE aws, PROVIDER credential_chain, REGION 'us-west-2', REFRESH 'auto');`",
+       "Finally attach the workgroup under an alias you choose, here ath, and read a table. Replace the Region, workgroup, database and table with your own:",
+       "`ATTACH 'arn:aws:athena' AS ath (TYPE athena, Region 'us-west-2', WorkGroup 'my-duckdb-workgroup', Secret 'athena_creds');`",
+       "`SELECT * FROM ath.my_database.my_table LIMIT 10;`"
       ]
      ],
      [
       "Where the work runs",
       [
-       "Inside the session, remote tables are named as alias.database.table, and nested schema paths are not supported. You can also select the attached catalog or database with USE and then use shorter names. Listing a catalog can request metadata for several databases, so filter a listing to the database you need.",
-       "A query that uses only tables from one attached catalogue can run on Athena as one statement. In a join with local data or another catalogue, the join runs in DuckDB and each Athena table is read separately. Results return to your session in Apache Arrow format. Joins with local files and other local operations can stay in DuckDB, using the memory and processors of your machine.",
-       "- Register the AWS extension repository, then install and load the athena extension.",
-       "- Create a secret that supplies your AWS credentials.",
-       "- Attach a workgroup that is configured for the DuckDB engine. Any other workgroup is refused."
+       "> A query using only tables from one attached catalog can run on Athena as one statement, including joins across its databases.",
+       "Remote tables are named **alias.database.table**; nested schema paths are not supported. You can also select the attached catalogue or database with USE and then use shorter names. Listing a whole catalogue can request metadata for every database, so filter the listing to the database you need.",
+       "- **Only tables from one attached catalogue**: The query can run on Athena as one statement.",
+       "- **Join with local data or another catalogue**: The join runs in DuckDB, and each Athena table is read separately with the columns it needs.",
+       "Sending a whole statement to the remote engine is called **pushdown**. Results come back in Apache Arrow format, a column-based memory layout, and local work uses the memory and processors of your machine. To be certain a statement runs only on Athena, pass it to athena_query, which sends the SQL exactly as written. EXPLAIN shows the plan before you run it."
       ]
      ],
      [
       "Cost and data movement",
       [
-       "Statements that run on Athena are charged at Athena query pricing. Watch how much data comes back: reading a table without a filter that Athena can apply may return the whole table to your machine. Before a local join, filter the remote reads. To aggregate on Athena first, send that SQL with athena_query."
+       "> A per-table read without a remote filter can return the whole table.",
+       "Picture a small CSV of customer IDs on your laptop joined to a very large remote sales table. The join happens locally, so unless some filter can be applied on Athena, the sales table travels to your machine first.",
+       "- Before a local join, filter the remote reads.",
+       "- To aggregate on Athena first, send that SQL with athena_query.",
+       "- Check the plan with EXPLAIN before running against a large table.",
+       "Statements that run on Athena are charged at Athena query pricing."
       ]
      ],
      [
       "Permissions",
       [
-       "Athena receives each request under the identity that signs it and applies that identity's permissions. Local file access depends on your own machine, so the two sets of controls are separate. During preview, the DuckDB engine does not support tables whose S3 location is registered with Lake Formation, even with full-table access; hybrid access mode has a narrow exception."
+       "> Athena receives requests under the signing identity.",
+       "The **signing identity** is the AWS identity whose credentials are in your secret. Athena applies that identity's permissions, so it needs access to the AWS Glue tables, Amazon S3 data and any AWS KMS keys involved.",
+       "- **Athena**: Applies the permissions of the identity that signs each request.",
+       "- **Local files**: Access depends on your own machine. The two sets of controls are separate.",
+       "**AWS Lake Formation** adds fine-grained permissions over data lake tables. During preview, the DuckDB engine does not support tables whose S3 location is registered with it, even with full-table access. The narrow exception is hybrid access mode: principals not opted in to Lake Formation can still query a table that grants permissions to IAMAllowedPrincipals."
       ]
      ]
     ],
     "recap": [
-     "ATTACH a DuckDB workgroup from a local session",
-     "Remote tables run on Athena; local joins stay local",
-     "Filter remotely, or whole tables may come back"
+     "ATTACH a DuckDB-engine workgroup from a local session",
+     "Single-catalogue queries run on Athena; joins with local data run in DuckDB",
+     "Filter remotely, or whole tables may come back",
+     "Athena applies the permissions of the signing identity"
     ],
-    "links": {},
+    "links": {
+     "What it does": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "Connecting": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
+     "Where the work runs": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-query.html",
+     "Cost and data movement": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html",
+     "Permissions": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension-differences.html",
      "https://docs.aws.amazon.com/athena/latest/ug/connect-with-duckdb-extension.html",
@@ -544,41 +577,69 @@
      [
       "What it is for",
       [
-       "A single DuckDB session is limited by the machine it runs on. The Redshift extension lets the same session hand a large query to Amazon Redshift and receive the answer as a DuckDB table, which you can join with local files or save.",
-       "Redshift reads the data where it already is: Redshift Managed Storage, Amazon S3 and S3 Tables. There is no export and reload step, and only the rows that answer the query come back to your machine. You can join warehouse tables with local files in one statement.",
-       "The query runs on Redshift, so you write Redshift SQL, not DuckDB SQL, for that part."
+       "> The Redshift extension for DuckDB runs Redshift SQL from a DuckDB session and brings the results back into that session.",
+       "**DuckDB** is an analytical database that runs on your own machine, and **Amazon Redshift** is AWS's data warehouse, which spreads a query across many processors. A single DuckDB session is limited by the memory and compute it runs on, so a large scan or join fails or crawls. The usual escape is to set up another engine, move the data into it and rewrite your work. The **extension** (a DuckDB add-on) removes that step.",
+       "- Work in your DuckDB session",
+       "- Hand the oversized query to Redshift",
+       "- Redshift runs it on distributed compute",
+       "- The answer returns as a DuckDB table",
+       "You can join that table with local data, save it or write it to a file. Redshift reads the data where it already is:",
+       "- Redshift Managed Storage",
+       "- Amazon S3",
+       "- Amazon S3 Tables",
+       "Only the rows that answer the query come back, with no export, download and reload. You can also join warehouse tables with local files in one statement.",
+       "Dialect. The query runs on Redshift with Redshift SQL syntax and semantics, so write that part in Redshift SQL, not DuckDB SQL."
       ]
      ],
      [
       "Connecting",
       [
-       "The extension works with provisioned clusters, Redshift Serverless workgroups and Serverless with express configuration. It includes the Redshift ODBC driver.",
-       "With express configuration there is no compute or networking to set up first. Attaching a Serverless workgroup by its long-form ARN can load the extension for you through the core aws extension, so a separate LOAD is not always needed.",
-       "- Register the aws.amazon.com extension repository once.",
-       "- Install and load the redshift extension.",
-       "- Attach a cluster or workgroup, then call redshift_query with your statement."
+       "> Registering the repository is one-time setup for each user on a machine.",
+       "The extension works with provisioned clusters, Redshift Serverless workgroups and Redshift Serverless with express configuration, where there is no compute or networking to set up first. It includes the Amazon Redshift ODBC driver (the software that carries the database connection), so you install no driver or data source name yourself.",
+       "A **repository** is where DuckDB downloads extensions from. Register the AWS one, then install the extension:",
+       "`CREATE EXTENSION REPOSITORY aws.amazon.com;`",
+       "`INSTALL redshift FROM aws.amazon.com;`",
+       "In each session, load it, attach a workgroup or cluster under a short name (rs here) and send a statement with redshift_query:",
+       "`LOAD redshift FROM aws.amazon.com;`",
+       "`ATTACH '' AS rs (TYPE redshift, WORKGROUP 'my-workgroup', ACCOUNT_ID '111122223333', REGION 'us-east-1', CREDENTIAL_PROVIDER aws_default_chain);`",
+       "`SELECT * FROM redshift_query('rs', 'SELECT current_user');`",
+       "Attaching a Serverless workgroup by its long-form ARN (its full AWS resource name), without TYPE redshift, needs no LOAD, because the core aws extension loads redshift for you."
       ]
      ],
      [
       "Identity and security",
       [
-       "Sign-in uses IAM credentials from a DuckDB secret, the default credential chain or a named profile, so there are no database passwords. Each query runs with your IAM credentials and your Redshift permissions."
+       "> The extension signs in with IAM credentials from a DuckDB secret, the default credential chain, or a named profile. There are no database passwords to manage.",
+       "**IAM** (AWS Identity and Access Management) is how AWS knows who is calling. Each attach names one of three places to find your credentials:",
+       "- **DuckDB secret**: Credentials stored by DuckDB; only this option uses the core aws extension.",
+       "- **Default credential chain**: The usual AWS search order for credentials on the machine.",
+       "- **Named profile**: A profile from your AWS configuration.",
+       "Every query then runs with your IAM credentials and your Redshift permissions, so an analyst sees from DuckDB only what Redshift already allows that analyst."
       ]
      ],
      [
       "Versions",
       [
-       "The extension is open source under the Apache License 2.0, and its source is in the aws/duckdb-redshift repository on GitHub.",
-       "Each extension binary is built for one DuckDB version, currently v2.0.1, and DuckDB will not load a binary built for another. Install the extension again after upgrading DuckDB, and do so before taking a host offline."
+       "> AWS builds each extension binary for one DuckDB version, today v2.0.1, and DuckDB does not load a binary built for another version.",
+       "A **binary** is the compiled file that DuckDB downloads. Because it is tied to one release, upgrading DuckDB leaves the old extension unusable.",
+       "- Install the extension again after upgrading DuckDB.",
+       "- On an offline host, do that before you take it offline.",
+       "The extension is open source under the Apache License 2.0, with its source in the aws/duckdb-redshift repository on GitHub."
       ]
      ]
     ],
     "recap": [
      "Local DuckDB hands large queries to Redshift",
+     "Write the remote statement in Redshift SQL",
      "IAM sign-in; no database passwords",
      "Reinstall the extension after a DuckDB upgrade"
     ],
-    "links": {},
+    "links": {
+     "What it is for": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "Connecting": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html",
+     "Identity and security": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
+     "Versions": "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html"
+    },
     "sources": [
      "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html",
      "https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-install.html"

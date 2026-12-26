@@ -1,6 +1,6 @@
 {
  "unit": "Kiro",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "kc-install",
@@ -890,39 +890,47 @@
      [
       "What it is",
       [
-       "A hook is an automatic action tied to an event, such as a prompt being submitted, a tool about to run or a task finishing. Typical uses are formatting after edits and guarding risky tools.",
-       "Because the event starts the action, nobody has to remember to ask. You can also ask the agent in chat to create a hook for you."
+       "> You define the trigger and the action; Kiro handles the execution.",
+       "A hook is an automatic action tied to an event. An event is a moment in a working session, such as a prompt being submitted, a tool about to run or a task finishing. The trigger names the moment to watch for, and the action is what happens then: either a shell command (a line you could type in a terminal) or an agent prompt (an instruction handed to the model).",
+       "Hooks exist because some jobs should happen every time, and people forget to ask. Because the event starts the action, nobody has to remember. Typical uses are running a linter (a program that checks code style and likely mistakes) after file changes, blocking risky tool calls, generating tests or documentation, and adding context for the agent.",
+       "Say your team wants a linter run after every file the agent saves. You do not repeat that request in each chat. You create one hook for the File Save event with the lint command as its action. You can write it yourself or ask the agent in chat to create it for you."
       ]
      ],
      [
       "How it works",
       [
-       "Hooks are JSON files in .kiro/hooks/ for a project. With the V3 harness, ~/.kiro/hooks/ holds global ones. Each has a name, a trigger, an optional matcher and an action.",
-       "A command action runs locally and uses no model credits. If it exits with 0, its output joins the context. Otherwise the error text goes to the agent.",
-       "An agent action adds a prompt to the conversation, which costs credits.",
-       "Set enabled to false to skip a hook without deleting it. Type /hooks in a chat to see the hooks active in the session."
+       "> Project Hook configurations are JSON files stored in .kiro/hooks/.",
+       "JSON is a plain text format for structured settings. Files in .kiro/hooks/ belong to one project. With the V3 harness, the newer engine that runs the Kiro CLI session, ~/.kiro/hooks/ also holds global hooks, so one hook can run across every workspace.",
+       "Each hook has a name, a trigger, an optional matcher that narrows which tools it applies to, and an action. It can also carry a timeout and an enabled setting. Set enabled to false to skip a hook without deleting it. Type /hooks in a chat to see the hooks active in the session.",
+       "Kiro offers two kinds of action, a shell command and an agent prompt.",
+       "An agent loop is a fresh round of the model reading, deciding and replying, and credits are what Kiro charges for that work. A command action runs locally with no model involved, so it costs no credits and is generally faster. Use a command where the step must be the same every time, such as running the linter, and a prompt where you want judgement, such as asking for the documentation to be updated in plain language. For the Prompt Submit trigger, the hook's prompt is appended to yours.",
+       "A command reports back through its exit code, the number a program returns when it finishes. With 0, meaning success, what it printed (stdout) joins the agent's context, the information the model can see. With any other code, its error output (stderr) is sent to the agent."
       ]
      ],
      [
       "Matching and blocking",
       [
-       "For tool triggers the matcher picks tool names or categories such as read, write or shell; a blank matcher matches every tool.",
-       "A non-zero exit from a Pre Tool Use command stops the tool. On Prompt Submit it stops the prompt.",
-       "Triggers also cover the start and end of a session, compaction, permission requests and spec tasks, with several of these limited to the V3 harness."
+       "> Triggers when the agent is about to invoke a tool. Can validate and block tool usage.",
+       "That describes Pre Tool Use. A tool is something the agent can act with, for instance reading a file, writing a file or running a shell command. The matcher picks tool names or categories such as read, write or shell; each entry is treated as a regular expression (a text pattern) matched against tool IDs, and a blank matcher matches every tool.",
+       "Blocking works through the exit code. A non-zero exit from a Pre Tool Use command stops the tool. On Prompt Submit it stops the prompt. For example, a Pre Tool Use hook matching shell could run a check script: if the script exits with 0, the command goes ahead; if it exits with 1, the command never runs and the agent reads the script's error text.",
+       "Other triggers cover the start and end of a session, the agent or a sub-agent stopping, compaction (shrinking a long conversation so it still fits), permission requests, file create, save and delete, and the start and end of spec tasks. Some of these are limited to the V3 harness."
       ]
      ],
      [
       "Limits and cautions",
       [
-       "Commands time out after 60 seconds unless you change it. Blocking after a tool has run does not reverse its effect.",
-       "File triggers ignore your own edits. Hooks run real commands on your machine, so review any that arrive with a repository."
+       "> File triggers respond only to changes made by the agent.",
+       "If you edit and save a file by hand in your own editor, a File Save hook stays quiet. This catches people who expect hooks to behave like an editor's save actions.",
+       "Command actions time out after 60 seconds by default. If your linter needs two minutes, raise the timeout; setting it to 0 disables the limit. Blocking is only possible before the fact: a block decision after a tool call does not undo that call, because the tool has already run.",
+       "Hooks run real commands on your machine, so review any that arrive with a repository before you work in it."
       ]
      ]
     ],
     "recap": [
-     "Event plus action: a command or a prompt",
-     "Pre Tool Use can block; later hooks cannot undo",
-     "Command hooks time out at 60 seconds"
+     "A hook is a trigger plus an action: a command or a prompt",
+     "Pre Tool Use can block; a later block cannot undo the call",
+     "Command hooks cost no credits and time out at 60 seconds by default",
+     "File triggers see only the agent's changes"
     ],
     "links": {
      "What it is": "https://kiro.dev/docs/hooks/",
@@ -933,7 +941,8 @@
     "sources": [
      "https://kiro.dev/docs/hooks/",
      "https://kiro.dev/docs/hooks/actions/",
-     "https://kiro.dev/docs/hooks/types/"
+     "https://kiro.dev/docs/hooks/types/",
+     "https://kiro.dev/docs/reference/slash-commands/"
     ]
    }
   },
@@ -1805,47 +1814,60 @@
      [
       "Ways to install",
       [
-       "Kiro Crew runs on macOS, Linux and Windows. Pick the route that suits the host.",
+       "> Kiro Crew is an autonomous AI agent layer that runs on your own machine on top of a Kiro agent engine: by default KAS, Kiro Crew's own pinned @kiro/agent engine.",
+       "Kiro Crew is an AI agent layer that runs on your own machine on top of a Kiro agent engine. It adds memory that lasts between sessions, scheduled jobs and background sub-agents. Its centre is the Gateway, the long-running server process that serves the web dashboard and runs the schedules. Installing Kiro Crew means getting that Gateway onto a host, and you pick the route that suits the host. It runs on macOS, Linux and Windows.",
        "- Desktop app: installers for macOS, Linux and Windows, with automatic updates.",
-       "- One line: curl -fsSL https://download.crew.kiro.dev/cli.sh | sh",
+       "- One line: a script for your machine or a remote host.",
+       "`curl -fsSL https://download.crew.kiro.dev/cli.sh | sh`",
        "- Docker: the image ghcr.io/kirodotdev/kirocrew for always-on servers.",
        "- Source: clone the repository and run make build.",
-       "For a wheel install, the script uses pipx when present and otherwise makes its own virtual environment.",
-       "The wheel and desktop packages already include the dashboard, so Node.js is only needed when you build it yourself. Python 3.12 or later is required for the backend."
+       "The one-line script installs a wheel, which is Python's ready-built package format. Signed and sha256-verified means the installer checks a digital signature and a fingerprint of the file, so a tampered download is rejected. It uses pipx (a tool that installs a Python application in its own isolated environment) when present, and otherwise makes its own virtual environment.",
+       "The backend needs Python 3.12 or later. The wheel and the packaged desktop apps already include the dashboard, so Node.js is only needed when you build the dashboard yourself. On Windows, Kiro Crew runs natively through the desktop installer or a Python source install."
       ]
      ],
      [
       "First run",
       [
+       "> This interactive wizard says whether Kiro is signed in, saves the project directory so Kiro Crew works from any working directory, installs the agent config to ~/.kiro/agents/kirocrew.json, and walks through the workspace directory, timezone, dashboard URL, and the http://kirocrew.localhost:5476 custom domain.",
+       "This wizard is the first of three commands. It says whether you are signed in to Kiro, saves your project directory and installs the agent configuration. It connects no messaging channels; those are added later.",
        "- Run kirocrew setup to configure.",
-       "- Run kirocrew doctor to verify.",
-       "- Run kirocrew gateway, then open http://localhost:5476.",
-       "Sign in on the Kiro account page, or run kirocrew kas login in a terminal on the Gateway host. A Kiro API key is an alternative where a browser sign-in cannot finish."
+       "- Run kirocrew doctor to verify. It checks items such as the sign-in, the agent configuration, the sandbox and the embedding model, and prints a fix hint for problems it cannot repair.",
+       "- Run kirocrew gateway, then open http://localhost:5476. Localhost means this same machine, and 5476 is the port, the numbered door the dashboard listens on.",
+       "Kiro Crew also needs you signed in to Kiro before the agent can answer. Sign in on the dashboard's Kiro account page, or run this in a terminal on the Gateway host:",
+       "`kirocrew kas login`",
+       "A Kiro API key (a secret string that identifies your account) is an alternative where a browser sign-in cannot finish, for instance on a server with no browser."
       ]
      ],
      [
       "Keeping it running",
       [
-       "kirocrew gateway runs in the foreground and stops with the terminal. kirocrew service install registers a background service that starts at boot and restarts after a crash. Run only one of the two, as both use the same port."
+       "> The service survives an SSH disconnect, restarts on crash, and starts on boot.",
+       "`kirocrew service install`",
+       "Those commands install a launchd agent on macOS or a systemd unit on Linux, which are each system's way of running a program in the background. A plain kirocrew gateway runs in the foreground and stops with the terminal, which suits a first look. The service instead starts at boot, restarts after a crash and survives you logging out. On Linux the install asks for sudo (administrator rights) once, but the Gateway itself then runs as your own user.",
+       "Run only one of the two at a time, because both use the same port. To follow the service's output, run kirocrew logs -f."
       ]
      ],
      [
       "Cautions",
       [
-       "Do not install with pip install kirocrew: that name on PyPI belongs to an unrelated project.",
-       "The first start also downloads an embedding model of about 610 MB, so allow for disk space and network access.",
-       "Published pages differ on whether Kiro CLI is needed, so follow the current install guide for your release. Complete sign-in on the Gateway host before testing."
+       "> Kiro Crew is not published to PyPI, and a different project named kirocrew is.",
+       "PyPI is the public index that pip downloads Python packages from. Kiro Crew is not there, and the package of that name on PyPI belongs to an unrelated project, so pip install kirocrew gives you the wrong software. Use the official installer or the release channel instead.",
+       "The first start also downloads an embedding model of about 610 MB, so allow for disk space and network access. An embedding model turns text into numbers so that memory can be searched by meaning. Until it arrives, memory search matches keywords only, then switches over without a restart.",
+       "The default engine needs no kiro-cli. Guidance on this has varied, so follow the current install guide for your release, and complete sign-in on the Gateway host before testing."
       ]
      ]
     ],
     "recap": [
      "Installer, desktop app, Docker or source",
      "setup, doctor, then gateway on port 5476",
+     "service install keeps it running; never run both at once",
      "Never pip install kirocrew from PyPI"
     ],
     "links": {
      "Ways to install": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/getting-started.md",
-     "Keeping it running": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/cli_help.py"
+     "First run": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/getting-started.md",
+     "Keeping it running": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/cli_help.py",
+     "Cautions": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/getting-started.md"
     },
     "sources": [
      "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/getting-started.md",
@@ -2271,42 +2293,57 @@
      [
       "What is remembered",
       [
-       "Memory is what lets a new session start with context instead of a blank page. Kiro Crew carries knowledge from one session to the next: your preferences, facts about your projects, summaries of past activity and lessons from corrections. You can view and remove entries on the Memory page under Settings.",
-       "Each new Bot gets a private memory store, so what one Bot learns stays out of another's."
+       "> Kiro Crew has persistent memory that survives across sessions.",
+       "A language model starts each conversation knowing nothing about you. Memory is the store that lets a new session begin with context instead of a blank page, so you do not have to explain your project and your habits again. Kiro Crew keeps four sorts of thing:",
+       "- Your preferences, such as coding style and favourite tools.",
+       "- Facts about your projects, such as key decisions and blockers.",
+       "- Summaries of past activity, organised by date.",
+       "- Lessons, which are rules taken from your corrections.",
+       "You can view and remove entries on the Memory page under Settings. Each new Bot (a named agent with its own identity) gets a private memory store, a single SQLite database (a database held in one file), so what one Bot learns stays out of another's."
       ]
      ],
      [
       "How it learns",
       [
-       "- Say it directly, for example: always use pytest.",
-       "- Or correct the agent, and a lesson is extracted later when history is consolidated.",
-       "A lesson applies everywhere by default, or only within one repository when it has a repo_scope. When instructions disagree, your current message comes first, then steering files, with stored facts and history treated as reference data."
+       "> Steering, preferences, lessons and memory reach a session as separate blocks, and each block states how much weight it carries.",
+       "There are two routes to a lesson. The first is to say it outright, and it is saved immediately. For example, type:",
+       "`remember to always use pytest`",
+       "The second is implicit. You correct the agent while working, and the lesson is extracted later, during consolidation, the background step that reads through conversation history and keeps what is worth remembering.",
+       "A lesson is global by default, so it applies in every workspace that uses that memory store. Adding a repo_scope, a path fragment naming a project folder, confines it to sessions working inside that repository. A rule about one project's test command belongs there, not everywhere.",
+       "Stored material can disagree with itself or with you, so it is ranked. Your current message comes first, then steering files (standing instructions you have written), then stored preferences and lessons as rules. Learned facts, past history and recent-session snippets are reference data, not instructions. So if memory says you prefer tabs and today you ask for spaces, you get spaces."
       ]
      ],
      [
       "Controlling it",
       [
-       "Choose a memory mode for each session:",
-       "- Persistent: reads and writes.",
-       "- Incognito: reads but writes nothing.",
-       "- Temporary: neither reads nor writes.",
-       "Configuration keys such as memory.inject_memory and memory.inject_lessons stop stored content reaching sessions. Pinned memory keeps chosen items in view for one chat."
+       "> Incognito sessions still read stored memory but write none, and Temporary sessions neither read nor write it, whatever these keys say.",
+       "A memory mode decides what one session may read and write. You choose it per session.",
+       "- Persistent, the factory default: reads and writes.",
+       "- Incognito: reads your memory but writes nothing, which suits a sensitive task that still needs your preferences.",
+       "- Temporary: neither reads nor writes, which gives a blank slate for an experiment.",
+       "Two settings act on every session at once: memory.inject_memory set to false withholds the stored memory block, and memory.inject_lessons set to false withholds lessons and the user profile. Pinned memory works the other way. It is on by default and lets a chat pin memories it already has, so that they are sent to the agent again each time the conversation is compacted (shortened to fit)."
       ]
      ],
      [
       "Cautions",
       [
-       "Review learned lessons from time to time, as a wrong one can steer later work. Incognito and Temporary dashboard chats still keep their chat history; the modes only stop learning from them, and Temporary also stops memory reads. Choose the mode before you share anything sensitive. Check too whether a lesson is meant for every project or just one."
+       "> Every dashboard mode keeps its chat history.",
+       "A wrong lesson can steer later work for a long time, so review the Lessons table on the Memory page from time to time, and check whether each one is meant for every project or just one.",
+       "Privacy modes limit learning, not record keeping. Incognito and Temporary dashboard chats still keep their chat history, so you can reopen them. What the modes stop is learning from the chat, and Temporary also stops memory reads. Choose the mode before you share anything sensitive."
       ]
      ]
     ],
     "recap": [
      "Preferences, projects, history and lessons",
      "Your current message outranks stored memory",
-     "Incognito reads only; Temporary neither"
+     "Incognito reads only; Temporary neither",
+     "Scope a lesson with repo_scope when it belongs to one project"
     ],
     "links": {
-     "What is remembered": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/memory-and-learning.md"
+     "What is remembered": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/memory-and-learning.md",
+     "How it learns": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/memory-and-learning.md",
+     "Controlling it": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/memory-and-learning.md",
+     "Cautions": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/memory-and-learning.md"
     },
     "sources": [
      "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/memory-and-learning.md"
@@ -2420,39 +2457,52 @@
      [
       "Skills",
       [
-       "A skill is a folder of written instructions, with a SKILL.md file and optional helper scripts. A skill marked always: true is loaded into every eligible session. Others appear as a short summary and are read in full when needed.",
-       "Create one on the Customize page, ask for one in chat, or write the file yourself. You can also import from a GitHub repository; the import is a pinned copy."
+       "> Skills are directories containing SKILL.md files.",
+       "A skill is a folder of written instructions that teaches the agent how to do a particular job your way, such as your team's release checklist. It holds a SKILL.md file and, optionally, helper scripts. Global skills, available across your projects, live in ~/.kiro/crew/skills/.",
+       "Loading every skill in full would crowd the context window, the limited amount of text a model can consider at once. So a skill marked always: true is loaded into every eligible session, while others start as a short summary and are read in full when they apply.",
+       "For the release checklist, you create ~/.kiro/crew/skills/release-checklist/SKILL.md with a name, a one-line description saying when to use it, and the steps. When you later ask for a release, the agent sees the summary and opens the file.",
+       "You can create a skill on the Customize page, ask for one in chat, or write the file yourself. You can also import from a GitHub repository; the import is a copy, not a subscription, so later changes upstream do not arrive by themselves."
       ]
      ],
      [
       "Self-evolving skills",
       [
-       "With auto-generation on, Kiro Crew proposes skills from repeated procedures. It is off by default, and candidates wait for your review.",
-       "The commands kirocrew skills list and kirocrew skills show inspect candidates and live skills without changing anything."
+       "> Require approval before generated skills go live is on by default.",
+       "This is what self-evolving means here: with auto-generation switched on, Kiro Crew notices a repeatable procedure in your sessions and writes it up as a candidate skill. Turn it on under Settings, then Skills. By default a session needs at least five tool calls before it is considered, and Incognito and Temporary chats never produce candidates.",
+       "Approval is required by default before a generated skill goes live; you review candidates under Customize, then Skills. You can turn approval off for prose-only skills, but skills containing scripts always require it, and so does an update to a skill that is already live. To inspect without changing anything, run:",
+       "`kirocrew skills list`",
+       "The command kirocrew skills show, followed by a candidate's short name (its slug), prints one skill with its validation status."
       ]
      ],
      [
       "MCP servers",
       [
-       "MCP servers give the agent tools for external systems. Add them on the MCP Servers page as a local process (stdio) or a remote URL. The Connections page offers one-click setup for some providers.",
-       "Some servers return interactive views, called MCP Apps, that display inside chat."
+       "> Anything not in the catalogue is added by hand on the MCP Servers page (Customize → MCP Servers, /mcp), not on Settings → Connections.",
+       "MCP, the Model Context Protocol, is a standard way to give an agent new tools. An MCP server is a program that offers those tools, for example for reading a ticket system or a design file. A skill tells the agent how to do something; an MCP server gives it the means to reach an external system.",
+       "You add one on the MCP Servers page in one of two shapes: stdio, a local process that Kiro Crew launches and talks to directly, or remote, a web address it calls over the network. The Connections page offers one-click setup for some providers. Some tools return interactive views, such as diagrams and viewers, called MCP Apps, which display inside the chat."
       ]
      ],
      [
       "Cautions",
       [
-       "A server that fails three checks in a row is flagged as quarantined; it is not removed. After signing in to a server, restart the gateway or clear the warm pool before expecting its tools. Sharing one server copy across chats runs it outside each chat's sandbox, so share only servers you trust. Review any imported skill or new server as you would other third-party code."
+       "> Quarantine reports; it does not unmount.",
+       "Quarantined means flagged as repeatedly failing. After 3 consecutive failed checks a server is marked this way, but it stays configured and mounted; nothing switches it off for you. Fix the cause or reset the row.",
+       "New tools need a fresh start. A running agent process remembers its old tool list, and Kiro Crew keeps a warm pool of processes started in advance, which a new chat may claim. After signing in to a server, drain the warm pool or restart the gateway, then start a new session.",
+       "Sharing one server copy across chats saves memory but runs it outside each chat's sandbox (the operating system's fence around the agent), with your access. Share only servers you added and trust, and review any imported skill or new server as you would other third-party code."
       ]
      ]
     ],
     "recap": [
      "Skills are SKILL.md folders of instructions",
-     "Generated skills wait for your approval",
-     "MCP servers add tools to external systems"
+     "Auto-generation is off by default and waits for your approval",
+     "MCP servers add tools to external systems",
+     "After a sign-in, restart or drain the warm pool first"
     ],
     "links": {
      "Skills": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/skills.md",
-     "MCP servers": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/connections.md"
+     "Self-evolving skills": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/skills.md",
+     "MCP servers": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/connections.md",
+     "Cautions": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/connections.md"
     },
     "sources": [
      "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/skills.md",
@@ -2474,9 +2524,9 @@
     },
     {
      "id": "kw-apps-c2",
-     "text": "Three apps ship in the package: Auto-Improvement, AWS Control and Workflows.",
+     "text": "Two apps ship in the package: AWS Control and Workflows.",
      "source": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md",
-     "evidence": "Three apps ship inside the Kiro Crew package"
+     "evidence": "Two apps ship inside the Kiro Crew package"
     },
     {
      "id": "kw-apps-c3",
@@ -2569,39 +2619,52 @@
      [
       "What an app is",
       [
-       "Apps turn the general workspace into a tool for one task. An app packages a feature for a particular job. It has its own page in the dashboard and can add agents, skills, MCP tools, scheduled jobs and a backend service.",
-       "Three ship with Kiro Crew: Auto-Improvement, which runs measured improvement cycles on a repository; AWS Control, for your cloud accounts; and Workflows, for multi-phase agent runs."
+       "> An app is a feature that ships as its own unit: it brings its own pages in the dashboard, and it may also bring agents, skills, MCP tools, scheduled jobs and a backend process.",
+       "The general Kiro Crew workspace is a chat with an agent. An app turns part of it into a tool for one job: a feature packaged as its own unit, with its own page in the dashboard. Apps exist so that a whole workflow can be added or removed in one move instead of being assembled by hand.",
+       "Besides its pages, an app may bring agents, skills, MCP tools (actions the agent can call), scheduled jobs and a backend process (a program that keeps running behind the page).",
+       "Two apps ship inside the package. AWS Control lets you work with your cloud accounts in plain language and adds an S3-backed cloud drive with share links that expire. Workflows authors, runs and watches multi-phase agent runs written from a plain-language goal. Both are off until you turn them on."
       ]
      ],
      [
       "Managing apps",
       [
-       "- Discover: browse the catalogue under Apps.",
-       "- Enable or disable: turns everything the app contributes on or off.",
-       "- kirocrew app list, enable, disable, install, update and uninstall do the same from a terminal.",
-       "Installing or updating from the App Store needs git on the machine. Shipped apps are already on disk and only need enabling."
+       "> Enable is the activation gate.",
+       "Discover, under Apps in the sidebar, is the catalogue where you browse and install. Enable is the activation gate: a disabled app contributes no pages, agents, skills, scheduled jobs or backend process. Shipped apps are already on disk and only need enabling. Installing or updating a catalogue app needs git (the version control tool) on the machine.",
+       "The same actions work from a terminal through kirocrew app, with list, enable, disable, install, update and uninstall. For example, to turn on AWS Control:",
+       "`kirocrew app enable aws-control`",
+       "Workflows is deliberately hidden from the Discover and Library pages while it is disabled, so turn it on from the terminal with kirocrew app enable workflows, or from a feature that uses it."
       ]
      ],
      [
       "Trust",
       [
-       "Treat enabling an app like installing software. Its code runs with Kiro Crew's own privileges and has no separate sandbox. Third-party apps are blocked until you approve them, one app at a time, and app loads are audited."
+       "> Enabling an app runs its code with the same privileges as Kiro Crew itself.",
+       "Privileges are what a program is allowed to do. An enabled app's Python code is loaded into the gateway process itself, so it can do what Kiro Crew can do. The permissions block in an app's manifest (its description file) limits which Kiro Crew functions the app is handed, not what its code can import, read on disk, send over the network or launch. There is no process-level sandbox around app code, so treat enabling an app like installing software.",
+       "Third-party apps, meaning anything loaded from outside the package, are refused until you grant trust. The refusal becomes a consent dialog, and confirming it trusts that one app only. Every app load is recorded in the Security Event Log."
       ]
      ],
      [
       "Cautions",
       [
-       "An organisation registry or a local folder can supply apps, so know where each one came from. Uninstalling keeps data unless you ask for it to be purged, and purging cannot be undone. An update that changes a third-party tool holds it until you approve it. Disable apps you no longer use so their jobs and backends stop."
+       "> Uninstalling keeps the app's data by default.",
+       "An organisation's own registry or a local folder can also supply apps, so know where each one came from. When an update adds or changes a tool from a third-party app, that tool is held back until you approve it.",
+       "Uninstalling keeps the app's data by default, so a reinstall next week finds your settings. Adding --purge-data deletes the data too, and that cannot be undone:",
+       "`kirocrew app uninstall my-app --purge-data`",
+       "Shipped apps can only be disabled, not uninstalled. Disable apps you no longer use so their jobs and backends stop."
       ]
      ]
     ],
     "recap": [
-     "Apps add pages, agents, skills and jobs",
-     "Three ship built in and start switched off",
-     "An enabled app has Kiro Crew's privileges"
+     "Apps add pages, agents, skills, tools and jobs",
+     "AWS Control and Workflows ship built in and start switched off",
+     "An enabled app has Kiro Crew's privileges",
+     "--purge-data cannot be undone"
     ],
     "links": {
-     "What an app is": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md"
+     "What an app is": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md",
+     "Managing apps": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md",
+     "Trust": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md",
+     "Cautions": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md"
     },
     "sources": [
      "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/apps.md"
@@ -3043,50 +3106,61 @@
      [
       "Layers",
       [
-       "The main risks are leaked credentials and destroyed data, often through instructions hidden in content the agent reads. Kiro Crew gives a model real shell and file access, so it stacks controls that fail in different ways:",
-       "- Approval prompts before tool calls.",
-       "- Denied-command rules for dangerous command shapes.",
-       "- A file gate for credential and settings paths.",
-       "- Input validation and optional output redaction.",
-       "- An operating system sandbox.",
-       "- A tamper-evident audit log, and an optional organisation policy that users cannot loosen."
+       "> The model is untrusted input, not a trusted caller.",
+       "Kiro Crew gives a model real shell and file access on your machine. That is what makes it useful, and also the danger: anything the model chooses, such as a command or a file path, could be coming from instructions hidden in content it read, known as prompt injection. The main risks are leaked credentials (passwords, keys and tokens) and destroyed data. The security model is a stack of controls that fail in unrelated ways, so a gap in one may be covered by another.",
+       "- Interactive approval asks you before a tool call runs (opt-in).",
+       "- Denied-command rules refuse known-dangerous command shapes.",
+       "- A filesystem gate stops the file tools reading or writing credential and settings paths.",
+       "- Input validation checks tool calls against a schema (a description of the allowed shape), and optional output redaction masks secrets in what others can see.",
+       "- An operating system sandbox confines the agent's processes.",
+       "- A tamper-evident audit log records security decisions, and an optional organisation policy sets limits that users cannot loosen.",
+       "Which of these actually stand between the agent and a given secret depends on your settings."
       ]
      ],
      [
       "Approvals",
       [
-       "Know the defaults: approval is automatic, the built-in command rules ship off and redaction is off. A Bot with no permission mode set opens in Trust.",
-       "In interactive mode you can approve once, trust a command or pattern, or trust the session. YOLO suspends prompts for 6 hours by default.",
-       "A rule you turn on is not absolute: an override card, Trust or YOLO can waive most rules. Always-on floors, credential and self-protection rules and policy-pinned rules still refuse.",
-       "Published pages differ: the product documentation describes built-in command blocking that is never bypassed. Do not rely on that."
+       "> agent.approval_mode ships as auto, which auto-approves tool calls rather than prompting.",
+       "An approval mode decides whether you are asked before a tool call. Know the defaults: agent.approval_mode ships as auto, which approves without prompting; the built-in command rules ship off; and redaction is off. A Bot with no permission mode set opens in Trust, which approves all but a few calls.",
+       "In interactive mode you can approve a call once, trust that exact command or a command pattern, trust read-only commands, or trust everything for the session. YOLO is an ad-hoc escalation that switches prompting off for 6 hours by default.",
+       "A rule you turn on is not absolute. With agent.deny_override on, which is the default, a refused command brings up an override card, and your click, or in many cases Trust or YOLO, lets it through. Some still refuse: always-on floors (protections with no switch), credential and self-protection rules, and rules pinned by an organisation policy. No approval mode gets past those."
       ]
      ],
      [
       "Hardening a host",
       [
-       "- Set agent.approval_mode to interactive and restart.",
-       "- Set agent.sandbox to strict on Linux or macOS.",
+       "> Treat the defaults as a starting point to tighten, not a finish line.",
+       "Hardening means tightening a system's settings beyond its defaults. On a corporate or shared machine holding live credentials, work through these:",
+       "- Set agent.approval_mode to interactive and restart, because the setting is read once at start.",
+       "- Set agent.sandbox to strict on Linux or macOS, so a shell cannot read the credential folders.",
        "- Turn on the denied-command rules you need.",
        "- Set agent.deny_override to false so enabled rules cannot be waived.",
        "- Set each Bot's Permissions to Normal.",
-       "- Add a firewall or network namespace if outbound data matters."
+       "- Add a firewall or network namespace if outbound data matters.",
+       "The second step matters because of what the default allows. Under the default sandbox tier, a command such as cat ~/.aws/credentials succeeds, and so do reads of ~/.ssh and similar folders. The last step matters because there is no network egress control by default: egress is outbound traffic, and the sandbox hides files but does not restrict where data can be sent. On a throwaway container or an isolated personal machine, the defaults are a reasonable fit."
       ]
      ],
      [
       "Cautions",
       [
-       "Sandboxing is not virtualisation: agent processes still run as your user. On Windows, the default chat harness has no OS confinement and the strict level changes nothing. For work that must never reach the host, put the whole of Kiro Crew inside a container or virtual machine. Review these settings before connecting real credentials."
+       "> The OS sandbox hides specific directories and scrubs specific environment variables; it is not a container or a virtual machine.",
+       "A sandbox is not virtualisation. A virtual machine is a separate computer in software, whereas the sandbox only hides certain paths and environment variables; agent processes still run as your user and share the host.",
+       "On Windows, the default chat harness (the program that drives the model and its tools) has no OS confinement, and the strict level changes nothing. You can refuse unconfined runs by setting agent.sandbox_allow_unsandboxed_exec=false, or run Kiro Crew in a virtual machine.",
+       "For work that must never touch the host, put the whole of Kiro Crew inside a container or virtual machine. Review these settings before connecting real credentials."
       ]
      ]
     ],
     "recap": [
      "Defaults approve tool calls automatically",
      "Tighten approvals, sandbox and deny rules",
+     "There is no network egress control by default",
      "Use a VM or container for real isolation"
     ],
     "links": {
      "Layers": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/security-model.md",
-     "Approvals": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/security-model.md"
+     "Approvals": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/security-model.md",
+     "Hardening a host": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/security-model.md",
+     "Cautions": "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/security-model.md"
     },
     "sources": [
      "https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/security-model.md",
@@ -4195,10 +4269,12 @@
      [
       "What they are",
       [
-       "Kiro-based sample agents that customers and partners can use to modernise custom SAP workloads on AWS. They are samples to build on.",
-       "- Convert ECC ABAP for S/4HANA.",
-       "- Refactor ABAP to clean core.",
-       "- Move SAP PI/PO interfaces to SAP BTP Integration Suite.",
+       "> Today, we are publishing Kiro based sample agents that customers and partners can leverage to accelerate the modernization and deployment of custom SAP Advanced Business Application Programming (SAP ABAP) programs, SAP Business Warehouse (SAP BW), and SAP Process Integration and SAP Process Orchestration (SAP PI / PO) on AWS.",
+       "SAP systems run core business processes such as finance, orders and supply chain, and much of that logic is custom code written in ABAP, SAP's programming language. Alongside it sit SAP BW (Business Warehouse, used for reporting) and SAP PI/PO (Process Integration and Process Orchestration, the middleware that connects SAP to other systems). Moving all this forward by hand is slow and expensive, and standard support for the older platforms is ending.",
+       "The sample agents are Kiro-based agents, meaning instructions and supporting files that steer Kiro through one kind of migration. They are samples that customers and partners build on. They cover six jobs:",
+       "- Convert ABAP from ECC (SAP's older ERP system) for S/4HANA (its successor).",
+       "- Refactor ABAP to clean core, which keeps custom code out of SAP's standard software.",
+       "- Move SAP PI/PO interfaces to SAP BTP Integration Suite on SAP's Business Technology Platform.",
        "- Move SAP BW to SAP Datasphere.",
        "- Generate functional and technical specifications.",
        "- Automate unit testing."
@@ -4207,32 +4283,40 @@
      [
       "Specifications and tests",
       [
-       "For undocumented code, the agents can produce functional and technical specifications in your own format and help identify unused code. Toyota Chile used an agent to find unused code and obsolete tables and leave them out of migration scope.",
-       "Unit tests are generated for legacy code before conversion and run again afterwards. They give the agent a success criterion, so it can edit and re-test until errors are cleared."
+       "> Put another way, the unit test tells the agent what success looks like, letting it cycle through analysis, editing, and re-testing until no errors remain.",
+       "Old custom code often has no documentation, and the people who wrote it have left. A functional specification says what a program does for the business; a technical specification says how. The agents can produce both in your own format and help identify unused code. Toyota Chile, moving from ECC to S/4HANA, used an agent to find unused code and obsolete tables and leave them out of migration scope.",
+       "A unit test is a small automatic check that one piece of code gives the expected result. The agents generate tests for the legacy code before converting it and run the same checks afterwards. Take a program that calculates an order discount: the test records today's answer, the code is converted, and the test must still give that answer.",
+       "This gives the agent a success criterion. It can analyse, edit and re-test in a loop until no errors remain, instead of guessing that the new code is right."
       ]
      ],
      [
       "Safeguards",
       [
-       "The agents retrieve dependent ABAP code and libraries so that Kiro has full context. Steering files with more than 80 sample rules can be adapted to your coding, performance, security and documentation standards. Conversation history and decision logs support auditing."
+       "> The agents built leveraging these sample agents pull in all dependent code and libraries, ensuring Kiro has the full context.",
+       "ABAP code often relies on logic held in other objects. An assistant that cannot see it tends to hallucinate, that is, to invent plausible but wrong details. The agents retrieve dependent ABAP code and libraries so that Kiro has the full context.",
+       "Steering files are written standards the agent follows. More than 80 sample rules can be adapted to your coding, performance, security and documentation standards. The agents can also save conversation history and log decisions, which helps with debugging and lets auditors see why a change was made."
       ]
      ],
      [
       "Access and cautions",
       [
-       "Sign up on the registration page to get access to the GitHub repository holding the agents and their documentation.",
-       "Automation does not remove the need for thorough end-to-end testing and business validation before production. SAP BW and SAP PI/PO reach end of standard support in December 2027, which affects planning."
+       "> Once registered, you will have access to the GitHub repository which contains the sample agents and documentation.",
+       "To get the agents, sign up on the registration page. You then have access to the GitHub repository holding the agents and their documentation.",
+       "Automation does not remove the need for thorough end-to-end testing (checking a whole business process from start to finish) and business validation (the people who own the process confirming the result) before production. SAP BW and SAP PI/PO reach end of standard support in December 2027, which affects planning."
       ]
      ]
     ],
     "recap": [
      "Sample agents for ABAP, BW and PI/PO modernisation",
      "Tests before and after protect business logic",
+     "Dependencies, steering rules and logs guard accuracy",
      "Register for access; still validate everything"
     ],
     "links": {
      "What they are": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro/",
-     "Safeguards": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/"
+     "Specifications and tests": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/",
+     "Safeguards": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/",
+     "Access and cautions": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro/"
     },
     "sources": [
      "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro/",
@@ -4358,30 +4442,37 @@
      [
       "What it does",
       [
-       "This use case converts custom SAP ECC ABAP into code that complies with S/4HANA, including bulk conversion from a single prompt.",
-       "- Draft the specification and design documents, plus unit test classes, before any change.",
-       "- Convert the code and apply your enterprise standards.",
+       "> The first use-case is to convert legacy custom SAP ECC ABAP code to SAP S/4HANA-compliant standard code.",
+       "S/4HANA is the successor to SAP's older ERP system, ECC. Custom programs written for ECC in ABAP, SAP's language, often need changes before they are compliant with S/4HANA. Organisations can have thousands or tens of thousands of them, often undocumented, and this remediation is the most labour-intensive part of the move. S/4HANA conversion with the sample agent automates it, including bulk conversion of hundreds of objects from a single prompt. An object here is one unit of ABAP, such as a program or a class.",
+       "The agent works in a fixed order:",
+       "- Draft a functional specification, a technical design document and unit test classes (ABAP code that checks behaviour) before any change.",
+       "- Convert the code, improving it to match your enterprise standards with a configurable set of over 80 sample rules.",
        "- Run the unit tests to check the business logic.",
-       "The aim is to take the most labour-intensive remediation work off estates with thousands of custom programs."
+       "For one custom report that reads sales orders, a reviewer would first see what the report does and how it is designed, plus tests for its current results. Only then does the code change."
       ]
      ],
      [
       "ABAP Accelerator",
       [
-       "ABAP Accelerator is an MCP server for the ABAP development life cycle, supplied as a free downloadable Docker image and connected like any MCP server. It links to SAP through ADT, runs syntax checks and ATC validations with your variants, activates objects and iterates on issues. It also fetches included custom code, documents the objects it creates or changes and guides RAP development.",
-       "Within Kiro CLI it supports mass code analysis and conversion."
+       "> ABAP Accelerator is an MCP server that helps customers create, test, document, and transform code faster and with higher code accuracy.",
+       "The agent needs a way to reach your SAP system, and that is what ABAP Accelerator provides. MCP, the Model Context Protocol, is a standard way to give an AI assistant tools. ABAP Accelerator is supplied as a free downloadable Docker image (a packaged program that runs in a container) and connects like any standard MCP server.",
+       "It links to SAP through ADT (ABAP Development Tools, SAP's interface for developer tooling). It runs syntax checks and ATC validations with your custom variants. ATC, the ABAP Test Cockpit, is SAP's code checker, and a variant is your chosen set of checks. It also activates objects (makes them usable in the system) and repeats the fix-and-check cycle until ATC issues are resolved.",
+       "It fetches included custom code, documents the objects it creates or changes, and guides development with RAP, the RESTful ABAP Programming model used to build modern SAP applications. Within Kiro CLI it supports mass code analysis and conversion."
       ]
      ],
      [
       "Testing and support",
       [
-       "Its test-driven approach first generates tests that record current behaviour, then changes the code and extends the tests for new functions. It can also analyse error messages, screenshots and ST22 short dumps to suggest root causes and fixes."
+       "> ABAP Accelerator implements a test-driven approach to reduce transformation risk.",
+       "Its test-driven approach (tests written before the change) first analyses a program and generates unit tests that record current behaviour, a baseline. It then changes the code, extends the tests for new functions and runs the whole set. The tests remain afterwards to catch regressions, meaning old behaviour that later breaks.",
+       "ABAP Accelerator also helps support teams. Give it error messages, screenshots, job logs or ST22 short dumps (SAP's crash reports), and it suggests root causes and fixes."
       ]
      ],
      [
       "Benchmark and cautions",
       [
-       "In an internal AWS benchmark, an ECC package of 88 objects (5,854 lines) was converted in 4.5 hours with all generated tests passing. This was an 87% reduction in effort and used 377 Kiro credits.",
+       "> In an internal AWS benchmark, we achieved an 87% reduction in effort by converting an entire SAP ECC package of 88 objects (5,854 lines of code) to fully SAP S/4HANA-compliant code in 4.5 hours, with all generated unit tests passing.",
+       "One internal AWS benchmark converted an ECC package (a group of related objects) of 88 objects, 5,854 lines, in 4.5 hours with all generated unit tests passing. That was an 87% reduction in effort and used 377 Kiro credits. It is one measurement, not a promise for your code.",
        "Passing generated tests does not replace end-to-end testing and business validation. Some ABAP Accelerator examples use Amazon Q Developer prompts, so check the repository instructions for current Kiro setup."
       ]
      ]
@@ -4389,11 +4480,14 @@
     "recap": [
      "Specs and tests first, then conversion",
      "ABAP Accelerator adds ATC and activation via MCP",
+     "Tests record current behaviour before code changes",
      "87% saving is an internal AWS benchmark only"
     ],
     "links": {
      "What it does": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/",
-     "ABAP Accelerator": "https://aws.amazon.com/blogs/awsforsap/introducing-abap-accelerator-for-ai-assisted-development/"
+     "ABAP Accelerator": "https://aws.amazon.com/blogs/awsforsap/introducing-abap-accelerator-for-ai-assisted-development/",
+     "Testing and support": "https://aws.amazon.com/blogs/awsforsap/introducing-abap-accelerator-for-ai-assisted-development/",
+     "Benchmark and cautions": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/"
     },
     "sources": [
      "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/",
@@ -4521,46 +4615,52 @@
      [
       "What clean core means",
       [
-       "Clean core means minimising direct changes to SAP standard software and extending it through released APIs. The Clean Core Extensibility Model grades each customisation from A to D, with A and B the preferred levels.",
-       "Level D includes modifications, implicit or explicit enhancements, direct writes to SAP tables and unreleased APIs. Moving it to C or B removes upgrade blockers without full refactoring."
+       "> Keeping your SAP core clean means minimizing direct modifications to the standard software and building new capabilities as extensions using released APIs.",
+       "SAP ships a standard system, and over the years companies change it to suit themselves. Each change that reaches into SAP's internals can break at the next upgrade. Clean core means minimising direct changes to the standard software and building new functions as extensions on released APIs, interfaces that SAP publishes for outside code to use and keeps dependable.",
+       "The Clean Core Extensibility Model grades each customisation from A to D by how cleanly it sits outside the core. A and B are the preferred levels, and A is the long-term target. Level D includes modifications, implicit or explicit enhancements (code inserted at hook points in SAP's programs), direct writes to SAP tables and unreleased APIs.",
+       "Take a custom program that updates an SAP table directly: that is Level D. Changing it to go through a supported route moves it to C or B, which removes the upgrade blocker without refactoring (rewriting) all the ABAP. For most organisations, removing Level D gives the highest return."
       ]
      ],
      [
       "How the agents work",
       [
-       "The open-source Kiro agents build on the ABAP Accelerator MCP Server, work with ATC checks and use Amazon Bedrock models to classify findings and report on Level D code.",
+       "> A clean core journey typically unfolds in three phases — assess your custom code, remediate the violations, and operate in a clean core manner going forward — and Kiro Agents can accelerate every one of them.",
+       "A clean core journey has three broad phases: assess the custom code, remediate (fix) the violations, then keep working in a clean core way. The open-source Kiro agents help with all of them. They build on the ABAP Accelerator MCP Server, which connects to your SAP system, work with ATC (ABAP Test Cockpit, SAP's code checker) and use Amazon Bedrock models to classify and prioritise findings and report on Level D code.",
        "- Download the latest release from the GitHub repository.",
        "- Configure the ABAP Accelerator MCP Server and check SAP connectivity.",
-       "- Analyse all custom code and report each object level.",
-       "- Identify objects eligible for automated remediation.",
-       "- Start with a small subset.",
-       "- Scale up once the output is understood.",
-       "Also identify unused code, so that it is not remediated needlessly.",
-       "A clean core programme has three broad phases: assess the custom code, remediate the violations, then keep working in a clean core way.",
-       "Access differs between sources: these agents are described as open source on GitHub, whereas the wider modernisation samples ask for sign-up first."
+       "- Start with a small subset to learn the workflow and its output.",
+       "- Once the output is understood, analyse all custom code and report the level of each object.",
+       "- Identify the objects eligible for automated remediation, then remediate them.",
+       "Also find unused code, so that effort is not spent remediating it. Typically 50 to 60 per cent of an organisation's custom code is unused. These clean core agents are open source on GitHub, while the wider modernisation samples require sign-up first."
       ]
      ],
      [
       "Cost and benchmarks",
       [
-       "In testing with Claude Opus 4.5, assessing 1,000 objects took about 700-750 credits and under 4 hours. Cheaper models can handle routine ATC classification.",
-       "In an internal AWS benchmark, 116 Level D findings across 143 objects (10,200 lines) were all remediated in 55 minutes."
+       "> Based on testing with Anthropic Claude Opus 4.5, assessing 1,000 ABAP objects requires approximately 700-750 credits and completes in under 4 hours.",
+       "Cost grows with the number of objects, because Bedrock models do the analysis. In testing with Claude Opus 4.5, assessing 1,000 objects took about 700-750 credits and under 4 hours. Cheaper models, such as Claude Sonnet or Claude Haiku, can handle routine ATC classification, and mixing models this way can cut assessment cost by 40-50%.",
+       "In an internal AWS benchmark, 116 Level D findings across 143 objects (10,200 lines) were all remediated in 55 minutes. A finding is one reported violation, and one object can have more than one or none."
       ]
      ],
      [
       "Limits",
       [
-       "The 100% benchmark result does not mean every codebase can be fully automated, so plan review time for the remainder. Remediation works only where SAP has released standard objects. Expect some objects to need manual review and a decision: move side-by-side, leave as is or adopt fit-to-standard."
+       "> It is important to highlight that the automated clean core remediation is limited only to objects where SAP has released standard objects.",
+       "The agent replaces non-standard code with SAP-released objects, so it can only do this where such an object exists. The 100% benchmark result does not mean every codebase can be fully automated. Most organisations should expect some objects with no released replacement, so plan review time.",
+       "Each of those needs a manual decision: move it side-by-side (rebuild it as a separate application next to SAP), leave it as is, or adopt fit-to-standard (change the business process to use what SAP already provides)."
       ]
      ]
     ],
     "recap": [
      "Levels run A to D; tackle Level D first",
      "Assess and report before remediating",
+     "Cheaper models suit routine checks",
      "Automation needs SAP-released replacements"
     ],
     "links": {
      "What clean core means": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-clean-core-journey-with-kiro-agents/",
+     "How the agents work": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-clean-core-journey-with-kiro-agents/",
+     "Cost and benchmarks": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-clean-core-journey-with-kiro-agents/",
      "Limits": "https://aws.amazon.com/blogs/awsforsap/accelerate-your-sap-modernization-with-kiro-benchmarks-and-use-cases/"
     },
     "sources": [

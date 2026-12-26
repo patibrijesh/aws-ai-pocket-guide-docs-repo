@@ -1,6 +1,6 @@
 {
  "unit": "Amazon Bedrock models and inference",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "m-choice",
@@ -222,15 +222,15 @@
     },
     {
      "id": "ma9",
-     "text": "Denying aws-marketplace:Subscribe alone does not block the first model invocation.",
+     "text": "Denying aws-marketplace:Subscribe does not block a model.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
-     "evidence": "will not block the first model invocation"
+     "evidence": "This policy doesn't block the model."
     },
     {
      "id": "ma10",
-     "text": "To block even the first invocation, deny bedrock:InvokeModel with an SCP or IAM policy.",
+     "text": "To block a model, deny the actions that invoke it, on each endpoint.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
-     "evidence": "apply Deny policies on bedrock:InvokeModel"
+     "evidence": "To block a model, deny the actions that invoke it."
     },
     {
      "id": "ma14",
@@ -249,6 +249,12 @@
      "text": "In AWS GovCloud (US) you enable models on the Model access page, and third-party models also in the linked commercial account.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
      "evidence": "enabled in both the linked AWS commercial account"
+    },
+    {
+     "id": "ma16",
+     "text": "On bedrock-runtime deny bedrock:* on the model ARN; on bedrock-mantle deny CreateInference, CountTokens and CreateFineTuningJob. SCPs do not apply to the management account.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
+     "evidence": "Include a statement for each endpoint"
     }
    ],
    "questions": [
@@ -273,7 +279,7 @@
      "id": "m-access-q2",
      "question": "A company must stop a team from ever running inference on a model through bedrock-runtime. Which policy should it apply?",
      "options": [
-      "Deny InvokeModel and InvokeModelWithResponseStream",
+      "Deny bedrock:* on the model's foundation model ARN",
       "Deny only the aws-marketplace:Subscribe action",
       "Deny only the aws-marketplace:ViewSubscriptions action"
      ],
@@ -282,9 +288,9 @@
      "claims": [
       "ma9",
       "ma10",
-      "ma14"
+      "ma16"
      ],
-     "explanation": "Denying Subscribe alone does not block the first call; deny both bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream for the model."
+     "explanation": "Denying Subscribe does not block the model; denying bedrock:* on its ARN covers every invoke action on bedrock-runtime, including batch inference."
     },
     {
      "id": "m-access-q3",
@@ -322,13 +328,14 @@
      [
       "Provider requirements",
       [
-       "Anthropic models earlier than Claude Opus 4.7 require a First Time Use form that describes your use case. You submit it once per account, or once at the organization's management account, although opt-in Regions need the form again. It does not apply to Anthropic models used through bedrock-mantle. Using a third-party model for the first time also means that you agree to its end user licence agreement."
+       "Anthropic models earlier than Claude Opus 4.7 require a First Time Use form that describes your use case. You submit it once per account, or once at the organisation's management account, although opt-in Regions need the form again. It does not apply to Anthropic models used through bedrock-mantle. Using a third-party model for the first time also means that you agree to its end user licence agreement."
       ]
      ],
      [
       "Blocking access",
       [
-       "Denying aws-marketplace:Subscribe alone does not stop the first invocation, because the subscription starts automatically. To block a model from the start, deny bedrock:InvokeModel with a service control policy or IAM policy. To deny all inference for a model on bedrock-runtime, deny bedrock:InvokeModelWithResponseStream as well."
+       "Denying aws-marketplace:Subscribe alone does not block a model, because the subscription starts automatically. To block a model, deny the actions that invoke it, with an IAM policy or a service control policy (SCP). SCPs do not apply to the management account, so use an IAM policy there.",
+       "Cover each endpoint. On bedrock-runtime, deny bedrock:* on the foundation model ARN, which includes invocation, streaming and batch inference. On bedrock-mantle, deny bedrock-mantle:CreateInference, bedrock-mantle:CountTokens and bedrock-mantle:CreateFineTuningJob, using the bedrock-mantle:Model condition key to name the model."
       ]
      ],
      [
@@ -340,14 +347,14 @@
      [
       "Models you cannot control with Marketplace permissions",
       [
-       "Models from these providers are not sold through AWS Marketplace, so aws-marketplace actions cannot be scoped to them: Amazon, DeepSeek, Google, Meta, MiniMax, Mistral AI, Moonshot AI, NVIDIA, Qwen, xAI and Z.AI. The same applies to the OpenAI open-weight models (gpt-oss-120b, gpt-oss-20b, gpt-oss-safeguard-120b and gpt-oss-safeguard-20b) and Writer Palmyra Vision 7B. To block one, deny the Bedrock actions with its model ID as the Resource. The list is not every model without a product ID, so check the model card."
+       "Models from these providers are not sold through AWS Marketplace, so aws-marketplace actions cannot be scoped to them: Amazon, DeepSeek, Google, Meta, MiniMax, Mistral AI, Moonshot AI, NVIDIA, Qwen, xAI and Z.AI. The same applies to the OpenAI open-weight models (gpt-oss-120b, gpt-oss-20b, gpt-oss-safeguard-120b and gpt-oss-safeguard-20b) and Writer Palmyra Vision 7B. To block one, deny the actions that invoke it on both endpoints, as described above. The list is not every model without a product ID, so check the model card."
       ]
      ]
     ],
     "recap": [
      "First use of a Marketplace model starts its subscription",
      "Older Anthropic models need a use case form on bedrock-runtime",
-     "Block a model by denying bedrock:InvokeModel"
+     "Block a model by denying its invoke actions on each endpoint"
     ],
     "links": {
      "Default model access": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
@@ -676,7 +683,7 @@
      [
       "Which API to choose",
       [
-       "Migrating from OpenAI API-compatible endpoint: use the Responses API or Chat Completions on bedrock-runtime. For a Consistent interface across all models that support messages, use the Converse API. For Direct model access with full control over request and response format, including images and embeddings, use the Invoke API. If you are New to Amazon Bedrock, AWS recommends bedrock-runtime with the Messages API, Chat Completions or the Responses API."
+       "If you are migrating from an OpenAI-compatible endpoint, use the Responses API or Chat Completions on bedrock-runtime. For a consistent interface across all models that support messages, use the Converse API. For direct model access with full control over the request and response format, including images and embeddings, use the Invoke API. If you are new to Amazon Bedrock, start on bedrock-runtime with the Messages API, Chat Completions or the Responses API."
       ]
      ]
     ],
@@ -4906,6 +4913,12 @@
      "text": "In vendor benchmark results, GPT-6 Cyber scored 48.5% on ExploitGym against 32.1% for GPT-5.6 Cyber.",
      "source": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/",
      "evidence": "It scores 48.5% on ExploitGym"
+    },
+    {
+     "id": "dbp11",
+     "text": "GPT-6.2 Cyber is a Daybreak Red model and the successor to GPT-6 Cyber.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html",
+     "evidence": "Access requires approval for OpenAI Daybreak Red"
     }
    ],
    "questions": [
@@ -4977,7 +4990,7 @@
       "Daybreak models",
       [
        "The Blue models are Daybreak Blue versions of GPT-5.6 Sol, GPT-6 Sol and GPT-6 Luna. Either a Blue or a Red approval gives access to them.",
-       "The Red models include GPT-5.6 Cyber and GPT-6 Cyber. GPT-6 Cyber also needs an additional OpenAI policy check. It is a variant of GPT-6 Astra built for advanced security tasks, and it scored 48.5% on the ExploitGym benchmark, which tests whether a model can exploit a specified vulnerability, compared with 32.1% for GPT-5.6 Cyber."
+       "The Red models include GPT-5.6 Cyber, GPT-6 Cyber and GPT-6.2 Cyber. GPT-6 Cyber also needs an additional OpenAI policy check. It is a variant of GPT-6 Astra built for advanced security tasks, and it scored 48.5% on the ExploitGym benchmark, which tests whether a model can exploit a specified vulnerability, compared with 32.1% for GPT-5.6 Cyber."
       ]
      ],
      [
@@ -4999,7 +5012,8 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-daybreak.html",
-     "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/"
+     "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html"
     ]
    }
   },
@@ -5316,7 +5330,7 @@
      [
       "Visibility, deletion and cost by bucket type",
       [
-       "With a customer managed bucket, Visibility in your account comes from AWS CloudTrail, which records Bedrock's use of your key, and of your bucket if you turn on data events. Deletion after 30 days is done by your bucket's lifecycle rule, and you pay standard S3 and KMS charges. With the AWS managed bucket, AWS controls access, you have no such visibility, Bedrock deletes the content and there is no storage charge."
+       "With a customer managed bucket, visibility in your account comes from AWS CloudTrail, which records Bedrock's use of your key, and of your bucket if you turn on data events. Deletion after 30 days is done by your bucket's lifecycle rule, and you pay standard S3 and KMS charges. With the AWS managed bucket, AWS controls access, you have no such visibility, Bedrock deletes the content and there is no storage charge."
       ]
      ]
     ],

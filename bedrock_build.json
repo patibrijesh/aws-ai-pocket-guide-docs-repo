@@ -1,6 +1,6 @@
 {
  "unit": "Amazon Bedrock: agents, flows and customisation",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "bb-agents",
@@ -45,7 +45,7 @@
     },
     {
      "id": "ag7",
-     "text": "No new features will be added, and the model catalog in Agents Classic is frozen as of July 30, 2026.",
+     "text": "No new features will be added, and the model catalogue in Agents Classic is frozen as of July 30, 2026.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
      "evidence": "is frozen as of the maintenance mode effective date"
     },
@@ -170,6 +170,173 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+    ]
+   }
+  },
+  {
+   "id": "bb-agentsmigrate",
+   "title": "Migrating an agent to AgentCore",
+   "goal": "Move an Agents Classic agent with the migration skill or the AgentCore CLI.",
+   "claims": [
+    {
+     "id": "agm1",
+     "text": "The AgentCore CLI can import existing Agents Classic configurations.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "import existing Bedrock Agents"
+    },
+    {
+     "id": "agm2",
+     "text": "The skill never modifies the source agent.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "It never modifies your source agent"
+    },
+    {
+     "id": "agm3",
+     "text": "The skill pauses for approval before deploying.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "pauses for your approval before deploying"
+    },
+    {
+     "id": "agm4",
+     "text": "Action groups map to gateway tools.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "Gateway tools"
+    },
+    {
+     "id": "agm5",
+     "text": "The harness enables memory by default.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "Enabled by default"
+    },
+    {
+     "id": "agm6",
+     "text": "Python 3.10 or later with boto3 is an alternative to Node.js and the CLI.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "evidence": "Python 3.10+ with boto3"
+    },
+    {
+     "id": "agm7",
+     "text": "In AgentCore CLI v1, a Bedrock Agent is translated with agentcore add runtime --agent-id.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-migration-breaking-changes.html",
+     "evidence": "To translate a Bedrock Agent, use `agentcore add runtime --agent-id <agent-id>`."
+    },
+    {
+     "id": "agm8",
+     "text": "AgentCore CLI v1 has no command to add a single tool to a harness; you edit the tools collection in harness.yaml.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-migration-breaking-changes.html",
+     "evidence": "doesn’t have a command to add an individual tool to a harness"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bb-agentsmigrate-q1",
+     "question": "What does the migration skill do to the original Bedrock agent?",
+     "options": [
+      "Deletes it after deploying",
+      "Leaves it unmodified",
+      "Converts it in place"
+     ],
+     "answer": 1,
+     "hint": "Think about rollback safety.",
+     "claims": [
+      "agm2"
+     ],
+     "explanation": "The skill never modifies the source agent."
+    },
+    {
+     "id": "bb-agentsmigrate-q2",
+     "question": "In a manual migration, what do action groups become?",
+     "options": [
+      "Gateway tools",
+      "System prompt text",
+      "Memory strategies"
+     ],
+     "answer": 0,
+     "hint": "They are things the agent can call.",
+     "claims": [
+      "agm4"
+     ],
+     "explanation": "Action groups map to tools behind AgentCore gateway."
+    },
+    {
+     "id": "bb-agentsmigrate-q3",
+     "question": "When does the skill deploy the harness?",
+     "options": [
+      "As soon as the agent ID is given",
+      "At the next scheduled window",
+      "After you approve the plan"
+     ],
+     "answer": 2,
+     "hint": "There is a checkpoint.",
+     "claims": [
+      "agm3"
+     ],
+     "explanation": "It presents a plan and waits for approval."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Two ways to migrate",
+      [
+       "> Customers can also use the AgentCore CLI to import existing Bedrock Agents Classic configurations as a starting point for either path.",
+       "Migration means rebuilding the agent’s model, instructions, tools and knowledge on AgentCore. You can let a coding assistant do it with a skill, import the existing configuration with the CLI as a starting point, or build the harness yourself. Straightforward agents take hours; custom orchestrators and multi-agent collaboration need significant code.",
+       "The harness is the configuration-based option: you declare model, tools and instructions, and AgentCore runs the loop. Code-defined agents keep the loop in your own code. There is no deadline, so you can move one agent at a time while the old ones keep running.",
+       "In version 1 of the AgentCore CLI, the import is `agentcore add runtime --agent-id <agent-id>`, which translates the agent into code for AgentCore Runtime. Add --agent-alias-id to select a prepared version, and --framework to choose strands or langgraph.",
+       "For the harness path you need:",
+       "- Node.js 20 or later with the AgentCore CLI, or Python 3.10 or later with boto3",
+       "- AWS credentials in a Region where the harness is available",
+       "- an IAM execution role"
+      ]
+     ],
+     [
+      "The migration skill",
+      [
+       "> It never modifies your source agent.",
+       "A skill is a packaged set of instructions for an AI agent. The amazon-bedrock skill in the Agent Toolkit for AWS inspects your agent, checks eligibility, maps each part to the harness, and drives the AgentCore CLI to scaffold and deploy.",
+       "- Install the Agent Toolkit for AWS and enable the amazon-bedrock skill",
+       "- Install the latest AgentCore CLI",
+       "- Ask: Help me migrate my Bedrock Agent to AgentCore harness, giving the agent ID, name or ARN",
+       "- Confirm account, Region and source agent at each checkpoint",
+       "You see a component inventory, an eligibility assessment and a written plan, and it waits for approval before deploying. Where a feature has no validated path, it stops and suggests alternatives."
+      ]
+     ],
+     [
+      "Doing it with the CLI",
+      [
+       "> If you prefer to migrate without the skill, or your agent is not eligible for the skill-driven path, follow these steps to build the harness with the AgentCore CLI.",
+       "Map each part of the old agent first. In version 1 of the CLI, a harness is described in the file harness.yaml:",
+       "- model: model.bedrockModelConfig",
+       "- action groups: gateway tools",
+       "- knowledge bases: gateway or a retrieval tool",
+       "- prompt: systemPrompt",
+       "Create a project, add a harness to it and move into its folder:",
+       "`agentcore create --name ResearchProject --template empty`",
+       "`cd ResearchProject`",
+       "`agentcore add harness --name research_agent`",
+       "There is no command that adds one tool, so edit the tools list in app/research_agent/harness.yaml, keeping any tools that you still want. Commands such as agentcore add tool belong to version 0 of the CLI. A gateway entry looks like this (the ARN is an example):",
+       "`tools:\n  - name: my-gateway\n    type: agentcore_gateway\n    config:\n      agentCoreGateway:\n        gatewayArn: arn:aws:bedrock-agentcore:us-west-2:123456789012:gateway/my-gw`",
+       "Then deploy and invoke:",
+       "`agentcore deploy`",
+       "`agentcore invoke --harness research_agent --session-id \"$(uuidgen)\" --prompt \"Research tropical vacation options under $3k\"`",
+       "Memory is on by default. To give each user separate memory, pass actorId when your code calls the InvokeHarness API.",
+       "Review the gaps before you switch traffic. Prompt overrides for individual stages have no direct harness equivalent. Return of control, where the agent pauses for your code to act, becomes an inline function tool that you must define explicitly."
+      ]
+     ]
+    ],
+    "recap": [
+     "A skill or the CLI can carry an agent to the harness",
+     "The skill leaves the source agent untouched and waits for approval",
+     "Model, tools, knowledge and prompt each have a counterpart"
+    ],
+    "links": {
+     "Two ways to migrate": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "The migration skill": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "Doing it with the CLI": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-migration-breaking-changes.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-migration-breaking-changes.html"
     ]
    }
   },
@@ -356,7 +523,7 @@
     },
     {
      "id": "af3",
-     "text": "AWS advises giving each agent a clear role and minimising overlapping responsibilities.",
+     "text": "Give each agent a clear role and minimising overlapping responsibilities.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html",
      "evidence": "minimize overlapping responsibilities"
     },
@@ -878,7 +1045,7 @@
      "id": "fx4",
      "text": "You start one with StartFlowExecution, giving the flow ID and flow alias ID, and poll GetFlowExecution.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create-async.html",
-     "evidence": "you can use the `executionArn` to poll"
+     "evidence": "You can use the `executionArn` to poll"
     },
     {
      "id": "fx5",
@@ -1213,7 +1380,7 @@
     },
     {
      "id": "po4",
-     "text": "For best results, optimize prompts in English.",
+     "text": "For best results, optimise prompts in English.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html",
      "evidence": "we recommend optimizing prompts in English"
     },
@@ -1301,11 +1468,11 @@
       ]
      ],
      [
-      "Submit a prompt for optimization",
+      "Submit a prompt for optimisation",
       [
-       "In the console, you can optimize from a playground or from Prompt management, after selecting a model. In a playground, the original and the rewritten prompt appear side by side, and you decide which to use.",
+       "In the console, you can optimise from a playground or from Prompt management, after selecting a model. In a playground, the original and the rewritten prompt appear side by side, and you decide which to use.",
        "In Prompt management, the rewrite is added as a variant next to your original. You can replace the original with it, or leave the comparison and keep what you had.",
-       "In the API, send OptimizePrompt to the Agents for Amazon Bedrock runtime endpoint, with the prompt as input and the model in targetModelId. The response stream first returns an analysis of the prompt and then the optimized text."
+       "In the API, send OptimizePrompt to the Agents for Amazon Bedrock runtime endpoint, with the prompt as input and the model in targetModelId. The response stream first returns an analysis of the prompt and then the optimised text."
       ]
      ],
      [
@@ -1327,7 +1494,7 @@
      "Use Advanced Prompt Optimization to measure results"
     ],
     "links": {
-     "Submit a prompt for optimization": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html",
+     "Submit a prompt for optimisation": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html",
      "Supported models and Regions": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html",
      "When to use Advanced Prompt Optimization instead": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-optimization-migration.html"
     },
@@ -1340,11 +1507,11 @@
   {
    "id": "bb-advpo",
    "title": "Advanced Prompt Optimization",
-   "goal": "Set up an evaluation-driven optimization job and predict its cost.",
+   "goal": "Set up an evaluation-driven optimisation job and predict its cost.",
    "claims": [
     {
      "id": "ap1",
-     "text": "It optimizes prompt templates against your examples and evaluation method, comparing up to 5 models.",
+     "text": "It optimises prompt templates against your examples and evaluation method, comparing up to 5 models.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompt-optimization-how.html",
      "evidence": "across up to 5 models simultaneously"
     },
@@ -1368,7 +1535,7 @@
     },
     {
      "id": "ap5",
-     "text": "AWS suggests testing the optimized prompt on a held-out dataset the optimizer has not seen.",
+     "text": "Test the optimised prompt on a held-out dataset the optimiser has not seen.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompt-optimization-evaluation.html",
      "evidence": "held-out dataset"
     },
@@ -1386,7 +1553,7 @@
     },
     {
      "id": "ap8",
-     "text": "It can also optimize system prompts and tool descriptions, using a structured template in Converse or Responses format.",
+     "text": "It can also optimise system prompts and tool descriptions, using a structured template in Converse or Responses format.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompt-optimization-how.html",
      "evidence": "optimize the system prompt and the tool descriptions"
     },
@@ -1468,13 +1635,13 @@
       "What Advanced Prompt Optimization does",
       [
        "Advanced Prompt Optimization rewrites prompt templates to score better against your own examples, and compares the results across up to 5 models. It helps with moving to a new model or getting more from the current one.",
-       "A job accepts up to 10 templates, each with up to 100 evaluation samples. It sends the prompts to the target models, grades the responses, rewrites the templates and repeats. It is asynchronous and can take from 15 minutes to several hours. It can also optimize the system prompt and tool descriptions of an application, using a structured template in Converse or Responses format."
+       "A job accepts up to 10 templates, each with up to 100 evaluation samples. It sends the prompts to the target models, grades the responses, rewrites the templates and repeats. It is asynchronous and can take from 15 minutes to several hours. It can also optimise the system prompt and tool descriptions of an application, using a structured template in Converse or Responses format."
       ]
      ],
      [
       "Evaluation methods and template tags",
       [
-       "Each template uses one method: the default judge, short steering criteria, your own LLM-as-a-judge rubric, or a Lambda evaluator. Define it precisely, because it steers the rewriting. Afterwards, test on held-out data that the optimizer has not seen.",
+       "Each template uses one method: the default judge, short steering criteria, your own LLM-as-a-judge rubric, or a Lambda evaluator. Define it precisely, because it steers the rewriting. Afterwards, test on held-out data that the optimiser has not seen.",
        "Use advpo:optimize or advpo:exclude tags to restrict which parts of a template change. Optional prompt shortening can lower input token cost and latency."
       ]
      ],
@@ -1638,13 +1805,13 @@
    "lesson": {
     "sections": [
      [
-      "Model customization",
+      "Model customisation",
       [
-       "Model customization means training an Amazon Bedrock foundation model on your data so that it performs better for a particular use. Three methods are available, and they differ in how the model learns and what data you supply."
+       "Model customisation means training an Amazon Bedrock foundation model on your data so that it performs better for a particular use. Three methods are available, and they differ in how the model learns and what data you supply."
       ]
      ],
      [
-      "Customization methods",
+      "Customisation methods",
       [
        "Supervised fine-tuning learns from labelled examples that pair an input with the output you want.",
        "Reinforcement fine-tuning does not need those pairs. You supply prompts, or existing invocation logs, and a reward function that scores the quality of each response. The model learns from the scores.",
@@ -1655,7 +1822,7 @@
      [
       "Access, encryption and network protection",
       [
-       "A customization job needs an IAM service role that Amazon Bedrock can assume to read the training and validation data in Amazon S3 and to write the output. You can protect the job with a VPC configuration.",
+       "A customisation job needs an IAM service role that Amazon Bedrock can assume to read the training and validation data in Amazon S3 and to write the output. You can protect the job with a VPC configuration.",
        "An AWS KMS key can encrypt the job, the resulting model, and the training, validation and output data. If you use one, the role also needs permission to use the key."
       ]
      ],
@@ -1663,7 +1830,7 @@
       "Pricing and quotas",
       [
        "Training is charged by the number of tokens processed, which is the tokens in the training data multiplied by the number of epochs. Storage is charged monthly for each model.",
-       "The default quota is 100 custom models per account in each Region, and it is adjustable. Scheduled customization jobs are limited to 10, and that limit is fixed."
+       "The default quota is 100 custom models per account in each Region, and it is adjustable. Scheduled customisation jobs are limited to 10, and that limit is fixed."
       ]
      ]
     ],
@@ -1673,7 +1840,7 @@
      "Pay for training tokens and monthly model storage"
     ],
     "links": {
-     "Customization methods": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+     "Customisation methods": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
      "Access, encryption and network protection": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-job-access-security.html"
     },
     "sources": [
@@ -1710,7 +1877,7 @@
     },
     {
      "id": "rf4",
-     "text": "AWS advises starting with 100 to 200 examples and validating the reward function first.",
+     "text": "Start with 100 to 200 examples and validating the reward function first.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
      "evidence": "Begin with 100-200 examples"
     },
@@ -1801,7 +1968,7 @@
    "lesson": {
     "sections": [
      [
-      "Reward-based model customization",
+      "Reward-based model customisation",
       [
        "Reinforcement fine-tuning improves a foundation model through feedback scores instead of labelled answers. For each training prompt, the model generates several responses. A reward function scores them, and Group Relative Policy Optimization, a policy-based learning method, updates the model towards higher scores.",
        "The reward function can be your own code in AWS Lambda or a model-as-a-judge grader. The method fits tasks where quality can be judged clearly, especially when many different answers are acceptable.",
@@ -1836,7 +2003,7 @@
      "Check baseline rewards before you train"
     ],
     "links": {
-     "Reward-based model customization": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+     "Reward-based model customisation": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
      "Supported models": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
      "Best practices": "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
      "OpenAI-compatible APIs for open-weight models": "https://docs.aws.amazon.com/bedrock/latest/userguide/fine-tuning-openai-apis.html"
@@ -2070,7 +2237,7 @@
     },
     {
      "id": "cu9",
-     "text": "Sharing uses AWS Organizations and AWS RAM, with both accounts in the organization.",
+     "text": "Sharing uses AWS Organizations and AWS RAM, with both accounts in the organisation.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/share-model.html",
      "evidence": "Share the model with the help of AWS Resource Access Manager"
     },
@@ -2139,8 +2306,8 @@
      [
       "Deployment for on-demand inference",
       [
-       "After customizing a model, you deploy it to use it. With an on-demand custom model deployment, you pay for what you use and set up no provisioned compute. When the deployment is Active, pass its ARN as the modelId in inference requests.",
-       "This is available in US East (N. Virginia) and US West (Oregon), for models customized on or after 16 July 2025.",
+       "After customising a model, you deploy it to use it. With an on-demand custom model deployment, you pay for what you use and set up no provisioned compute. When the deployment is Active, pass its ARN as the modelId in inference requests.",
+       "This is available in US East (N. Virginia) and US West (Oregon), for models customised on or after 16 July 2025.",
        "Before you deploy, your account needs access to the model. If the model is encrypted with an AWS KMS key, you also need permission to use that key."
       ]
      ],
@@ -2194,7 +2361,7 @@
      "id": "im1",
      "text": "It imports models customised elsewhere, such as in SageMaker AI, from S3 in Hugging Face weights format with safetensors.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
-     "evidence": "you need to supply the model files in the"
+     "evidence": "You need to supply the model files in the"
     },
     {
      "id": "im2",
@@ -2264,7 +2431,7 @@
     },
     {
      "id": "im13",
-     "text": "Converse is also not supported for Qwen3 imports, according to the model import page.",
+     "text": "Converse is also not supported for Qwen3 imports.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
      "evidence": "Converse is also not supported for Qwen3 models"
     }
@@ -2322,7 +2489,7 @@
      [
       "What Custom Model Import is for",
       [
-       "Custom Model Import brings a foundation model that you customized elsewhere, for example in Amazon SageMaker AI, into Amazon Bedrock so that you can run inference on it there. If you only want a current open-weight model without customizing it, look in the Amazon Bedrock model catalogue first.",
+       "Custom Model Import brings a foundation model that you customised elsewhere, for example in Amazon SageMaker AI, into Amazon Bedrock so that you can run inference on it there. If you only want a current open-weight model without customising it, look in the Amazon Bedrock model catalogue first.",
        "It is supported in eu-central-1, us-east-1, us-east-2 and us-west-2, with GPT-OSS models limited to US East (N. Virginia). Batch inference and CloudFormation cannot be used with it."
       ]
      ],
@@ -2371,6 +2538,158 @@
      "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/import-model-calculate-cost.html",
      "https://docs.aws.amazon.com/general/latest/gr/bedrock.html"
+    ]
+   }
+  },
+  {
+   "id": "bb-importapi",
+   "title": "Imported models: OpenAI formats, structured outputs and tools",
+   "goal": "Choose a request format for an imported model and constrain what it returns.",
+   "claims": [
+    {
+     "id": "ima1",
+     "text": "Three request formats are supported.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "evidence": "Custom Model Import now supports three API formats"
+    },
+    {
+     "id": "ima2",
+     "text": "OpenAICompletion uses max_tokens in place of max_gen_len.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "evidence": "instead of `max_gen_len`"
+    },
+    {
+     "id": "ima3",
+     "text": "The chat template must be in tokenizer_config.json.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "evidence": "chat template needs to be part of the"
+    },
+    {
+     "id": "ima4",
+     "text": "GPT-OSS imports support tool calling.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "evidence": "GPT-OSS based custom models support tool calling"
+    },
+    {
+     "id": "ima5",
+     "text": "GPT-OSS imports do not support Converse.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "evidence": "GPT-OSS based custom model import models do not support the Converse API"
+    },
+    {
+     "id": "ima6",
+     "text": "An outdated generation_config.json causes runtime errors.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "evidence": "will cause runtime errors during model invocation"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bb-importapi-q1",
+     "question": "Chat requests to an imported model fail to format correctly. What should be checked?",
+     "options": [
+      "That tokenizer_config.json contains a chat template",
+      "That a Converse tool list was supplied",
+      "That a guardrail profile is attached"
+     ],
+     "answer": 0,
+     "hint": "No default template is applied.",
+     "claims": [
+      "ima3"
+     ],
+     "explanation": "Custom Model Import applies no default chat template."
+    },
+    {
+     "id": "bb-importapi-q2",
+     "question": "How should an application call a tool-using imported GPT-OSS model?",
+     "options": [
+      "With ConverseStream and toolConfig",
+      "With InvokeModel and an OpenAI-compatible body",
+      "With the bedrock-agent InvokeAgent operation"
+     ],
+     "answer": 1,
+     "hint": "One API family is not supported.",
+     "claims": [
+      "ima4",
+      "ima5"
+     ],
+     "explanation": "GPT-OSS imports do not support Converse, so InvokeModel is used."
+    },
+    {
+     "id": "bb-importapi-q3",
+     "question": "Which change does moving from BedrockCompletion to OpenAICompletion require?",
+     "options": [
+      "Replace prompt with messages",
+      "Add a tagSuffix",
+      "Use max_tokens instead of max_gen_len"
+     ],
+     "answer": 2,
+     "hint": "Look at the length limit parameter.",
+     "claims": [
+      "ima2"
+     ],
+     "explanation": "OpenAICompletion takes max_tokens."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Three request formats",
+      [
+       "> Custom Model Import now supports three API formats:",
+       "InvokeModel carries whatever JSON body the model understands. Offering OpenAI-compatible bodies means that code and libraries written for the OpenAI schemas work with your own weights. All models imported after 11 November 2025 have this with no configuration; older ones keep their earlier formats.",
+       "- BedrockCompletion: text; matches existing Bedrock workflows and uses max_gen_len",
+       "- OpenAICompletion: text; OpenAI Completions schema, with max_tokens in place of max_gen_len",
+       "- OpenAIChatCompletion: text and images; conversational schema with messages",
+       "The two OpenAI formats are recommended for the widest compatibility with SDKs and libraries.",
+       "The request shape decides the reply shape. BedrockCompletion returns generation, prompt_token_count, generation_token_count and stop_reason. The OpenAI formats return choices and a usage object, so parsing code must match the format that you send.",
+       "`{\"prompt\": \"How is the rainbow formed?\", \"max_tokens\": 100, \"temperature\": 0.5}`"
+      ]
+     ],
+     [
+      "A chat request",
+      [
+       "> To use ChatCompletion format, the chat template needs to be part of the tokenizer_config.json.",
+       "A chat template tells the model how to lay out system, user and assistant turns as text. Custom Model Import applies no default, so it must be in your files before you import. The body is then sent with InvokeModel and your model ARN:",
+       "`{\"messages\": [{\"role\": \"user\", \"content\": \"How is the rainbow formed?\"}], \"max_tokens\": 100, \"temperature\": 0.5}`",
+       "The reply has choices, each with a message and finish_reason, and a usage block with token counts. For vision, put base64-encoded images in the content array."
+      ]
+     ],
+     [
+      "Structured outputs",
+      [
+       "> These enhanced capabilities include structured outputs for enforcing JSON schemas and patterns, enhanced vision support with multi-image processing, log probabilities for model confidence insights, and tool calling capabilities for GPT-OSS models.",
+       "Structured output forces the reply into a shape that your code can parse, instead of hoping that the prompt is obeyed. The parameter depends on the format:",
+       "- BedrockCompletion: response_format, with json_object or json_schema",
+       "- OpenAICompletion: structured_outputs, with json, regex, choice and grammar constraints",
+       "- OpenAIChatCompletion: both response_format and structured_outputs",
+       "A JSON schema describes the fields and types that the reply must have. A regex fixes a text pattern, such as a reference number. A choice lists the only allowed answers, and a grammar defines a small language that the output must follow.",
+       "For example, a triage service might use a choice constraint so that the answer is only ever low, medium or high."
+      ]
+     ],
+     [
+      "GPT-OSS: tools and configuration",
+      [
+       "> GPT-OSS based custom models support tool calling capabilities.",
+       "Tool calling lets a model ask your code to run a function, such as a stock lookup, and use the result. Imported GPT-OSS models cannot use Converse or ConverseStream, so call them with InvokeModel and the OpenAI-compatible schemas. Imported Qwen2.5, Qwen2-VL and Qwen2.5-VL models do not support the Converse API either.",
+       "- Include the updated file, which lists three end-of-sequence token IDs: 200002, 199999 and 200012.",
+       "- An outdated file with two IDs causes runtime errors when you invoke the model."
+      ]
+     ]
+    ],
+    "recap": [
+     "BedrockCompletion, OpenAICompletion and OpenAIChatCompletion",
+     "Chat format needs a chat template in your files",
+     "GPT-OSS imports: InvokeModel only, with tool calling"
+    ],
+    "links": {
+     "Three request formats": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "A chat request": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "Structured outputs": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html",
+     "GPT-OSS: tools and configuration": "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/invoke-imported-model.html"
     ]
    }
   },
@@ -2592,9 +2911,9 @@
     },
     {
      "id": "re7",
-     "text": "Knowledge base evaluation jobs have their own documented data encryption settings.",
-     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-data-management.html",
-     "evidence": "Data encryption for knowledge base evaluation jobs"
+     "text": "A knowledge base evaluation job makes a temporary copy of your data, deleted after the job, encrypted with a key that Amazon Bedrock owns unless you specify a customer managed key.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rag-evaluation-security-data.html",
+     "evidence": "If you don't specify a customer-managed key, Amazon Bedrock uses its key by default."
     }
    ],
    "questions": [
@@ -2671,7 +2990,7 @@
       "Models and encryption",
       [
        "You need access to at least one of the listed evaluator models. If an Amazon Bedrock model is to generate the responses, you also need access to a listed generator model. There are separate evaluator lists for built-in and custom metrics.",
-       "Data encryption for knowledge base evaluation jobs is documented separately."
+       "During a knowledge base evaluation job, Amazon Bedrock makes a temporary copy of your data and deletes it after the job finishes. It encrypts the copy with a KMS key that it owns, unless you specify your own customer managed key."
       ]
      ]
     ],
@@ -2689,7 +3008,7 @@
      "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-prompt.html",
-     "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-data-management.html"
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/rag-evaluation-security-data.html"
     ]
    }
   },
@@ -2893,7 +3212,7 @@
     },
     {
      "id": "bp6",
-     "text": "AWS advises against two blueprints of the same type in one project.",
+     "text": "Avoid two blueprints of the same type in one project.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-document-splitting.html",
      "evidence": "Do not include two blueprints of the same type"
     },
@@ -3038,7 +3357,7 @@
    "claims": [
     {
      "id": "bo1",
-     "text": "Async documents can be up to 500 MB via the API. The limits page lists synchronous documents up to 50 MB and 10 pages, but the API usage page says the synchronous operation processes only images.",
+     "text": "Async documents can be up to 500 MB via the API. Synchronous documents are limited to 50 MB and 10 pages, although the synchronous operation may accept only images.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-limits.html",
      "evidence": "Maximum number of pages per document file (splitter is not available) | 10"
     },
@@ -4074,9 +4393,9 @@
     },
     {
      "id": "ws6",
-     "text": "Supported models are OpenAI GPT-5.4 and later frontier models and Amazon Ergo-1.0, through the Responses API, in commercial US Regions; some GPT models also support it in AWS GovCloud.",
+     "text": "Supported models are OpenAI GPT-5.4 and later frontier models, Amazon Ergo-1.0, Moonshot AI Kimi K3.1 Pro - Highspeed and Z.AI GLM 5.4, through the Responses API, in commercial US Regions; some GPT models also support it in AWS GovCloud.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.html",
-     "evidence": "for OpenAI GPT-5.4 and later frontier models"
+     "evidence": "Moonshot AI Kimi K3.1 Pro - Highspeed, and Z.AI GLM 5.4 in the commercial US Regions"
     },
     {
      "id": "ws7",
@@ -4163,7 +4482,7 @@
      [
       "Supported models and Regions",
       [
-       "Web Search works through the Responses API with OpenAI GPT-5.4 and later frontier models and with Amazon Ergo-1.0 in commercial US Regions. Some GPT models also support it in AWS GovCloud (US-West). Queries and results stay in the Region where you send the request, even when a cross-Region inference profile runs the model elsewhere."
+       "Web Search works through the Responses API in commercial US Regions with OpenAI GPT-5.4 and later frontier models, Amazon Ergo-1.0, Moonshot AI Kimi K3.1 Pro - Highspeed and Z.AI GLM 5.4. The last three support it on the bedrock-runtime endpoint through cross-Region inference. Some GPT models also support it in AWS GovCloud (US-West). Queries and results stay in the Region where you send the request, even when a cross-Region inference profile runs the model elsewhere."
       ]
      ],
      [
@@ -4176,7 +4495,7 @@
     "recap": [
      "Built-in tool that grounds answers in web content, with citations",
      "Set external_web_access to false to stay inside AWS",
-     "Responses API with GPT-5.4 and later or Ergo-1.0"
+     "Responses API with GPT-5.4 and later, and some other models"
     ],
     "links": {},
     "sources": [
@@ -6072,7 +6391,7 @@
     },
     {
      "id": "ta3",
-     "text": "Enrolment can be enabled, disabled or inherit, at project, account or organization scope. Project scope cannot be set on the default project of an account.",
+     "text": "Enrolment can be enabled, disabled or inherit, at project, account or organisation scope. Project scope cannot be set on the default project of an account.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html",
      "evidence": "Your choice to participate. You set enrollment to"
     },
@@ -6096,7 +6415,7 @@
     },
     {
      "id": "ta7",
-     "text": "Only the management account or a delegated administrator can act at organization scope.",
+     "text": "Only the management account or a delegated administrator can act at organisation scope.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html",
      "evidence": "delegated administrator"
     },

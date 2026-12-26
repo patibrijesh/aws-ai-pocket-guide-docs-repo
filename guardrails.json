@@ -1,6 +1,6 @@
 {
  "unit": "Amazon Bedrock Guardrails",
- "checked": "2026-12-22",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "how",
@@ -45,9 +45,9 @@
     },
     {
      "id": "h7",
-     "text": "Embedding, reranking and image generation models do not support guardrails.",
-     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
-     "evidence": "Embedding, reranking, and image generation models don't support guardrails"
+     "text": "Embedding and reranking models do not support guardrails, and Stability AI image generation models do support them.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-supported.html",
+     "evidence": "the Stability AI image generation models do support"
     },
     {
      "id": "h8",
@@ -72,6 +72,18 @@
      "text": "Reasoning content blocks are excluded from evaluation.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
      "evidence": "excluding reasoning content blocks"
+    },
+    {
+     "id": "h12",
+     "text": "A guardrail can be applied to agents, knowledge base queries and flow nodes.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use.html",
+     "evidence": "Apply a guardrail when querying a knowledge base"
+    },
+    {
+     "id": "h13",
+     "text": "For RetrieveAndGenerate, the guardrail goes in guardrailConfiguration inside generationConfiguration.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+     "evidence": "When you make a RetrieveAndGenerate request, include the"
     }
    ],
    "questions": [
@@ -104,7 +116,7 @@
      "claims": [
       "h7"
      ],
-     "explanation": "Embedding, reranking and image generation models do not support guardrails."
+     "explanation": "Embedding models do not support guardrails; most models in the catalogue do."
     },
     {
      "id": "how-q3",
@@ -136,7 +148,7 @@
       [
        "When you name a guardrail on InvokeModel, Converse or their streaming forms, the input is evaluated first against the policies you configured. Those policies run in parallel to reduce latency.",
        "If the input is stopped, your blocked message is returned and the model inference is discarded. If the input passes, the model response is evaluated too. A response that fails is replaced with your blocked message, or has sensitive information masked. A response that passes is returned unchanged.",
-       "Embedding, reranking and image generation models do not support guardrails."
+       "Not every model works with a guardrail. Embedding and reranking models do not, nor do some speech, video and text models, such as GPT 5.4 and GPT 5.5, so do not judge by the type of model. Image generation is a point on which AWS pages disagree: the overview of how guardrails work excludes it, while the list of supported models says that the Stability AI image generation models do support guardrails. Check the model card before you rely on it. The bedrock-mantle endpoint does not support guardrails."
       ]
      ],
      [
@@ -150,6 +162,20 @@
       [
        "You are charged only for the policies configured in the guardrail. A blocked prompt costs the guardrail evaluation alone. A blocked response costs both evaluations and the model inference, because the response was already generated."
       ]
+     ],
+     [
+      "Guardrails with agents, knowledge bases and flows",
+      [
+       "> Associate a guardrail with an agent to apply it to prompts sent to the agent and responses returned from it.",
+       "A model call is not the only place where content flows. An agent holds a conversation on your behalf, a knowledge base writes answers from your documents and a flow chains steps together. Each lets you name a guardrail in its own configuration.",
+       "- Agents Classic: set guardrailConfiguration on CreateAgent or UpdateAgent; it applies to prompts sent to the agent and the responses it returns",
+       "- Knowledge base: put guardrailConfiguration inside generationConfiguration on RetrieveAndGenerate",
+       "- Flow: set guardrailConfiguration on a prompt node or a knowledge base node in CreateFlow or UpdateFlow",
+       "For a knowledge base query the fragment looks like this:",
+       "`\"generationConfiguration\": {\"guardrailConfiguration\": {\"guardrailId\": \"string\", \"guardrailVersion\": \"string\"}}`",
+       "For example, an HR assistant built on a knowledge base can pass a guardrail that holds a denied topic for salary advice, so the same rule applies to every query without changing the documents. Contextual grounding with knowledge bases is not supported on Claude 3 Sonnet and Haiku.",
+       "AgentCore is configured differently from Agents Classic: a guardrail configured on the Bedrock model still applies when AgentCore invokes it, and agent-level enforcement is done through AgentCore gateway policies."
+      ]
      ]
     ],
     "recap": [
@@ -161,12 +187,15 @@
      "What a guardrail is": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
      "What happens during a model call": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
      "Checking text without a model": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
-     "Pricing": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html"
+     "Pricing": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+     "Guardrails with agents, knowledge bases and flows": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
-     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
     ]
    }
   },
@@ -301,14 +330,14 @@
      [
       "Harmful content categories",
       [
-       "Content filters detect harmful content in prompts and responses in five categories: Hate, Insults, Sexual, Violence and Misconduct. Misconduct covers content that seeks or gives information about criminal activity, or about harming, defrauding or taking advantage of a person, group or institution.",
+       "Content filters detect harmful content, in text and images, in prompts and responses, in five categories: Hate, Insults, Sexual, Violence and Misconduct. Misconduct covers content that seeks or gives information about criminal activity, or about harming, defrauding or taking advantage of a person, group or institution.",
        "For each category you choose a strength of None, Low, Medium or High, and can set prompts and responses differently. The action is Block, or Detect (no action), which reports what was found and lets the content through."
       ]
      ],
      [
       "What is and is not evaluated",
       [
-       "Content filters evaluate user messages, system prompts and model text responses. With tool use, they do not evaluate tool results, tool definitions or the tool call arguments that the model generates.",
+       "Content filters evaluate user messages, system prompts and model text responses. With tool use, they do not evaluate tool results, tool definitions or the tool call arguments that the model generates. With the Invoke APIs and no guardContent tags, system prompts are not checked by default.",
        "The Standard tier extends detection to code, including comments, variable and function names and string literals. It requires cross-Region inference."
       ]
      ],
@@ -341,6 +370,163 @@
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+    ]
+   }
+  },
+  {
+   "id": "images",
+   "title": "Image content filters",
+   "goal": "Add image checking to a guardrail and know its limits.",
+   "claims": [
+    {
+     "id": "img1",
+     "text": "The image option is off until you enable it.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "evidence": "the image option needs to be explicitly enabled"
+    },
+    {
+     "id": "img2",
+     "text": "The same strength applies to text and images in a category.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "evidence": "same filter strength is applied to both modalities"
+    },
+    {
+     "id": "img3",
+     "text": "Only PNG and JPEG are supported.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "evidence": "Only PNG and JPEG formats are supported"
+    },
+    {
+     "id": "img4",
+     "text": "An image can be up to 4 MB, with up to 20 images in a request.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "evidence": "maximum of 4 MB, with a maximum of 20 images"
+    },
+    {
+     "id": "img5",
+     "text": "Only the first 100 words of text in an image are evaluated.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "evidence": "evaluates only the first 100 words"
+    },
+    {
+     "id": "img6",
+     "text": "In the preview Regions only Hate, Insults, Sexual and Violence are covered.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "evidence": "for Hate, Insults, Sexual,"
+    }
+   ],
+   "questions": [
+    {
+     "id": "images-q1",
+     "question": "A guardrail has content filters at High but lets a violent photograph through. What is the most likely reason?",
+     "options": [
+      "The image modality was never enabled on the filter",
+      "Images are only checked by denied topics",
+      "Image filters work on model output and not input"
+     ],
+     "answer": 0,
+     "hint": "Think about the default modality.",
+     "claims": [
+      "img1"
+     ],
+     "explanation": "Text is enabled by default and image checking has to be switched on."
+    },
+    {
+     "id": "images-q2",
+     "question": "Which upload is within the image filter limits?",
+     "options": [
+      "A 2 MB GIF",
+      "A 6 MB PNG",
+      "A 3 MB JPEG"
+     ],
+     "answer": 2,
+     "hint": "Check both format and size.",
+     "claims": [
+      "img3",
+      "img4"
+     ],
+     "explanation": "Only PNG and JPEG up to 4 MB are supported."
+    },
+    {
+     "id": "images-q3",
+     "question": "A screenshot holds 300 words. How much of that text does the image filter evaluate?",
+     "options": [
+      "All of it",
+      "The first 100 words",
+      "None of it"
+     ],
+     "answer": 1,
+     "hint": "There is a word limit.",
+     "claims": [
+      "img5"
+     ],
+     "explanation": "Only the first 100 words of text in an image are evaluated."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What image filtering is for",
+      [
+       "> Amazon Bedrock Guardrails can help block inappropriate or harmful images while configuring content filters within a guardrail.",
+       "A model that accepts pictures, or produces them, opens a route that a text filter never sees. A user can upload a violent photograph, or an image generator can return one. Image filtering closes that route inside the content filters you already use, so there is no separate policy to learn.",
+       "A filter strength sets how readily content is blocked. Images are classified by confidence, and a higher strength blocks more, so fewer harmful pictures get through.",
+       "It checks images that users send as input and images that come back in model responses, including pictures that contain text.",
+       "- Hate: content that demeans people on the basis of identity, including hate symbols",
+       "- Insults: demeaning or bullying content, including offensive hand gestures",
+       "- Sexual: sexual content, including drawings, cartoons and other illustrations",
+       "- Violence: glorification or threat of physical harm, including weapons with intent to harm",
+       "- Misconduct: content that seeks or gives information about crime or harming others",
+       "- Prompt attack: attempts to get round safety controls; needs input tags"
+      ]
+     ],
+     [
+      "Turning it on",
+      [
+       "> By default, the text option is enabled, and the image option needs to be explicitly enabled.",
+       "Each filter lists its modalities, meaning the kinds of content it looks at. You set them separately for input and output. Strength stays the familiar None, Low, Medium or High. When a category covers both text and images, the one strength applies to both.",
+       "In the CreateGuardrail request, add IMAGE to the modality lists. This fragment of filtersConfig checks sexual content in both directions:",
+       "`{'type': 'SEXUAL', 'inputStrength': 'HIGH', 'outputStrength': 'HIGH', 'inputModalities': ['TEXT', 'IMAGE'], 'outputModalities': ['TEXT', 'IMAGE']}`",
+       "As an example, a photo-sharing assistant might set Sexual and Violence to High for images, and leave Insults at Medium."
+      ]
+     ],
+     [
+      "Checking images without a chat model",
+      [
+       "> You can use content filters for both image and text content using the ApplyGuardrail API.",
+       "ApplyGuardrail lets you screen an upload before anything else happens to it. The content array holds text blocks and image blocks, and an image block names its format and carries the bytes:",
+       "`{'image': {'format': 'jpeg', 'source': {'bytes': image_bytes}}}`",
+       "Image generation models such as Stability AI’s can also be called with a guardrail through InvokeModel, so that a prompt and the picture it produces are both checked. Guardrail support differs between models, so confirm it on the model card."
+      ]
+     ],
+     [
+      "Limits and Regions",
+      [
+       "> Only PNG and JPEG formats are supported for image content.",
+       "- Formats: PNG and JPEG; video embedded in an image is not supported",
+       "- Dimensions: at most 8000 x 8000",
+       "- File size: at most 4 MB for each image",
+       "- Images per request: at most 20",
+       "- Rate: 25 images per second by default, not configurable",
+       "- Text inside an image: only the first 100 words are evaluated",
+       "Image filtering is generally available in US East (N. Virginia), US West (Oregon), Europe (Frankfurt) and Asia Pacific (Tokyo), for all six categories.",
+       "It is in preview in US East (Ohio), Asia Pacific (Mumbai, Seoul, Singapore, Sydney), Europe (Ireland, London) and AWS GovCloud (US-West), where only Hate, Insults, Sexual and Violence are covered."
+      ]
+     ]
+    ],
+    "recap": [
+     "Images are checked by the content filters, on input and output",
+     "Enable the image modality explicitly; strength is shared with text",
+     "PNG or JPEG, 4 MB, 20 per request"
+    ],
+    "links": {
+     "What image filtering is for": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "Turning it on": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "Checking images without a chat model": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html",
+     "Limits and Regions": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html"
     ]
    }
   },
@@ -408,6 +594,12 @@
      "text": "The order of topics can change the outcome.",
      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
      "evidence": "The order in which the topics are configured can result"
+    },
+    {
+     "id": "d11",
+     "text": "A definition can be up to 200 characters on the Classic tier and 1,000 on the Standard tier.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html",
+     "evidence": "Maximum of 1,000 characters per definition"
     }
    ],
    "questions": [
@@ -472,7 +664,7 @@
      [
       "The parts of a topic",
       [
-       "Each topic has a name, a definition and optional sample phrases. The name is a noun or phrase, such as Investment Advice, and does not describe the topic. The definition, up to 200 characters, describes what the topic and its subtopics cover.",
+       "Each topic has a name, a definition and optional sample phrases. The name is a noun or phrase, such as Investment Advice, and does not describe the topic. The definition, up to 200 characters on the Classic tier and 1,000 on the Standard tier, describes what the topic and its subtopics cover.",
        "You can add up to five sample phrases of up to 100 characters each, such as \"Should I invest in gold?\". A guardrail holds up to 30 denied topics. For each one you choose whether to check prompts, responses or both, and whether to block or only detect."
       ]
      ],
@@ -502,7 +694,8 @@
      "Effect of topic order": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
     },
     "sources": [
-     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html"
     ]
    }
   },
@@ -1203,6 +1396,307 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+    ]
+   }
+  },
+  {
+   "id": "ar-findings",
+   "title": "Automated Reasoning findings: the seven types",
+   "goal": "Read any finding and know what your application should do next.",
+   "claims": [
+    {
+     "id": "arf1",
+     "text": "Each finding stands for a factual claim extracted from the input, with its result, variable values and supporting rules.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "Each finding represents a factual claim extracted from the"
+    },
+    {
+     "id": "arf2",
+     "text": "In the API each finding is a union with exactly one of seven keys.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "Each finding is a union"
+    },
+    {
+     "id": "arf3",
+     "text": "A SATISFIABLE finding gives one scenario where the claims are true and one where they are false.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "findings include both a"
+    },
+    {
+     "id": "arf4",
+     "text": "An INVALID finding includes the rules that the claims violate.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "findings include `contradictingRules`"
+    },
+    {
+     "id": "arf5",
+     "text": "A VALID result covers only the translated claims.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "untranslated content is not verified"
+    },
+    {
+     "id": "arf6",
+     "text": "A TRANSLATION_AMBIGUOUS finding has competing options and difference scenarios instead of a translation.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "The competing logical interpretations"
+    },
+    {
+     "id": "arf7",
+     "text": "TOO_COMPLEX means the input exceeded processing capacity.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "The input exceeded processing capacity"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ar-findings-q1",
+     "question": "A check returns satisfiable for the answer \"You are eligible for parental leave\". What does this tell you?",
+     "options": [
+      "The answer holds under some conditions and fails under others",
+      "The answer breaks a rule in every possible set of conditions",
+      "The answer could not be mapped to any variable in the policy"
+     ],
+     "answer": 0,
+     "hint": "Look at the two scenarios that come with this type.",
+     "claims": [
+      "arf3"
+     ],
+     "explanation": "A satisfiable finding carries a scenario where the claims are true and one where they are false, so a condition is missing."
+    },
+    {
+     "id": "ar-findings-q2",
+     "question": "Which finding type carries no translation object and offers competing interpretations?",
+     "options": [
+      "IMPOSSIBLE",
+      "INVALID",
+      "TRANSLATION_AMBIGUOUS"
+     ],
+     "answer": 2,
+     "hint": "Think about the translation models disagreeing.",
+     "claims": [
+      "arf6"
+     ],
+     "explanation": "TRANSLATION_AMBIGUOUS provides options and differenceScenarios in place of a translation."
+    },
+    {
+     "id": "ar-findings-q3",
+     "question": "A finding is valid but lists an untranslated premise. What should the application conclude?",
+     "options": [
+      "The whole answer has been proven correct",
+      "Part of the input was not checked",
+      "The policy contains two rules in conflict"
+     ],
+     "answer": 1,
+     "hint": "A variable is needed for something to be judged.",
+     "claims": [
+      "arf5"
+     ],
+     "explanation": "Only translated content is validated, so the untranslated part is unverified."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What a finding is",
+      [
+       "> Each finding represents a factual claim extracted from the input, along with the validation result, the variable assignments used, and the policy rules that support the conclusion.",
+       "An Automated Reasoning check does not answer with a plain pass or fail. It returns a list of findings, one for each factual claim that it pulled out of the text, so your application can see which statement was judged and why.",
+       "Most finding types carry a translation object. This is the text rewritten as logic, using the variables of your policy:",
+       "- premises: the context, assumptions or conditions that affect how a claim is judged, such as isFullTime = true and tenureMonths = 18",
+       "- claims: the statements being checked for accuracy, such as eligibleForParentalLeave = true",
+       "- confidence: a score from 0.0 to 1.0 for how certain the translation is",
+       "- untranslatedPremises: parts of the input that set conditions but could not be turned into logic",
+       "- untranslatedClaims: claims that could not be turned into logic, and so were not validated",
+       "A translation can also carry a logicWarning, which flags a logical problem that does not depend on your rules, such as a statement that is always true or always false.",
+       "In the API each finding is a union, which means that exactly one of seven keys is present: valid, invalid, satisfiable, impossible, translationAmbiguous, tooComplex or noTranslations. Your code finds the type by checking which key exists."
+      ]
+     ],
+     [
+      "Valid, invalid and satisfiable",
+      [
+       "> Each finding is exactly one of the following types. The type determines the meaning of the result, the fields available in the finding, and the recommended action for your application.",
+       "Take a leave policy with one rule: a full-time employee with more than 12 months of service is eligible for parental leave. A user says that they are full-time with 18 months of service, and the model answers that they are eligible. The three results that judge a claim against the rules are these.",
+       "- VALID: The claims follow from the premises and rules. The finding lists supportingRules and a claimsTrueScenario, a set of values that shows the claims holding. Serve the response and log that evidence.",
+       "- INVALID: The claims break the rules. The finding lists contradictingRules. Do not serve the response: rewrite it using those rules, or block it.",
+       "- SATISFIABLE: The claims can be true or false, depending on something not stated. The finding gives a claimsTrueScenario and a claimsFalseScenario. Compare them to find the missing condition, then add it, ask the user, or serve with a caveat.",
+       "- VALID covers only what your policy variables captured. A statement outside them is not checked.",
+       "- Read untranslatedPremises and untranslatedClaims even on a VALID result. For example, a claim of a fake doctor’s note might pass if no variable records whether a note is fake."
+      ]
+     ],
+     [
+      "Impossible, ambiguous, too complex and untranslated",
+      [
+       "> A single validation request can return multiple findings.",
+       "The other four types say that no clean judgement was possible. Each points at a different thing to fix.",
+       "- IMPOSSIBLE: The premises contradict each other, or the policy rules conflict. Check the input for statements such as full-time and also part-time; if the input is sound, inspect contradictingRules and the quality report.",
+       "- TRANSLATION_AMBIGUOUS: The translation models disagreed. There is no translation object; instead you get up to two options and up to two differenceScenarios that show how the readings differ. Ask the user, or improve the variable descriptions.",
+       "- TOO_COMPLEX: The input was too large or complex to process, so there is no translation, rule or scenario. Break the input into smaller parts, cut variables or complex arithmetic, or split the policy.",
+       "- NO_TRANSLATIONS: Nothing could be mapped to policy variables. It also appears alongside other findings that hold untranslated premises or claims. Add variables if the content matters, or filter off-topic content with denied topics."
+      ]
+     ]
+    ],
+    "recap": [
+     "Seven types: valid, invalid, satisfiable, impossible, translationAmbiguous, tooComplex, noTranslations",
+     "Only one key is present on each finding",
+     "VALID says nothing about untranslated content"
+    ],
+    "links": {
+     "What a finding is": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "Valid, invalid and satisfiable": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "Impossible, ambiguous, too complex and untranslated": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
+    ]
+   }
+  },
+  {
+   "id": "ar-confidence",
+   "title": "Automated Reasoning: confidence thresholds and the overall result",
+   "goal": "Explain where findings come from, set the threshold and combine several findings into one decision.",
+   "claims": [
+    {
+     "id": "arc1",
+     "text": "Translation uses foundation models and can contain errors, while validation is mathematically sound.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "this step uses LLMs, it may"
+    },
+    {
+     "id": "arc2",
+     "text": "The confidence score is the share of models that produced equivalent interpretations.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "the percentage of models that produced semantically equivalent"
+    },
+    {
+     "id": "arc3",
+     "text": "A higher threshold gives fewer, more accurate findings and more ambiguous flags.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "Produces fewer findings but with higher"
+    },
+    {
+     "id": "arc4",
+     "text": "Translations below the threshold add a TRANSLATION_AMBIGUOUS finding.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "fall below the threshold"
+    },
+    {
+     "id": "arc5",
+     "text": "The overall result is the most severe finding.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html",
+     "evidence": "sort findings by severity and select the worst"
+    },
+    {
+     "id": "arc6",
+     "text": "The severity order from worst is ambiguous, impossible, invalid, satisfiable, valid.",
+     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "evidence": "from worst to best is"
+    }
+   ],
+   "questions": [
+    {
+     "id": "ar-confidence-q1",
+     "question": "A request returns one valid, one satisfiable and one invalid finding. What is the overall result?",
+     "options": [
+      "valid",
+      "invalid",
+      "satisfiable"
+     ],
+     "answer": 1,
+     "hint": "Take the worst one.",
+     "claims": [
+      "arc5",
+      "arc6"
+     ],
+     "explanation": "Invalid ranks worse than satisfiable and valid."
+    },
+    {
+     "id": "ar-confidence-q2",
+     "question": "A team raises the confidence threshold from 0.5 to 0.9. What is the expected effect?",
+     "options": [
+      "More findings and a higher risk of wrong translations",
+      "Faster validation because fewer rules are checked",
+      "More inputs flagged as ambiguous, with more accurate findings"
+     ],
+     "answer": 2,
+     "hint": "More agreement is now required.",
+     "claims": [
+      "arc3"
+     ],
+     "explanation": "A higher threshold demands stronger agreement among the translation models."
+    },
+    {
+     "id": "ar-confidence-q3",
+     "question": "A rule is known to be right, yet a test result is unexpected. Where is the fault most likely?",
+     "options": [
+      "In the translation of the text into logic",
+      "In the mathematical validation of the logic",
+      "In the version number on the guardrail"
+     ],
+     "answer": 0,
+     "hint": "One step uses language models.",
+     "claims": [
+      "arc1"
+     ],
+     "explanation": "Translation uses language models and can err, while validation is sound."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Two steps: translate, then validate",
+      [
+       "> Automated Reasoning checks validate content in two distinct steps:",
+       "The first step is translation. Foundation models turn the natural language into formal logic, matching words in the text to the variables of your policy. Because language models do this work, it can be wrong.",
+       "The second step is validation. A mathematical tool called an SMT solver (satisfiability modulo theories) checks whether the translated logic agrees with your rules. This step is sound: if the translation is right, the result is consistent with the policy.",
+       "- Text: question and answer",
+       "- Translate into premises and claims",
+       "- Validate against the rules",
+       "- Finding",
+       "Take the input \"I am a full-time employee with 18 months of service. Can I take parental leave?\" and the answer \"Yes\". Translation gives the premises isFullTime = true and tenureMonths = 18, and the claim eligibleForParentalLeave = true. Validation then tests that claim against the rule.",
+       "The split tells you where to look when a result surprises you. If you are confident in the rules, the fault is most likely in translation, so improve the variable descriptions first."
+      ]
+     ],
+     [
+      "Confidence and the threshold",
+      [
+       "> The confidence score represents the level of agreement among these translations — specifically, the percentage of models that produced semantically equivalent interpretations.",
+       "Several models translate the same input independently. Semantically equivalent means that they mean the same thing, even if written differently. A confidence of 1.0 means that all of them agreed.",
+       "The confidence threshold is a value from 0.0 to 1.0 that you set. A translation backed by at least that share of the models becomes a finding with a definite result. If one or more translations fall below it, you also get a TRANSLATION_AMBIGUOUS finding that describes the disagreement.",
+       "- Higher threshold, for example 0.9: strong agreement needed; fewer findings, higher accuracy, more inputs flagged as ambiguous",
+       "- Lower threshold, for example 0.5: less agreement accepted; more findings, fewer ambiguous flags, higher risk of a wrong translation",
+       "To illustrate, suppose four in five models read a sentence the same way. With a threshold of 0.5 that reading is accepted and judged; with 0.9 it is not, and you are told it is ambiguous.",
+       "Begin with the default threshold and adjust it from your test results. If clear inputs keep coming back ambiguous, fix the variable descriptions before you lower the threshold."
+      ]
+     ],
+     [
+      "One overall result",
+      [
+       "> To determine the overall result, sort findings by severity and select the worst.",
+       "One response can contain several claims, so one request can return several findings. Your application needs a single decision, and the worst finding wins. From worst to best the order is:",
+       "- translationAmbiguous",
+       "- impossible",
+       "- invalid",
+       "- satisfiable",
+       "- valid",
+       "Suppose a response produces one valid finding and one invalid finding. The overall result is invalid, so the response is not served as it stands.",
+       "The five types above are the ranked ones. When you write the ranking in code, give tooComplex the same rank as translationAmbiguous, the worst, and put noTranslations after valid. When you rewrite a response that has several problems, deal with the most severe first."
+      ]
+     ]
+    ],
+    "recap": [
+     "Translation can err; validation is mathematically sound",
+     "Confidence is the share of models that agree",
+     "The aggregate result is the worst finding"
+    ],
+    "links": {
+     "Two steps: translate, then validate": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "Confidence and the threshold": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "One overall result": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-reasoning-checks-concepts.html",
+     "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html"
     ]
    }
   }

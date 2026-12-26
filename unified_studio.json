@@ -1,6 +1,6 @@
 {
  "unit": "Amazon SageMaker Unified Studio",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "u-what",
@@ -412,37 +412,64 @@
      [
       "What a project is",
       [
-       "A project is a boundary within a domain where people work together on a business use case. Members create and share data, files and resources in it, and use its tools, for example to build and deploy ML models. To join a project, you either create it yourself or a project owner adds you."
+       "> A project in Amazon SageMaker Unified Studio is a boundary within a domain where you can collaborate with other users to work on a business use case.",
+       "A domain is the top-level space your administrator sets up for your organisation in SageMaker Unified Studio. A project is a walled-off workspace inside it. It exists so that the people working on one problem share the same data, files and tools, and people working on other problems are kept apart.",
+       "Say a team wants to forecast customer demand. They work in one project: they create and share data and resources there, manage what already exists, and use its tools, for example to create and deploy machine learning models.",
+       "There are two ways in:",
+       "- Create it: Create a new project yourself.",
+       "- Be added: A project owner adds you to an existing one."
       ]
      ],
      [
       "Creating a project",
       [
-       "You need access to Unified Studio, and a domain unit owner must have granted you permission to create projects through an authorisation policy. You then give the project a name and an optional description. The name cannot be changed later, but the description can. If nobody has created domain units, the project goes in the root domain unit.",
-       "You also choose a project profile, which determines the resources and tools provisioned in the project, such as compute for SQL, data engineering or ML. Administrators define which profiles you can choose from. You then set any parameters that are editable, review your choices and create the project, which can take a few minutes."
+       "> In order to create a project in Amazon SageMaker Unified Studio, you must gain access to Amazon SageMaker Unified Studio. A domain unit owner must also grant you access to create projects through an authorization policy.",
+       "A domain unit is a business-level grouping inside the domain that lets teams organise and manage policies. An authorisation policy states who may do what. So signing in is not enough on its own: creating projects is a separate permission.",
+       "With that in place, choose Create project and work through these steps:",
+       "- Enter a project name and an optional description",
+       "- Pick a domain unit, if your domain has them",
+       "- Choose a project profile",
+       "- Set any parameters you are allowed to edit",
+       "- Review your choices",
+       "- Choose Create project",
+       "- Name: Cannot be edited after the project is created, so choose with care",
+       "- Description: Optional, and can be edited later",
+       "- Domain unit: If nobody has created domain units, the project goes in the root domain unit by default",
+       "The project profile decides which resources and tools are provisioned: tools and compute for SQL, data science, data engineering and machine learning development, drawn from services such as Amazon Redshift and Amazon SageMaker AI. Your administrator defines which profiles you can choose from.",
+       "Administrators may also fix some parameter values. If you cannot see or change one you need, ask your administrator. After you confirm, it might take a few minutes before the project exists and you can open its tools."
       ]
      ],
      [
       "Access in IAM-based domains",
       [
-       "In an IAM-based domain, each project has one IAM role for accessing data and resources. This execution role determines what the project can reach, and all members have the same access to data and compute through it.",
-       "When trusted identity propagation is turned on, it changes this by carrying each person's identity into the analytics engines. Data access can then be controlled and audited per user, even when users share an IAM role. Grants on the role still apply alongside grants to the individual, so review role-level grants to avoid widening access."
+       "> All members of a project within an IAM-based domain have the same access to data and compute. This access is managed through the execution IAM role for the project.",
+       "An IAM-based domain is one built on IAM: people sign in with IAM or single sign-on (SSO) credentials, and existing IAM permissions apply. Each project there has one IAM role for accessing data and resources, called the execution role. SageMaker Unified Studio assumes it, meaning it borrows its permissions, to make service calls on behalf of the people in the project. If the role can read a table, every member can.",
+       "Trusted identity propagation changes this by carrying each person's own identity through the analytics engines. You can then control data access per user and capture per-user audit trails, even when users share the same IAM role. Take two analysts in one project: with it turned on, one can be granted a dataset that the other is not, provided the shared role does not already give access to it, and AWS CloudTrail records which of them made each request.",
+       "Avoid widening access. Lake Formation, S3 Access Grants and Amazon Redshift combine the grants on the person with the grants on the IAM role and apply the least restrictive combination. Review your existing role-level grants when you add grants for individuals."
       ]
      ],
      [
       "Third-party Git connections",
       [
-       "A project can connect to a third-party Git repository through AWS CodeConnections if your administrator has set this up. Access through such a connection is broad: everyone who can sign in to any domain in the account can read and write all repositories on it, not only members of that project.",
-       "To isolate repositories from each other, use separate AWS accounts. Do not keep sensitive information in connected repositories unless every user in the account is authorised to see it."
+       "> When you connect a project to a third-party Git repository, all users who can sign in to any domain in the account have read and write access to all repositories on that connection.",
+       "A project can connect to a repository hosted outside AWS through AWS CodeConnections, the service that links AWS to Git providers. Your administrator provides the connections, and must have made the parameters editable for you to choose a repository while creating the project. You can connect an existing repository or create a new one.",
+       "Project profiles created since the Git repository experience arrived no longer ask you to choose between S3 and Git: every such project has S3 shared storage, and repositories are added afterwards from the Repositories page. The choice at creation time applies to earlier profiles.",
+       "The access is far wider than the project boundary suggests. It is not limited to the project or the domain where the connection was created.",
+       "Treat a connection as account-wide. To isolate repositories from each other, use separate AWS accounts. Do not store sensitive information in connected repositories unless every user in the account is authorised to see it."
       ]
      ]
     ],
     "recap": [
-     "A project is where a team works on one use case",
+     "A project is where a team works together on one business use case",
+     "Creating one needs permission from a domain unit owner",
      "The profile sets resources; the name is permanent",
-     "Git connections are shared by everyone in the account"
+     "IAM-based domains: one execution role per project; trusted identity propagation adds per-user control",
+     "Git connections are open to everyone who can sign in to the account's domains"
     ],
     "links": {
+     "What a project is": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/projects.html",
+     "Creating a project": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-new-project.html",
+     "Access in IAM-based domains": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/projects-iam-based-domains.html",
      "Third-party Git connections": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-new-project.html"
     },
     "sources": [
@@ -3363,43 +3390,63 @@
    "lesson": {
     "sections": [
      [
-      "Query Editor",
+      "What the query editor is",
       [
-       "The query editor in Amazon SageMaker Unified Studio is where you write SQL, run it against your data sources and view the results as visualisations, all within a project. You can also browse the data catalogue, generate SQL from natural language and schedule queries to run automatically.",
-       "For version control and collaboration, queries can be tracked in a Git repository."
+       "> Use the query editor in Amazon SageMaker Unified Studio to write SQL queries, run them against your data sources, and visualize results, all within your project.",
+       "SQL is the standard language for asking questions of tables of data. The query editor gives you one place in your project to write it, so you do not have to move between a separate console for each database and then copy results somewhere else to chart them.",
+       "You work in a querybook, a document that holds your queries. From the editor you can also:",
+       "- Browse your data catalogue, the index of the tables you can query",
+       "- Generate SQL from natural language, by describing what you want in ordinary words",
+       "- Schedule queries to run automatically",
+       "- Track queries in a Git repository for version control and collaboration"
       ]
      ],
      [
-      "Supported query engines",
+      "Two query engines",
       [
-       "Two engines are supported, and you can switch between them within a single querybook.",
-       "Amazon Athena is a serverless engine for data in Amazon S3 and the AWS Glue Data Catalog. It is best for ad hoc queries against lakehouse data.",
-       "Amazon Redshift is the data warehouse engine for structured and semi-structured data. It is best for complex analytical queries and joins across large datasets."
+       "> The query editor supports the following engines. You can switch between engines within the same querybook.",
+       "An engine is the system that actually executes your SQL. The two here are built for different work:",
+       "- Amazon Athena: A serverless query engine for data stored in Amazon S3 and the AWS Glue Data Catalog. Serverless means you manage no servers. Best for ad hoc queries against lakehouse data.",
+       "- Amazon Redshift: A data warehouse engine for structured and semi-structured data. Best for complex analytical queries and joins across large datasets.",
+       "An ad hoc query is a one-off question you did not plan in advance, such as how many orders arrived yesterday. A lakehouse combines the low-cost storage of a data lake with the table features of a warehouse. A join matches rows from one table with rows from another. So you might explore raw files in S3 with Athena, then switch to Redshift in the same querybook to join a large sales table to a large customer table."
       ]
      ],
      [
-      "Query results",
+      "Working with results",
       [
-       "Large Athena and Redshift results load in the background. The editor shows a preview of the first page and retrieves further pages on demand.",
-       "Download as CSV and Download as JSON export the complete result, not only the rows currently on screen. The result footer shows the elapsed time and, for Redshift, a query ID that you can look up in the Amazon Redshift console.",
-       "Amazon Redshift connections also support Amazon S3 Tables, with a database selector. In code, the limit_query_results=n SDK option caps the number of rows that a read-only query returns."
+       "> Large Amazon Athena and Amazon Redshift query results load in the background, show a preview of the first page, and page through the rest on demand.",
+       "You can start reading the first rows without waiting for a very large result to arrive in full. Further pages are fetched when you ask for them.",
+       "- Download as CSV and Download as JSON export the complete result, not just the rows currently on screen",
+       "- The result footer shows the elapsed time and, for Amazon Redshift, a query ID that you can look up in the Amazon Redshift console",
+       "- Amazon Redshift connections also support Amazon S3 Tables, with a database selector",
+       "In code, the SDK option limit_query_results=n caps the number of rows a read-only query returns. For instance, limit_query_results=100 returns at most 100 rows, which is handy when you only want a sample."
       ]
      ],
      [
-      "Query execution and notifications",
+      "Stopping and scheduling",
       [
-       "Stopping a SQL cell cancels the running query in Redshift and in Athena, so the query does not continue in the engine after you stop it.",
-       "A scheduled querybook can also send notifications for successful, failed or stopped runs. They reach every project member through the notification panel and link to the run."
+       "> Stopping a SQL cell now cancels the running query in Amazon Redshift and Amazon Athena.",
+       "A cell is one block of a querybook. Stopping it does more than tidy up your screen: the query is cancelled in the engine, so it does not carry on running there after you have given up on it.",
+       "A scheduled querybook can also tell people how it went. When you create or edit the schedule, choose whether to be notified when a run succeeds, fails or stops:",
+       "- Schedule the querybook",
+       "- Run succeeds, fails or stops",
+       "- All project members are notified in the notification panel",
+       "- Follow the link to the run"
       ]
      ]
     ],
     "recap": [
      "Write, run, visualise and schedule SQL inside a project",
      "Athena suits ad hoc lakehouse queries; Redshift suits large joins",
-     "CSV and JSON downloads export the complete result"
+     "You can switch engines within one querybook",
+     "CSV and JSON downloads export the complete result",
+     "Stopping a SQL cell cancels the query in the engine"
     ],
     "links": {
-     "Supported query engines": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sql-query.html"
+     "What the query editor is": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sql-query.html",
+     "Two query engines": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sql-query.html",
+     "Working with results": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html",
+     "Stopping and scheduling": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/sql-query.html",
@@ -4180,43 +4227,70 @@
    "lesson": {
     "sections": [
      [
-      "Visual ETL",
+      "What Visual ETL is",
       [
-       "Visual ETL is a drag-and-drop interface in Amazon SageMaker Unified Studio for building extract, transform and load (ETL) flows. You connect to data sources, apply transforms and define targets without writing complex code. Flows can also be authored with Amazon Q.",
-       "Typical uses include combining sources, cleansing and normalising data, building data warehouses or lakes and preparing data for machine learning."
+       "> Visual ETL in Amazon SageMaker Unified Studio provides a drag-and-drop interface for building ETL flows and authoring flows with Amazon Q.",
+       "ETL stands for extract, transform and load: take data out of where it lives, reshape it, and put it where it will be used. It exists because raw data is rarely ready for analysis or reporting. Visual ETL lets you build that pipeline as a picture, called a flow, without writing complex code. You can also have Amazon Q, the AWS generative AI assistant, help author it.",
+       "Say you have a CSV file of orders in Amazon S3 and want clean data for a report:",
+       "- Connect to the data source",
+       "- Apply transforms, such as removing bad rows",
+       "- Define the target destination",
+       "Typical uses are:",
+       "- Integrating data from multiple sources",
+       "- Cleansing and normalising data, which means fixing errors and putting values into a consistent form",
+       "- Creating data warehouses or data lakes",
+       "- Preparing data for machine learning models",
+       "- Automating regular data processing tasks"
       ]
      ],
      [
-      "Authoring and domain types",
+      "What runs a flow while you build",
       [
-       "Authoring runs on AWS Glue interactive sessions, using Glue version 4.0, 5.0 or 5.1. Visual ETL works in IAM-based domains and IAM Identity Center-based domains. The workflows are similar, but the steps differ between the two interfaces.",
-       "Jobs can be tracked in a Git repository for version control and collaboration."
+       "> Authoring flows with Visual ETL utilizes AWS Glue interactive sessions. You can use AWS Glue version 4.0, 5.0, or 5.1.",
+       "AWS Glue is the serverless data integration service, and an interactive session is on-demand Spark compute that stays available while you work. The drawing is what you see; Glue is the engine underneath it.",
+       "Visual ETL works in both types of domain. The workflows are similar, but the steps differ between the two interfaces, so follow the instructions for yours:",
+       "- IAM-based domains: You sign in with federated roles, existing IAM permissions apply, and you get the newer Unified Studio interface.",
+       "- Identity Center-based domains: The original Unified Studio interface, which continues to be supported and maintained.",
+       "You can track Visual ETL jobs in a Git repository for version control and collaboration."
       ]
      ],
      [
       "Data preview",
       [
-       "Data preview v2.0 shows the output of each transform in about one second. It processes data in the browser with no session to start and no additional compute cost. It reads CSV, Parquet and JSON files from Amazon S3, as well as sources such as Amazon Redshift, the AWS Glue Data Catalog and Snowflake.",
-       "If you need the earlier Spark-based preview, the editor has a toggle that changes modes whenever you like.",
-       "Version 2.0 also covers Amazon S3 Tables and third-party sources such as MySQL, PostgreSQL and Amazon DynamoDB. Source data is cached in the browser, so later transforms apply without querying the source again. For Amazon Redshift, this means iterating on transforms adds no further queries to the cluster."
+       "> With data preview v2.0, data engineers and analysts can see the output of each transform in about one second, with no session startup required and at no additional compute cost.",
+       "A preview shows sample output from a step so that you can check it before running the whole job. Version 2.0 gets its speed by using a query engine inside your web browser to load and process the data, so no server-side Spark session is needed for previews.",
+       "Source data is fetched and then cached, meaning kept, in the browser, so later transforms apply at once without querying the source again. With Amazon Redshift, you can keep refining transforms without sending more queries to your cluster, which leaves it free for production work.",
+       "- Files in Amazon S3: CSV, Parquet and JSON",
+       "- AWS sources: Amazon Redshift, Amazon S3 Tables, AWS Glue Data Catalog, Amazon DynamoDB and Amazon DocumentDB",
+       "- Other sources: Snowflake, MySQL, PostgreSQL, SQL Server, Oracle and Google BigQuery",
+       "A toggle in the Visual ETL editor switches between data preview v2.0 and the original Spark-based preview at any time."
       ]
      ],
      [
       "Custom visual transforms",
       [
-       "A custom visual transform packages your own transformation logic for reuse. You publish it to a shared library, from which team members can use it in their flows without coding.",
-       "Custom visual transforms have two limitations. Data preview works only with Glue interactive sessions, so data preview v2.0 cannot be used for them. Their code also cannot use DynamicFrames."
+       "> With custom visual transforms, you can build your own transforms and publish them to a shared library that other team members can discover and use directly from the visual ETL interface.",
+       "A custom visual transform packages your own business logic as a block that others can drop into their flows. It saves a team from rebuilding the same step again and again, and helps everyone get consistent results. Examples are standardising customer phone numbers, masking personally identifiable information and applying your organisation's standard data quality checks.",
+       "- Build the transform",
+       "- Publish it to the shared library",
+       "- Team members find it in Visual ETL",
+       "- They reuse it without needing to code",
+       "Two limitations. Data preview for custom visual transforms works only with Glue interactive sessions; data preview v2.0 is not supported. Transform code that uses DynamicFrames, AWS Glue's own variation on the Spark DataFrame, is not supported."
       ]
      ]
     ],
     "recap": [
-     "Drag-and-drop ETL, authored on AWS Glue interactive sessions",
+     "Drag-and-drop ETL, with authoring on AWS Glue interactive sessions",
+     "Works in both domain types, though the steps differ",
      "Data preview v2.0 runs in the browser at no extra compute cost",
+     "Custom transforms share logic across a team",
      "Custom transforms: no preview v2.0 and no DynamicFrames"
     ],
     "links": {
+     "What Visual ETL is": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/visual-etl.html",
+     "What runs a flow while you build": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/visual-etl.html",
      "Data preview": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html",
-     "Custom visual transforms": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/custom-visual-transform-limitations.html"
+     "Custom visual transforms": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/visual-etl.html",
@@ -4930,43 +5004,63 @@
    "lesson": {
     "sections": [
      [
-      "Files and repositories",
+      "Where files live",
       [
-       "A project in Amazon SageMaker Unified Studio keeps files in Amazon S3 shared storage and can add Git repositories for version control. Projects can use multiple repositories and branches from GitHub, GitLab or Bitbucket.",
-       "New project profiles no longer ask you to choose between S3 and Git. Every such project has S3 shared storage, which all members can read and write, and repositories are added on top. Profiles created before the change keep their S3 or Git configuration.",
-       "Both IAM-based and IAM Identity Center domains support this repository experience. Repositories operate independently of each other, and no branch switch is needed to open an artifact from another branch. Changing branch on the repository details page only changes which files are shown there."
+       "> S3 shared storage remains active in all projects by default.",
+       "A project needs two things from its file system: somewhere everyone can put files straight away, and a history of who changed what. Amazon S3 shared storage does the first. Git repositories do the second: Git is the version control system that records each saved set of changes, called a commit, so that you can review or undo it.",
+       "Projects can add multiple repositories from GitHub, GitLab or Bitbucket, and use any number of repositories and branches at once. A branch is a separate line of work within a repository.",
+       "- New project profiles: No longer ask you to choose between S3 and Git. Every project has S3 shared storage, with read and write access for all members, and repositories are added on top.",
+       "- Earlier profiles: Profiles created before the change keep their existing S3 or Git configuration.",
+       "The repository experience is available in both IAM and IAM Identity Center domains. Each repository operates independently, and you can open an artefact from any branch in any tool without switching branches. Switching branch on the repository details page only changes which files are shown there, not what is open in the Query Editor, Visual ETL or notebooks."
       ]
      ],
      [
       "Tracking, commit and push",
       [
-       "New artifacts are not tracked until you choose Add to repository. Files from a cloned repository are tracked when opened in a tool.",
-       "Saved changes stay local until you push. Push commits and uploads the artifacts you select, which replaces the earlier automatic force-push.",
-       "Pull rebases your local changes on top of remote changes, and push is disabled while unpulled changes exist."
+       "> Previously, saved changes to files were automatically force-pushed to the remote repository. Now, saved changes accumulate locally until you explicitly choose to push.",
+       "The remote repository is the copy held by GitHub, GitLab or Bitbucket. To push is to send your changes there. Saving a file and publishing it are now two separate acts, so half-finished work does not reach your teammates by accident.",
+       "Say you write a new notebook and want a colleague to see it in GitHub:",
+       "- Save it: the change stays local",
+       "- Choose Add to repository, because a new artefact is not tracked automatically",
+       "- Choose Push, which commits and uploads the artefacts you select",
+       "Files from a cloned repository are different: they are tracked automatically when you open them in a tool.",
+       "Bringing other people's work down is a pull. It performs a rebase, which replays your local changes on top of the remote ones and keeps the history in a straight line. While there are changes you have not pulled, Push is disabled."
       ]
      ],
      [
       "Git connections and access",
       [
-       "Administrators create Git connections through AWS CodeConnections. A connection applies at account level and is available to all domains and projects in the account.",
-       "When a project connects to a third-party repository, every user who can sign in to any domain in the account has read and write access to all repositories on that connection. Use separate AWS accounts to isolate repositories."
+       "> Connections are scoped at the AWS account level and available across all domains and projects in that account.",
+       "A Git connection is the link between AWS and a Git provider, set up by an administrator through AWS CodeConnections. It can point to GitHub Cloud, GitHub Enterprise Server, GitLab Cloud, GitLab Self-Managed or Bitbucket Cloud. Members then add repositories from the Repositories page, which appears once a connection has been configured.",
+       "Access is account-wide. When a project connects to a third-party repository, every user who can sign in to any domain in the account has read and write access to all repositories on that connection. Use separate AWS accounts to isolate repositories from each other."
       ]
      ],
      [
       "Existing and cross-account projects",
       [
-       "Projects that used the earlier force-push behaviour keep it until a member opts in from the Repositories page. Running Update Project on a project with a third-party repository also starts the migration.",
-       "Cross-account projects must update the AWS RAM managed permission, because existing resource shares do not update automatically. Without the added datazone compute actions, Git operations fail."
+       "> Existing projects can opt in to the new experience from the Repositories page via a guided update flow.",
+       "This matters for projects still using the earlier force-push behaviour: they keep it until a member opts in. Running Update project on a project that has a third-party repository also triggers the migration, which does four things:",
+       "- Adds S3 shared storage to the project",
+       "- Clones the existing repository under the new model",
+       "- Activates repository tracking",
+       "- Replaces the automatic force-push",
+       "If the clone fails, for instance because cross-account prerequisites are missing, the project stays in the previous mode until the problem is fixed and the clone succeeds. Projects with S3 only receive the new experience automatically.",
+       "Cross-account projects need a permission update. AWS Resource Access Manager (RAM) shares resources between accounts, and existing resource shares do not update automatically. Update the share to the default version of AWSRAMPermissionsAmazonDatazoneDomainExtendedServiceAccess, which now includes datazone:StartCompute, datazone:GetCompute and datazone:StopCompute. With custom IAM policies, add those three actions to the execution role. Without this update, Git operations fail."
       ]
      ]
     ],
     "recap": [
+     "Every new project has S3 shared storage; repositories are added on top",
      "Saved changes stay local until you choose to push",
-     "New artifacts are untracked until added to a repository",
+     "New artefacts are untracked until added to a repository",
+     "Pull rebases; push is disabled while unpulled changes exist",
      "Git connections are shared across the whole AWS account"
     ],
     "links": {
-     "Git connections and access": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-new-project.html"
+     "Where files live": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html",
+     "Tracking, commit and push": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html",
+     "Git connections and access": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html",
+     "Existing and cross-account projects": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/release-notes.html",
@@ -5546,43 +5640,70 @@
    "lesson": {
     "sections": [
      [
-      "Amazon Bedrock in SageMaker Unified Studio",
+      "What it is for",
       [
-       "Amazon Bedrock in SageMaker Unified Studio is where you build generative AI apps with Bedrock models and features, such as knowledge bases and guardrails, without writing code.",
-       "Your organisation's administrator decides which models and features you can use. To help choose a model, you can use the model catalogue, the playgrounds and model evaluation.",
-       "You need to be a member of a Unified Studio domain to use these features, with login details provided by your organisation."
+       "> With Amazon Bedrock in SageMaker Unified Studio you can build generative AI apps that use Amazon Bedrock models and features, such as knowledge bases and guardrails, without needing to write any code.",
+       "Amazon Bedrock is the AWS service that offers foundation models, large pre-trained AI models, through an API. Calling an API takes programming. This part of Unified Studio removes that step, so people who know the business problem can build an app around a model themselves. A knowledge base lets the model draw on your own information, and a guardrail limits what it may say.",
+       "You must be a member of a Unified Studio domain, with login details from your organisation. Your organisation's administrator decides which models and features you can use; ask them if you need one you cannot see.",
+       "Models differ in what they can do, so there are ways to try before you build:",
+       "- Model catalogue: Information about the models available to you, to help pick one for your use case.",
+       "- Chat playground: Send text and image prompts and read the responses. You can also chat with apps shared with you.",
+       "- Image and video playground: Generate and edit images and videos from text and image prompts.",
+       "- Model evaluation: Assess a model for different task types."
       ]
      ],
      [
-      "App types and features",
+      "Two kinds of app",
       [
-       "A project supports two app types. A chat agent app holds a conversation with a model through text or image prompts. A flow app links prompts, models and other units of work, such as a knowledge base, into a generative AI workflow.",
-       "Apps can use data sources for added context, guardrails for safeguards, functions that the model calls, and reusable prompts for flows.",
-       "A component is a knowledge base, guardrail or function that an app uses."
+       "> Within an Amazon SageMaker Unified Studio project, you can create two types of generative AI apps: a chat agent app and a flow app.",
+       "- Chat agent app: A conversation with a model: you send text or image prompts and receive responses.",
+       "- Flow app: Links prompts, models and other units of work, such as a knowledge base, into a generative AI workflow.",
+       "Take customer support. A chat agent app suits a back-and-forth assistant that answers questions. A flow app suits a fixed series of steps, for example: take a customer email, look up the policy in a knowledge base, then have a model draft a reply.",
+       "Apps can use these Bedrock features:",
+       "- Data sources: Context added from querying a knowledge base or a document",
+       "- Guardrails: Safeguards based on your use case and responsible AI policies",
+       "- Functions: Called by the model to reach a specific capability, such as looking up live information",
+       "- Prompts: Reusable prompts for use in a flow app",
+       "A component is a knowledge base, guardrail or function that an app uses. The project's asset gallery organises your prompts and components."
       ]
      ],
      [
       "Working with a chat agent app",
       [
-       "A new app starts as a working draft. Your changes apply to that draft while you iterate, and you can save at any time.",
-       "A saved app can be shared with other users, exported for use outside the studio or used as an agent node in a flow app. Using it in a flow requires deployment, which happens automatically whenever you share the app."
+       "> You iterate on your working draft until you're satisfied with the behavior of your app. At any time you can save your chat agent app.",
+       "When you first create a chat agent app you get a working draft, an editable version that your changes apply to. You change the model's settings or add a data source, try it, and repeat until you are happy with how it behaves. You can save at any time.",
+       "Once the app is saved, you can:",
+       "- Share it with other users",
+       "- Export it for use outside SageMaker Unified Studio",
+       "- Use it as an agent node, one step, in a flow app",
+       "Using it in a flow requires the app to be deployed, which means published as a version that other things can call. Sharing the app with other users deploys it for you.",
+       "- Edit the working draft",
+       "- Save",
+       "- Share, which deploys",
+       "- Add as an agent node in a flow app"
       ]
      ],
      [
       "Project files",
       [
-       "Team members collaborate by sharing apps, and the project asset gallery organises prompts and components: knowledge bases, guardrails and functions.",
-       "You can clone the repository that holds the project files to your computer, but do not change those files locally. Doing so can break the project's apps and components."
+       "> You can clone the repository that holds your Amazon SageMaker Unified Studio project files to your computer.",
+       "Behind the visual screens, your project's apps are stored as files in a repository. Cloning means taking a copy of it to your machine. Teams do not need to do this to work together: they collaborate by sharing apps with each other.",
+       "Look, but do not edit. Do not make changes to your project's files on your local desktop. Doing so can break the project's apps and components."
       ]
      ]
     ],
     "recap": [
-     "Build chat agent and flow apps with Bedrock without code",
+     "Build chat agent and flow apps on Bedrock without code",
      "An administrator controls the models and features available",
-     "Sharing a chat agent app also deploys it"
+     "Chat agent apps converse; flow apps chain steps",
+     "Sharing a chat agent app also deploys it",
+     "Do not edit project files on your local copy"
     ],
     "links": {
-     "Working with a chat agent app": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-chat-app.html"
+     "What it is for": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/bedrock.html",
+     "Two kinds of app": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/bedrock.html",
+     "Working with a chat agent app": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/create-chat-app.html",
+     "Project files": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/bedrock.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/bedrock.html",

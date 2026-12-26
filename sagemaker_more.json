@@ -1,6 +1,6 @@
 {
  "unit": "SageMaker: more features",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "sm-byoi",
@@ -3986,13 +3986,13 @@
     },
     {
      "id": "sparkproc3",
-     "text": "The Spark guide page gives 5 days as the runtime limit for MaxRuntimeInSeconds, but the API reference allows a higher value.",
+     "text": "Spark processing jobs have a stated MaxRuntimeInSeconds limit of 5 days, although the API's valid range allows a higher value.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/use-spark-processing-container.html",
      "evidence": "maximum runtime limit of 5 days"
     },
     {
      "id": "sparkproc7",
-     "text": "The ProcessingStoppingCondition API reference gives MaxRuntimeInSeconds a valid range of 1 to 777600.",
+     "text": "MaxRuntimeInSeconds in ProcessingStoppingCondition has a valid range of 1 to 777600.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProcessingStoppingCondition.html",
      "evidence": "Maximum value of 777600"
     },
@@ -4065,43 +4065,59 @@
    "lesson": {
     "sections": [
      [
-      "Spark in SageMaker Processing",
+      "Spark as a Processing job",
       [
-       "Apache Spark is an engine for large-scale data processing. SageMaker AI provides prebuilt Docker images containing Spark and the other dependencies needed to run distributed data processing as a Processing job.",
-       "Typical uses are applying data transformations and extracting features, known as feature engineering."
+       "> Apache Spark is a unified analytics engine for large-scale data processing. Amazon SageMaker AI provides prebuilt Docker images that include Apache Spark and other dependencies needed to run distributed data processing jobs.",
+       "Distributed means the work is split across several machines that run at the same time. You reach for it when a dataset is too large, or too slow, to handle on one machine.",
+       "A SageMaker Processing job is a way to run a script on managed compute: you say what to run and on how many instances, and the job runs it. A Docker image is a packaged file system holding software and everything it needs. Because the Spark image is already built, you do not have to assemble and configure Spark yourself before your code can run.",
+       "With the SageMaker Python SDK you can use Spark to apply data transformations and to extract features. Feature engineering means turning raw data into the inputs a model learns from, for example turning a list of timestamps into an hour-of-day column."
       ]
      ],
      [
       "Processor classes",
       [
-       "The SageMaker Python SDK provides two classes for running a Spark application inside a processing job: PySparkProcessor and SparkJarProcessor, both in the sagemaker.spark module.",
-       "With a processor you set values such as the Spark framework version, execution role, instance count, instance type and maximum runtime, and then submit your application script with its arguments.",
-       "A Python SDK example runs a PySpark script named preprocess.py on two ml.m5.xlarge instances with a maximum runtime of 1200 seconds, passing the input and output S3 locations as arguments."
+       "> You can use the sagemaker.spark.PySparkProcessor or sagemaker.spark.SparkJarProcessor class to run your Spark application inside of a processing job.",
+       "A processor is the Python SDK object that describes the job. Which class you pick depends on how your Spark application is written:",
+       "- PySparkProcessor: For a PySpark script, that is, a Spark application written in Python.",
+       "- SparkJarProcessor: For an application packaged as a JAR file, the archive format of Java and Scala programs.",
+       "On the processor you set the Spark framework version, the execution role (the IAM role the job runs as), the instance count, the instance type and the maximum runtime. You then call run, handing it your application script and its arguments.",
+       "For example, this runs a PySpark script named preprocess.py on two ml.m5.xlarge instances and allows it 1200 seconds, which is 20 minutes:",
+       "`from sagemaker.core.spark.processing import PySparkProcessor\n\nspark_processor = PySparkProcessor(\n    base_job_name=\"spark-preprocessor\",\n    framework_version=\"2.4\",\n    role=role,\n    instance_count=2,\n    instance_type=\"ml.m5.xlarge\",\n    max_runtime_in_seconds=1200,\n)\n\nspark_processor.run(\n    submit_app=\"preprocess.py\",\n    arguments=['s3_input_bucket', bucket,\n               's3_input_key_prefix', input_prefix,\n               's3_output_bucket', bucket,\n               's3_output_key_prefix', output_prefix],\n)`",
+       "The arguments tell the script which S3 bucket and key prefix to read from and which to write to.",
+       "The class names above and the import line in this example do not use the same module path: the names are given under sagemaker.spark, while the code imports from sagemaker.core.spark.processing. If an import fails, check which path your version of the SageMaker Python SDK provides."
       ]
      ],
      [
       "Runtime limit and scaling",
       [
-       "MaxRuntimeInSeconds sets how long a job can run before it is stopped. The Spark guidance gives a maximum of 5 days. The ProcessingStoppingCondition API reference gives a valid range from 1 to 777600 seconds, which is higher than 5 days. The two pages therefore state different limits.",
-       "For simple Spark workloads, the relationship between the number of instances and the time to completion is nearly linear."
+       "> With respect to execution time, and number of instances used, simple spark workloads see a near linear relationship between the number of instances vs. time to completion.",
+       "Near linear means that doubling the instances roughly halves the time, for a simple workload. Treat that as a rule of thumb for simple work, not a promise for every job.",
+       "MaxRuntimeInSeconds caps how long a job may run. It is part of the job's stopping condition, and once the condition is met the job is stopped. It protects you from a stuck job that keeps running.",
+       "Two different upper limits are published. For Spark processing jobs, the stated maximum runtime limit is 5 days, which is 432,000 seconds. The valid range for MaxRuntimeInSeconds in the ProcessingStoppingCondition API is 1 to 777600 seconds, and 777600 seconds is 9 days. If a job might need more than 5 days, test it before you rely on the higher figure."
       ]
      ],
      [
       "Prebuilt images",
       [
-       "You do not have to use the SageMaker Python SDK to obtain the images. They are stored in Amazon Elastic Container Registry (Amazon ECR), where you can retrieve them yourself, and a published list shows the available images.",
-       "The source code and Dockerfiles for the Spark images are available in a repository on GitHub."
+       "> The SageMaker prebuilt Docker images are stored in Amazon Elastic Container Registry (Amazon ECR).",
+       "Amazon ECR is the AWS registry for storing container images. The Processor classes fetch the right Spark image for you, but the SDK is not the only way in.",
+       "- Without the SDK and its Processor classes, you can retrieve the images from Amazon ECR yourself",
+       "- A published list shows all the available prebuilt images",
+       "- The source code and Dockerfiles for the Spark images are in a repository on GitHub, so you can see how they are built"
       ]
      ]
     ],
     "recap": [
-     "Prebuilt Spark images run distributed processing jobs",
-     "Use PySparkProcessor or SparkJarProcessor in the Python SDK",
-     "Guide says 5 days maximum; API range allows up to 777600 seconds"
+     "Prebuilt Spark images run distributed processing as SageMaker jobs",
+     "PySparkProcessor for Python scripts, SparkJarProcessor for JAR files",
+     "Simple workloads scale close to linearly with instance count",
+     "Runtime limit: 5 days stated for Spark jobs; API range allows up to 777600 seconds",
+     "Images live in Amazon ECR; source and Dockerfiles are on GitHub"
     ],
     "links": {
-     "Spark in SageMaker Processing": "https://docs.aws.amazon.com/sagemaker/latest/dg/use-spark-processing-container.html",
+     "Spark as a Processing job": "https://docs.aws.amazon.com/sagemaker/latest/dg/use-spark-processing-container.html",
      "Processor classes": "https://docs.aws.amazon.com/sagemaker/latest/dg/use-spark-processing-container.html",
+     "Runtime limit and scaling": "https://docs.aws.amazon.com/sagemaker/latest/dg/use-spark-processing-container.html",
      "Prebuilt images": "https://docs.aws.amazon.com/sagemaker/latest/dg/use-spark-processing-container.html"
     },
     "sources": [

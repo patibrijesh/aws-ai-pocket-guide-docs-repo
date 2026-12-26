@@ -1,6 +1,6 @@
 {
  "unit": "Amazon Bedrock AgentCore",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "a-overview",
@@ -160,6 +160,179 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+    ]
+   }
+  },
+  {
+   "id": "a-cli",
+   "title": "AgentCore CLI",
+   "goal": "Create, deploy and migrate agent projects from the command line.",
+   "claims": [
+    {
+     "id": "cli1",
+     "text": "The Starter Toolkit repository and PyPI project were archived on December 11, 2026.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "On December 11, 2026, AWS archived the GitHub repository and PyPI project"
+    },
+    {
+     "id": "cli2",
+     "text": "Version 0.3.15 is the final Starter Toolkit release, with no further updates or security fixes.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "Version 0.3.15 is the final release"
+    },
+    {
+     "id": "cli3",
+     "text": "The AgentCore CLI is installed as an npm package.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "evidence": "npm install -g @aws/agentcore"
+    },
+    {
+     "id": "cli4",
+     "text": "An older Python agentcore command can shadow the npm one on the PATH.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "evidence": "an older Python `agentcore` command is shadowing the npm one"
+    },
+    {
+     "id": "cli5",
+     "text": "Passing only --name to agentcore create makes a managed harness project.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "evidence": "Passing only `--name` creates a managed harness project"
+    },
+    {
+     "id": "cli6",
+     "text": "Deployment uses the AWS CDK to provision the resources.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "evidence": "Uses AWS CDK under the hood to synthesize and provision resources"
+    },
+    {
+     "id": "cli7",
+     "text": "Archiving the toolkit does not affect deployed agents or other resources.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "evidence": "Archiving doesn’t affect agents or other AgentCore resources"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-cli-q1",
+     "question": "After installing the new CLI, agentcore --version reports an error on a machine that used the Starter Toolkit. What is the likely cause?",
+     "options": [
+      "The old Python command is shadowing the npm one",
+      "The CLI needs Docker to print its version",
+      "The AWS account is not bootstrapped"
+     ],
+     "answer": 0,
+     "hint": "Both tools use one command name.",
+     "claims": [
+      "cli4"
+     ],
+     "explanation": "Uninstall bedrock-agentcore-starter-toolkit and open a new terminal."
+    },
+    {
+     "id": "a-cli-q2",
+     "question": "A script runs agentcore create --name Orders and expects Python agent code. What does it get?",
+     "options": [
+      "A code-based Strands project",
+      "A managed harness project",
+      "An error asking for a model"
+     ],
+     "answer": 1,
+     "hint": "Which flag chooses code?",
+     "claims": [
+      "cli5"
+     ],
+     "explanation": "Specify --template to create a code-based project non-interactively."
+    },
+    {
+     "id": "a-cli-q3",
+     "question": "What happens to agents already deployed with the Starter Toolkit now that it is archived?",
+     "options": [
+      "They stop on June 10, 2027",
+      "They are deleted",
+      "Archiving does not affect them"
+     ],
+     "answer": 2,
+     "hint": "The tool and the resources are separate things.",
+     "claims": [
+      "cli7"
+     ],
+     "explanation": "The archive affects the tool, not the deployed AgentCore resources."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "What the AgentCore CLI is",
+      [
+       "> This quickstart gets you from zero to a running agent in a few minutes using the AgentCore CLI.",
+       "The AgentCore CLI is the command line tool for building on AgentCore. It exists because an agent in production needs more than its code: it needs a Runtime to run in, often Memory and a Gateway, and permissions between them. The CLI keeps all of that in one project on your machine and deploys it for you.",
+       "You can build in two ways with the same tool. With a **managed harness** you declare the model, prompt, tools and memory in a configuration file and AgentCore runs the agent loop. With a **code-based agent** you write the loop yourself in Python or TypeScript and deploy it to AgentCore Runtime.",
+       "You need Node.js 20.12 or later, because the CLI is an npm package. A Python agent also needs Python 3.10 or later and the uv package manager, and you need AWS credentials.",
+       "`npm install -g @aws/agentcore`",
+       "`agentcore --version`"
+      ]
+     ],
+     [
+      "The Starter Toolkit is archived",
+      [
+       "> On December 11, 2026, AWS archived the GitHub repository and PyPI project for the Amazon Bedrock AgentCore Starter Toolkit (bedrock-agentcore-starter-toolkit).",
+       "The Starter Toolkit was the earlier Python tool for the same job, and many tutorials still use it. Version 0.3.15 is the final release and it receives no further updates, including security fixes. Deprecation is planned for June 10, 2027. Agents and other resources that you already deployed with it are not affected by the archiving.",
+       "Both tools install a command called agentcore, so an old installation can hide the new one. If agentcore --version reports an error, remove the toolkit and open a new terminal.",
+       "`pip uninstall bedrock-agentcore-starter-toolkit`",
+       "If your own scripts import the Python classes of the toolkit, such as Runtime or Evaluation, replace those calls with the AgentCore Python SDK or with Boto3. The toolkit and the SDK are different packages: the SDK is what your agent code uses, and it is not being retired."
+      ]
+     ],
+     [
+      "From project to deployed agent",
+      [
+       "> The --template agent-python-strands option creates a code-based Python agent that uses the Strands Agents SDK and Amazon Bedrock.",
+       "As an example, create a project for a Strands agent. The command scaffolds the Runtime and its code, adds a Memory resource, installs dependencies and initialises a Git repository.",
+       "`agentcore create --name MyProject --template agent-python-strands\ncd MyProject`",
+       "Name the template when you script this. Passing only --name creates a managed harness project, and running agentcore create with no flags opens a wizard that also defaults to a harness.",
+       "Then test, deploy and call the agent. Local testing runs the Runtime with hot reload and, in browser mode, opens an inspector where you can chat and read traces. Deployment uses the AWS CDK to create the resources and sets up CloudWatch logging and observability, so the first run takes a few minutes while your account is bootstrapped.",
+       "`agentcore dev --mode browser\nagentcore build\nagentcore deploy\nagentcore status\nagentcore invoke --runtime agent --payload '{\"prompt\":\"Hello, what can you do?\"}'`"
+      ]
+     ],
+     [
+      "The project files and adding capabilities",
+      [
+       "> agentcore add manages resources in agentcore.json.",
+       "The file agentcore/agentcore.json is the specification of the project: its runtimes, harnesses, memory stores, gateways and credentials. Nothing changes in AWS until you deploy.",
+       "agentcore/aws-targets.json lists the accounts and Regions to deploy to.",
+       "agentcore/.env.local holds local secrets such as model provider API keys, so keep it out of version control.",
+       "agentcore/cdk/ is the CDK application that builds and deploys the resources, and app/ holds your agent code.",
+       "To add a capability, such as another memory store or a Gateway to external APIs, add the resource and deploy again.",
+       "`agentcore add memory\nagentcore add gateway\nagentcore deploy`",
+       "Logs and traces come from the same tool.",
+       "`agentcore logs runtime --since 30m --level error\nagentcore traces runtime list --since 30m`"
+      ]
+     ],
+     [
+      "Version 1 and older projects",
+      [
+       "> AgentCore CLI v1 (@aws/agentcore 1.0.0) is a rebuild of the CLI with faster startup, consistent command structure, and support for more AgentCore resources.",
+       "Version 1 added command groups such as runtime, memory and gateway that act on deployed resources directly, without first adding them to a project. Evaluation commands moved under agentcore eval, and agentcore add agent became agentcore add runtime.",
+       "A project made with the 0.x CLI still works, but add and remove need the new format. Run the migration from the project directory: it shows a read-only plan and asks you to confirm before changing anything.",
+       "`agentcore migrate`",
+       "Moving from the Starter Toolkit is a different step. Follow the migration guide on the GitHub website rather than assuming that a new project picks up what you have already deployed."
+      ]
+     ]
+    ],
+    "recap": [
+     "Install the CLI with npm; it replaces the archived Starter Toolkit.",
+     "create, dev, deploy and invoke take a project from nothing to a running agent.",
+     "agentcore.json describes the project; add changes it and deploy applies it."
+    ],
+    "links": {
+     "What the AgentCore CLI is": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "The Starter Toolkit is archived": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "From project to deployed agent": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "The project files and adding capabilities": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "Version 1 and older projects": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+     "https://raw.githubusercontent.com/aws/bedrock-agentcore-starter-toolkit/main/README.md"
     ]
    }
   },
@@ -636,7 +809,7 @@
       "Platform versions",
       [
        "New runtimes default to V2, which restores each instance from a snapshot so that cold starts stay consistent. AWS GovCloud (US-West) does not offer V2 and uses V1. V2 accepts compressed container images up to 10 GB, compared with 2 GB on V1, and images over 2 GB need a larger minimumMemoryInMiB. On V2, create and update operations take several minutes.",
-       "By default, a V2 session has 2 vCPU and 8 GB of memory and cannot exceed them. A committed baseline is billed at a lower rate and can burst to 4 times its size."
+       "By default, a V2 session has 2 vCPU and 8 GB of memory and cannot exceed them. A committed baseline is billed at a lower rate and can burst up to 4 times its size."
       ]
      ]
     ],
@@ -801,7 +974,7 @@
      [
       "Architectures and what you can deploy",
       [
-       "Instances run Linux on x86_64 or arm64, whereas microVMs run Linux containers on arm64. Both accept a container image or Amazon S3 source, serve API and CLI agents, and work with any models and frameworks."
+       "Instances run Linux on x86_64 or arm64, whereas microVMs run Linux containers on arm64 by default, with x86_64 also available on platform version V2 in some Regions. Both accept a container image or Amazon S3 source, serve API and CLI agents, and work with any models and frameworks."
       ]
      ]
     ],
@@ -1418,43 +1591,67 @@
    "lesson": {
     "sections": [
      [
-      "AgentCore Identity",
+      "What AgentCore Identity is",
       [
-       "AgentCore Identity manages identities and credentials for AI agents and other automated workloads. It lets agents and tools reach AWS resources and third-party services, including on a user's behalf, with an audit trail. Agent identities are workload identities: each has a unique ARN in a central directory, whether the agent runs on AgentCore Runtime, on your own servers or in a hybrid setup."
+       "> Amazon Bedrock AgentCore Identity is an identity and credential management service designed specifically for AI agents and automated workloads.",
+       "An identity says who is calling. A credential is the proof or the key that gets the caller in, such as a token or an API key. An agent needs both: it has to say who it is, and it often has to call a service on behalf of a person. Without a service for this, developers tend to paste keys into code or configuration files, where they are easy to leak and hard to rotate.",
+       "AgentCore Identity lets agents and tools reach AWS resources and third-party services, including on a user's behalf, and keeps an audit trail of what happened. Agent identities are workload identities, which are identities for a piece of software, not for a human. Each one has a unique ARN (Amazon Resource Name) in a central directory, for example:",
+       "`arn:aws:bedrock-agentcore:region:account:workload-identity/directory/default/workload-identity/agent-name`",
+       "That one identity works wherever the agent runs:",
+       "- On AgentCore Runtime",
+       "- On your own servers",
+       "- In a hybrid setup"
       ]
      ],
      [
-      "Token vault",
+      "The token vault",
       [
-       "The token vault holds OAuth tokens, OAuth client credentials and API keys, encrypted at rest and in transit, using AWS KMS keys that are customer managed or service managed. Each request for a credential is checked separately, and requires proof of the workload's identity. This keeps secrets out of agent code and configuration."
+       "> The token vault provides security for storing OAuth 2.0 tokens, OAuth client credentials, and API keys with comprehensive encryption at rest and in transit.",
+       "OAuth 2.0 is the standard way to let one application act in another without sharing a password. It hands out tokens: short strings that grant limited access. The token vault is the locked store for those tokens, for the client credentials that identify your application to a provider, and for API keys.",
+       "- Everything is encrypted with AWS KMS keys, either customer managed or service managed.",
+       "- An agent can get a credential only if it is authorised, for a specific purpose, and presents verifiable proof of its workload identity.",
+       "- Every access request is validated independently, even from callers within the same trust domain.",
+       "The last point protects end-user data from faulty or malicious agent code: getting one token does not open the door to the next.",
+       "Because the secrets live in the vault, they stay out of your agent code and configuration files."
       ]
      ],
      [
-      "OAuth flows",
+      "Two OAuth flows",
       [
-       "Two OAuth 2.0 grants are supported. The client credentials grant (two-legged) is for machine-to-machine access with no user involved. The authorisation code grant (three-legged) is for access to a user's data, and requires the user's consent.",
-       "Providers such as Google, GitHub, Slack, Salesforce and Atlassian are preconfigured, and you can set up custom ones. In the Python SDK, the @requires_access_token and @requires_api_key annotations fetch credentials and inject them into your code."
+       "> Native support for both OAuth 2.0 client credentials grant (machine-to-machine) and OAuth 2.0 authorization code grant (user-delegated access) flows enables comprehensive authentication patterns for different use cases.",
+       "A grant is the route by which an application obtains a token. Choose it by asking one question: is a person's data involved?",
+       "- Client credentials grant (two-legged, 2LO): the agent authenticates itself to the service with no user involved.",
+       "- Authorisation code grant (three-legged, 3LO): the user explicitly consents before the agent reads their data.",
+       "A nightly job that reads your company's own system uses the first. An assistant that reads Priya's files in a third-party service uses the second, because Priya has to approve it.",
+       "Providers for Google, GitHub, Slack, Salesforce and Atlassian (Jira) are built in, with their endpoints and parameters already filled in, and you can configure a custom provider for any OAuth 2.0 compatible server. In the Python SDK, two annotations (a line written above a function) fetch the credential and inject it into your code:",
+       "- @requires_access_token",
+       "- @requires_api_key",
+       "The SDK also handles expired tokens and missing consent, generating the authorisation URL the user needs to visit."
       ]
      ],
      [
-      "Related options",
+      "Consent, keys and agent identity",
       [
-       "A Consent Portal is a hosted page where end users approve an agent's access. It requires a gateway with JWT inbound authentication and an identity provider that permits the openid scope.",
-       "Private Key JWT authentication replaces a shared client secret with a signed token, while the private key stays in AWS KMS. A credential provider can also reference a secret that you already hold in AWS Secrets Manager.",
-       "Agent and workload identity, in preview, gives each runtime or gateway created with a workload identity template its own identity on its AWS calls, so resource owners can allow or deny one agent even when agents share a role."
+       "> Amazon Bedrock AgentCore Identity now offers a Consent Portal, a hosted portal that lets your end users grant consent for an agent to access resources on their behalf.",
+       "You send the user to the portal's URL, where they review and approve the requested access before the agent proceeds. So you do not have to build a consent screen. Three further options are worth knowing:",
+       "- Consent Portal prerequisites: A gateway with JWT inbound authentication (callers present a JSON Web Token) and an identity provider whose permitted scopes include openid.",
+       "- Private Key JWT: A signed token replaces a shared client secret, and the private key never leaves AWS KMS.",
+       "- AWS Secrets Manager: A credential provider can reference a secret that you already hold there.",
+       "Agent and workload identity, in preview, solves a different problem. Agents that share an IAM role look identical to AWS services. When you create a runtime or gateway with a workload identity template, it gets its own identity on the AWS calls it makes, so a resource owner can allow or deny that one agent."
       ]
      ]
     ],
     "recap": [
+     "An agent's identity is a workload identity with its own ARN, wherever it runs",
      "Credentials stay in an encrypted vault, not in agent code",
      "Client credentials for machines; authorisation code for users",
      "Consent Portal needs a JWT gateway and the openid scope"
     ],
     "links": {
-     "AgentCore Identity": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
-     "Token vault": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
-     "OAuth flows": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
-     "Related options": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
+     "What AgentCore Identity is": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+     "The token vault": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "Two OAuth flows": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+     "Consent, keys and agent identity": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
@@ -2110,6 +2307,159 @@
    }
   },
   {
+   "id": "a-webanswer",
+   "title": "Web Answer connector",
+   "goal": "Give an agent finished, cited answers from the web through Gateway.",
+   "claims": [
+    {
+     "id": "wac1",
+     "text": "Web Answer takes a natural-language question and returns a synthesised answer with citations.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
+     "evidence": "takes a natural-language question and returns a synthesized answer with citations"
+    },
+    {
+     "id": "wac2",
+     "text": "Web Search Tool suits an agent whose own model reasons over ranked results.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
+     "evidence": "Use Web Search Tool when your agent’s own model needs to reason over ranked results"
+    },
+    {
+     "id": "wac3",
+     "text": "The target uses the connector ID web-answer.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "evidence": "\"source\": {\"connectorId\": \"web-answer\"}"
+    },
+    {
+     "id": "wac4",
+     "text": "The gateway service role needs bedrock-agentcore:InvokeWebAnswer.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "evidence": "`bedrock-agentcore:InvokeWebAnswer` — to authorize Web Answer invocations"
+    },
+    {
+     "id": "wac5",
+     "text": "The role does not need bedrock:InvokeModel.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "evidence": "The role doesn’t need `bedrock:InvokeModel`."
+    },
+    {
+     "id": "wac6",
+     "text": "Select the tool by its name ending, not its position, when semantic search is on.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
+     "evidence": "Don’t rely on its position in the list."
+    },
+    {
+     "id": "wac7",
+     "text": "Citations and links must be kept and shown in end-user output that uses a result.",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
+     "evidence": "You must retain and display the source citations and links"
+    }
+   ],
+   "questions": [
+    {
+     "id": "a-webanswer-q1",
+     "question": "Your agent’s model should compare ranked search results itself. Which tool fits?",
+     "options": [
+      "Web Answer",
+      "Web Search Tool",
+      "Either, as they return the same thing"
+     ],
+     "answer": 1,
+     "hint": "Who does the reasoning?",
+     "claims": [
+      "wac2"
+     ],
+     "explanation": "Web Search returns ranked results; Web Answer returns a finished answer."
+    },
+    {
+     "id": "a-webanswer-q2",
+     "question": "Which permission is checked on every Web Answer request made by the gateway?",
+     "options": [
+      "bedrock:InvokeModel",
+      "bedrock-agentcore:InvokeWebSearch",
+      "bedrock-agentcore:InvokeWebAnswer"
+     ],
+     "answer": 2,
+     "hint": "The action is named after the tool.",
+     "claims": [
+      "wac4"
+     ],
+     "explanation": "The gateway role needs InvokeWebAnswer; it needs no model invocation permission."
+    },
+    {
+     "id": "a-webanswer-q3",
+     "question": "With semantic search on, how should your code pick the Web Answer tool from tools/list?",
+     "options": [
+      "Match the name ending in ___WebAnswer",
+      "Take the first tool",
+      "Take the last tool"
+     ],
+     "answer": 0,
+     "hint": "Another tool can come first.",
+     "claims": [
+      "wac6"
+     ],
+     "explanation": "The gateway search tool can be listed first."
+    }
+   ],
+   "lesson": {
+    "sections": [
+     [
+      "Cited answers as a tool",
+      [
+       "> Web Answer on Amazon Bedrock AgentCore takes a natural-language question and returns a synthesized answer with citations to current web sources.",
+       "A model only knows what was in its training data. To answer a question about something recent, an agent would normally need a search call, a step that fetches pages, and a model call that writes up what they say. Web Answer does all of that behind one tool call, and returns the finished answer with the pages it relied on.",
+       "It is a **connector**: a ready-made Gateway target that AWS manages, so you supply no search API, model endpoint or outbound credential. It is generally available in US East (N. Virginia), us-east-1, so create the gateway there.",
+       "Web Search and Web Answer solve different problems. Choose Web Search when your agent’s own model should read and reason over ranked results. Choose Web Answer when it only needs the conclusion, for example to settle one factual question inside a larger task.",
+       "Questions are answered inside AWS: the search index is built and run by Amazon, the answer is written by a model on Amazon Bedrock, and nothing is sent to a third-party search engine."
+      ]
+     ],
+     [
+      "Adding the target",
+      [
+       "> With the Web Answer connector, your agent can ask a question and get a synthesized answer with citations to web sources, without custom infrastructure, model endpoints, or API keys.",
+       "You add the target to a gateway that already exists. The connector ID names the managed integration, and GATEWAY_IAM_ROLE tells the gateway to call it with its own service role.",
+       "`import boto3\n\ngateway_client = boto3.client(\"bedrock-agentcore-control\", region_name=\"us-east-1\")\n\ngateway_client.create_gateway_target(\n    name=\"web-answer-tool\",\n    gatewayIdentifier=\"<GATEWAY_ID>\",\n    targetConfiguration={\n        \"mcp\": {\n            \"connector\": {\n                \"source\": {\"connectorId\": \"web-answer\"},\n                \"configurations\": [{\"name\": \"WebAnswer\", \"parameterValues\": {}}],\n            }\n        }\n    },\n    credentialProviderConfigurations=[\n        {\"credentialProviderType\": \"GATEWAY_IAM_ROLE\"}\n    ],\n)`",
+       "Wait until GetGatewayTarget reports READY before calling the tool. Target-level domain lists, if you want them, also go in parameterValues."
+      ]
+     ],
+     [
+      "Permissions",
+      [
+       "> The Gateway needs a service role that allows the AgentCore service to perform actions on your behalf.",
+       "For Web Answer the role needs bedrock-agentcore:InvokeGateway and bedrock-agentcore:InvokeWebAnswer. The second is checked on every request against an ARN that AWS owns, which is why the account field reads aws.",
+       "`{\n  \"Sid\": \"InvokeWebAnswer\",\n  \"Effect\": \"Allow\",\n  \"Action\": \"bedrock-agentcore:InvokeWebAnswer\",\n  \"Resource\": \"arn:aws:bedrock-agentcore:us-east-1:aws:tool/web-answer.v1\"\n}`",
+       "The role does not need bedrock:InvokeModel. Web Answer runs its own model, and your agent’s model runs under your agent’s identity. A harness that uses the gateway as a tool separately needs InvokeGateway on the gateway ARN in its execution role."
+      ]
+     ],
+     [
+      "Calling the tool and reading the reply",
+      [
+       "> Your agent makes one tool call and gets back a finished, cited answer.",
+       "After tools/list, the tool is named <target-name>___WebAnswer. If the gateway has semantic search turned on, the list also contains the gateway’s own search tool, possibly first, so select by the name ending in ___WebAnswer and not by position.",
+       "The only required argument is query. The reply has two forms of the same answer: content[0].text is markdown with markers such as [1], and structuredContent.answer is a list of blocks, each with its own text and citations. Numbering is per block, so read every block and match each marker to that block’s list.",
+       "`\"structuredContent\": {\n  \"answer\": [\n    {\n      \"text\": \"...at least 4.5% of risk-weighted assets [[1](https://example.com/basel-iii)]...\",\n      \"citations\": [{\"domain\": \"example.com\", \"url\": \"https://example.com/basel-iii\"}]\n    }\n  ]\n}`",
+       "When the tool cannot answer, isError is true and the text describes the problem, so check it before showing anything. If your end users see output that uses a result, you must keep and display the citations and links."
+      ]
+     ]
+    ],
+    "recap": [
+     "Web Answer searches, reads and writes a cited answer in one tool call.",
+     "Add it as a gateway target with connector ID web-answer; the service role needs InvokeWebAnswer.",
+     "Read every answer block and keep the citations."
+    ],
+    "links": {
+     "Cited answers as a tool": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
+     "Adding the target": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "Permissions": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html",
+     "Calling the tool and reading the reply": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html"
+    },
+    "sources": [
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-answer-tool.html",
+     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-add-target-api-target-config.html"
+    ]
+   }
+  },
+  {
    "id": "a-obs",
    "title": "Observability",
    "goal": "Read sessions, traces and spans, and turn telemetry on.",
@@ -2242,7 +2592,7 @@
      [
       "What is collected by default",
       [
-       "Built-in metrics are provided for agents, gateway resources, memory resources and built-in tools. By default, span data is produced for memory resources only; memory spans and logs also need to be enabled on the memory. To record spans for agents or gateways, you instrument the agent, typically with the AWS Distro for OpenTelemetry (ADOT), which is also needed for custom Runtime metrics and the full range of data. Agents hosted outside AgentCore can also be instrumented."
+       "Built-in metrics are provided for agents, gateway resources, memory resources and built-in tools. Without instrumentation, span data is available only for memory resources, and their spans and logs must be enabled on the memory. To record spans for agents or gateways, you instrument the agent, typically with the AWS Distro for OpenTelemetry (ADOT), which is also needed for custom Runtime metrics and the full range of data. Agents hosted outside AgentCore can also be instrumented."
       ]
      ],
      [

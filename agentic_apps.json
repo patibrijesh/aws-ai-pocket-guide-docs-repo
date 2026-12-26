@@ -1,6 +1,6 @@
 {
  "unit": "agentic_apps",
- "checked": "2026-12-23",
+ "checked": "2026-12-26",
  "topics": [
   {
    "id": "aq-what",
@@ -231,7 +231,7 @@
     },
     {
      "id": "aq161",
-     "text": "Essentials, Professional and Enterprise accounts also pay an infrastructure fee, listed at $250 per account per month; a 30-day Enterprise trial for new customers waives it and the subscription fee for up to 25 users.",
+     "text": "Essentials, Professional and Enterprise accounts also pay an infrastructure fee of $250 per account per month; a 30-day Enterprise trial for new customers waives it and the subscription fee for up to 25 users.",
      "source": "https://aws.amazon.com/quick/pricing/",
      "evidence": "flat $250 per account per month infrastructure fee"
     },
@@ -249,7 +249,7 @@
     },
     {
      "id": "aq164",
-     "text": "Extra agent hours cost $3 each, metered per second. AWS documentation differs: one source lets Enterprise users exceed allowances without a Limit Profile, and Essentials and Professional users only up to an administrator-set limit; another applies the subscription allowance as the limit. Set a profile.",
+     "text": "Extra agent hours cost $3 each, metered per second. Essentials and Professional users can exceed allowances only up to an administrator-set Limit Profile and Enterprise users without one, yet the subscription entitlement also applies as the limit when no profile is in effect, so set a profile.",
      "source": "https://aws.amazon.com/quick/pricing/",
      "evidence": "Agent hours: $3 per agent hour, metered per second"
     },
@@ -314,46 +314,79 @@
      [
       "Two account types",
       [
-       "The price of a user depends on how the account was created. Accounts created at aws.com/quick use the Free, Plus and Max plans, and new ones receive 30 days of Plus at no cost. Plus is $20 per user per month billed annually or $25 billed monthly; Max is $100 or $125.",
-       "Accounts provisioned through the console, CLI or API are called Enterprise accounts, which is not the same thing as the Enterprise subscription. Only they have Quick Sight dashboards, Quick Automate and API access."
+       "> AWS Quick has two account types: accounts created at aws.com/quick (available in the Free, Plus, and Max plans), and Enterprise accounts provisioned through the AWS Management Console, AWS Command Line Interface, or the AWS Quick API.",
+       "AWS Quick is an AI assistant for work, with chat, research, automations and dashboards. What a user costs depends first on how the account was created. Accounts made at aws.com/quick use these plans, and new ones receive 30 days of Plus at no cost:",
+       "- Free: $0.",
+       "- Plus, per user per month: $20 billed annually or $25 billed monthly.",
+       "- Max, per user per month: $100 billed annually or $125 billed monthly.",
+       "Enterprise account is not Enterprise subscription.",
+       "- An Enterprise account is any account provisioned through the console, CLI or API.",
+       "- Enterprise is also the name of one subscription level within such accounts.",
+       "- Only Enterprise accounts have Quick Sight dashboards, Quick Automate and API access."
       ]
      ],
      [
       "Subscriptions for AWS accounts",
       [
-       "These accounts offer Essentials at $3, Professional at $20 and Enterprise at $40 per user per month; check current prices. Professional corresponds to the Reader Pro role and Enterprise to Author Pro. Quick Automate needs Enterprise.",
-       "Each account also pays a $250 monthly infrastructure fee. A 30-day Enterprise trial for new customers waives that fee and the subscription fee for up to 25 users.",
+       "> Before you add users to AWS Quick, decide which subscription each one needs. The subscription sets the user's role, and the role determines what the user can do.",
+       "Enterprise accounts offer three subscriptions, priced per user per month (check current prices):",
+       "- Essentials: $3; the Reader role.",
+       "- Professional: $20; the Reader Pro role.",
+       "- Enterprise: $40; the Author Pro role, needed for Quick Automate and for creating dashboards.",
+       "A reader mainly consumes content, an author builds it, and Pro roles include more AI capabilities. Each account also pays a $250 monthly infrastructure fee. As a worked example, 20 Professional users cost 20 × $20 = $400, plus $250, so $650 a month before any overage.",
+       "A 30-day Enterprise trial for new customers waives the infrastructure fee and the subscription fee for up to 25 users.",
        "Managing users, billing and services needs the Admin Pro role, which uses an Enterprise subscription. For Quick Sight alone, the Admin role on an Author subscription is enough."
       ]
      ],
      [
       "When charges start and stop",
       [
-       "Billing normally starts when a user is provisioned, whether or not they sign in. Two cases differ: a self-provisioned user is billed from the first time they open Quick, and a user mapped from a directory group once group synchronisation detects them.",
-       "The first period is prorated. The last is not: removing a user still costs the whole billing period in which you remove them. Subscription charges are also separate from usage charges such as SPICE capacity or reader sessions."
+       "> Billing for a Quick user begins when you provision the user in your account, not when the user first signs in.",
+       "To provision a user is to create them in your account. From then on you pay whether or not they use Quick. The exact starting moment depends on how they were added:",
+       "- Through the API: When the call creates the user.",
+       "- Self-provisioned: The first time they open Quick.",
+       "- Mapped from a directory group: When group synchronisation detects them.",
+       "The first period is prorated, meaning you pay only for the part that remains. The last is not: a user removed halfway through still costs the whole billing period. So remove unneeded users before the next period begins. A user who never signs in is billed like an active one until removed.",
+       "These subscription charges are separate from usage charges such as SPICE capacity or reader sessions."
       ]
      ],
      [
       "Agent hours",
       [
-       "An agent hour measures the time used by AI features, including chat, Research, Flows, Automate, artifact generation and custom agents or apps. The monthly allowance per user is 1 hour on Essentials (3 until January 31, 2027), 8 on Professional and 18 on Enterprise.",
-       "Extra hours are $3 each, metered per second. The pricing FAQ says Essentials and Professional users can exceed the allowance only up to a limit profile an administrator sets, and Enterprise users without one. The limit profiles page instead applies the subscription allowance when no profile is in effect, so set a profile to make the cap explicit."
+       "> An agent hour is a single unit that measures the time used by all AI features in Quick, including Chat, Research, Flows, Automate, artifact generation (such as PowerPoint, Word, and Excel), and custom AI-powered agents or apps created by users.",
+       "It is a meter for AI work, counted per second and only while Quick is actively working. Idle time between your messages does not count. Choosing a heavier reasoning mode consumes hours faster. Each subscription includes a monthly allowance per user:",
+       "- Essentials: 1 hour (3 until January 31, 2027).",
+       "- Professional: 8 hours.",
+       "- Enterprise: 18 hours.",
+       "- Extra hours: $3 each, metered per second.",
+       "Two rules govern running past the allowance, and they do not fully agree, so do not rely on the default:",
+       "- Essentials and Professional users can exceed it only up to a limit profile that an administrator sets, and Enterprise users can exceed it without one.",
+       "- When no administrator profile is in effect, the built-in subscription entitlement applies as the limit.",
+       "A limit profile is a per-user cap that you assign to a user, group, role or the whole account. Set one to make the cap explicit. When a user reaches 100% of an agent hour limit, new agent invocations are blocked until the next billing cycle."
       ]
      ],
      [
       "Quick Sight add-ons",
       [
-       "Quick Sight has optional extras. SPICE, the in-memory calculation engine, is $0.38 per GB a month with no minimum. Pixel-Perfect Reports, for formatted multi-page reports and scheduled exports, is $1 per report unit a month with a minimum of 500 report units. Alerts & Anomaly Detection, both threshold-based and machine learning, is priced on the number of metrics evaluated."
+       "> AWS Quick Sight supports both threshold-based alerts and automatic ML-powered anomaly detection that notify users of important changes in their data.",
+       "Quick Sight is the business intelligence side of Quick, and it has optional extras beyond the subscription:",
+       "- SPICE: An in-memory engine that speeds up queries: $0.38 per GB a month with no minimum.",
+       "- Pixel-Perfect Reports: Formatted multi-page reports and scheduled exports: $1 per report unit a month, minimum 500 report units.",
+       "- Alerts and Anomaly Detection: Threshold and machine learning alerts, priced on the number of metrics evaluated."
       ]
      ]
     ],
     "recap": [
      "Provisioned users are billed even if they never sign in",
      "First period is prorated; the removal period is charged in full",
-     "AWS accounts pay per user, a $250 fee and any extra agent hours"
+     "AWS accounts pay per user, a $250 fee and any extra agent hours",
+     "Set a limit profile to cap agent hours"
     ],
     "links": {
+     "Two account types": "https://docs.aws.amazon.com/quick/latest/userguide/standalone-plans.html",
+     "Subscriptions for AWS accounts": "https://docs.aws.amazon.com/quick/latest/userguide/user-roles-and-subscription-types.html",
      "When charges start and stop": "https://docs.aws.amazon.com/quick/latest/userguide/understanding-user-billing.html",
+     "Agent hours": "https://aws.amazon.com/quick/pricing/",
      "Quick Sight add-ons": "https://aws.amazon.com/quick/pricing/"
     },
     "sources": [
@@ -3021,7 +3054,7 @@
     },
     {
      "id": "ak34",
-     "text": "AWS advises treating repository content and tool responses as untrusted input.",
+     "text": "Treat repository content and tool responses as untrusted input.",
      "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/ai-application-access.html",
      "evidence": "Treat repository content and tool responses as untrusted input"
     },
@@ -3096,49 +3129,73 @@
      [
       "Enterprise sign-in",
       [
-       "Kiro is an AI application for development work. In an enterprise deployment, identity configuration determines who can use it, and governance controls determine what those users and their tools can do. You can connect an external identity provider to Kiro directly, or integrate it through AWS IAM Identity Center. Add and remove users through whichever path you choose.",
-       "Signing in and using connected tools are separate questions, so review the tools on their own as well as the sign-in."
+       "> Kiro enterprise identity configuration supports connecting an external identity provider directly or integrating through IAM Identity Center.",
+       "Kiro is an AI application for development work. It reads code, runs commands and calls tools, so a company needs two things before rolling it out:",
+       "- Identity configuration: Decides who can use it.",
+       "- Governance controls: Decide what those users and their tools can do.",
+       "An identity provider is the system that already holds your employees' accounts and checks their sign-in. IAM Identity Center is the AWS service for managing workforce access. Pick one of the two paths, and add and remove users there, so that a leaver loses access in one place.",
+       "Signing in and using a connected tool are separate questions, so review the tools on their own as well."
       ]
      ],
      [
-      "Where governance controls apply",
+      "Where governance controls stop",
       [
-       "Governance of the Model Context Protocol (MCP), the protocol that connects agents to external tools, is set in the shared settings of the Kiro console. It applies to users of IAM Identity Center and API keys, not to Builder ID or social sign-in. It is enforced on the client, and a local administrator can bypass it.",
-       "Managed permission files deployed to development machines add deny or ask rules for file, shell and web actions in the IDE and command line clients. Protect these files from changes by users. In Kiro Web, settings for shared MCP, the registry URL, customer managed keys and enterprise web tools have no effect, so check what it does support separately.",
-       "Treat repository content and tool responses as untrusted input."
+       "> A local administrator can bypass client enforcement.",
+       "The Model Context Protocol (MCP) is the protocol that connects agents to external tools. You govern it in the shared settings of the Kiro console. It applies to users of IAM Identity Center and API keys, not to Builder ID or social sign-in. Because it is enforced on the developer's own machine, it is a guardrail, not a hard boundary.",
+       "For file, shell and web actions in the IDE and command line clients, deploy a managed-settings.json file that adds deny or ask rules. Protect it at the operating system level so users cannot alter it, and test the deployed client.",
+       "Kiro Web.",
+       "- Shared MCP, registry URL, customer managed key and enterprise web tool settings have no effect.",
+       "- Check which controls it does support separately.",
+       "Treat repository content and tool responses as untrusted input: text in a file or a tool reply could try to steer the agent."
       ]
      ],
      [
       "Enterprise-managed authorization",
       [
-       "With enterprise-managed authorization, your identity provider decides which MCP servers each employee can access, for servers that use AWS Sign-In. Employees sign in once and need no browser consent page for each server. The identity provider must be able to issue identity assertion grants (ID-JAGs), and the minimum Kiro versions are CLI 3.5.0 and IDE 1.4.236.",
+       "> With enterprise-managed authorization (EMA), your enterprise's identity provider (IdP) decides which MCP servers each employee can access.",
+       "Without it, a developer clicks through a browser consent page for every server. With it, they sign in once and the agent reaches each MCP server that uses AWS Sign-In. The identity provider must be able to issue an ID-JAG (Identity Assertion JWT Authorization Grant), a signed note saying that this employee may use this server. The minimum Kiro versions are CLI 3.5.0 and IDE 1.4.236.",
        "- The employee signs in to the agent through the identity provider.",
        "- The identity provider checks the assignment and issues a grant for AWS Sign-In.",
-       "- AWS STS validates the grant and assumes the chosen IAM role.",
-       "- AWS Sign-In issues an access token, and the agent calls the MCP server with it."
+       "- AWS STS validates the grant and assumes the IAM role it names.",
+       "- AWS Sign-In issues an access token, and the agent calls the MCP server with it.",
+       "For the AWS MCP Server in US West (Oregon), you add the server in Kiro CLI like this, after connecting Kiro to your identity provider:",
+       "`kiro-cli mcp add --name aws-mcp --url https://aws-mcp.us-west-2.api.aws/mcp --scope global --oauth-mode enterprise --oauth-client-id agent-client-id`"
       ]
      ],
      [
       "Token lifetime and permissions",
       [
-       "The access token lasts up to one hour and comes without a refresh token. When it expires, the agent requests a new grant, so the employee is not asked to sign in again while the identity provider session is active. This relies on the sign-in application for the agent issuing refresh tokens.",
-       "The role must allow signin:CreateOAuth2Token, and the agent can do only what the role allows. IAM policies, service control policies, resource control policies and permission boundaries still apply. AWS CloudTrail records each token request as a CreateOAuth2Token event."
+       "> AWS Sign-In does not issue a refresh token for this grant.",
+       "The access token lasts up to one hour. A refresh token would let the agent extend it on its own. Instead, on expiry the agent asks the identity provider for a new grant, so the employee is not prompted while their identity provider session is active. The benefit is that removing someone's assignment at the identity provider stops new grants.",
+       "This silent renewal relies on the agent's sign-in application issuing refresh tokens.",
+       "- The role must allow signin:CreateOAuth2Token, and the agent can do only what the role allows.",
+       "- IAM policies, service control policies, resource control policies and permission boundaries still apply.",
+       "- AWS CloudTrail records each token request as a CreateOAuth2Token event."
       ]
      ],
      [
       "What to set up in the identity provider",
       [
-       "The identity provider needs four settings for each agent, whatever it calls them. The Agent sign-in application is an OIDC application with the authorization code and refresh token grants, the agent's redirect URI and the allowed employees. The Authorization server issuer is https://region.oauth.signin.aws. The Resource identifier is the MCP server URL. The Agent client ID is one you choose, set identically in the agent."
+       "> Configure the IdP so that it issues ID-JAGs for AWS Sign-In to each agent.",
+       "Each identity provider uses its own names, but every one needs these four settings for each agent. You also give it the ARN of the role that employees assume.",
+       "- Agent sign-in application: An OIDC application with the authorization code and refresh token grants, the agent's redirect URI and the allowed employees.",
+       "- Authorization server issuer: https://region.oauth.signin.aws.",
+       "- Resource identifier: The MCP server URL.",
+       "- Agent client ID: One you choose, set identically in the agent."
       ]
      ]
     ],
     "recap": [
      "Connect an identity provider directly or via IAM Identity Center",
-     "MCP governance skips Builder ID and social sign-in",
+     "MCP governance skips Builder ID and social sign-in, and a local administrator can bypass it",
+     "With enterprise-managed authorization, the identity provider decides which MCP servers each employee gets",
      "AWS Sign-In access tokens for MCP last up to one hour"
     ],
     "links": {
+     "Enterprise sign-in": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/ai-application-access.html",
+     "Where governance controls stop": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/ai-application-access.html",
      "Enterprise-managed authorization": "https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html",
+     "Token lifetime and permissions": "https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html",
      "What to set up in the identity provider": "https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html"
     },
     "sources": [
@@ -4441,45 +4498,72 @@
    "lesson": {
     "sections": [
      [
-      "Continuous modernization",
+      "What continuous modernization is",
       [
-       "AWS Transform continuous modernization makes clearing technical debt an ongoing activity instead of an occasional project. It analyses the repositories that you connect on a schedule, groups findings that share a problem across repositories and fixes each group with pull requests. It is built for central platform teams that look after many repositories.",
-       "You can connect GitHub, GitLab or Bitbucket, and the CLI also accepts local directories. Nothing changes in a repository until you merge a pull request."
+       "> Technical debt builds up every day. Runtimes reach end of support, dependencies fall behind, new vulnerabilities are disclosed, and AWS Health notices arrive with deadlines.",
+       "Technical debt is the upkeep your code is owed: old language versions, stale libraries, unfixed weaknesses. Teams often clear it in occasional projects, by which time the backlog is large. AWS Transform continuous modernization makes it routine work, and is built for central platform teams that look after many repositories. It analyses the repositories you connect on a schedule, then groups findings that share a problem:",
+       "- Analyse repositories",
+       "- Group shared problems",
+       "- Raise pull requests",
+       "- You review and merge",
+       "Say 30 services use the same outdated library. They form one group, and one remediation plan raises a pull request in each of the 30. You can connect GitHub, GitLab or Bitbucket, and the CLI also accepts local directories. Analysis and remediation run with your credentials, and nothing changes in a repository until you merge a pull request."
       ]
      ],
      [
-      "Analyses",
+      "Analyses and findings",
       [
-       "Analysis types include tech debt, security, agentic readiness, modernisation readiness and your own custom definitions. The rapid tech debt analysis reads package manifests only, not source code. Security analyses use AWS Security Agent and run on a stack that you deploy in your account, as do remediations. Other analyses need nothing deployed.",
-       "An analysis is one run of one type over a set of repositories that you choose. Each issue it reports is a finding in one repository, with a severity of high, medium or low. The AWS Health readiness analysis finds the code behind planned lifecycle events, for instance a pinned Lambda runtime that is nearing end of support."
+       "> Analyses, except security analyses, run on infrastructure that AWS Transform manages, with nothing to deploy. Security analyses and remediations run on a stack that you deploy in your account.",
+       "An analysis is one run of one type over a set of repositories that you choose. Each issue it reports is a finding in one repository, with a severity of high, medium or low. A stack is a set of AWS resources deployed together; security analyses need one because they use AWS Security Agent.",
+       "Pay attention to the depth of the type you pick. The rapid tech debt analysis reads package manifests (the files listing your dependencies, such as pom.xml or package.json), not source code. So it can flag an old library but will miss a poor coding pattern."
       ]
      ],
      [
       "Remediation",
       [
-       "A group is not remediated until you approve its transformation, unless you turn on auto-approve. If no managed or custom transformation covers a group, Transform generates a specialised skill that you review before it runs. Before remediation it also flags risks such as cross-repository dependencies.",
-       "Remediating means running a transformation against a repository's findings and raising the result as a pull or merge request. A remediation plan handles several groups together. Later analyses find new issues and mark resolved findings as obsolete."
+       "> Groups don't remediate until you approve their transformation or specialized skill. Auto-approve is a setting that you turn on.",
+       "Remediating means running a transformation (a set of instructions for a code change) against a repository's findings and raising the result as a pull or merge request.",
+       "- If no managed or custom transformation covers a group, Transform generates a specialised skill that you review before it runs.",
+       "- Before remediation it flags risks such as cross-repository dependencies, mixed environments and several transformations for the same change.",
+       "- Later analyses find new issues and mark resolved findings as obsolete.",
+       "For example, the AWS Health readiness analysis can trace an announced end of support for a Lambda runtime to the code that pins that version, so you can approve the upgrade before the deadline."
       ]
      ],
      [
       "Billing",
       [
-       "Remediations and analyses other than security analyses are billed in agent minutes, at the Transform custom rate. Security analyses are billed only by AWS Security Agent."
+       "> Remediations are charged in agent minutes as per AWS Transform custom agent pricing.",
+       "An agent minute measures active work by the agent, not the time you spend waiting. The rate is $0.035 per agent minute, so a remediation that takes 72 agent minutes costs about $2.52.",
+       "- Remediations: Billed in agent minutes.",
+       "- Analyses other than security: Billed in agent minutes, for each repository analysed.",
+       "- Security analyses: Billed only by AWS Security Agent.",
+       "Because every repository analysed on every scheduled run is charged, choose the scope and frequency with cost in mind."
       ]
      ],
      [
       "Every analysis type",
       [
-       "Tech debt (rapid) finds stale versions in package manifests, while Tech debt (comprehensive) examines source code for debt patterns, quality and architecture issues. Security finds insecure patterns. Agentic readiness scores readiness for AI agents on 56 criteria in five categories. Modernization readiness finds candidates for containers, serverless and platform upgrades. Graviton readiness checks Java applications for Arm64 compatibility. AWS Health readiness and Custom complete the list."
+       "> AWS Transform continuous modernization makes that work continuous. It analyzes every repository that you connect on a schedule, groups findings across repositories by the problem they share, and remediates each group with pull requests that you review.",
+       "- Tech debt (rapid): Stale versions in package manifests.",
+       "- Tech debt (comprehensive): Debt patterns, code quality and architecture issues in source code.",
+       "- Security: Insecure patterns such as SQL injection and hardcoded secrets.",
+       "- Agentic readiness: Readiness for AI agents, scored on 56 criteria in five categories.",
+       "- Modernization readiness: Candidates for containers, serverless and platform upgrades.",
+       "- Graviton readiness: Arm64 compatibility of Java applications.",
+       "- AWS Health readiness: The code behind planned AWS Health lifecycle events.",
+       "- Custom: Issues defined by your own transformation definition."
       ]
      ]
     ],
     "recap": [
      "Scheduled analyses group findings across repositories",
      "Fixes arrive as pull requests that you review and merge",
+     "The rapid analysis reads manifests only",
      "Security analyses are billed by AWS Security Agent"
     ],
     "links": {
+     "What continuous modernization is": "https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html",
+     "Analyses and findings": "https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html",
+     "Remediation": "https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html",
      "Billing": "https://aws.amazon.com/transform/pricing/",
      "Every analysis type": "https://docs.aws.amazon.com/transform/latest/userguide/continuous-modernization.html"
     },
@@ -4877,44 +4961,74 @@
      [
       "Source code containerization",
       [
-       "AWS Transform source code containerization turns application source code into containers as part of a migration to AWS. An AI agent analyses the code, generates Dockerfiles, builds and tests images, publishes them to Amazon Elastic Container Registry (Amazon ECR) with automated vulnerability scanning, and can deploy to Amazon ECS or Amazon EKS. It is for applications that are not yet containerised, not for moving existing containers.",
-       "You can run it in parallel with the rest of a migration, either on its own or as the strategy set for one or more migration waves."
+       "> AWS Transform supports replatforming applications to containers during migration to AWS.",
+       "A **container** is a package holding an application together with everything it needs to run, so that it behaves the same on every host. A **container image** is the file you build that package from, and a **Dockerfile** is the text recipe that says how to build the image. **Replatforming** means changing what an application runs on while you move it, without rewriting what it does.",
+       "Writing Dockerfiles and deployment templates by hand for a whole estate is slow. **AWS Transform source code containerization** is the agentic AI feature that does this from your source code, inside the same workflow you use to plan and run rehost migrations (moving servers largely as they are). You can modernise while you migrate, and work that takes days by hand comes down to hours.",
+       "Suppose a team is moving an in-house order application off its own servers and it has never run in a container. The AI agent takes the source code through these stages:",
+       "- Analyses the source code",
+       "- Generates Dockerfiles and related configuration files; no Docker expertise is required",
+       "- Builds and tests the container images",
+       "- Publishes them to Amazon Elastic Container Registry (Amazon ECR), AWS's store for images, with automated vulnerability scanning",
+       "- Can deploy them to Amazon Elastic Container Service (Amazon ECS) or Amazon Elastic Kubernetes Service (Amazon EKS)",
+       "Only for applications not yet in containers. It needs the application source code and does not support migrating existing containerised workloads. Move containers you already have with the standard Amazon ECS or Amazon EKS deployment methods."
       ]
      ],
      [
       "Inputs and outputs",
       [
-       "Source can come from GitHub, Bitbucket or GitLab through AWS CodeConnections, or from ZIP files. Each file is limited to 1 GB and all source code to 8 GB. The infrastructure output is Helm charts for Amazon EKS or Terraform modules for Amazon ECS.",
-       "Private dependencies can come from AWS CodeArtifact repositories for Maven, PyPI and npm, and from private Amazon ECR base images. The generated infrastructure is validated and scanned for security issues. For Amazon EKS you need an existing cluster or permission to create the infrastructure."
+       "> You can containerize source code from GitHub, Bitbucket, GitLab, or .zip files, generate Docker images, publish to Amazon Elastic Container Registry (Amazon ECR), and deploy to Amazon Elastic Container Service (Amazon ECS) or Amazon Elastic Kubernetes Service (Amazon EKS).",
+       "The Git providers are reached through **AWS CodeConnections**, the AWS service that links your account to an external repository. What comes out, besides images, is **infrastructure as code (IaC)**: files that describe the deployment so that it can be created repeatably instead of clicked together in a console.",
+       "- **Source**: GitHub, Bitbucket or GitLab through AWS CodeConnections, or ZIP files.",
+       "- **Size limits**: Each file must not exceed 1 GB, and all source code together must not exceed 8 GB.",
+       "- **Output for Amazon EKS**: Helm charts, the packaged templates used to install applications on Kubernetes.",
+       "- **Output for Amazon ECS**: Terraform modules, reusable blocks of Terraform configuration.",
+       "- **Private dependencies**: Optional: AWS CodeArtifact repositories for Maven, PyPI and npm, and private Amazon ECR base images.",
+       "A **dependency** is code your application pulls in when it is built, and a **base image** is the starting image yours is built on top of. If your order application uses internal libraries, pointing the build at your private repositories lets it find them.",
+       "The generated infrastructure is validated and scanned for security issues. For Amazon EKS you need an existing cluster or permission to create the infrastructure; for Amazon ECS you need permission to create clusters, services and related resources."
       ]
      ],
      [
       "Workflow",
       [
-       "You start a VMware migration job and run containerization on its own or within an end-to-end migration. You review and approve output at key points.",
-       "- Review and accept the security disclaimer, then provide the source code.",
-       "- Review the generated Docker artifacts and code changes.",
-       "- Publish images to Amazon ECR.",
-       "- Generate the infrastructure as code.",
-       "- Deploy and validate test infrastructure, then clean it up.",
-       "- Deploy the cutover infrastructure."
+       "> AWS Transform uses an AI-powered agent to guide you through the containerization process in a chat-based workflow. The agent handles the entire process from code analysis to deployed container, reducing days of manual Dockerfile authoring and infrastructure setup to hours.",
+       "You start by creating a **VMware migration job** in your AWS Transform workspace. In it you choose a standalone containerization workflow, or an end-to-end migration in which one or more **migration waves** (groups of servers moved together) have their strategy set to containerize. Either way, containerization can run in parallel with the rest of the migration. At key points you review and approve the output before the agent carries on.",
+       "- Review and accept the security disclaimer.",
+       "- Provide the application source code.",
+       "- The agent analyses the code and generates Docker artifacts.",
+       "- Review the artifacts and approve the code changes.",
+       "- Publish the images to Amazon ECR.",
+       "- Generate the infrastructure as code for Amazon EKS or Amazon ECS.",
+       "- Deploy and validate test infrastructure.",
+       "- Clean up the test infrastructure.",
+       "- Deploy the cutover (production) infrastructure.",
+       "For the order application, the test deployment is your chance to check it behaves correctly in containers before users are switched to the production copy."
       ]
      ],
      [
       "AWS GovCloud (US) differences",
       [
-       "In AWS GovCloud (US), you upload one ZIP file per application and must supply a base image held in a private Amazon ECR repository. AWS CodeArtifact is not supported. The workflow ends after infrastructure generation, so you download the templates and deploy them yourself."
+       "> Some services that the containerization workflow uses in other AWS Regions aren't available in the AWS GovCloud (US) Regions.",
+       "**AWS GovCloud (US)** Regions are separate AWS Regions for US government and other regulated workloads. Containerization is available there, but each missing service changes a step:",
+       "- **No CodeConnections**: You must upload source code as ZIP files, one per application. The agent cannot clone from GitHub, Bitbucket or GitLab or push a branch back, so you download the modified code from links it provides.",
+       "- **No Amazon ECR Public**: There is no default base image and public registry images cannot be used. Push your own base image to a private Amazon ECR repository in the connector's account and Region, tag the repository so AWS Transform can access it, and give its image URI.",
+       "- **No AWS CodeArtifact**: Maven, PyPI and npm repositories cannot be configured; private Amazon ECR base images are the only private dependency source.",
+       "- **No automated deployment**: The test deployment, test clean-up and cutover steps are not part of the workflow.",
+       "You deploy the result yourself. The workflow ends after infrastructure generation, so you download the Helm charts or Terraform modules and deploy them.",
+       "GovCloud containerization is used only from AWS GovCloud (US) workspaces. Image building, vulnerability scanning and publishing to Amazon ECR work the same way as in other Regions."
       ]
      ]
     ],
     "recap": [
      "Builds Docker artifacts from source for Amazon ECS or EKS",
+     "Only for applications not yet containerised",
      "Source is limited to 1 GB per file and 8 GB in total",
      "In GovCloud you upload ZIP files and deploy yourself"
     ],
     "links": {
-     "AWS GovCloud (US) differences": "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html",
-     "Workflow": "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html"
+     "Source code containerization": "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html",
+     "Inputs and outputs": "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html",
+     "Workflow": "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html",
+     "AWS GovCloud (US) differences": "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html"
     },
     "sources": [
      "https://docs.aws.amazon.com/transform/latest/userguide/transform-containers.html"
