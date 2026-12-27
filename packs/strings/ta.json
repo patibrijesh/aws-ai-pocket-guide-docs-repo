@@ -50991,5 +50991,21 @@
 "Study reminders": "படிப்பு நினைவூட்டல்கள்",
 "Day {0} is ready: {1} chapter and a {2}-question test.": "நாள் {0} தயார்: {1} அத்தியாயம், {2} கேள்வித் தேர்வு.",
 "Day {0} is ready: {1} chapters and a {2}-question test.": "நாள் {0} தயார்: {1} அத்தியாயங்கள், {2} கேள்வித் தேர்வு.",
-"Keep your {0}-day streak.": "உங்கள் {0} நாள் தொடர்ச்சியைத் தொடருங்கள்."
+"Keep your {0}-day streak.": "உங்கள் {0} நாள் தொடர்ச்சியைத் தொடருங்கள்.",
+"{0} handoffs": "{0} handoff",
+"Agent state": "முகவர் நிலை",
+"Approval modes": "ஒப்புதல் முறைகள்",
+"Cedar authorisation": "Cedar அங்கீகாரம்",
+"Conditional edges": "நிபந்தனை edgeகள்",
+"Custom metadata": "தனிப்பயன் metadata",
+"Gateway target: AWS Marketplace connector": "Gateway target: AWS Marketplace இணைப்பி",
+"Lifecycle methods": "Lifecycle முறைகள்",
+"Model routing": "மாடல் வழிப்படுத்தல்",
+"Programmatic tool calling": "நிரல்வழிக் கருவி அழைப்பு",
+"Search index": "தேடல் அட்டவணை",
+"Tool context": "கருவி context",
+"Tool span: input, result, status": "கருவி span: input, முடிவு, நிலை",
+"Using a third-party model for the first time also means that you agree to its end user licence agreement.": "மூன்றாம் தரப்பு மாடலை முதன்முறை பயன்படுத்துவது அதன் end user licence agreement-ஐ ஏற்பதையும் குறிக்கும்.",
+"SigV{0} headers": "SigV{0} தலைப்புகள்",
+"SigV{0} pre-signed URL": "முன்கூட்டியே கையொப்பமிட்ட SigV{0} URL"
 }

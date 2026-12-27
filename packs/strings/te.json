@@ -51046,5 +51046,14 @@
 "Study reminders": "అధ్యయన రిమైండర్లు",
 "Day {0} is ready: {1} chapter and a {2}-question test.": "రోజు {0} సిద్ధంగా ఉంది: {1} అధ్యాయం, {2} ప్రశ్నల పరీక్ష.",
 "Day {0} is ready: {1} chapters and a {2}-question test.": "రోజు {0} సిద్ధంగా ఉంది: {1} అధ్యాయాలు, {2} ప్రశ్నల పరీక్ష.",
-"Keep your {0}-day streak.": "మీ {0} రోజుల వరుసను కొనసాగించండి."
+"Keep your {0}-day streak.": "మీ {0} రోజుల వరుసను కొనసాగించండి.",
+"{0} handoffs": "{0} handoffలు",
+"Agent state": "ఏజెంట్ స్థితి",
+"Batch writes": "బ్యాచ్ రైట్‌లు",
+"Search index": "శోధన సూచిక",
+"Skill packages": "Skill ప్యాకేజీలు",
+"Tool context": "సాధన context",
+"Using a third-party model for the first time also means that you agree to its end user licence agreement.": "మూడవ పక్ష మోడల్‌ను మొదటిసారి ఉపయోగించడం అంటే దాని end user licence agreementకు మీరు అంగీకరిస్తున్నారని కూడా.",
+"SigV{0} headers": "SigV{0} హెడర్‌లు",
+"SigV{0} pre-signed URL": "ముందే సంతకం చేసిన SigV{0} URL"
 }

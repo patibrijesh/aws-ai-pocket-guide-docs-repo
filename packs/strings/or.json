@@ -51055,5 +51055,10 @@
 "Study reminders": "ଅଧ୍ୟୟନ ସ୍ମାରକ",
 "Day {0} is ready: {1} chapter and a {2}-question test.": "ଦିନ {0} ପ୍ରସ୍ତୁତ: {1} ଅଧ୍ୟାୟ ଓ {2} ପ୍ରଶ୍ନର ପରୀକ୍ଷା।",
 "Day {0} is ready: {1} chapters and a {2}-question test.": "ଦିନ {0} ପ୍ରସ୍ତୁତ: {1} ଅଧ୍ୟାୟ ଓ {2} ପ୍ରଶ୍ନର ପରୀକ୍ଷା।",
-"Keep your {0}-day streak.": "ଆପଣଙ୍କ {0} ଦିନର ଧାରା ବଜାୟ ରଖନ୍ତୁ।"
+"Keep your {0}-day streak.": "ଆପଣଙ୍କ {0} ଦିନର ଧାରା ବଜାୟ ରଖନ୍ତୁ।",
+"{0} handoffs": "{0}ଟି handoff",
+"Tool context": "ଟୁଲ୍ context",
+"Using a third-party model for the first time also means that you agree to its end user licence agreement.": "ତୃତୀୟ ପକ୍ଷ ମଡେଲକୁ ପ୍ରଥମ ଥର ବ୍ୟବହାର କରିବାର ଅର୍ଥ ଆପଣ ତା’ର end user licence agreementରେ ରାଜି।",
+"SigV{0} headers": "SigV{0} ହେଡର୍",
+"SigV{0} pre-signed URL": "ପୂର୍ବରୁ ସ୍ୱାକ୍ଷରିତ SigV{0} URL"
 }
