@@ -51054,5 +51054,12 @@
 "AI customer service in a contact centre": "contact centre में AI ग्राहक सेवा",
 "AWS AI infrastructure in your own data centre": "आपके अपने डेटा सेंटर में AWS AI infrastructure",
 "1 chapter": "1 अध्याय",
-"5-question review": "5 प्रश्नों की दोहराई"
+"5-question review": "5 प्रश्नों की दोहराई",
+"Your plan": "आपकी योजना",
+"Models · {0} parts": "मॉडल · {0} भाग",
+"Run agents": "एजेंट चलाएँ",
+"Build and train": "बनाएँ और ट्रेन करें",
+"Agent SDK": "एजेंट SDK",
+"6 layers, from AI chips to agentic solutions": "6 परतें, AI चिप से एजेंटिक समाधान तक",
+"AI stack": "AI स्टैक"
 }
