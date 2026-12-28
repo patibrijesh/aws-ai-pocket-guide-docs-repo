@@ -520,7 +520,8 @@
        "kind": "steps",
        "do": [
         "Set a threshold that fits the risk.",
-        "Offer a retry or another route when it fails."
+        "Offer a retry or another route when it fails.",
+        "Use the Feedback codes to tell the user how to retry."
        ],
        "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html"
       }

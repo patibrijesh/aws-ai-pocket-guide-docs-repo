@@ -1,6 +1,6 @@
 {
  "unit": "Amazon SageMaker AI",
- "checked": "2026-12-26",
+ "checked": "2026-12-28",
  "topics": [
   {
    "id": "s-overview",
@@ -9632,6 +9632,12 @@
      "text": "It is available in N. Virginia, Ohio, Oregon, Singapore, Tokyo, Frankfurt and Ireland.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html",
      "evidence": "is available in the following AWS Regions"
+    },
+    {
+     "id": "inf-recommendations-10",
+     "text": "A recommendation job can take one numeric performance target and returns the configurations that meet it first, lowest cost first.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations-numeric-targets.html",
+     "evidence": "One target for each job"
     }
    ],
    "questions": [
@@ -9703,7 +9709,8 @@
      [
       "Results",
       [
-       "Each configuration reports time to first token, inter-token latency, request latency at P50, P90 and P99, throughput and cost. A configuration is not recommended at a load where more than 1% of benchmark requests failed. You can also benchmark existing production endpoints, to check current performance or find over-provisioned infrastructure."
+       "Each configuration reports time to first token, inter-token latency, request latency at P50, P90 and P99, throughput and cost. A configuration is not recommended at a load where more than 1% of benchmark requests failed. You can also benchmark existing production endpoints, to check current performance or find over-provisioned infrastructure.",
+       "A performance target is a number that your deployment must meet, such as a p90 end-to-end latency of 8,500 milliseconds or less, at least 20 requests per second, or at most $1.00 per million output tokens. A job takes one target, for time to first token, end-to-end latency, requests per second or cost per million output tokens. Each recommendation then reports the measured value and MET or NOT_MET, and those that meet the target come first, lowest cost first. You set it with PerformanceTarget in CreateAIRecommendationJob through the API, AWS CLI or AWS SDKs. SageMaker AI Studio and the SageMaker Python SDK do not offer numeric targets."
       ]
      ],
      [
@@ -9727,7 +9734,9 @@
     },
     "sources": [
      "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html",
-     "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html"
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations-numeric-targets.html",
+     "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/"
     ]
    }
   },

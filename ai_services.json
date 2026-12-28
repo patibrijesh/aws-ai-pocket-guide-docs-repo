@@ -1,6 +1,6 @@
 {
  "unit": "AWS AI services",
- "checked": "2026-12-23",
+ "checked": "2026-12-28",
  "topics": [
   {
    "id": "ai-textract-core",
@@ -4934,6 +4934,18 @@
      "text": "Face detection does not support cartoon or animated characters.",
      "source": "https://docs.aws.amazon.com/rekognition/latest/dg/faces.html",
      "evidence": "don't support the detection of faces in cartoon/animated"
+    },
+    {
+     "id": "rf92",
+     "text": "FaceMovementAndLightChallenge is the most accurate setting; FaceMovementChallenge is faster because it has no flashing lights.",
+     "source": "https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-rekognition-face-liveness-accuracy-improvements-challenge-setting/",
+     "evidence": "reduces the check time by 3 seconds by eliminating the flashing lights"
+    },
+    {
+     "id": "rf93",
+     "text": "GetFaceLivenessSessionResults can return Feedback codes that guide a retry.",
+     "source": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-programming-api.html",
+     "evidence": "which you can surface as"
     }
    ],
    "questions": [
@@ -5002,7 +5014,9 @@
      [
       "Face Liveness",
       [
-       "Face Liveness checks that a user is physically present in front of the camera and returns a confidence score from 0 to 100. Applications use the AWS Amplify SDK detector component with APIs such as CreateFaceLivenessSession. The score is probabilistic, so combine it with other factors in a risk-based identity decision. Your backend must authenticate its callers and tie each end user to a session, because the service does not distinguish between end users."
+       "Face Liveness checks that a user is physically present in front of the camera and returns a confidence score from 0 to 100. Applications use the AWS Amplify SDK detector component with APIs such as CreateFaceLivenessSession. The score is probabilistic, so combine it with other factors in a risk-based identity decision. Your backend must authenticate its callers and tie each end user to a session, because the service does not distinguish between end users.",
+       "A challenge is what the user is asked to do during the video selfie, and you can set it with ChallengePreferences on CreateFaceLivenessSession. The default, FaceMovementAndLightChallenge, asks users to move their face towards the screen and hold still for a series of flashing lights, and gives the highest accuracy. FaceMovementChallenge leaves out the flashing lights, which makes the check faster.",
+       "When a session's status is SUCCEEDED but the score is low, GetFaceLivenessSessionResults can also return a Feedback list of codes and messages for conditions that lowered the score, such as LOW_LIGHTING_DETECTED or FACE_NOT_ALIGNED. Show them to the user as guidance for a retry."
       ]
      ],
      [
@@ -5031,7 +5045,10 @@
      "https://docs.aws.amazon.com/rekognition/latest/dg/guidance-face-attributes.html",
      "https://docs.aws.amazon.com/rekognition/latest/dg/thresholds-collections.html",
      "https://docs.aws.amazon.com/rekognition/latest/dg/recommendations-facial-input-images.html",
-     "https://docs.aws.amazon.com/rekognition/latest/dg/faces.html"
+     "https://docs.aws.amazon.com/rekognition/latest/dg/faces.html",
+     "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-programming-api.html",
+     "https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-rekognition-face-liveness-accuracy-improvements-challenge-setting/",
+     "https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceLivenessSessionResults.html"
     ]
    }
   },

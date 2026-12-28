@@ -51033,5 +51033,8 @@
 "SigV{0} headers": "SigV{0} हेडर",
 "SigV{0} pre-signed URL": "पहले से साइन किया हुआ SigV{0} URL",
 "Built-in (first-party): Amazon Bedrock, Anthropic, OpenAI, Google": "पहले से शामिल (first-party): Amazon Bedrock, Anthropic, OpenAI, Google",
-"Shell: Python, Node.js, built-in MCP server": "Shell: Python, Node.js, पहले से शामिल MCP server"
+"Shell: Python, Node.js, built-in MCP server": "Shell: Python, Node.js, पहले से शामिल MCP server",
+"Confirm the inventory, launch settings and post-launch actions.": "inventory, launch settings और post-launch actions की पुष्टि करें।",
+"Use the Feedback codes to tell the user how to retry.": "Feedback codes की मदद से user को बताएँ कि दोबारा कैसे कोशिश करें।",
+"To meet a set number, add a performance target with the API, CLI or SDK.": "किसी तय संख्या को पूरा करने के लिए API, CLI या SDK से performance target जोड़ें।"
 }

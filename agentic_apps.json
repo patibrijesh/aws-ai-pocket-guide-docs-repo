@@ -1,6 +1,6 @@
 {
  "unit": "agentic_apps",
- "checked": "2026-12-26",
+ "checked": "2026-12-28",
  "topics": [
   {
    "id": "aq-what",
@@ -4015,6 +4015,12 @@
      "text": "The AWS-managed AWS/dotnet-modernization transformation includes up to 50,000 agent minutes a month free, without carry-over.",
      "source": "https://aws.amazon.com/transform/pricing/",
      "evidence": "includes up to 50,000 agent minutes at no additional charge"
+    },
+    {
+     "id": "at173",
+     "text": "AWS/GenAI-to-Bedrock-Migration-Assessment is an early access, assessment-only transformation for moving generative AI workloads to Amazon Bedrock.",
+     "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-aws-customs.html",
+     "evidence": "Assessment-only; does not modify source code"
     }
    ],
    "questions": [
@@ -4076,7 +4082,8 @@
       "Transformation definitions",
       [
        "A transformation definition is a skill that holds the instructions for a specific code transformation. It needs a SKILL.md file and can include references and scripts. References are text documentation that you supply, up to 10MB in total. Drafts are for testing and cannot be shared, whereas published definitions can be run by users in the account who have the required permissions.",
-       "AWS-managed transformations are pre-built and need no extra setup. Some are marked early access and might change often."
+       "AWS-managed transformations are pre-built and need no extra setup. Some are marked early access and might change often.",
+       "Some AWS-managed transformations help you move generative AI workloads to AWS. AWS/GenAI-to-Bedrock-Migration-Assessment, in early access, looks at workloads that use OpenAI, Google Gemini, Anthropic directly or open-source models, maps each model to Amazon Bedrock and estimates cost and risk. It only assesses and does not change your source code."
       ]
      ],
      [
@@ -4625,6 +4632,24 @@
      "text": "For Outposts, only racks are supported, not Outposts servers.",
      "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-migrate-servers.html",
      "evidence": "supports AWS Outposts racks only"
+    },
+    {
+     "id": "at170",
+     "text": "Source actions run your own scripts on on-premises machines during the migration.",
+     "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-ms-migration-defaults.html",
+     "evidence": "Source actions run your own scripts on the machines in your on-premises"
+    },
+    {
+     "id": "at171",
+     "text": "Post-launch actions run on each source server right after it launches as a test or cutover instance.",
+     "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-ms-migration-defaults.html",
+     "evidence": "immediately after it launches as a test or cutover"
+    },
+    {
+     "id": "at172",
+     "text": "Transform can design and deploy a landing zone, or only generate the infrastructure as code.",
+     "source": "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-landing-zone.html",
+     "evidence": "IaC-only mode"
     }
    ],
    "questions": [
@@ -4680,7 +4705,8 @@
       "Server migration",
       [
        "AWS Transform migrates virtual and physical servers, including VMware and Hyper-V estates, to Amazon EC2. An AI agent guides discovery, migration planning, network migration and rehosting, and you keep control of configuration and approvals. AWS Transform MGN handles the replication of server data. The source hypervisor does not matter as long as the operating system is supported.",
-       "Migration runs wave by wave, from wave setup and replication agent deployment through testing to final cutover. Source servers can be on premises, with another cloud provider or in another AWS Region, and Windows and Linux servers on supported operating systems are covered."
+       "Migration runs wave by wave, from wave setup and replication agent deployment through testing to final cutover. Source servers can be on premises, with another cloud provider or in another AWS Region, and Windows and Linux servers on supported operating systems are covered.",
+       "An action is a task that runs on your servers as part of the migration, so that teams do not have to log in to each one by hand. Source actions run your own scripts on the machines in your on-premises environment, over SSH for Linux or WinRM for Windows, for example to stop services and freeze database writes before shutdown. Review any script that Transform writes for you. Post-launch actions run through AWS Systems Manager on each server immediately after it launches as a test or cutover instance, to modernise and validate it. They can be predefined actions from AWS Transform MGN or custom ones built from your own Systems Manager document."
       ]
      ],
      [
@@ -4700,7 +4726,8 @@
      [
       "Target environments",
       [
-       "Targets can be an AWS Region, an AWS Local Zone or AWS Outposts. For Outposts, only racks are supported, not Outposts servers. Instance type recommendations do not account for what your Outpost offers, so check them in the migration inventory file."
+       "Targets can be an AWS Region, an AWS Local Zone or AWS Outposts. For Outposts, only racks are supported, not Outposts servers. Instance type recommendations do not account for what your Outpost offers, so check them in the migration inventory file.",
+       "A landing zone is a multi-account AWS environment that serves as the foundation for your workloads, with organisational boundaries, governance controls and an account structure in place before they arrive. Transform can design and deploy one as part of the migration: it recommends Organizational Units, accounts and Service Control Policies (SCPs) and generates infrastructure as code (IaC). It can deploy it to your AWS Organization, or only produce the code for you to review and deploy yourself."
       ]
      ]
     ],
@@ -4718,7 +4745,10 @@
      "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-migrate-servers.html",
      "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-migrate-network.html",
      "https://docs.aws.amazon.com/transform/latest/userguide/transform-limits.html",
-     "https://docs.aws.amazon.com/transform/latest/userguide/regions.html"
+     "https://docs.aws.amazon.com/transform/latest/userguide/regions.html",
+     "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-ms-migration-defaults.html",
+     "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-landing-zone.html",
+     "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-automates-source-actions/"
     ]
    }
   },

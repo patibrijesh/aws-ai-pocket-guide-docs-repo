@@ -51026,5 +51026,8 @@
 "Tool context": "Context van de tool",
 "Using a third-party model for the first time also means that you agree to its end user licence agreement.": "Als je een model van een derde partij voor het eerst gebruikt, ga je ook akkoord met de licentieovereenkomst voor eindgebruikers.",
 "SigV{0} headers": "SigV{0}-headers",
-"SigV{0} pre-signed URL": "Vooraf ondertekende SigV{0}-URL"
+"SigV{0} pre-signed URL": "Vooraf ondertekende SigV{0}-URL",
+"Confirm the inventory, launch settings and post-launch actions.": "Bevestig de inventaris, de launch-instellingen en de post-launch actions.",
+"Use the Feedback codes to tell the user how to retry.": "Gebruik de Feedback-codes om de gebruiker te vertellen hoe hij het opnieuw kan proberen.",
+"To meet a set number, add a performance target with the API, CLI or SDK.": "Wil je een vast getal halen, voeg dan een performance target toe met de API, CLI of SDK."
 }

@@ -2883,7 +2883,8 @@
        "do": [
         "Keep the weights in S3 or Model Registry.",
         "Describe your typical token sizes and concurrency.",
-        "Choose whether cost, latency or throughput matters most."
+        "Choose whether cost, latency or throughput matters most.",
+        "To meet a set number, add a performance target with the API, CLI or SDK."
        ],
        "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
       }

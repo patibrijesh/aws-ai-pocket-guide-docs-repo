@@ -51055,5 +51055,8 @@
 "Tool context": "సాధన context",
 "Using a third-party model for the first time also means that you agree to its end user licence agreement.": "మూడవ పక్ష మోడల్‌ను మొదటిసారి ఉపయోగించడం అంటే దాని end user licence agreementకు మీరు అంగీకరిస్తున్నారని కూడా.",
 "SigV{0} headers": "SigV{0} హెడర్‌లు",
-"SigV{0} pre-signed URL": "ముందే సంతకం చేసిన SigV{0} URL"
+"SigV{0} pre-signed URL": "ముందే సంతకం చేసిన SigV{0} URL",
+"Confirm the inventory, launch settings and post-launch actions.": "inventory, launch settings మరియు post-launch actions ను నిర్ధారించండి.",
+"Use the Feedback codes to tell the user how to retry.": "మళ్లీ ఎలా ప్రయత్నించాలో user కు చెప్పడానికి Feedback codes ఉపయోగించండి.",
+"To meet a set number, add a performance target with the API, CLI or SDK.": "నిర్ణీత సంఖ్యను చేరుకోవాలంటే API, CLI లేదా SDK తో performance target జోడించండి."
 }

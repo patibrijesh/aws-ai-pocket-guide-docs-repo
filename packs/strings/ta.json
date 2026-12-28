@@ -51007,5 +51007,8 @@
 "Tool span: input, result, status": "கருவி span: input, முடிவு, நிலை",
 "Using a third-party model for the first time also means that you agree to its end user licence agreement.": "மூன்றாம் தரப்பு மாடலை முதன்முறை பயன்படுத்துவது அதன் end user licence agreement-ஐ ஏற்பதையும் குறிக்கும்.",
 "SigV{0} headers": "SigV{0} தலைப்புகள்",
-"SigV{0} pre-signed URL": "முன்கூட்டியே கையொப்பமிட்ட SigV{0} URL"
+"SigV{0} pre-signed URL": "முன்கூட்டியே கையொப்பமிட்ட SigV{0} URL",
+"Confirm the inventory, launch settings and post-launch actions.": "inventory, launch settings மற்றும் post-launch actions ஆகியவற்றை உறுதிப்படுத்துங்கள்.",
+"Use the Feedback codes to tell the user how to retry.": "மீண்டும் எப்படி முயல்வது என்று user-க்குச் சொல்ல Feedback codes-ஐப் பயன்படுத்துங்கள்.",
+"To meet a set number, add a performance target with the API, CLI or SDK.": "ஒரு குறிப்பிட்ட எண்ணை எட்ட, API, CLI அல்லது SDK மூலம் performance target சேர்க்கவும்."
 }

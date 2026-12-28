@@ -1,6 +1,6 @@
 {
  "unit": "AI infrastructure: EC2 accelerated computing, Trainium, Inferentia and Neuron",
- "checked": "2026-12-23",
+ "checked": "2026-12-28",
  "topics": [
   {
    "id": "i-ec2-families",
@@ -2430,6 +2430,18 @@
      "text": "Sharing is possible only with accounts in your AWS Organization, through AWS RAM.",
      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html",
      "evidence": "only with other AWS accounts in your organization"
+    },
+    {
+     "id": "trntrainingplans12",
+     "text": "A plan can be associated with other eligible resource types after it is created, but not stripped of its original type.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/training-plan-associate-resource-types.html",
+     "evidence": "associate it with other eligible SageMaker AI resource"
+    },
+    {
+     "id": "trntrainingplans13",
+     "text": "The owner pays for a shared plan's capacity; consumers are not charged for it.",
+     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/training-plan-resource-sharing-ram.html",
+     "evidence": "Consumers are never charged for the capacity"
     }
    ],
    "questions": [
@@ -2484,7 +2496,8 @@
      [
       "SageMaker training plans",
       [
-       "A SageMaker training plan reserves accelerator capacity, including AWS Trainium, for a set period, without you managing the underlying infrastructure. It can be used for SageMaker training jobs, HyperPod clusters, inference endpoints and Studio apps. The Trainium instance types listed for plans are ml.trn1.32xlarge and ml.trn2.48xlarge, each available in selected Regions."
+       "A SageMaker training plan reserves accelerator capacity, including AWS Trainium, for a set period, without you managing the underlying infrastructure. It can be used for SageMaker training jobs, HyperPod clusters, inference endpoints and Studio apps. The Trainium instance types listed for plans are ml.trn1.32xlarge and ml.trn2.48xlarge, each available in selected Regions.",
+       "You choose one target resource type when you create a plan. Afterwards you can associate the plan with other eligible resource types, so that one reservation can cover, for example, training a model and then serving it. You cannot remove the type that you created the plan for, and a plan that includes UltraServer capacity cannot take other types."
       ]
      ],
      [
@@ -2504,7 +2517,8 @@
      [
       "Availability Zones and sharing",
       [
-       "An offering for HyperPod stays in a single Availability Zone, which keeps network performance consistent within the cluster. An offering for training jobs can span several zones, and jobs might move between them. A plan can be shared only with accounts in your AWS Organization, using AWS Resource Access Manager."
+       "An offering for HyperPod stays in a single Availability Zone, which keeps network performance consistent within the cluster. An offering for training jobs can span several zones, and jobs might move between them. A plan can be shared only with accounts in your AWS Organization, using AWS Resource Access Manager.",
+       "The owner can share a plan with specific accounts, organizational units or the whole organization. The owner pays for the reserved capacity, and the accounts it is shared with are not charged for that capacity."
       ]
      ]
     ],
@@ -2519,7 +2533,9 @@
      "Terms and end of a plan": "https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html"
     },
     "sources": [
-     "https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html"
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/training-plan-associate-resource-types.html",
+     "https://docs.aws.amazon.com/sagemaker/latest/dg/training-plan-resource-sharing-ram.html"
     ]
    }
   },

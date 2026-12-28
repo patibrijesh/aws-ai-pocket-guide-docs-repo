@@ -654,7 +654,7 @@
        "why": "Test instances before cutover",
        "kind": "steps",
        "do": [
-        "Confirm the inventory and launch settings.",
+        "Confirm the inventory, launch settings and post-launch actions.",
         "Deploy replication agents and wait for data to copy.",
         "Launch test instances and check them.",
         "Cut over. Only an Admin can approve deployment."
