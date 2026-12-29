@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:56:08+00:00",
+ "updated": "2026-12-29T15:13:09+00:00",
  "announcements": [
   {
    "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
@@ -108,6 +108,22 @@
   }
  ],
  "blogs": [
+  {
+   "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+   "summary": "How WEX and AWS Professional Services built a shared, identity-aware Model Context Protocol (MCP) gateway on Amazon Bedrock AgentCore. It gives nearly 6,500 people and a growing number of AI agents…",
+   "link": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+   "source": "Machine Learning Blog",
+   "date": "2026-12-28T18:05:17+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-1-1.png"
+  },
+  {
+   "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+   "summary": "Amazon Bedrock Managed Agents for OpenAI (BMA) runs OpenAI's Codex agent loop as a managed capability on Amazon Bedrock, so you can build and run stateful, long-running agents while keeping inference…",
+   "link": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+   "source": "Machine Learning Blog",
+   "date": "2026-12-28T17:08:11+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png"
+  },
   {
    "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
    "summary": "Foundation models on Amazon Bedrock follow a published Active, Legacy, and End-of-Life lifecycle, yet many teams treat it as permanent and scramble when the Legacy notice lands. This post shows how…",
@@ -245,22 +261,6 @@
    "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22019-1-1.png"
   },
   {
-   "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
-   "summary": "cross-app-local-ai is an open source native macOS app that brings text generation, speech-to-text, and text-to-speech to any application through a single hotkey. All three AI capabilities can run…",
-   "link": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
-   "source": "Machine Learning Blog",
-   "date": "2026-12-21T18:55:13+00:00",
-   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-1.png"
-  },
-  {
-   "title": "Introducing GLM 5.4 on Amazon Bedrock",
-   "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect…",
-   "link": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
-   "source": "Machine Learning Blog",
-   "date": "2026-12-18T19:10:24+00:00",
-   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22504-1.png"
-  },
-  {
    "title": "AWS helps agents do more with your data",
    "summary": "New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data…",
    "link": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
@@ -348,12 +348,6 @@
    "date": "2026-12-17T08:08:33+00:00"
   },
   {
-   "id": "m8o_p6KbU2s",
-   "title": "AI made this video in 15 minutes | Retail Insights with AWS | Amazon Web Services",
-   "source": "Amazon Web Services",
-   "date": "2026-12-16T22:34:15+00:00"
-  },
-  {
    "id": "B6IEKSHP0BU",
    "title": "Leading teams in an agentic world",
    "source": "AWS Events",
@@ -418,6 +412,12 @@
    "title": "Strands Stash: Your Agent's Context as Files in One Folder",
    "source": "AWS Developers",
    "date": "2026-12-02T01:30:07+00:00"
+  },
+  {
+   "id": "7UbvPIIraSA",
+   "title": "AWS Greenlight: Prove Your AI Agent's Rules Work Before It Goes Live",
+   "source": "AWS Developers",
+   "date": "2026-12-01T18:50:57+00:00"
   }
  ]
 }
