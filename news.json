@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:31:22+00:00",
+ "updated": "2026-12-31T14:43:16+00:00",
  "announcements": [
   {
    "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
@@ -108,6 +108,30 @@
   }
  ],
  "blogs": [
+  {
+   "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+   "summary": "Amazon SageMaker AI inference recommendations now run on your Amazon SageMaker HyperPod clusters. A recommendation job benchmarks candidate serving configurations on a node it adds to your cluster,…",
+   "link": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+   "source": "Machine Learning Blog",
+   "date": "2026-12-30T23:30:18+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-1.png"
+  },
+  {
+   "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+   "summary": "Senpex, a last-mile delivery platform across the US and Canada, built a self-serve logistics agent on Amazon Bedrock AgentCore. Dispatchers now query live operational data in plain language, often in…",
+   "link": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+   "source": "Machine Learning Blog",
+   "date": "2026-12-30T19:26:23+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-1.png"
+  },
+  {
+   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+   "summary": "Recap of the first AWS Quick User Group meetup in India and the APAC region, held in Bengaluru on October 13, 2026. Ninety-nine attendees, most seeing agentic AI for the first time, each built a…",
+   "link": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+   "source": "Machine Learning Blog",
+   "date": "2026-12-30T16:30:52+00:00",
+   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/18/ML-22655-1.png"
+  },
   {
    "title": "Reuse Layer: What compounds when AI engineers leave the room",
    "summary": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests,…",
@@ -237,30 +261,6 @@
    "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png"
   },
   {
-   "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
-   "summary": "Align an LLM-as-a-judge evaluator with human expert ratings using dataset generation in Amazon Bedrock AgentCore. Build a calibration set from stored sessions, capture SME ground truth and scores,…",
-   "link": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
-   "source": "Machine Learning Blog",
-   "date": "2026-12-21T21:20:55+00:00",
-   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-1.png"
-  },
-  {
-   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
-   "summary": "Claude Opus 5.6 and Claude Sonnet 5.6 are now available on Amazon Bedrock and Claude Platform on AWS. Learn what's new in each model, how the two work together, and how to start building with them on…",
-   "link": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
-   "source": "Machine Learning Blog",
-   "date": "2026-12-21T19:58:28+00:00",
-   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/22/5.6.png"
-  },
-  {
-   "title": "Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore",
-   "summary": "SnapLogic built SLIM (SnapLogic Intelligent Modernizer), an AI-powered ETL and legacy-migration tool on Amazon Bedrock AgentCore that automates the full five-phase migration lifecycle. Learn how a…",
-   "link": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/",
-   "source": "Machine Learning Blog",
-   "date": "2026-12-21T19:48:44+00:00",
-   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/18/ML-22297-1-1.png"
-  },
-  {
    "title": "AWS helps agents do more with your data",
    "summary": "New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data…",
    "link": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
@@ -330,22 +330,16 @@
  ],
  "videos": [
   {
+   "id": "1UFODOjBX1I",
+   "title": "How Agentic Data Will Get You to Your Destination | Cloud Report at re:Invent",
+   "source": "Amazon Web Services",
+   "date": "2026-12-31T05:26:51+00:00"
+  },
+  {
    "id": "mO_nohw6KPg",
    "title": "AWS: AI Answered — Are we thinking too small about AI agents? | Amazon Web Services",
    "source": "Amazon Web Services",
    "date": "2026-12-23T22:35:50+00:00"
-  },
-  {
-   "id": "tWxWkaEScPU",
-   "title": "Each Amazon Bedrock model has its own quota",
-   "source": "Amazon Web Services",
-   "date": "2026-12-17T17:30:04+00:00"
-  },
-  {
-   "id": "1yuWfJYXQdE",
-   "title": "AI Models Take An Eye Exam. One FAILS.",
-   "source": "Amazon Web Services",
-   "date": "2026-12-17T08:08:33+00:00"
   },
   {
    "id": "B6IEKSHP0BU",
