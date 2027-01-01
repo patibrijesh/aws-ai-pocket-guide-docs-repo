@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-31T14:43:16+00:00",
+ "updated": "2027-01-01T15:08:28+00:00",
  "announcements": [
+  {
+   "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
+   "summary": "Today, Kimi K3.2 Flash from Moonshot AI is available on Amazon Bedrock, expanding our open weight model portfolio with the security and governance that customers rely on. Customers using Amazon…",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+   "source": "AWS What's New",
+   "date": "2026-12-30T20:33:00+00:00"
+  },
   {
    "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
    "summary": "We're excited to announce that Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock with Europe (EU) geographic cross-Region inference. Customers with European data…",
@@ -253,14 +260,6 @@
    "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22386-1.png"
   },
   {
-   "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
-   "summary": "The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each evaluator to a deployment path,…",
-   "link": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
-   "source": "Machine Learning Blog",
-   "date": "2026-12-22T16:48:34+00:00",
-   "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png"
-  },
-  {
    "title": "AWS helps agents do more with your data",
    "summary": "New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data…",
    "link": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
@@ -329,6 +328,18 @@
   }
  ],
  "videos": [
+  {
+   "id": "Kn3ngqw96ZM",
+   "title": "Beyond Agentic Reasoning with Calibrated Decisions | GenerAIly Speaking",
+   "source": "Amazon Web Services",
+   "date": "2027-01-01T05:41:34+00:00"
+  },
+  {
+   "id": "Ke0r_qz_9-0",
+   "title": "Building an AI Agent to Measure a Fake Livestream | GameDay Rapid Rewind",
+   "source": "Amazon Web Services",
+   "date": "2027-01-01T02:30:22+00:00"
+  },
   {
    "id": "1UFODOjBX1I",
    "title": "How Agentic Data Will Get You to Your Destination | Cloud Report at re:Invent",
@@ -406,12 +417,6 @@
    "title": "Strands Stash: Your Agent's Context as Files in One Folder",
    "source": "AWS Developers",
    "date": "2026-12-02T01:30:07+00:00"
-  },
-  {
-   "id": "7UbvPIIraSA",
-   "title": "AWS Greenlight: Prove Your AI Agent's Rules Work Before It Goes Live",
-   "source": "AWS Developers",
-   "date": "2026-12-01T18:50:57+00:00"
   }
  ]
 }
